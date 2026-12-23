@@ -79,7 +79,6 @@ def adapter(mode):
     entry=native['command']
     env=entry.__globals__
     revision=checker['sha'](json.dumps(base.files,sort_keys=True).encode())
-    env['PINS'][revision]=base.fingerprint
     # Use a local isolated command envelope without invoking Launcher or writing files.
     env['CHECKER']['Baseline']=lambda *_:base
     meta=dict(revision=revision,hashes=base.files)

@@ -12,6 +12,9 @@ p.add_argument('--project',default=Path.cwd(),type=Path)
 locale_args=p.add_mutually_exclusive_group()
 locale_args.add_argument('--launcher-text',type=Path,help='Read-only TextAsset extraction from the verified Tactician localization bundle')
 locale_args.add_argument('--trace-launcher-text',action='store_true',help='Find and verify current Launcher localization in memory (requires UnityPy and pycryptodome)')
+unit_args=p.add_mutually_exclusive_group()
+unit_args.add_argument('--unit',action='append',default=[],metavar='UNIT_ID',help='Add a unit to the default roster; repeat for more')
+unit_args.add_argument('--all-units',action='store_true',help='Add every named player unit that has its own ability board')
 a=p.parse_args()
 root=a.launcher.resolve()
 project=a.project.resolve()
@@ -59,6 +62,23 @@ for t in tables:
 names=load('offline/content/names.json')
 launcher_version=(local('offline/content/published_version',False) or '').strip()
 labels=names.get('units',{})
+# Extra roster units come from the same Launcher name list. A unit named on the
+# command line must qualify; with --all-units the ones that don't are left out.
+def roster_unit(id):
+    row=rows['Unit'].get(id) or {}
+    name=labels.get(id,{}).get('name') if isinstance(labels.get(id),dict) else None
+    elem=row.get('elem')
+    if not name or id not in rows['UnitAbilityBoard'] or not isinstance(elem,list) or len(elem)!=1:return None
+    return id,name,elem[0]
+core_units={x[0] for x in select}
+chosen=set(core_units)
+for id in (sorted(labels) if a.all_units else a.unit):
+    if id in chosen:continue
+    entry=roster_unit(id)
+    if not entry:
+        if a.all_units:continue
+        raise SystemExit('Not a named player unit with its own ability board: '+id)
+    select.append(entry);chosen.add(id)
 for id,name,element in select:
     row=rows['Unit'].get(id)
     if labels.get(id,{}).get('name')!=name or not row or row.get('elem') != [element] or id not in rows['UnitAbilityBoard']:
@@ -283,7 +303,7 @@ def make_editable_record(t,k):
     parents=incoming[pair]
     return {'table':t,'id':k,'name':label(t,k),'raw':r,'fields':fields,
       'links':[t2+':'+k2 for t2,k2 in linked],
-      'incomingCount':len(parents),'incoming':[t2+':'+k2 for t2,k2 in sorted(parents) if not t2=='Unit' or k2 in {x[0] for x in select}],
+      'incomingCount':len(parents),'incoming':[t2+':'+k2 for t2,k2 in sorted(parents) if not t2=='Unit' or k2 in chosen],
       'missing':missing}
 
 units=[]
@@ -296,8 +316,9 @@ for id,name,element in select:
         seen.add((t,k))
         todo.extend(graph[t,k][0])
     ordered=sorted(seen,key=lambda r:(list(tables).index(r[0]),r[1]))
-    units.append({'id':id,'name':name,'element':element,'variant':'NieR:Automata' if id.startswith('UN_NIER') else 'FFVII Remake INTERGRADE' if id.endswith('SPRT') else 'FFVII Remake',
-        'series':'nier' if id.startswith('UN_NIER') else 'ff7','tmr':rows['Unit'][id].get('trust'),
+    extra=id not in core_units
+    units.append({'id':id,'name':name,'element':element,'variant':'Player unit' if extra else 'NieR:Automata' if id.startswith('UN_NIER') else 'FFVII Remake INTERGRADE' if id.endswith('SPRT') else 'FFVII Remake',
+        **({'extra':True} if extra else {}),'series':'other' if extra else 'nier' if id.startswith('UN_NIER') else 'ff7','tmr':rows['Unit'][id].get('trust'),
         'records':[t+':'+k for t,k in ordered],'boardNodes':len(rows['UnitAbilityBoard'][id].get('panels',[]))})
     for t,k in ordered:
         included[t+':'+k]=make_editable_record(t,k)
@@ -1170,7 +1191,7 @@ payload={'nativeLinkedProximity':native_linked_proximity(rows),'nativeAbilityMec
 # existing TEST draft namespace or imply a newer pinned unit/board snapshot.
 eq_rel='offline/extracted/masterparam/ArtifactEquipCondition.json'
 eq_contents=local(eq_rel)
-eq_manifest=manifest.pop(eq_rel)
+eq_manifest=manifest[eq_rel]  # Read after the revision is fixed, like the passive table below.
 conditions={r['iname']:r for r in json.loads(eq_contents)['items']}
 passive_rel='offline/extracted/masterparam/ArtifactPassivesCondition.json'
 passive_contents=local(passive_rel)
@@ -1422,7 +1443,7 @@ healing_core='\n'.join([
     calculator_piece('formation-damage-source.js','function workshopHealingAction(','function mapTripleReaperKoCt('),
     calculator_piece('damage-calc.js','export function forecastWorkshopHealing(','export function forecastCriticalChance(')
 ])
-mirror_proof=calculator_piece('formation-workbench-provider.js','function workbenchMirrorOwner(','let privateLauncherModel;')
+mirror_proof=calculator_piece('formation-workbench-provider.js','function workbenchMirrorOwner(','const privateLauncherModels=')
 script=script.replace('/* Workbench mirror proof */',mirror_proof,1)
 assert script.count("'use strict';")==1
 script=script.replace("'use strict';","'use strict';\n// Workbench shared calculator core\n"+healing_core+'\n',1)
@@ -1998,6 +2019,19 @@ function workbenchNativeBoardActions(url,respond){
   }
   return respond('application/json',JSON.stringify({revision:model.revision,rows}));
 }
+// A larger roster is sent as names only. The page gets full records for the
+// default units and for the units it asks for.
+function workbenchUnitScope(model,asked){
+  if(!model.units.some(u=>u.extra))return model;
+  const wanted=new Set(asked),units=model.units.filter(u=>!u.extra||wanted.has(u.id));
+  const sent=new Set(units.map(u=>'Unit:'+u.id)),keep=new Set(units.flatMap(u=>u.records)),owned=new Set(model.units.flatMap(u=>u.records));
+  const records={};
+  for(const [key,record] of Object.entries(model.records)){
+    if(owned.has(key)&&!keep.has(key))continue;
+    records[key]=record.incoming?.some(x=>x.startsWith('Unit:')&&!sent.has(x))?{...record,incoming:record.incoming.filter(x=>!x.startsWith('Unit:')||sent.has(x))}:record;
+  }
+  return {...model,units,records,roster:model.units.map(({id,name})=>({id,name}))};
+}
 let workbenchDataPayload;
 async function wotvRecordWorkbenchPrototype(url,request) {
   const root='/_offline/wotv-record-workbench';
@@ -2007,14 +2041,17 @@ async function wotvRecordWorkbenchPrototype(url,request) {
   const respond=(type,body)=>new Response(body,{headers:{...common,'Content-Type':type+'; charset=utf-8',
       'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
   if(url.pathname===root+'/data'){
-    if(workbenchDataPayload)return respond('application/json',workbenchDataPayload);
-    const model=JSON.parse(DATA);
-    if(typeof rosterPortraitFor==='function')for(const u of model.units){
+    const asked=url.searchParams.get('units')||'';
+    if(!/^[A-Za-z0-9_,]{0,6000}$/.test(asked))return new Response('Invalid unit list',{status:400,headers:common});
+    if(!asked&&workbenchDataPayload)return respond('application/json',workbenchDataPayload);
+    let model=workbenchUnitScope(readWorkbenchAbilityPayload(),asked?asked.split(','):[]);
+    if(typeof rosterPortraitFor==='function')model={...model,units:model.units.map(u=>{
       const art=rosterPortraitFor({slug:u.id.toLowerCase().replaceAll('_','-')});
-      if(typeof art==='string'&&/^[a-zA-Z0-9_.-]+$/.test(art))u.portrait='/art/'+art;
-    }
-    workbenchDataPayload=new TextEncoder().encode(JSON.stringify(model));
-    return respond('application/json',workbenchDataPayload);
+      return typeof art==='string'&&/^[a-zA-Z0-9_.-]+$/.test(art)?{...u,portrait:'/art/'+art}:u;
+    })};
+    const payload=new TextEncoder().encode(JSON.stringify(model));
+    if(!asked)workbenchDataPayload=payload;
+    return respond('application/json',payload);
   }
   if(url.pathname===root+'/board-actions'){
     if(url.searchParams.get('revision')!==REVISION)return new Response('Refresh the Workbench catalog.',{status:409,headers:common});

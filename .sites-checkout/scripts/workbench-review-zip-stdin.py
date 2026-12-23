@@ -12,26 +12,54 @@ from pathlib import Path
 
 PACKAGER = runpy.run_path(str(Path(__file__).with_name("package-wotv-edit-pack.py")))
 CHECKER = PACKAGER["CHECKER"]
-MAX_BODY = 2_010_000
+MAX_BODY = 6_000_000
 MAX_META = 36_000
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 BOARD_COST = "offline/extracted/masterparam/UnitMaterialItem.json"
-# Reviewed pair: browser source snapshot -> full no-English checker baseline.
-PINS = {"bf7c65cf9016cc5b8be64a70c06fd1b237b641e5b418bb4eec3a4eb352bc5a17":
-        "addc87a955db6faff0a2df8a7487b61527a27ed65d4f25237e0eb92f2e1109ff",
-        "311aa900413fdc832e8cb5300ed0ac3ca6e8f6deb332d210fc414f7caa579793":
-        "96ff38f2b3e949e55c81fe83e4a6f8d53fe0fd608d63f6ab16bc0181b95eb5c0"}
 MASTER = CHECKER["MASTER"]
 # These display-only reads happen after the draft revision is computed.
 POST_REVISION = {
     MASTER + "Line.json", MASTER + "UnitExStarUnlockTbl.json", MASTER + "UnitExStarRandom.json",
     "offline/server/server.py", MASTER + "ArtifactPassivesCondition.json",
+    MASTER + "ArtifactEquipCondition.json",
 }
+# New records of these tables may be written from scratch, with no source row.
+FROM_SCRATCH = {"Skill", "Buff", "SkillExc", "BuffCustomCondition"}
 
 
 def fail(code, message, **details):
     print(json.dumps(dict(error=message, **details), ensure_ascii=True))
     return code
+
+
+def game_update_notice(pinned, baseline, sources, rows):
+    """Empty when the game data is what the Workbench was built from. After a
+    game update, compare the source records this pack uses with today's."""
+    drift = [path for path, expected in pinned.items()
+             if (path.startswith(MASTER) or path in ("offline/content/names.json", "offline/content/published_version"))
+             and baseline.files.get(path) != expected]
+    if not drift:
+        return ""
+    if not isinstance(sources, dict):
+        raise RuntimeError("The game was updated after this Workbench was built. Reload the page and export again.")
+    changed, unknown = [], []
+    for table, name in sorted({(r["table"], r["copy_of"]) for r in rows if r.get("copy_of")}):
+        now = baseline.rows.get((table, name))
+        if now is None:
+            raise RuntimeError("The game no longer has " + table + " " + name + ", which this pack copies.")
+        before = sources.get(table + ":" + name)
+        if not isinstance(before, dict):
+            unknown.append(table + " " + name)
+        elif not CHECKER["exact"](before, now):
+            changed.append(table + " " + name)
+    def listed(items):
+        return ", ".join(items[:12]) + (" and " + str(len(items) - 12) + " more" if len(items) > 12 else "")
+    text = "The game was updated after this Workbench was built. The pack was checked against the current game data."
+    if changed:
+        text += " These source records have changed, and the TEST copies still have the older values: " + listed(changed) + "."
+    if unknown:
+        text += " These source records could not be compared: " + listed(unknown) + "."
+    return text
 
 
 def valid_hash(value):
@@ -79,7 +107,7 @@ IDENTITY = re.compile(r"[A-Za-z0-9_]{1,160}\Z")
 MOD_ROOT = "data/offline-server/mods/"
 
 
-def offline_bundle(pack, text, baseline, used, launcher, record_graph=None):
+def offline_bundle(pack, text, baseline, used, launcher, record_graph=None, notice=""):
     if not isinstance(text, dict) or not set(text).issubset(TEXT) or not used:
         raise ValueError("Invalid Offline text or table payload.")
     targets = {(r["table"], r["iname"]) for r in pack["new_rows"]}
@@ -107,7 +135,7 @@ def offline_bundle(pack, text, baseline, used, launcher, record_graph=None):
     readme = ("Extract into the Tactician Launcher root, then restart updated Offline mode.\n"
               "Offline builds the game param and English text from the mods files in this ZIP.\n"
               "The ZIP by itself is not loaded; extract its contents. Online mode is unchanged.\n")
-    files["README.txt"] = readme.encode()
+    files["README.txt"] = (readme + (notice + "\n" if notice else "")).encode()
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=4) as archive:
         for name, payload in sorted(files.items()):
@@ -159,7 +187,7 @@ def prune_unattached_graph(raw_graph,pack,text,baseline):
     # Do not turn malformed/duplicate/overwriting requests into success by pruning.
     if len(new)!=len(raw_graph) or set(new)&set(baseline.rows) or {(x.get("table"),x.get("iname")) for x in pack["new_rows"]}!=set(new):
         return raw_graph,pack,text
-    if any(x["raw"].get("iname")!=x["iname"] or (x["table"],x["copy_of"]) not in baseline.rows for x in raw_graph):
+    if any(x["raw"].get("iname")!=x["iname"] or x["copy_of"] is not None and (x["table"],x["copy_of"]) not in baseline.rows for x in raw_graph):
         return raw_graph,pack,text
     combined={**baseline.rows,**new};affected=set(new)
     for change in pack["changes"]:
@@ -208,7 +236,8 @@ def graph_validate(raw_graph, pack, baseline, pinned):
         if not isinstance(entry,dict) or set(entry)!={"table","copy_of","iname","raw"}:
             raise RuntimeError("Malformed materialized row.")
         t,source,n,raw=(entry[k] for k in ("table","copy_of","iname","raw"))
-        if t not in allowed or not isinstance(source,str) or (t,source) not in source_rows:
+        scratch=source is None and t in FROM_SCRATCH
+        if t not in allowed or not scratch and (not isinstance(source,str) or (t,source) not in source_rows):
             raise RuntimeError("A copied "+str(t)+" row has no approved native source.")
         if not isinstance(n,str) or not CHECKER["ID"].fullmatch(n) or not isinstance(raw,dict) or raw.get("iname")!=n:
             raise RuntimeError("Invalid materialized TEST identity.")
@@ -216,8 +245,9 @@ def graph_validate(raw_graph, pack, baseline, pinned):
         if key in seen or key in source_rows:
             raise RuntimeError("A TEST row would duplicate or overwrite an existing native record.")
         if MASTER+t+".json" not in pinned:raise RuntimeError("A graph table was not included in the pinned Tactician inputs.")
-        seen.add(key);new[key]=raw;provenance[key]=(t,source);affected[key]="recordGraph"
-        old=source_rows[t,source]
+        seen.add(key);new[key]=raw;affected[key]="recordGraph"
+        if not scratch:provenance[key]=(t,source)
+        old={} if scratch else source_rows[t,source]
         if t=="Unit":
             suffix=n[len(source):] if n.startswith(source) else ""
             if not (CHECKER["CLONE_NAME"].search(n) or re.fullmatch(r"[1-9]\d*",suffix)):
@@ -232,7 +262,7 @@ def graph_validate(raw_graph, pack, baseline, pinned):
         diff={k:v for k,v in raw.items() if k!="iname" and (k not in old or not CHECKER["exact"](old[k],v))}
         missing=sorted(set(old)-set(raw))
         if missing:omitted.append({"table":t,"iname":n,"removed_fields":missing})
-        canonical.append({"table":t,"copy_of":source,"iname":n,**diff})
+        canonical.append({"table":t,**({} if scratch else {"copy_of":source}),"iname":n,**diff})
     if {(x.get("table"),x.get("iname")) for x in pack["new_rows"]}!=set(new):raise RuntimeError("The materialized graph does not cover every proposed new record.")
     # This supplemental native table is append-only here. An owner gate must
     # belong to exactly one newly copied item and one independently copied unit.
@@ -240,6 +270,16 @@ def graph_validate(raw_graph, pack, baseline, pinned):
         if t != "ArtifactPassivesCondition":continue
         owners=condition.get("units")
         parents=[(key,item) for key,item in new.items() if key[0]=="Artifact" and n in (item.get("passives_condition") or [])]
+        if len(parents)==1 and parents[0][1].get("trust")==1:
+            # A TMR's own passive: it comes first at all five ranks and works for the listed units.
+            key,item=parents[0]
+            ranks=[item.get(f"skl{j}") or [] for j in range(1,6)]
+            if set(condition)!={"iname","units"} or not isinstance(owners,list) or not owners or any(
+                not isinstance(u,str) or ("Unit",u) not in new and ("Unit",u) not in source_rows for u in owners):
+                raise RuntimeError("The new TMR passive needs a list of existing units.")
+            if item["passives_condition"]!=[n] or any(len(rank)<2 or rank[0]!=ranks[0][0] for rank in ranks) or ("Skill",ranks[0][0]) not in new:
+                raise RuntimeError("The new TMR passive must be the first ability at each rank.")
+            continue
         if set(condition)!={"iname","units"} or not isinstance(owners,list) or len(owners)!=1 or not isinstance(owners[0],str) or (
             "Unit",owners[0]) not in new or len(parents)!=1:
             raise RuntimeError("Expected one TEST item and one TEST wearer for the new equipment passive gate.")
@@ -260,6 +300,14 @@ def graph_validate(raw_graph, pack, baseline, pinned):
             raise RuntimeError("Expected an owned non-damaging-action graph for the new passive gate.")
         if not unit_original or any(not new.get(("Buff",b)) for b in child.get("t_buffs",[])) or not child.get("t_buffs"):
             raise RuntimeError("Expected an owned payoff linked from the equipment trigger.")
+    for (t,n),condition in new.items():
+        if t != "ArtifactEquipCondition":continue
+        if sum(key[0]=="Artifact" and item.get("equip")==n for key,item in new.items())!=1:
+            raise RuntimeError("A new equip limit must belong to exactly one TEST item.")
+        for field,table in (("units","Unit"),("jobs","Job")):
+            for name in condition.get(field) or []:
+                if (table,name) not in new and (table,name) not in source_rows:
+                    raise RuntimeError("The new equip limit lists a "+table+" that does not exist: "+str(name))
     combined={**source_rows,**new};after_graph={**baseline.base_graph,**baseline.graph(combined,affected)}
     owners=baseline.owners(after_graph);allowed_units=set(baseline.scope)|{n for t,n in new if t=="Unit"}
     for key in new:
@@ -284,12 +332,13 @@ def graph_validate(raw_graph, pack, baseline, pinned):
     return {**pack,"new_rows":sorted(canonical,key=lambda x:(x["table"],x["iname"]))},omitted
 
 
-def graph_maintainer_zip(pack, record_graph, text, omitted, baseline, used, launcher):
+def graph_maintainer_zip(pack, record_graph, text, omitted, baseline, used, launcher, notice=""):
     # Validate actual native full tables using Orphen's current check_mods.py.
     # New-row copy_of diffs cannot encode removal of fields; preserve full rows
     # separately in a clearly labelled handoff rather than silently dropping them.
     offline_bundle(pack,text,baseline,used,launcher,record_graph)
     payload={**pack,"author":pack.get("author") or "Visions Workshop"}
+    if notice:payload['notes']+=' '+notice
     if omitted:payload['notes']+=' Exact full rows and removed-field lists are in materialized-records.json; the copy_of delta alone cannot represent those field removals.'
     out=io.BytesIO()
     with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED) as z:
@@ -307,6 +356,7 @@ def command():
             return fail(10, "Request exceeded the local size limit.")
         active = CHECKER["decode"](metadata)
         incoming = CHECKER["decode"](envelope)
+        sources = incoming.pop("sources", None) if isinstance(incoming, dict) else None
         if not isinstance(incoming, dict) or set(incoming) not in ({"revision", "pack"}, {"revision", "pack", "nativeTable"}, {"revision", "pack", "nativeOnly"}, {"revision", "pack", "offlineText"}, {"revision","pack","offlineText","recordGraph"}, {"revision","pack","graphText","recordGraph"}) or not isinstance(incoming["pack"], dict):
             return fail(10, "Expected a Workbench revision and one edit-pack object.")
         if "nativeOnly" in incoming and incoming["nativeOnly"] is not True:
@@ -325,9 +375,6 @@ def command():
             return fail(13, "The active Workbench source manifest is unavailable.")
         if CHECKER["sha"](json.dumps({p: h for p, h in manifest.items() if p not in POST_REVISION}, sort_keys=True).encode()) != revision:
             return fail(13, "The active source manifest does not match the Workbench revision.")
-        expected_baseline = PINS.get(revision)
-        if not expected_baseline:
-            return fail(11, "The active Workbench revision has not been reviewed for ZIP export.")
         pack = incoming["pack"]
         for key in ("changes", "new_rows", "text"):
             if not isinstance(pack.get(key), list):
@@ -353,12 +400,9 @@ def command():
         return fail(10, "Malformed or ambiguous Workbench request JSON.")
     try:
         baseline = CHECKER["Baseline"](sys.argv[1])
-        if baseline.fingerprint != expected_baseline or not baseline.files.get(BOARD_COST):
-            return fail(11, "The current Tactician baseline has not been reviewed for this Workbench revision.")
-        for path, expected in pinned.items():
-            if path.startswith(MASTER) or path in ("offline/content/names.json", "offline/content/published_version"):
-                if baseline.files.get(path) != expected:
-                    return fail(11, "Tactician data no longer matches the Workbench snapshot. Refresh its source first.")
+        if not baseline.files.get(BOARD_COST):
+            return fail(13, "The Launcher has no board material table.")
+        notice = game_update_notice(pinned, baseline, sources, [x for x in (record_graph or pack["new_rows"]) if isinstance(x, dict) and isinstance(x.get("table"), str) and isinstance(x.get("copy_of"), str)])
         if record_graph is not None:
             graph_text=incoming.get("offlineText" if bundle else "graphText",{})
             if not isinstance(graph_text,dict):raise RuntimeError('Invalid graph English text.')
@@ -366,10 +410,11 @@ def command():
             used={MASTER+x["table"]+".json" for key in ("changes","new_rows") for x in pack[key]}
             pack,omitted=graph_validate(record_graph,pack,baseline,pinned)
             if bundle:
-                result=offline_bundle(pack,graph_text,baseline,used,sys.argv[1],record_graph)
+                result=offline_bundle(pack,graph_text,baseline,used,sys.argv[1],record_graph,notice)
             else:
-                result=graph_maintainer_zip(pack,record_graph,graph_text,omitted,baseline,used,sys.argv[1])
+                result=graph_maintainer_zip(pack,record_graph,graph_text,omitted,baseline,used,sys.argv[1],notice)
             baseline.latest()
+            if notice:sys.stderr.write(json.dumps({"notice":notice}))
             sys.stdout.buffer.write(result)
             return 0
         # Older delta-only export routes use the same pruning projection when
@@ -384,18 +429,16 @@ def command():
             errors = CHECKER["validate"](pack, baseline, allow_native_tmr=True)
             result = b'{"nativeOnly":true}' if native_only else None
         else:
-            result, errors = PACKAGER["build"](raw, baseline, expected_baseline)
+            result, errors = PACKAGER["build"](raw, baseline, baseline.fingerprint)
         if errors:
             # Do not emit unbounded error data from arbitrary draft values.
             return fail(12, "The local checker rejected this edit pack.",
                         errors=[export_issue(e, pack) for e in errors[:30]])
         if bundle:
-            result = offline_bundle(pack, incoming["offlineText"], baseline, used, sys.argv[1])
+            result = offline_bundle(pack, incoming["offlineText"], baseline, used, sys.argv[1], notice=notice)
         if table:
             path=MASTER+table+".json"
             result=native_table(pack,baseline,table)
-            if baseline.files[path]!=pinned[path]:
-                return fail(11,"Launcher data changed during native export.")
         baseline.latest()
     except subprocess.TimeoutExpired:
         return fail(13, "The Launcher mod checker timed out.")
@@ -407,6 +450,7 @@ def command():
         return fail(13, "The local checker could not verify the Tactician baseline.")
     except (KeyError, TypeError, OSError, RecursionError):
         return fail(13, "The live Tactician baseline could not be verified locally.")
+    if notice:sys.stderr.write(json.dumps({"notice":notice}))
     sys.stdout.buffer.write(result)
     return 0
 

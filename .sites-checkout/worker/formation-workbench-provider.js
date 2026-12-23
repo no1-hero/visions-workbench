@@ -492,7 +492,7 @@ function workbenchNativeInheritedJobFields(model,record){
  }
  return fields;
 }
-let privateLauncherModel;
+const privateLauncherModels=new Map();
 // Request-local max-build projection: verify the native route before accepting the edited result.
 function formationAuthoredUpgrade(model,receiver,key,upgrade){
  const source=model.records[key],owner=model.records[upgrade?.carrier],unit=model.records['Unit:'+receiver.id]?.raw,
@@ -973,7 +973,13 @@ async function privateFormationResponse(payload,db){
   const url=new URL('/party-formation',origin);
   url.search=payload.search;
   const source=new URL('/_offline/wotv-record-workbench/data',origin);
-  const model=privateLauncherModel??=await (await wotvRecordWorkbenchPrototype(source,new Request(source))).json();
+  if(/^[A-Za-z0-9_]{1,160}$/.test(payload.unitId||''))source.searchParams.set('units',payload.unitId);
+  let model=privateLauncherModels.get(source.search);
+  if(!model){
+    model=await (await wotvRecordWorkbenchPrototype(source,new Request(source))).json();
+    if(privateLauncherModels.size>3)privateLauncherModels.delete(privateLauncherModels.keys().next().value);
+    privateLauncherModels.set(source.search,model);
+  }
   const {revision,unitId,actions=[],stats=[],gear={},surface}=payload;
   if(surface!==undefined&&!['workbench-component','workbench-calculator'].includes(surface))fail('Unknown Formation surface.');
   if(model.revision!==revision||!Array.isArray(actions)||!Array.isArray(stats))fail('Stale or incomplete TEST draft.');
