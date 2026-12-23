@@ -37,7 +37,8 @@ GEOMETRY_SELECTORS={'range_s':('range_l','line','pierce'),'eff_s':('eff_l',)}
 DISTS = {'reduce_dmg_dist_min','reduce_dmg_dist_max'}
 SHAPE = {'target','eff_dst','range_m','range_mh','eff_type','atk_type','atk_base','atk_formula'}
 LEX = {'UnitName':'Unit','UnitExpr':'Unit','SkillName':'Skill','SkillExpr':'Skill',
-       'BuffName':'Buff','BuffExpr':'Buff'}
+       'BuffName':'Buff','BuffExpr':'Buff',
+       'ArtifactName':'Artifact','ArtifactExpr':'Artifact','ArtifactFlvr':'Artifact'}
 ENGLISH_EXTRACTION_PIN = '75f0e1aab7cbb821a6bedf4fc3af6b738f40370d7c4dc5be2ecace9cd116ad1c'
 MAX_PACK = 2_000_000
 MAX_ENTRIES = 2000

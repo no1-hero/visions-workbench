@@ -457,6 +457,10 @@ function workbenchValidCast(row,value,proof){
 function applyWorkbenchCast(row,value){
  for(const field of workbenchCastKeys)delete row[field];
  Object.assign(row,value);
+ // Every cast needs a target lock, or the game never enables Confirm.
+ // Launcher casts use 1 with a range and 2 for self-only abilities.
+ if(!row.ct_type)delete row.ct_lock;
+ else if(!row.ct_lock)row.ct_lock=row.range_l>0?1:2;
 }
 // Native Jobs with an origin may contain a full 15-rank array or inherit the
 // absent ranks. An authored TEST subjob can retain its exact origin and

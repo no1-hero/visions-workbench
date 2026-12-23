@@ -420,16 +420,17 @@ if a.launcher_text or a.trace_launcher_text:
     expr=all_text.get('SkillExpr',{})
     if not all(isinstance(expr.get(k),str) and 'barrier' in expr[k].casefold() for k in ['SK_FF7_TIFA_M_2','SK_FF7_TIFA_M_2_B']):
         raise ValueError('Tactician English description proof for both Omnistrike IDs is missing.')
-    localized={'Unit':('UnitName','UnitExpr'),'Job':('JobName','JobExpr'),'Skill':('SkillName','SkillExpr'),'Buff':('BuffName','BuffExpr')}
+    localized={'Unit':('UnitName','UnitExpr'),'Job':('JobName','JobExpr'),'Skill':('SkillName','SkillExpr'),'Buff':('BuffName','BuffExpr'),'Artifact':('ArtifactName','ArtifactExpr','ArtifactFlvr')}
     def is_english_text(s):
         return isinstance(s,str) and len(s)<=12000 and bool(re.search(r'[a-zA-Z]',s)) and not bool(re.search(r'[぀-ヿ㐀-鿿]',s))
+    TEXT_LABELS=('English name','English description','English flavor text')
     counts=defaultdict(int)
     for k,row in included.items():
         for i,table in enumerate(localized.get(row['table'],())):
             value=all_text.get(table,{}).get(row['id'])
             if not is_english_text(value) or value==row['id']:continue
             counts[table]+=1
-            row['fields'].append({'kind':'text','table':table,'path':['$text',table],'name':'English name' if i==0 else 'English description','before':value})
+            row['fields'].append({'kind':'text','table':table,'path':['$text',table],'name':TEXT_LABELS[i],'before':value})
             if i==0:row['name']=value
     verified_manifest=next((n for n in localization if n.startswith('offline/translated/dlc/android/localize_ja/')),None)
     if verified_manifest is None:raise ValueError('No pinned Tactician localization manifest.')
@@ -1345,6 +1346,7 @@ payload['nativeSelectableTargets']=native_selectable_target_index(rows,all_text)
 payload['nativeStackLimits']=native_stack_limit_index(rows,all_text) if locale_provenance else {}
 payload['nativeHitTakenScaling']=native_hit_taken_scaling_index(rows,all_text) if locale_provenance else {}
 payload['nativeDirectCounterScaling']=native_direct_counter_index(rows,all_text) if locale_provenance else {}
+payload['nativeMoveOwners']=sorted({re.sub(r'_\d+$','',r['charaId']) for r in rows['Unit'].values() if r.get('charaId')})
 payload['nativeCastFamilies']=native_cast_family_index(rows,all_text) if locale_provenance else {}
 payload['nativeMissingHpScaling']=native_missing_hp_scaling_index(rows,all_text) if locale_provenance else {}
 payload['nativeAuthoring']=native_authoring_index(rows)
@@ -1406,15 +1408,17 @@ artifact_editor_records=native_artifact_editor_records(rows['Artifact'],equipmen
 from copy import deepcopy
 from wotv_native_ordinary_grants import native_ordinary_grant_index
 def native_grant_record(t,k):
-    record=deepcopy(included[t+':'+k]) if t+':'+k in included else make_editable_record(t,k)
+    return with_english_text(t,k,deepcopy(included[t+':'+k]) if t+':'+k in included else make_editable_record(t,k))
+def with_english_text(t,k,record):
     if locale_provenance:
         for i,table in enumerate(localized.get(t,())):
             value=all_text.get(table,{}).get(k)
             if not is_english_text(value) or value==k:continue
             if not any(f.get('table')==table for f in record['fields']):
-                record['fields'].append({'kind':'text','table':table,'path':['$text',table],'name':'English name' if i==0 else 'English description','before':value})
+                record['fields'].append({'kind':'text','table':table,'path':['$text',table],'name':TEXT_LABELS[i],'before':value})
             if i==0:record['name']=value
     return record
+for id,record in artifact_editor_records.items():with_english_text('Artifact',id,record)
 artifact_grant_records=native_ordinary_grant_index(artifact_editor_records,rows,graph,passive_rows,native_grant_record)
 print(len(artifact_grant_records),'unique lazy native equipment grant records')
 from wotv_native_board_actions import native_board_action_index

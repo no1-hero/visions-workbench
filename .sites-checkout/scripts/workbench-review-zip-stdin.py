@@ -103,6 +103,7 @@ def native_table(pack, baseline, table):
 
 
 TEXT = {t + suffix: t for t in ("Skill", "Unit", "Buff", "Job") for suffix in ("Name", "Expr")}
+TEXT.update({"Artifact" + suffix: "Artifact" for suffix in ("Name", "Expr", "Flvr")})
 IDENTITY = re.compile(r"[A-Za-z0-9_]{1,160}\Z")
 MOD_ROOT = "data/offline-server/mods/"
 

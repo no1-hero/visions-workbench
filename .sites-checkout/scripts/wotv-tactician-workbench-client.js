@@ -4213,6 +4213,24 @@ function projectDirectSkillUpgrades(u,material,origins){
  return applied;
 }
 
+// A move in another unit's own folder is missing for everyone else, and the game
+// stops with "Failed to read file". A borrowed ability plays one of the receiving
+// unit's moves instead: a shared job move first, then one of its own.
+function useReceiverMoves(u,material){
+ const unit=data.records['Unit:'+u.id].raw,kit=u.records.map(k=>data.records[k]).filter(r=>r?.table==='Skill').map(r=>r.raw);
+ const folder=raw=>raw.motnm?.includes('/')?raw.motnm.split('/')[0]:'',owner=raw=>folder(raw).replace(/_\d+$/,'');
+ const mine=raw=>owner(raw)===unit.charaId.replace(/_\d+$/,''),personal=raw=>data.nativeMoveOwners.includes(owner(raw));
+ const known=new Set(kit.map(x=>x.motnm)),foreign=raw=>personal(raw)&&!mine(raw)&&!known.has(raw.motnm);
+ const board=new Set([unit.atkskl,...(data.records['UnitAbilityBoard:'+u.id]?.raw.panels||[]).map(p=>p.value)]);
+ const own=kit.filter(x=>board.has(x.iname)&&folder(x)&&(!personal(x)||mine(x)));
+ for(const [address,raw] of Object.entries(material)){
+   if(!address.startsWith('Skill:')||!foreign(raw))continue;
+   const score=x=>(x.type===raw.type?8:0)+(personal(x)?0:4)+(x.atk_type===raw.atk_type?2:0)+(x.slot===raw.slot?1:0);
+   const move=own.reduce((best,x)=>!best||score(x)>score(best)?x:best,null);
+   if(!move)throw Error('No usable move for the borrowed ability '+raw.iname+'.');
+   for(const key of ['motnm','effnm','def_wep','collaboType'])if(move[key]===undefined)delete raw[key];else raw[key]=move[key];
+ }
+}
 function compileMaterializedExport(u,entries,rows,metadata){
  const material=materializeFullFork(u);if(!material)throw Error('The linked TEST graph cannot be materialized.');
  if(sourceHeld.some(x=>x.unit===u.id)||reviewLoadIssues.some(x=>x.unit===u.id))throw Error('Resolve held source records first.');
@@ -4265,6 +4283,7 @@ function compileMaterializedExport(u,entries,rows,metadata){
      if(c.linkedHitStatRamp){const proof=linkedHitStatProof(c);add('SkillExc','SKE_'+c.iname.replace(/^BUFF_/,''),proof?.w?.extension?.iname);}
    }
  }
+ useReceiverMoves(u,material);
  const directUpgradeLinks=projectDirectSkillUpgrades(u,material,origins);
  // Export projection only: detached edits remain in the saved browser draft.
  // Follow the actual materialized references from independently authored unit/item
@@ -4387,7 +4406,7 @@ function compileLocalizationHandoff(entries){
    const u=data.units.find(p=>p.id===edit.unit),r=sourceFor(edit.key),c=copies[edit.key];
    const f=r?.fields.find(x=>x.kind==='text'&&fieldsKey(x.path)===fieldsKey(edit.path));
    const table=edit.path[1];
-   if(!u||!r||!c||!f||f.table!==table||!['SkillName','SkillExpr','UnitName','UnitExpr','BuffName','BuffExpr','JobName','JobExpr'].includes(table)||
+   if(!u||!r||!c||!f||f.table!==table||!['SkillName','SkillExpr','UnitName','UnitExpr','BuffName','BuffExpr','JobName','JobExpr','ArtifactName','ArtifactExpr','ArtifactFlvr'].includes(table)||
       !isTestTarget(u,edit.key)||f.before!==edit.before||typeof edit.after!=='string'||!edit.after.trim()||edit.before===edit.after)
      throw Error('An English change does not match its pinned source or TEST record.');
    if(!profiles.has(u.id))profiles.set(u.id,materializeFullFork(u));
@@ -4404,7 +4423,7 @@ function compileLocalizationHandoff(entries){
    changes};
 }
 function compileOfflineText(pack,edits){
- const types={Unit:['UnitName','UnitExpr'],Skill:['SkillName','SkillExpr'],Buff:['BuffName','BuffExpr'],Job:['JobName','JobExpr']};
+ const types={Unit:['UnitName','UnitExpr'],Skill:['SkillName','SkillExpr'],Buff:['BuffName','BuffExpr'],Job:['JobName','JobExpr'],Artifact:['ArtifactName','ArtifactExpr','ArtifactFlvr']};
  const files=Object.create(null),keys=new Set();
  // Linked children may be outside the loaded unit. Use their original
  // BuffName, never the Skill label, template summary or generated TEST ID.
@@ -4429,13 +4448,13 @@ function compileOfflineText(pack,edits){
      }
      if(typeof field?.before==='string'&&field.before.trim()){
        if(!/^[a-f0-9]{64}$/i.test(data.localeProvenance?.sha256||''))throw Error('Verified English source is missing.');
-       add(table,row.iname,table==='UnitName'?testUnitDisplayName(field.before):field.before);
+       add(table,row.iname,['UnitName','ArtifactName'].includes(table)?testUnitDisplayName(field.before):field.before);
      }
    }
  }
  if(edits.some(([,d])=>d.path[0]==='$text'))for(const change of compileLocalizationHandoff(edits).changes){
    if(!keys.has(change.target_key))throw Error('English edit is not linked to a TEST record in this ZIP.');
-   add(change.table,change.target_key.slice(change.table.length+1),change.table==='UnitName'?testUnitDisplayName(change.text):change.text);
+   add(change.table,change.target_key.slice(change.table.length+1),['UnitName','ArtifactName'].includes(change.table)?testUnitDisplayName(change.text):change.text);
  }
  return files;
 }
