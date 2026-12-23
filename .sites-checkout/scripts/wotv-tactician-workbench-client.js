@@ -16,6 +16,43 @@ function openEditPack(id=''){
  if(unit)url.searchParams.set('unit',unit.id);
  location.assign(url.href);
 }
+// Units outside the default roster are loaded when they're picked or when a
+// saved draft, pack or project uses them.
+const unitID=/^UN_[A-Za-z0-9_]{1,120}$/;
+function requestedUnits(){
+ const q=new URLSearchParams(location.search),ids=new Set([q.get('unit')||'',...(q.get('also')||'').split(',')]);
+ try{
+   for(let i=0;i<localStorage.length;i++){
+     const k=localStorage.key(i);if(!k?.startsWith('workshop:tactician-'))continue;
+     for(const m of (localStorage.getItem(k)||'').matchAll(/"unit":"(UN_[A-Za-z0-9_]{1,120})"/g))ids.add(m[1]);
+   }
+ }catch{}
+ return [...ids].filter(id=>unitID.test(id));
+}
+function openWithUnits(ids,unitId){
+ const url=new URL(location.href);
+ if(unitId)url.searchParams.set('unit',unitId);
+ if(ids.length)url.searchParams.set('also',ids.join(','));else url.searchParams.delete('also');
+ location.assign(url.href);
+}
+function unloadedProjectUnits(project){
+ const loaded=new Set(data.units.map(u=>u.id)),known=new Set((data.roster||[]).map(u=>u.id));
+ return [...new Set([...Object.values(project?.state?.copies||{}),...Object.values(project?.state?.draft||{})].map(x=>x?.unit))].filter(id=>known.has(id)&&!loaded.has(id));
+}
+function rosterPicker(){
+ const box=el('span',undefined,'bar'),input=el('input'),names=el('datalist'),loaded=new Set(data.units.map(u=>u.id));
+ names.id='rosterNames';input.type='search';input.placeholder='Find another unit ('+data.roster.length+')';input.setAttribute('list',names.id);input.setAttribute('aria-label','Find another unit');
+ for(const u of data.roster){const o=el('option');o.value=u.name+' · '+u.id;names.append(o);}
+ const go=()=>{
+   const value=input.value.trim();if(!value)return;
+   const named=data.roster.filter(u=>u.name.toLowerCase()===value.toLowerCase());
+   const hit=data.roster.find(u=>value===u.name+' · '+u.id||value===u.id)||(named.length===1?named[0]:null);
+   if(!hit)return;
+   if(loaded.has(hit.id)){input.value='';chooseUnit(findUnit(hit.id));}else openWithUnits([],hit.id);
+ };
+ input.onchange=go;input.onkeydown=e=>{if(e.key==='Enter')go();};
+ box.append(input,names);return box;
+}
 // Portable projects are pinned snapshots, never distribution packs.
 const redoStack=[];
 const projectState=()=>({draft,copies,variants,formation});
@@ -123,6 +160,12 @@ function projectControls(controls){
        if(['__proto__','prototype','constructor'].includes(key))throw Error('Invalid project key');
        return value;
      });
+     const missing=unloadedProjectUnits(project);
+     if(missing.length){
+       const names=missing.map(id=>data.roster.find(u=>u.id===id).name).join(', ');
+       try{sessionStorage.setItem('workshop:project-units',names);}catch{}
+       openWithUnits(missing,missing[0]);return;
+     }
      incoming=project;openEditPack(importProject(project));
    }catch(e){
      notice.textContent=e.message;file.value='';
@@ -3289,6 +3332,7 @@ function paint(){
  existingButton.hidden=!data.existingTests?.length;
  setPressed(existingButton,view==='existing-test');existingPanel.hidden=view!=='existing-test';
  if(!unitBar.firstElementChild)for(const u of data.units){const b=button(u.name+(u.id.endsWith('SPRT')?' · INTERGRADE':''),()=>chooseUnit(u));b.dataset.unit=u.id;unitBar.append(b);}
+ if(data.roster&&!document.querySelector('#rosterNames'))unitBar.append(rosterPicker());
  for(const b of unitBar.querySelectorAll('[data-unit]'))setPressed(b,b.dataset.unit===unit.id);
  $('#unitTag').textContent=view==='existing-test'?(existingTestProfile(existingTestID)?.name||'Existing TEST units'):unit.name+' · TEST';updateUndo();setPhoneIndex(phoneIndexOpen);
  for(const b of $('#views').querySelectorAll('button'))b.disabled=false;
@@ -4169,6 +4213,24 @@ function projectDirectSkillUpgrades(u,material,origins){
  return applied;
 }
 
+// A move in another unit's own folder is missing for everyone else, and the game
+// stops with "Failed to read file". A borrowed ability plays one of the receiving
+// unit's moves instead: a shared job move first, then one of its own.
+function useReceiverMoves(u,material){
+ const unit=data.records['Unit:'+u.id].raw,kit=u.records.map(k=>data.records[k]).filter(r=>r?.table==='Skill').map(r=>r.raw);
+ const folder=raw=>raw.motnm?.includes('/')?raw.motnm.split('/')[0]:'',owner=raw=>folder(raw).replace(/_\d+$/,'');
+ const mine=raw=>owner(raw)===unit.charaId.replace(/_\d+$/,''),personal=raw=>data.nativeMoveOwners.includes(owner(raw));
+ const known=new Set(kit.map(x=>x.motnm)),foreign=raw=>personal(raw)&&!mine(raw)&&!known.has(raw.motnm);
+ const board=new Set([unit.atkskl,...(data.records['UnitAbilityBoard:'+u.id]?.raw.panels||[]).map(p=>p.value)]);
+ const own=kit.filter(x=>board.has(x.iname)&&folder(x)&&(!personal(x)||mine(x)));
+ for(const [address,raw] of Object.entries(material)){
+   if(!address.startsWith('Skill:')||!foreign(raw))continue;
+   const score=x=>(x.type===raw.type?8:0)+(personal(x)?0:4)+(x.atk_type===raw.atk_type?2:0)+(x.slot===raw.slot?1:0);
+   const move=own.reduce((best,x)=>!best||score(x)>score(best)?x:best,null);
+   if(!move)throw Error('No usable move for the borrowed ability '+raw.iname+'.');
+   for(const key of ['motnm','effnm','def_wep','collaboType'])if(move[key]===undefined)delete raw[key];else raw[key]=move[key];
+ }
+}
 function compileMaterializedExport(u,entries,rows,metadata){
  const material=materializeFullFork(u);if(!material)throw Error('The linked TEST graph cannot be materialized.');
  if(sourceHeld.some(x=>x.unit===u.id)||reviewLoadIssues.some(x=>x.unit===u.id))throw Error('Resolve held source records first.');
@@ -4200,6 +4262,16 @@ function compileMaterializedExport(u,entries,rows,metadata){
        add('Skill',own.passive,'SK_LW_ROD_023_2');add('Skill',own.child,'SK_MA_LW_IRDL_3_B');
        add('Buff',own.wrapper,'BUFF_LW_ROD_023_2');add('Buff',own.buff,'BUFF_LW_AILT_M_5_ACC');
      }
+     if(record.table==='Artifact'){
+       const attributes=data.nativeItemAttributes,limit=record.fields.find(f=>f.path[0]===privateEquipConditionPath),passive=record.fields.find(f=>f.path[0]===privateBestowedPath);
+       const limitCfg=limit&&workbenchPrivateEquipConfig(attributes,forkValue(u,key,limit)),passiveCfg=passive&&workbenchPrivateBestowedConfig(attributes,forkValue(u,key,passive));
+       if(limitCfg)add('ArtifactEquipCondition','AEC_WB_TEST_'+c.iname,limitCfg.source);
+       const ownPassive=passiveCfg&&!passiveCfg.none&&workbenchOwnedBestowed(attributes,passiveCfg,c.iname,copies[variants[u.id]?.key]?.iname);
+       if(ownPassive){
+         add('Skill',ownPassive.skill.iname,ownPassive.proof.skill.iname);add('ArtifactPassivesCondition',ownPassive.condition.iname,ownPassive.proof.condition.iname);
+         ownPassive.buffs.forEach((b,i)=>add('Buff',b.iname,ownPassive.proof.buffs[i].iname));
+       }
+     }
      const linked=nativeAdditionalField(record);
      if(linked){const owned=nativeAdditionalRows(c,record,forkValue(u,key,linked));if(owned){add('Skill',owned.child,owned.cfg.proof.child.iname);add('SkillExc',owned.extension,owned.cfg.proof.extension.iname);}}
      const proximity=proximityField(record);
@@ -4211,6 +4283,7 @@ function compileMaterializedExport(u,entries,rows,metadata){
      if(c.linkedHitStatRamp){const proof=linkedHitStatProof(c);add('SkillExc','SKE_'+c.iname.replace(/^BUFF_/,''),proof?.w?.extension?.iname);}
    }
  }
+ useReceiverMoves(u,material);
  const directUpgradeLinks=projectDirectSkillUpgrades(u,material,origins);
  // Export projection only: detached edits remain in the saved browser draft.
  // Follow the actual materialized references from independently authored unit/item
@@ -4258,6 +4331,18 @@ function compileMaterializedExport(u,entries,rows,metadata){
  }
  return {title:metadata.title,...(metadata.author?.trim()?{author:metadata.author.trim()}:{}),notes:metadata.notes,changes:[],new_rows,text:[],recordGraph,graphText:text};
 }
+// The original of each copied record, so an export made after a game update can
+// say which of them have changed since this page was built.
+function exportSources(recordGraph){
+ const out={};
+ for(const {table,copy_of} of recordGraph||[]){
+   if(!copy_of)continue;
+   const key=table+':'+copy_of,raw=(data.records[key]||data.crossKitEffects?.[key])?.raw;
+   if(raw)out[key]=raw;
+ }
+ return out;
+}
+const exportNotice=res=>{try{const text=decodeURIComponent(res.headers.get('x-workbench-notice')||'');return text?' '+text:'';}catch{return '';}};
 function wholeEditPack(metadata,options){
  options={...options,materialized:true};
  if(reviewLoadIssues.length||sourceHeld.length)throw Error('Resolve held or missing records in this pack before export.');
@@ -4321,7 +4406,7 @@ function compileLocalizationHandoff(entries){
    const u=data.units.find(p=>p.id===edit.unit),r=sourceFor(edit.key),c=copies[edit.key];
    const f=r?.fields.find(x=>x.kind==='text'&&fieldsKey(x.path)===fieldsKey(edit.path));
    const table=edit.path[1];
-   if(!u||!r||!c||!f||f.table!==table||!['SkillName','SkillExpr','UnitName','UnitExpr','BuffName','BuffExpr','JobName','JobExpr'].includes(table)||
+   if(!u||!r||!c||!f||f.table!==table||!['SkillName','SkillExpr','UnitName','UnitExpr','BuffName','BuffExpr','JobName','JobExpr','ArtifactName','ArtifactExpr','ArtifactFlvr'].includes(table)||
       !isTestTarget(u,edit.key)||f.before!==edit.before||typeof edit.after!=='string'||!edit.after.trim()||edit.before===edit.after)
      throw Error('An English change does not match its pinned source or TEST record.');
    if(!profiles.has(u.id))profiles.set(u.id,materializeFullFork(u));
@@ -4338,7 +4423,7 @@ function compileLocalizationHandoff(entries){
    changes};
 }
 function compileOfflineText(pack,edits){
- const types={Unit:['UnitName','UnitExpr'],Skill:['SkillName','SkillExpr'],Buff:['BuffName','BuffExpr'],Job:['JobName','JobExpr']};
+ const types={Unit:['UnitName','UnitExpr'],Skill:['SkillName','SkillExpr'],Buff:['BuffName','BuffExpr'],Job:['JobName','JobExpr'],Artifact:['ArtifactName','ArtifactExpr','ArtifactFlvr']};
  const files=Object.create(null),keys=new Set();
  // Linked children may be outside the loaded unit. Use their original
  // BuffName, never the Skill label, template summary or generated TEST ID.
@@ -4363,13 +4448,13 @@ function compileOfflineText(pack,edits){
      }
      if(typeof field?.before==='string'&&field.before.trim()){
        if(!/^[a-f0-9]{64}$/i.test(data.localeProvenance?.sha256||''))throw Error('Verified English source is missing.');
-       add(table,row.iname,table==='UnitName'?testUnitDisplayName(field.before):field.before);
+       add(table,row.iname,['UnitName','ArtifactName'].includes(table)?testUnitDisplayName(field.before):field.before);
      }
    }
  }
  if(edits.some(([,d])=>d.path[0]==='$text'))for(const change of compileLocalizationHandoff(edits).changes){
    if(!keys.has(change.target_key))throw Error('English edit is not linked to a TEST record in this ZIP.');
-   add(change.table,change.target_key.slice(change.table.length+1),change.table==='UnitName'?testUnitDisplayName(change.text):change.text);
+   add(change.table,change.target_key.slice(change.table.length+1),['UnitName','ArtifactName'].includes(change.table)?testUnitDisplayName(change.text):change.text);
  }
  return files;
 }
@@ -4441,7 +4526,7 @@ function renderReviewZip(box,u,entries,rows,issues,custom){
        message.textContent='Checking the complete Offline ZIP.';
        const res=await fetch('/_offline/wotv-record-workbench/review-zip',{
          method:'POST',credentials:'same-origin',headers:{'content-type':'application/json','x-workbench-export':'offline-bundle'},
-         body:JSON.stringify({revision:data.revision,pack:plainPack,offlineText,...(recordGraph?{recordGraph}:{})})});
+         body:JSON.stringify({revision:data.revision,pack:plainPack,offlineText,...(recordGraph?{recordGraph,sources:exportSources(recordGraph)}:{})})});
        if(!res.ok){
          const detail=await res.json().catch(()=>null);
          throw Error(detail?.errors?.map(e=>e.detail).slice(0,6).join(' ')||detail?.error||'The Offline ZIP did not pass validation.');
@@ -4452,7 +4537,7 @@ function renderReviewZip(box,u,entries,rows,issues,custom){
        const url=URL.createObjectURL(blob),link=el('a');
        link.href=url;link.download='wotv-test-offline-bundle.zip';document.body.append(link);link.click();link.remove();
        setTimeout(()=>URL.revokeObjectURL(url),30000);
-       message.textContent='Offline ZIP downloaded. Extract it at the Launcher root, then restart Offline.';
+       message.textContent='Offline ZIP downloaded. Extract it at the Launcher root, then restart Offline.'+exportNotice(res);
      }catch(error){message.textContent=error.message;}
      finally{current=false;if(checkStoredDraft()){exportOffline.disabled=false;validate.disabled=false;}}
    });
@@ -4515,7 +4600,7 @@ function renderReviewZip(box,u,entries,rows,issues,custom){
      const nativeOnly=!recordGraph&&pack.new_rows.some(r=>r.table==='Artifact');
      current=true;validate.disabled=true;message.textContent='Checking this draft against Launcher data…';
      const response=await fetch('/_offline/wotv-record-workbench/review-zip',{method:'POST',credentials:'same-origin',
-       headers:{'content-type':'application/json','x-workbench-export':nativeOnly?'validate-native':'validate'},body:JSON.stringify({revision:data.revision,pack:plainPack,...(recordGraph?{recordGraph,graphText:graphText||{}}:{}),...(nativeOnly?{nativeOnly:true}:{})})});
+       headers:{'content-type':'application/json','x-workbench-export':nativeOnly?'validate-native':'validate'},body:JSON.stringify({revision:data.revision,pack:plainPack,...(recordGraph?{recordGraph,graphText:graphText||{},sources:exportSources(recordGraph)}:{}),...(nativeOnly?{nativeOnly:true}:{})})});
      if(!response.ok){
        const result=await response.json().catch(()=>null);
        const details=Array.isArray(result?.errors)?result.errors.slice(0,6).map(e=>e.at+': '+e.detail).join(' '):'';
@@ -4559,7 +4644,7 @@ function renderReviewZip(box,u,entries,rows,issues,custom){
      native.append(routes);
      message.textContent=nativeOnly?'Passed local validation for Offline files only. This TMR pack cannot be downloaded as an Orphen ZIP. Not tested in-game.':
        localization?'Ready to download. The ZIP contains validated TEST records and the English text edits as a separate handoff, not game files.':
-       'Passed local validation. Download the ZIP for maintainer review. Not tested in-game.';
+       'Passed local validation. Download the ZIP for maintainer review. Not tested in-game.'+exportNotice(response);
    }catch(error){message.textContent=error.message||'Local ZIP validation failed.';}
    finally{current=false;if(checkStoredDraft())validate.disabled=false;}
  });
@@ -14411,7 +14496,7 @@ function paintKit(){
 
 (async()=>{
  try{
-  const r=await fetch(root+'/data');if(!r.ok)throw Error('Source data route unavailable');
+  const wanted=requestedUnits(),r=await fetch(root+'/data'+(wanted.length?'?units='+wanted.join(','):''));if(!r.ok)throw Error('Source data route unavailable');
   data=await r.json();for(const record of Object.values(data.crossKitEffects||{}))if(record.table==='Buff')registerBuffControls(record);
   for(const record of Object.values(data.records))if(record.table==='Job')record.fields.push(...workbenchNativeInheritedJobFields(data,record));registerHealingWindShellSource();registerNativeAbilityControls();if(!data.units?.length||data.units.filter(u=>u.series==='ff7').length!==5)throw Error('Expected the five verified FFVII variants');
   const q=new URLSearchParams(location.search);
@@ -14443,5 +14528,6 @@ function paintKit(){
   if(q.has('range')||q.has('review'))view='editor';
   if(q.has('existing-test')){view='existing-test';existingTestID=q.get('existing-test')||'';}
   chooseUnit(target);if(phaseStatus)status(phaseStatus,true);
+  try{const names=sessionStorage.getItem('workshop:project-units');if(names){sessionStorage.removeItem('workshop:project-units');status(names+' loaded. Choose Open project again.');}}catch{}
  }catch(error){$('#source').textContent='No verified Tactician source loaded. '+error.message;$('#editor').hidden=true;}
 })();

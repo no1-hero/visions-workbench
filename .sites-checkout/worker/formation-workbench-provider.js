@@ -457,6 +457,10 @@ function workbenchValidCast(row,value,proof){
 function applyWorkbenchCast(row,value){
  for(const field of workbenchCastKeys)delete row[field];
  Object.assign(row,value);
+ // Every cast needs a target lock, or the game never enables Confirm.
+ // Launcher casts use 1 with a range and 2 for self-only abilities.
+ if(!row.ct_type)delete row.ct_lock;
+ else if(!row.ct_lock)row.ct_lock=row.range_l>0?1:2;
 }
 // Native Jobs with an origin may contain a full 15-rank array or inherit the
 // absent ranks. An authored TEST subjob can retain its exact origin and
@@ -492,7 +496,7 @@ function workbenchNativeInheritedJobFields(model,record){
  }
  return fields;
 }
-let privateLauncherModel;
+const privateLauncherModels=new Map();
 // Request-local max-build projection: verify the native route before accepting the edited result.
 function formationAuthoredUpgrade(model,receiver,key,upgrade){
  const source=model.records[key],owner=model.records[upgrade?.carrier],unit=model.records['Unit:'+receiver.id]?.raw,
@@ -973,7 +977,13 @@ async function privateFormationResponse(payload,db){
   const url=new URL('/party-formation',origin);
   url.search=payload.search;
   const source=new URL('/_offline/wotv-record-workbench/data',origin);
-  const model=privateLauncherModel??=await (await wotvRecordWorkbenchPrototype(source,new Request(source))).json();
+  if(/^[A-Za-z0-9_]{1,160}$/.test(payload.unitId||''))source.searchParams.set('units',payload.unitId);
+  let model=privateLauncherModels.get(source.search);
+  if(!model){
+    model=await (await wotvRecordWorkbenchPrototype(source,new Request(source))).json();
+    if(privateLauncherModels.size>3)privateLauncherModels.delete(privateLauncherModels.keys().next().value);
+    privateLauncherModels.set(source.search,model);
+  }
   const {revision,unitId,actions=[],stats=[],gear={},surface}=payload;
   if(surface!==undefined&&!['workbench-component','workbench-calculator'].includes(surface))fail('Unknown Formation surface.');
   if(model.revision!==revision||!Array.isArray(actions)||!Array.isArray(stats))fail('Stale or incomplete TEST draft.');

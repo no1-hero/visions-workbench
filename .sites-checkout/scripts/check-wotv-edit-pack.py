@@ -19,7 +19,8 @@ PIERCING_RULES = runpy.run_path(str(Path(__file__).with_name('wotv_native_pierci
 EDIT = {'Unit','UnitAbilityBoard','Skill','Buff','BuffCustomCondition',
         'SkillExc','UnitExStarSkill','UnitExStarSkillSet','UnitExStar'}
 TABLES = EDIT | {'Job','JobLvTbl','JobMaterialItem','Artifact','ArtifactRandLot','UnitAwakeRecipe',
-                 'UnitExStarReincarnation','UnitExStarLvup','UnitMaterialItem','ArtifactPassivesCondition'}
+                 'UnitExStarReincarnation','UnitExStarLvup','UnitMaterialItem','ArtifactPassivesCondition',
+                 'ArtifactEquipCondition'}
 MASTER = 'offline/extracted/masterparam/'
 PREFIX = (
     ('UESSET_',('UnitExStarSkillSet',)),('UESSK_',('UnitExStarSkill',)),
@@ -36,7 +37,8 @@ GEOMETRY_SELECTORS={'range_s':('range_l','line','pierce'),'eff_s':('eff_l',)}
 DISTS = {'reduce_dmg_dist_min','reduce_dmg_dist_max'}
 SHAPE = {'target','eff_dst','range_m','range_mh','eff_type','atk_type','atk_base','atk_formula'}
 LEX = {'UnitName':'Unit','UnitExpr':'Unit','SkillName':'Skill','SkillExpr':'Skill',
-       'BuffName':'Buff','BuffExpr':'Buff'}
+       'BuffName':'Buff','BuffExpr':'Buff',
+       'ArtifactName':'Artifact','ArtifactExpr':'Artifact','ArtifactFlvr':'Artifact'}
 ENGLISH_EXTRACTION_PIN = '75f0e1aab7cbb821a6bedf4fc3af6b738f40370d7c4dc5be2ecace9cd116ad1c'
 MAX_PACK = 2_000_000
 MAX_ENTRIES = 2000
@@ -141,6 +143,8 @@ def set_field(row,p,value):
 def kinds(t,p,v):
     if not isinstance(v,str) or not v:
         return ()
+    if t in ('ArtifactEquipCondition','ArtifactPassivesCondition'):
+        return ()  # These name the units and jobs an item works for; they don't own them.
     f=p[0]
     if t=='Unit':
         if f=='jobsets' or f=='ccsets' and p[-1] in ('m','s'):
@@ -227,7 +231,7 @@ class Baseline:
         for file in self.paths:
             t=file.stem
             raw=self.read(MASTER+file.name)
-            if t == 'ArtifactPassivesCondition':
+            if t in ('ArtifactPassivesCondition','ArtifactEquipCondition'):
                 self.foreign.append((t,raw))  # Retain external-reference safeguards.
             if t not in TABLES:
                 self.foreign.append((t,raw))

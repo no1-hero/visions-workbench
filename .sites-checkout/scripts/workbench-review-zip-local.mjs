@@ -22,7 +22,7 @@ const windows=process.platform==='win32';
 const override=process.env.WOTV_WORKBENCH_PYTHON;
 const python=override||(windows?resolve(process.env.SystemRoot||'C:\\Windows','py.exe'):'python3');
 const pythonArgs=!override&&windows?['-3.12']:[];
-const limit=2_010_000, metaLimit=36_000, outputLimit=24_000_000;
+const limit=6_000_000, metaLimit=36_000, outputLimit=24_000_000;
 const bodyMS=5000, checkerMS=60_000;
 const baseHeaders={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'};
 const send=(res,status,body,close=false,extra={})=>{
@@ -52,9 +52,10 @@ function readBody(req){
 }
 function validate(metadata,body,res,launcher){
  return new Promise(resolve=>{
-  const child=spawn(python,[...pythonArgs,'-I','-B',adapter,launcher],{shell:false,windowsHide:true,stdio:['pipe','pipe','ignore']});
+  const child=spawn(python,[...pythonArgs,'-I','-B',adapter,launcher],{shell:false,windowsHide:true,stdio:['pipe','pipe','pipe']});
   const chunks=[];
-  let bytes=0,failure;
+  let bytes=0,failure,said='';
+  child.stderr.on('data',chunk=>{if(said.length<8000)said+=chunk.toString('utf8');});
   const stop=reason=>{failure??=reason;child.kill();};
   const disconnect=()=>stop(499);
   res.once('close',disconnect);
@@ -68,7 +69,9 @@ function validate(metadata,body,res,launcher){
   child.on('error',()=>{failure??=503;});
   child.once('close',code=>{
    clearTimeout(timer);res.off('close',disconnect);
-   resolve({code,bytes:Buffer.concat(chunks),failure});
+   let notice='';
+   try{notice=String(JSON.parse(said).notice||'');}catch{}
+   resolve({code,bytes:Buffer.concat(chunks),failure,notice});
   });
   child.stdin.end(Buffer.concat([metadata,body]));
  });
@@ -109,7 +112,7 @@ export function makeWorkbenchReviewZipHandler(loadActiveManifest){
    const metadata=Buffer.from(JSON.stringify({revision:active.revision,hashes})+'\n');
    if(metadata.length>metaLimit)return send(res,503,'The active Workbench manifest is out of bounds.');
    if(res.destroyed)return;
-   const {code,bytes,failure}=await validate(metadata,body,res,launcher);
+   const {code,bytes,failure,notice}=await validate(metadata,body,res,launcher);
    if(failure)return send(res,failure,failure===504?'The local checker timed out.':failure===503?'The local checker could not start.':'The local checker was interrupted.');
    if(code!==0){
     const statuses={10:400,11:409,12:422,13:503};
@@ -134,7 +137,7 @@ export function makeWorkbenchReviewZipHandler(loadActiveManifest){
    }
    if(bytes.length<22||bytes.subarray(0,4).toString('hex')!=='504b0304')return send(res,502,'The local checker did not return a ZIP.');
    if(res.destroyed)return;
-   res.writeHead(200,{...baseHeaders,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+(format==='offline-bundle'?'wotv-test-offline-bundle.zip':'wotv-review-edit-pack.zip')+'"','Content-Length':bytes.length});
+   res.writeHead(200,{...baseHeaders,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+(format==='offline-bundle'?'wotv-test-offline-bundle.zip':'wotv-review-edit-pack.zip')+'"','Content-Length':bytes.length,...(notice?{'X-Workbench-Notice':encodeURIComponent(notice.slice(0,2000))}:{})});
    res.end(bytes);
   }catch(error){
    return send(res,error.status||503,error.status?error.message:'Local edit-pack validation is unavailable.',true);

@@ -8,7 +8,7 @@ import re
 import runpy
 import zipfile
 
-TABLES=('SkillName','SkillExpr','UnitName','UnitExpr','JobName','JobExpr','BuffName','BuffExpr')
+TABLES=('SkillName','SkillExpr','UnitName','UnitExpr','JobName','JobExpr','BuffName','BuffExpr','ArtifactName','ArtifactExpr','ArtifactFlvr')
 FILE_TO_TABLE={t.lower()+'.txt':t for t in TABLES}
 ASSET_PREFIX='assets/resourcesdlc/localize/ja/text/masterparam/'
 MANIFEST_DIR='offline/translated/dlc/android/localize_ja'
