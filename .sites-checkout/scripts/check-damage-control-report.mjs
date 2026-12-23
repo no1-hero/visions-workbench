@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile('worker/damage-attacker-effects-report.js','utf8');
+const {control}=new Function(src+'\nreturn {control:damageControlImpact};')();
+const lane=(key)=>control({key,turns:3});
+assert.deepEqual(lane('cda').lanes,[['Movement','Available'],['Action','Blocked']]);
+assert.deepEqual(lane('cdm').lanes,[['Movement','Blocked'],['Action','Available']]);
+for(const key of ['stn','csl'])assert.deepEqual(lane(key).lanes,[['Movement','Skipped'],['Action','Skipped']]);
+assert.match(lane('csl').note,/wake/);
+assert.equal(control({key:'cst',turns:30,clockTicks:30}).duration,'30 CT ticks');
+assert.equal(lane('cst').duration,'Clock duration unverified');
+assert.equal(control({key:'cst',conditional:true,clockTicks:30}).duration,'Conditional');
+assert.equal(lane('csw').lanes[1][1],'Available');
+assert.equal(lane('cch').lanes[0][1],'Reversed');
+assert.equal(lane('ccf').lanes[0][1],'Basic attack only');
+assert.equal(lane('cpa').lanes[0][1],'Not forecast');
+assert.equal(lane('cpo'),null);
+console.log('Verified control explanations: skip vs. delay, move vs. act, restrictions, early recovery, unknowns, and poison separate.');

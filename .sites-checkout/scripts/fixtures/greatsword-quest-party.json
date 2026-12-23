@@ -1,0 +1,330 @@
+{
+  "format": "visions-workshop-party",
+  "version": 1,
+  "archiveSha256": "07d8eba8e7fd9052d7d9a0eec89a0f40873845c118e736d128151978d6f72d1c",
+  "mode": 1,
+  "inspect": 1,
+  "equipmentSuggestions": "6",
+  "commander": {
+    "id": "UN_LW_P_MONT_03",
+    "rank": "max",
+    "mode": null,
+    "recipients": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "members": [
+    {
+      "slot": 1,
+      "loadout": {
+        "unit": "UN_LW_P_ELSR",
+        "gear1": "AF_LW_BSW_019_1",
+        "gear3": "AF_ACC_LW_ELSR_02_1",
+        "esper": "UN_LW_S_THDG",
+        "card1": "VC_LW_SERL",
+        "card2": "VC_FFT_MV1",
+        "gear2": "AF_LW_HAT_017_6"
+      },
+      "tiers": {},
+      "subRank": "standard",
+      "esper": {
+        "awakening": 3,
+        "nodes": []
+      },
+      "truststones": {
+        "I": {
+          "stone": "IT_AW_MT_I_UR_HP",
+          "perks": [
+            "SK_TM_HP_UR",
+            "SK_TM_LUCK_UR"
+          ]
+        },
+        "F": {
+          "stone": "IT_AW_MT_F_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "W": {
+          "stone": "IT_AW_MT_W_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "H": {
+          "stone": "IT_AW_MT_H_UR_SPD",
+          "perks": [
+            "SK_TM_ATK_UR",
+            "SK_TM_SHINEATK_UR"
+          ]
+        },
+        "O": {
+          "stone": "IT_AW_MT_O_UR_SPD",
+          "perks": [
+            "SK_TM_DMGLMT_UR",
+            "SK_TM_HEALPW_UR"
+          ]
+        },
+        "S": {
+          "stone": "IT_AW_MT_S_UR_SPD",
+          "perks": [
+            "SK_TM_PETRDF_UR",
+            "SK_TM_CRTD_UR"
+          ]
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "loadout": {
+        "unit": "UN_NIER_P_N2TA",
+        "gear1": "AF_NIER_BSW_000_5",
+        "gear3": "AF_ACC_LW_MORE_02_1",
+        "esper": "UN_LW_S_FNRR",
+        "card1": "VC_NIER_MV2",
+        "card2": "VC_LW_MURG"
+      },
+      "tiers": {},
+      "subRank": "standard",
+      "esper": {
+        "awakening": 3,
+        "nodes": []
+      },
+      "truststones": {
+        "I": {
+          "stone": "IT_AW_MT_I_UR_HP",
+          "perks": [
+            "SK_TM_HP_UR",
+            "SK_TM_LUCK_UR"
+          ]
+        },
+        "F": {
+          "stone": "IT_AW_MT_F_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "W": {
+          "stone": "IT_AW_MT_W_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "H": {
+          "stone": "IT_AW_MT_H_UR_SPD",
+          "perks": [
+            "SK_TM_ATK_UR",
+            "SK_TM_ICEATK_UR"
+          ]
+        },
+        "O": {
+          "stone": "IT_AW_MT_O_UR_SPD",
+          "perks": [
+            "SK_TM_DMGLMT_UR",
+            "SK_TM_REACTSTP_UR"
+          ]
+        },
+        "S": {
+          "stone": "IT_AW_MT_S_UR_SPD",
+          "perks": [
+            "SK_TM_HEALPW_UR",
+            "SK_TM_HIT_UR"
+          ]
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "loadout": {
+        "unit": "UN_FF7AC_P_CLUD",
+        "gear1": "AF_FF7AC_BSW_000_6",
+        "gear3": "AF_ACC_LW_KTON_02_1",
+        "esper": "UN_LW_S_BAHM_01",
+        "card1": "VC_FF7AC_MV1",
+        "card2": "VC_BLES_MV1"
+      },
+      "tiers": {},
+      "subRank": "standard",
+      "esper": {
+        "awakening": 3,
+        "nodes": []
+      },
+      "truststones": {
+        "I": {
+          "stone": "IT_AW_MT_I_UR_HP",
+          "perks": [
+            "SK_TM_HP_UR",
+            "SK_TM_LUCK_UR"
+          ]
+        },
+        "F": {
+          "stone": "IT_AW_MT_F_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "W": {
+          "stone": "IT_AW_MT_W_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "H": {
+          "stone": "IT_AW_MT_H_UR_SPD",
+          "perks": [
+            "SK_TM_ATK_UR",
+            "SK_TM_SHINEATK_UR"
+          ]
+        },
+        "O": {
+          "stone": "IT_AW_MT_O_UR_SPD",
+          "perks": [
+            "SK_TM_DMGLMT_UR",
+            "SK_TM_REACTSTP_UR"
+          ]
+        },
+        "S": {
+          "stone": "IT_AW_MT_S_UR_SPD",
+          "perks": [
+            "SK_TM_HEALPW_UR",
+            "SK_TM_HIT_UR"
+          ]
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "loadout": {
+        "unit": "UN_LW_P_ORDR_03",
+        "gear1": "AF_LW_BSW_027_5",
+        "gear3": "AF_ACC_LW_ZIZA_1",
+        "esper": "UN_LW_S_MCOR",
+        "card1": "VC_LW_HALL",
+        "card2": "VC_LW_IFRT",
+        "gear2": "AF_LW_FTW_001_6"
+      },
+      "tiers": {},
+      "subRank": "standard",
+      "esper": {
+        "awakening": 3,
+        "nodes": []
+      },
+      "truststones": {
+        "I": {
+          "stone": "IT_AW_MT_I_UR_HP",
+          "perks": [
+            "SK_TM_HP_UR",
+            "SK_TM_LUCK_UR"
+          ]
+        },
+        "F": {
+          "stone": "IT_AW_MT_F_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "W": {
+          "stone": "IT_AW_MT_W_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "H": {
+          "stone": "IT_AW_MT_H_UR_SPD",
+          "perks": [
+            "SK_TM_ATK_UR",
+            "SK_TM_THUNATK_UR"
+          ]
+        },
+        "O": {
+          "stone": "IT_AW_MT_O_UR_SPD",
+          "perks": [
+            "SK_TM_DMGLMT_UR",
+            "SK_TM_REACTSTP_UR"
+          ]
+        },
+        "S": {
+          "stone": "IT_AW_MT_S_UR_SPD",
+          "perks": [
+            "SK_TM_HEALPW_UR",
+            "SK_TM_HIT_UR"
+          ]
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "loadout": {
+        "unit": "UN_LW_P_JUME_01",
+        "gear1": "AF_LW_BSW_024_6",
+        "gear3": "AF_ACC_LW_VOLK_01_1",
+        "esper": "UN_LW_S_CHCB1_01",
+        "card1": "VC_LW_CHCB1_01",
+        "card2": "VC_LW_THDG",
+        "gear2": "AF_LW_ACC_152_6"
+      },
+      "tiers": {},
+      "subRank": "standard",
+      "esper": {
+        "awakening": 3,
+        "nodes": []
+      },
+      "truststones": {
+        "I": {
+          "stone": "IT_AW_MT_I_UR_HP",
+          "perks": [
+            "SK_TM_HP_UR",
+            "SK_TM_LUCK_UR"
+          ]
+        },
+        "F": {
+          "stone": "IT_AW_MT_F_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "W": {
+          "stone": "IT_AW_MT_W_UR_HP",
+          "perks": [
+            null,
+            null
+          ]
+        },
+        "H": {
+          "stone": "IT_AW_MT_H_UR_SPD",
+          "perks": [
+            "SK_TM_ATK_UR",
+            "SK_TM_WATERATK_UR"
+          ]
+        },
+        "O": {
+          "stone": "IT_AW_MT_O_UR_SPD",
+          "perks": [
+            "SK_TM_DMGLMT_UR",
+            "SK_TM_REACTSTP_UR"
+          ]
+        },
+        "S": {
+          "stone": "IT_AW_MT_S_UR_SPD",
+          "perks": [
+            "SK_TM_HEALPW_UR",
+            "SK_TM_SLA_UR"
+          ]
+        }
+      }
+    }
+  ]
+}

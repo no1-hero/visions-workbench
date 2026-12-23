@@ -1,0 +1,84 @@
+
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',A='UN_FF7_P_AERT',E='UN_NIER_P_EVE';
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+const p=await b.newPage({viewport:{width:1440,height:900}}),c=process.env.WBCAND,errors=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.message));
+if(!process.env.WBTEST_LIVE){await p.route(root+'?**',r=>r.fulfill({path:path.join(c,'scripts/wotv-tactician-workbench.html'),contentType:'text/html'}));await p.route(root+'/app.js',r=>r.fulfill({path:path.join(c,'scripts/wotv-tactician-workbench-client.js'),contentType:'text/javascript'}));}
+const open=async()=>{await p.goto(root+'?unit='+A);await p.locator('.unit-dossier-editor').waitFor();};
+await open();
+const ds=p.locator('.unit-dossier-editor'),dlg=p.getByRole('dialog');
+const nav=p.getByRole('navigation',{name:'Kit editor sections'});
+assert.equal(await nav.locator('#unitTag').count(),1);assert.equal(await nav.locator('#undoDraft').count(),1);
+const lb=ds.locator('[data-dossier-skill="SK_LB_FF7_AERT"]');
+const start=async()=>{if(await lb.getAttribute('open')===null)await lb.locator('summary').click();await lb.getByRole('button',{name:'Open in TEST editor'}).click();};
+const rows=dlg.locator('.test-template-result'),choose=choice=>rows.evaluateAll((xs,k)=>xs.findIndex(e=>e.dataset.templateChoice===k),choice);
+const queue=async(label,choice)=>{await dlg.getByRole('button',{name:label,exact:true}).click();
+ const i=await choose(choice);assert(i>=0,await dlg.locator('.test-link-add-picker').innerText());
+ await rows.nth(i).click();
+ await dlg.getByRole('button',{name:'Queue TEST record'}).click();};
+const save=async()=>{await dlg.getByRole('button',{name:'Save to TEST'}).click();if(await dlg.isVisible())throw Error(await dlg.locator('.test-edit-feedback').innerText());};
+const snapshot=()=>p.evaluate(()=>JSON.stringify({draft,copies,variants,formation}));
+const before=await snapshot();await start();
+await dlg.getByRole('button',{name:'Add target effect',exact:true}).click();
+const search=dlg.getByRole('searchbox',{name:'Search templates'}),add=dlg.getByRole('button',{name:'Queue TEST record'});
+assert(await search.evaluate(e=>e===document.activeElement));assert(await add.isDisabled());
+const all=await rows.count();assert.equal(await dlg.locator('.test-link-add-picker select').count(),0);assert(all>1);
+await search.fill('protecton');
+const options=await rows.locator('strong').allTextContents();
+assert(options.length>0&&options.length<all&&options.some(x=>x.includes('Protection')));
+await rows.first().click();assert(!await add.isDisabled());
+await search.fill('zzq-no-such-template-zzq');
+assert.equal(await rows.count(),0);assert(await add.isDisabled());
+assert.match(await dlg.locator('.test-template-count').innerText(),/No matching templates/);
+await search.fill('defense healing wind');
+const def=await choose('Buff:BUFF_LB_FF7_AERT_2');assert(def>=0);
+assert.match(await rows.nth(def).locator('small').innerText(),/DEF/i);
+assert(await add.isDisabled(),'Filtering must clear an excluded selection');
+await search.press('Enter');
+assert(await rows.first().evaluate(e=>e===document.activeElement));
+assert.equal(await dlg.locator('.test-link-add-pending li').count(),0);assert(await add.isDisabled());
+await rows.nth(def).focus();await rows.nth(def).press('Space');
+assert.equal(await rows.nth(def).getAttribute('aria-pressed'),'true');
+assert.equal(await dlg.locator('.test-link-add-pending li').count(),0);await add.click();
+assert.equal(await snapshot(),before);
+await dlg.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await snapshot(),before);
+await start();
+await dlg.getByRole('button',{name:'Add upgrade',exact:true}).click();assert.match(await dlg.locator('.test-link-add-picker').innerText(),/No unused Launcher upgrade/);
+await queue('Add target effect','Buff:BUFF_LB_FF7_AERT_2');await save();
+async function extract(source){
+ return p.evaluate(({source})=>{
+   const owner=formRecord(source),r=data.records[source],full=materializeFullFork(unit),c=copies[owner],next=full?.['Skill:'+c.iname];
+   const a=c.attachments?.[0],f=a&&copies[a.to],raw=f&&full[(sourceFor(a.to).table)+':'+f.iname];
+   return {owner,orig:r.raw,record:next,donor:f?.source,attached:f?.iname,raw,issues:reviewTestLinks(unit).issues,activeCount:workbenchDraftCount(),attachment:a};
+ },{source});
+}
+const x=await extract('Skill:SK_LB_FF7_AERT');assert.equal(x.donor,'Buff:BUFF_LB_FF7_AERT_2');
+assert.deepEqual(x.record.t_buffs,[...x.orig.t_buffs,x.attached]);assert.notEqual(x.attached,x.orig.t_buffs[1]);assert.deepEqual(x.issues,[]);assert.equal(x.activeCount,1);
+await p.reload();await ds.waitFor();await start();
+await dlg.locator('[data-added-record]').first().click();
+const val=dlg.locator('input[data-path=\'["val11"]\']');const n=Number(await val.inputValue());await val.fill(String(n+1));await save();
+const y=await extract('Skill:SK_LB_FF7_AERT');assert.equal(y.raw.val11,n+1);assert.equal(await p.evaluate(()=>data.records['Buff:BUFF_LB_FF7_AERT_2'].raw.val11),n);
+await p.locator('#reviewTab').click();assert.equal(await p.locator('[data-review-kind="added-link"]:visible').count(),1);
+await p.locator('[data-review-kind="added-link"]').getByRole('button',{name:'Discard addition'}).click();
+assert.equal(await p.locator('[data-review-kind="added-link"]:visible').count(),0);
+await p.locator('#undoDraft').click();assert.equal(await p.locator('[data-review-kind="added-link"]:visible').count(),1);
+await p.goto(root+'?unit='+E);await ds.waitFor();
+await ds.getByText('Master Ability 2',{exact:true}).click();await ds.getByRole('button',{name:'Open Master Ability 2 in TEST editor'}).click();
+await dlg.getByRole('button',{name:'Add upgrade',exact:true}).click();
+const q2=dlg.getByRole('searchbox',{name:'Search templates'});
+const choice=JSON.stringify(['Skill:SK_NIER_P_EVE_5','Skill:SK_NIER_P_EVE_5_M']);
+const upgrade=await choose(choice);assert(upgrade>=0);
+const label=await rows.nth(upgrade).locator('strong').innerText();assert(label.includes('→'));
+assert((await rows.nth(upgrade).locator('small').innerText()).trim());
+const tokens=label.split('→').map(x=>x.trim().match(/[a-z0-9]+/i)?.[0]).filter(Boolean);
+await q2.fill(tokens.join(' '));const filtered=await choose(choice);assert(filtered>=0);
+await rows.nth(filtered).click();
+await dlg.getByRole('button',{name:'Queue TEST record'}).click();await save();
+const z=await extract('Skill:SK_MA_NIER_EVE_2');
+assert.equal(z.orig.replace,undefined);assert.equal(z.donor,'Skill:SK_NIER_P_EVE_5_M');assert.deepEqual(z.record.replace,[{skill_base:'SK_NIER_P_EVE_5',skill_after:z.attached}]);
+assert.deepEqual(z.issues,[]);
+await p.reload();await ds.waitFor();assert.deepEqual(await extract('Skill:SK_MA_NIER_EVE_2'),z);
+assert.deepEqual(errors,[]);
+console.log('Template name/alias/typo search, empty and no auto-queue passed. Added and edited a third Healing Wind effect; verified the unchanged original, cancel/Review/Undo, TEST upgrade on MA2 and reload, and right-aligned Kit actions.');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+

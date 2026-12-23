@@ -1,0 +1,42 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',ray='SK_FF7_EC_AERT_C_01B',uid='UN_FF7_P_AERT';
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const p=await b.newPage({viewport:{width:1440,height:940}});p.setDefaultTimeout(7000);
+ const res=await p.goto(root+'?unit='+uid);console.log('build',res.headers()['x-workshop-local-revision']);
+ const card=p.locator('.unit-dossier-job-group > [data-dossier-skill="'+ray+'"]');
+ if(await card.getAttribute('open')===null)await card.locator(':scope > summary').click();
+ await card.getByRole('button',{name:'Edit ability',exact:true}).click();const d=p.getByRole('dialog');
+ await d.getByRole('button',{name:'Effects',exact:true}).click();
+ await d.locator('select[data-path*=bbrk]').selectOption({label:'Magic'});
+ await d.getByRole('button',{name:'Save to TEST',exact:true}).click();
+ if(await d.isVisible())throw Error(await d.locator('.test-edit-feedback').innerText());
+ const initial=await p.evaluate(()=>{
+   const any=data.existingTests.find(u=>existingTestFields(u).some(x=>x.before>0));
+   const field=existingTestFields(any).find(x=>x.before>0);
+   const fixture={[existingStatKey(field)]:{before:field.before,after:field.before+1}};
+   localStorage.setItem(existingTestStorage(any),JSON.stringify(fixture));
+   return {draft:projectState(),rows:projectRecords(),key:storeKey,existing:existingTestStorage(any),fixture,id:any.id};
+ });
+ const make=async name=>{
+   await p.getByLabel('New edit pack name').fill(name);
+   const previous=p.url();
+   await Promise.all([p.waitForURL(url=>Boolean(url.searchParams.get('pack'))&&url.href!==previous),p.getByRole('button',{name:'Start edit pack',exact:true}).click()]);
+   await p.waitForFunction(()=>data?.records&&activeEditPack);
+   return new URL(p.url()).searchParams.get('pack');
+ };
+ const first=await make('Balance draft');
+ const after=await p.evaluate(({key,existing,id})=>({state:projectState(),rows:projectRecords(),old:JSON.parse(localStorage.getItem(key)),owned:JSON.parse(localStorage.getItem(storeKey+':existing:'+id)),prior:localStorage.getItem(existing),pack:storeKey}),initial);
+ a.deepEqual(after.state,initial.draft);a.deepEqual(after.rows,initial.rows);a.deepEqual(after.owned,initial.fixture);a.equal(after.prior,null);
+ a.deepEqual(after.old.draft,{});a.deepEqual(after.old.copies,{});a.deepEqual(after.old.variants,{});
+ const second=await make('Next balance draft');a.notEqual(second,first);
+ const moved=await p.evaluate(({pack,id})=>({state:projectState(),rows:projectRecords(),old:JSON.parse(localStorage.getItem(pack)),oldOwned:localStorage.getItem(pack+':existing:'+id),newOwned:JSON.parse(localStorage.getItem(storeKey+':existing:'+id)),newPack:storeKey}),{pack:after.pack,id:initial.id});
+ a.deepEqual(moved.state,initial.draft);a.deepEqual(moved.rows,initial.rows);a.deepEqual(moved.newOwned,initial.fixture);a.deepEqual(moved.old.draft,{});a.equal(moved.oldOwned,null);
+ const remove=p.getByRole('button',{name:'Delete edit pack',exact:true});const message=[];
+ p.once('dialog',async q=>{message.push(q.message());await q.dismiss()});await remove.click();a.equal(new URL(p.url()).searchParams.get('pack'),second);
+ a.match(message[0],/Next balance draft/);
+ p.once('dialog',q=>q.accept());await Promise.all([p.waitForURL(url=>!url.searchParams.has('pack')),remove.click()]);
+ await p.waitForFunction(()=>data?.records&&document.querySelector('[aria-label="Edit packs"]'));
+ const final=await p.evaluate(({firstKey,secondKey,uid,gen})=>({general:JSON.parse(localStorage.getItem(gen)),first:JSON.parse(localStorage.getItem(firstKey)),second:localStorage.getItem(secondKey),owned:localStorage.getItem(secondKey+':existing:'+uid)}),{firstKey:after.pack,secondKey:moved.newPack,uid:initial.id,gen:initial.key});
+ a.equal(final.second,null);a.equal(final.owned,null);a.equal(final.first.packTitle,'Balance draft');a.deepEqual(final.general.draft,{});
+ console.log('PASS active and existing TEST proposals moved twice, old sources cleared, Cancel preserved pack, exact delete left other pack and general drafts intact');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,521 @@
+.unit-build-buttons,.matchup-actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.unit-build-buttons .button,.matchup-actions .button,[data-unit-build-form] .button{min-height:44px}
+.formation-unit-build-empty{padding:.25rem .7rem .65rem;text-align:center}
+[data-unit-build-form]{display:grid;gap:.55rem;border-top:1px solid #a99668;padding-top:.8rem;margin-top:.8rem}
+[data-unit-build-form] button{justify-self:start}
+.damage-calc .matchup-lab-panel{margin:0 0 1rem;padding:.85rem;min-width:0}
+.matchup-lab-panel h2,.matchup-card h3{margin:0}
+.matchup-lab-panel>[role=status]{margin:.55rem 0}
+.matchup-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.6rem 0}
+.matchup-card{background:var(--paper,#f5e6c9);color:#30261c;border:1px solid #9d8051;border-radius:.4rem;padding:.65rem;min-width:0;overflow-wrap:anywhere}
+.matchup-card strong{font-size:1.25rem}
+.matchup-card p{margin:.35rem 0}
+.matchup-lab-panel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.matchup-lab-panel td,.matchup-lab-panel th{text-align:center;padding:.35rem;border-bottom:1px solid #9d805170}
+.matchup-lab-panel th[scope=row]{text-align:left}
+.matchup-lab-panel input[type=url]{width:100%;margin-top:.5rem;font-size:1rem}
+[data-matchup-build-select]{max-width:100%;min-height:44px;font-size:1rem}
+@media(max-width:360px){.matchup-card{padding:.45rem}.matchup-card strong{font-size:1.05rem}}
+
+/* Formation-versus-formation: collapsible action detail, never a second scroll pane. */
+.workshop-shell .formation-matchup{box-sizing:border-box;max-width:100%;color:#fff1d9;background:#2d2424;border-color:#a98b67}
+.formation-matchup h1,.formation-matchup h2,.formation-matchup h3,.formation-matchup h4{color:#ffe7bd}
+.formation-matchup .client-titlebar>h1{grid-column:1/-1}
+.formation-matchup-intro,.formation-matchup-note,.formation-matchup-setup>p,.formation-matchup-foot{color:#e3cfb6}
+.formation-matchup :is(h2,h3,h4){margin:.18rem 0 .45rem;font-family:Georgia,serif}
+.formation-matchup :is(p,a){overflow-wrap:anywhere}
+.formation-matchup a{color:#ffe3aa}
+.formation-matchup :is(.formation-matchup-sides,.formation-matchup-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.68rem}
+.formation-matchup :is(.formation-matchup-sides)>section,.formation-matchup-unit,.formation-matchup-setup{min-width:0;padding:.65rem;margin:0 0 .4rem;background:#372b2b;border:1px solid #93734f;border-radius:.35rem}
+.formation-matchup .formation-matchup-goals{display:flex;align-items:end;flex-wrap:wrap;gap:.38rem .72rem;margin:.55rem 0}
+.formation-matchup label{display:flex;flex-direction:column;gap:.21rem;min-width:0;color:#f3dec2}
+.formation-matchup :is(select,input:not([type=checkbox]),button){box-sizing:border-box;min-height:2.75rem;border:1px solid #ab8b62;border-radius:.24rem;padding:.36rem .55rem;background:#251d23;color:#fff1d9;font-size:1rem}
+.formation-matchup select{max-width:100%}.formation-matchup input[type=number]{width:8rem;max-width:100%}
+.formation-matchup .formation-matchup-check{flex-direction:row;align-items:center;min-height:2.75rem;max-width:100%}
+.formation-matchup [data-lab-members] p{display:flex;align-items:center;gap:.32rem .6rem;flex-wrap:wrap;margin:.35rem 0}
+.formation-matchup-name{display:inline-flex;align-items:center;gap:.35rem;font-weight:650}
+.formation-matchup-name img{width:2.25rem;height:2.25rem;object-fit:contain;border:1px solid #ae8f6b;border-radius:.19rem}
+.formation-matchup-focus{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.formation-matchup-setup{scroll-margin-top:1rem;margin:.72rem 0}
+.formation-matchup-setup details{margin:.25rem 0;border:1px solid #745940;border-radius:.24rem;padding:.36rem .46rem;background:#2d2326}
+.formation-matchup-setup summary{display:flex;align-items:baseline;gap:.3rem .68rem;flex-wrap:wrap;cursor:pointer;padding:.28rem 0;min-height:2.2rem}
+.formation-matchup-setup summary:before{content:"▸";color:#ecc883}
+.formation-matchup-setup details[open] summary:before{content:"▾"}
+.formation-matchup-setup summary span{color:#f2d7ad}
+.formation-matchup-setup details p{margin:.35rem 0;color:#e5d4bd}
+@media(max-width:700px){.formation-matchup :is(.formation-matchup-grid,.formation-matchup-sides){grid-template-columns:minmax(0,1fr)}}
+.formation-matchup [data-lab-openers] ul{list-style:none;padding:.2rem 0;margin:.15rem 0}
+.formation-matchup [data-lab-openers] li{display:flex;flex-wrap:wrap;gap:.35rem .7rem;padding:.25rem 0;border-bottom:1px solid #6e5140}
+
+/* Matchup overview: equal columns for the three decision-making metrics. */
+.formation-matchup-line{padding:.55rem 0;border-top:1px solid #805e45}
+.formation-matchup-linehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .6rem}
+.formation-matchup .formation-matchup-compare{max-width:100%;white-space:normal;cursor:pointer;font-size:.85rem}
+.formation-matchup-linehead .formation-matchup-name img{width:1.7rem;height:1.7rem}
+.formation-matchup-move{display:block;margin:.38rem 0 .22rem;color:#fff1d9}
+.formation-matchup-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.22rem;margin:.32rem 0;font-variant-numeric:tabular-nums}
+.formation-matchup-metrics>div{min-width:0;padding:.36rem .3rem;background:#291f22;border-radius:.22rem}
+.formation-matchup-metrics dt{color:#e7cfad;font-size:.73rem;line-height:1.2}
+.formation-matchup-metrics dd{margin:.12rem 0 0;color:#fff2d9;font-weight:750;font-size:clamp(.9rem,2vw,1.12rem);overflow-wrap:anywhere}
+.formation-matchup-signals{display:flex;gap:.22rem .3rem;flex-wrap:wrap;margin:.35rem 0;color:#e7d3bb}
+.formation-matchup-signals>span{padding:.14rem .33rem;border:1px solid #876b52;border-radius:.22rem;font-size:.76rem}
+.formation-matchup-signals .caution{color:#ffde9b;border-color:#aa7e47}
+.formation-matchup-signals .met{color:#cae5b3;border-color:#78945f}
+.formation-matchup-controls{margin:.5rem 0}
+.formation-matchup .formation-matchup-controls>summary,.formation-matchup-more>summary{cursor:pointer;min-height:2.75rem;align-content:center}
+.formation-matchup .formation-matchup-controls>summary{color:#ffe3aa}
+.formation-matchup-setup .formation-matchup-attack>summary{display:block}
+.formation-matchup-attack summary>strong{margin-left:.35rem}
+.formation-matchup [data-lab-finishers]>.formation-matchup-note{margin:.5rem 0}
+
+/* Matchup Lab: one verified slot change against a fixed opposing build. */
+.formation-matchup .lab-swap{padding:.44rem .65rem;border:1px solid #876b52;border-radius:.32rem;background:#362a29}
+.formation-matchup .lab-swap>p{margin:.35rem 0 .55rem}
+.lab-swap-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));align-items:end;gap:.45rem .65rem}
+.lab-swap-controls label{min-width:0;display:grid;gap:.2rem}
+.lab-swap-controls :is(select,button){min-height:2.75rem;max-width:100%}
+.lab-swap-controls button{justify-self:start}
+[data-lab-swap-report]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:.55rem}
+.lab-swap-result{min-width:0;padding:.42rem;border:1px solid #876b52;border-radius:.28rem}
+.lab-swap-result h3{margin:0 0 .35rem;font-size:.95rem}
+.lab-swap-result table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:end;font-size:.87rem;font-variant-numeric:tabular-nums}
+.lab-swap-result :is(th,td){padding:.3rem .2rem;border-bottom:1px solid #876b5270;overflow-wrap:anywhere}
+.lab-swap-result :is(th:first-child,th[scope=row]){text-align:start;width:33%}
+
+/* Decision cards are the first read; pairing detail stays collapsed by default. */
+.lab-threat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.lab-decision{min-width:0;padding:.55rem .68rem;border:1px solid #947555;border-radius:.3rem;background:#2d2326}
+.lab-decision p{margin:.24rem 0}
+.lab-decision ul{padding-left:1.1rem;margin:.35rem 0;color:#ead8ba;font-size:.92rem}
+.lab-decision button{margin-top:.22rem;max-width:100%;overflow-wrap:anywhere}
+.lab-focus-brief{margin:.55rem 0}
+.lab-focus-brief .lab-decision:only-child{grid-column:1/-1}
+@media(max-width:700px){.lab-threat-grid{grid-template-columns:minmax(0,1fr)}}
+
+.lab-swap-tempo{grid-column:1/-1}
+.lab-swap-tempo p,.lab-swap-hits p{margin:.25rem 0}
+.lab-swap-hits{list-style:none;margin:.35rem 0;padding:0}
+.lab-swap-hits li{padding:.5rem;border-top:1px solid #876b5270}
+.lab-swap-hits li>span{display:inline-block;margin-inline:.5rem 0;color:#cfe5b6}
+
+.lab-swap-controls label[hidden]{display:none}
+
+
+.lab-swap-pool {margin:.4rem 0}
+.lab-swap-pool > summary {width:fit-content;cursor:pointer}
+.lab-swap-pool .lab-swap-controls {margin:.35rem 0}
+.lab-swap-locks {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .8rem;padding:.4rem}
+.lab-swap-locks label {white-space:nowrap}
+[data-lab-swap-catalog-controls]:not([hidden]) {display:flex;gap:.5rem;flex-wrap:wrap}
+[data-lab-swap-search-page] {width:4.8rem}
+.formation-matchup :is(.lab-choice-group,.lab-saved-picker){min-width:0;display:grid;gap:.25rem;margin-block-end:.45rem}
+.formation-matchup :is(.lab-choice-group,.lab-saved-picker)>span{font-weight:650;color:#f3dec2}
+.formation-matchup .lab-choice-buttons{display:flex;align-items:stretch;gap:.25rem;flex-wrap:wrap}
+.formation-matchup .lab-choice-buttons button{max-width:100%;overflow-wrap:anywhere;cursor:pointer}
+.formation-matchup button[aria-pressed=true]{background:#624b39;border-color:#ffd796;color:#fff4d6;box-shadow:inset 0 -2px #eac085}
+.formation-matchup .lab-save-dialog{box-sizing:border-box;width:min(34rem,calc(100% - 1.5rem));max-height:85dvh;color:#fff1d9;background:#30262b;border:1px solid #ab8b62;border-radius:.4rem}
+.formation-matchup .lab-save-dialog::backdrop{background:#1c1119c9}
+.formation-matchup .lab-save-dialog label{margin-block:.45rem}
+.formation-matchup .lab-save-dialog ul{list-style:none;margin:.35rem 0;padding:0;display:grid;gap:.25rem}
+.formation-matchup .lab-save-dialog li{min-width:0}
+.formation-matchup .lab-save-dialog li button{width:100%;text-align:start;overflow-wrap:anywhere;cursor:pointer}
+.formation-matchup .lab-combat-picker{display:grid;gap:.25rem;min-width:0;max-width:100%;align-self:start}
+.formation-matchup .lab-combat-picker[hidden],.formation-matchup .lab-combat-picker [hidden]{display:none}
+.formation-matchup .lab-combat-picker>[data-lab-combat-choices]{min-width:0}
+.formation-matchup .lab-combat-picker input[type=search]{width:100%;min-height:44px;margin-bottom:.25rem}
+.formation-matchup .lab-combat-options{display:grid;min-width:0;gap:.25rem}
+.formation-matchup .lab-combat-options-scroll{max-height:13rem;overflow:auto;padding:.2rem}
+.formation-matchup .lab-combat-group-name{flex:0 0 100%;overflow-wrap:anywhere;font-size:.85em}
+.formation-matchup .lab-combat-picker button{min-height:44px;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.formation-matchup .lab-combat-picker button[aria-pressed=true]{outline:1px solid var(--accent,#e2bc70);outline-offset:-2px}
+.formation-matchup .lab-combat-status{margin:.2rem 0;font-size:.9em}
+
+.lab-threat-table-scroll{max-width:100%;overflow-x:auto;margin-block:.75rem}
+.lab-threat-table{width:100%}
+.lab-threat-table :is(th,td){padding:.4rem;text-align:start;vertical-align:top;min-width:7rem}
+.lab-threat-table caption{text-align:start}
+.lab-threat-table button{white-space:normal;min-height:44px;text-align:start;max-width:13rem}
+.lab-threat-inspector:focus,.lab-threat-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.lab-hit-survival{display:grid;gap:.35rem;margin:.65rem 0;max-width:28rem}.lab-hit-survival progress{width:100%;accent-color:#81d49a}
+
+.lab-enemy-warning{margin:.75rem 0;padding:.75rem 1rem;border:1px solid #ddac49;border-radius:.55rem;background:#332906;color:#ffedb0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.lab-enemy-warning[hidden],.lab-opponent-answers[hidden]{display:none}.lab-enemy-warning p{margin:0}.lab-enemy-warning button{background:#ffdf88;color:#2b2104;border:1px solid #ffdf88;border-radius:.35rem;padding:.36rem .72rem;font:inherit;cursor:pointer}.lab-opponent-answers article+article{margin-top:.55rem}
+
+.lab-answer-chip{display:inline-block;margin-inline-end:.45rem;border:1px solid currentColor;border-radius:1rem;padding:.02rem .4rem;font-size:.8em;white-space:nowrap}
+
+.lab-gear-match{border-left:2px solid var(--line-strong,#648a8d);padding:.45rem .7rem;margin:.55rem 0;min-width:0;overflow-wrap:anywhere}.lab-gear-match h3,.lab-gear-match p,.lab-gear-match summary{margin:.15rem 0}.lab-gear-item-row,.lab-gear-item{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.lab-gear-item-row{gap:.6rem;margin:.35rem 0}.lab-gear-item img{object-fit:contain;border-radius:3px}.lab-gear-match details{margin-top:.35rem}
+
+/* Training mode: comparable readouts without changing the forecast inputs. */
+.formation-matchup .lab-training-rosters > section{min-width:0}
+.formation-matchup .lab-training-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem 1.2rem;flex-wrap:wrap;border-block:1px solid #88704f;padding:.65rem .1rem;margin-block:.7rem .4rem}
+.formation-matchup .lab-training-toolbar p,.formation-matchup .lab-training-context{margin:.2rem 0;max-width:none}
+.formation-matchup .lab-training-nav{display:flex;flex-wrap:wrap;gap:.35rem;min-width:0}
+.formation-matchup .lab-training-nav button{min-height:2.3rem}
+.formation-matchup [data-lab-board] :is(h2,summary)[id]{scroll-margin-top:4rem}
+.formation-matchup .lab-training-duel{display:flex;gap:.42rem .65rem;align-items:center;flex-wrap:wrap}
+.formation-matchup .lab-training-duel>div{display:grid;min-width:0;gap:.15rem}
+.formation-matchup :is(.lab-training-duel,.lab-opponent-answers) .formation-matchup-name{display:inline-flex;align-items:center;gap:.45rem;min-width:0;overflow-wrap:anywhere}
+.formation-matchup .lab-training-duel img{width:44px;height:44px;object-fit:contain}
+.formation-matchup .lab-training-move{font-size:1.02rem}
+.formation-matchup .lab-training-versus{opacity:.8;font-size:.9rem}
+.formation-matchup .lab-training-gauges{display:grid;gap:.25rem;margin-block:.6rem}
+.formation-matchup .lab-training-gauge{display:grid;grid-template-columns:minmax(7rem,auto) minmax(0,1fr);align-items:center;gap:.45rem}
+.formation-matchup .lab-training-gauge dd{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(5rem,48%);gap:.4rem;align-items:center}
+.formation-matchup .lab-training-gauge meter{display:block;width:100%;height:.8rem;accent-color:#dfa765}
+.formation-matchup .lab-training-gauge.chance meter{accent-color:#85be95}
+.formation-matchup .lab-opponent-answers [data-lab-opponent-answer-results]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.45rem}
+.formation-matchup .lab-opponent-answers [data-lab-opponent-answer-results]>p{grid-column:1/-1;margin:.1rem 0}
+.formation-matchup .lab-opponent-answers h3{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.formation-matchup .lab-opponent-answers h3 small{font-size:.8rem;font-weight:400}
+.formation-matchup .lab-threat-table .lab-threat-hp-reached{box-shadow:inset 3px 0 #8dc6a0}
+.formation-matchup .lab-threat-table .lab-threat-hp-short{box-shadow:inset 3px 0 #dcb47b}
+.formation-matchup .lab-threat-table .lab-threat-unknown{border-style:dashed}
+@media(max-width:540px){.formation-matchup .lab-training-gauge dd{grid-template-columns:1fr;gap:.15rem}.formation-matchup .lab-training-gauge{align-items:start}.formation-matchup .lab-training-nav{width:100%}}
+
+.formation-matchup .lab-training-swap{margin-block:.7rem 1rem}
+.formation-matchup .lab-training-swap>summary,.formation-matchup .lab-training-swap-lead{text-align:center}
+.formation-matchup .lab-training-swap>summary{font-size:1.25rem}
+.formation-matchup .lab-training-swap-lead{margin-inline:auto;max-width:56ch}
+.formation-matchup .lab-training-swap-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin-block:.5rem}
+.formation-matchup .lab-training-swap .lab-swap-controls{align-items:end}
+.formation-matchup .lab-training-swap-visual{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:.5rem;align-items:center;text-align:center;border-block:1px solid #88704f;margin:.25rem 0;padding:.45rem 0}
+.formation-matchup .lab-training-fighter{margin:0;display:grid;place-items:center;min-width:0}
+.formation-matchup .lab-training-fighter figcaption{display:grid;justify-items:center;gap:.15rem;min-width:0}
+.formation-matchup .lab-training-fighter figcaption img{width:30px;height:30px}
+.formation-matchup .lab-training-full-art{object-fit:contain;max-width:100%;height:clamp(4rem,11vw,10rem)}
+.formation-matchup .lab-training-swap-delta :is(h3,p){margin:.15rem 0;overflow-wrap:anywhere}
+@media(max-width:540px){.formation-matchup .lab-training-swap-visual{grid-template-columns:repeat(2,minmax(0,1fr))}.formation-matchup .lab-training-swap-delta{grid-column:1/-1;grid-row:2}}
+
+.formation-matchup .lab-training-toolbar{justify-content:center;text-align:center}
+.formation-matchup .lab-training-context{text-align:center;margin-inline:auto}
+.formation-matchup .lab-training-swap-lead{margin-inline:auto!important;width:max-content;max-width:min(100%,66ch)!important}
+.formation-matchup [data-lab-swap-report]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.formation-matchup .lab-swap-tempo{grid-column:1/-1}
+.formation-matchup .lab-training-swap [data-lab-swap-picks]>.lab-swap-controls{align-items:start;grid-template-columns:repeat(3,minmax(0,1fr))}
+.formation-matchup .lab-training-swap [data-lab-opener-scope]{grid-column:1/-1;max-width:none;margin:.15rem 0}
+.formation-matchup .lab-training-swap [data-lab-swap-picks] [data-lab-combat-choices]{max-height:6.6rem}
+@media(max-width:640px){.formation-matchup [data-lab-swap-report],.formation-matchup .lab-training-swap [data-lab-swap-picks]>.lab-swap-controls{grid-template-columns:minmax(0,1fr)}}
+/* Training review: verdict before picker changes; notes cannot share the picker grid. */
+.formation-matchup .lab-training-swap .lab-training-attack-pickers{align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
+.formation-matchup .lab-training-attack-pickers .lab-combat-picker{min-width:0;grid-template-rows:auto auto auto}
+.formation-matchup .lab-training-attack-pickers [data-lab-combat-choices]{max-height:9.75rem;overflow:auto;overscroll-behavior:contain;padding:.25rem}
+.formation-matchup .lab-training-picker-notes{display:grid;gap:.2rem;margin:.55rem 0 .65rem;padding:.45rem .6rem;border-inline-start:2px solid #88704f}
+.formation-matchup .lab-training-picker-notes p{margin:0!important;max-width:none!important}
+.formation-matchup .lab-training-swap-visual{grid-template-columns:minmax(5rem,1fr) minmax(0,4fr) minmax(5rem,1fr);gap:.5rem;margin:.5rem 0 .7rem;padding:.45rem}
+.formation-matchup .lab-training-full-art{height:clamp(3.1rem,6.8vw,6.4rem)}
+.formation-matchup .lab-training-swap-facts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.3rem .45rem;margin:.42rem 0}
+.formation-matchup .lab-training-fact,.formation-matchup .lab-training-swap-facts>span{display:inline-block;padding:.22rem .52rem;border:1px solid #b79e77;border-radius:.42rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:normal}
+.formation-matchup .lab-training-nav button{min-height:44px}
+.formation-matchup .lab-training-gauge.chance meter{display:none}
+@media(max-width:680px){
+ .formation-matchup .lab-training-swap .lab-training-attack-pickers{grid-template-columns:minmax(0,1fr)}
+ .formation-matchup .lab-training-swap-visual{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formation-matchup .lab-training-swap-delta{grid-column:1/-1;grid-row:1}
+ .formation-matchup .lab-training-swap-facts>span{flex:1 1 min(100%,8rem)}
+}
+
+.formation-matchup .lab-training-swap [data-lab-swap-picks] .lab-training-attack-pickers [data-lab-combat-choices]{max-height:none;overflow:visible;padding:0}
+.formation-matchup .lab-training-swap .lab-training-attack-pickers .lab-combat-options-scroll{max-height:none;overflow:visible}
+.formation-matchup .lab-training-swap .lab-training-attack-pickers .lab-combat-options-scroll:has(button:nth-of-type(13)){max-height:14rem;overflow:auto}
+
+/* Side identity stays stable. Attacker/defender is a separate forecast role. */
+.formation-matchup .lab-side-a{--lab-side:#74c5f0}
+.formation-matchup .lab-side-b{--lab-side:#f3a380}
+.formation-matchup .lab-side-badge{display:inline-flex;gap:.28rem;align-items:center;flex-wrap:wrap;color:var(--lab-side);background:#171d25;border:1px solid var(--lab-side);padding:.12rem .4rem;border-radius:.35rem;font-size:.84rem;font-weight:700}
+.formation-matchup .lab-forecast-role{color:#fff4df;border-inline-start:1px solid #9d9481;padding-inline-start:.32rem}
+.formation-matchup .lab-roster-a,.formation-matchup .lab-roster-b{border-top:3px solid var(--lab-side)}
+.formation-matchup .lab-roster-a{--lab-side:#74c5f0}
+.formation-matchup .lab-roster-b{--lab-side:#f3a380}
+.formation-matchup .lab-training-rosters h2 small{font-size:.75em;font-weight:400}
+.formation-matchup .lab-forecast-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .55rem;margin-block:.25rem .55rem}
+.formation-matchup .lab-training-swap-facts>span.lab-swap-low{background:#332b1b;border-color:#dbc581;color:#fff0b8}
+.formation-matchup .lab-training-attack-pickers .lab-combat-picker>span:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+
+/* Compact Lab setup keeps identity, source and results in one scan path. */
+.formation-matchup .lab-training-rosters{gap:.45rem;margin-block:.25rem}
+.formation-matchup .lab-training-rosters>section{padding:.45rem .55rem;margin:0}
+.formation-matchup .lab-team-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.32rem .5rem}
+.formation-matchup .lab-team-heading h2{font-size:1.1rem;margin:0;white-space:normal}
+.formation-matchup .lab-team-heading .lab-saved-picker{margin:0;max-width:100%}
+.formation-matchup .lab-team-heading .lab-saved-picker button{text-align:start;min-height:44px}
+.formation-matchup .lab-training-rosters [data-lab-members]:not(:empty){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.22rem .4rem;margin-top:.35rem}
+.formation-matchup .lab-training-rosters .lab-team-member{display:grid;gap:.12rem;padding:.18rem .25rem;margin:0;align-content:start;min-width:0;text-align:start}
+.formation-matchup .lab-training-rosters [data-lab-members] .formation-matchup-name{min-width:0;line-height:1.2;overflow-wrap:anywhere}
+.formation-matchup .lab-training-rosters [data-lab-members] img{width:1.75rem;height:1.75rem;flex:none}
+.formation-matchup .lab-training-rosters .lab-team-member-title{margin:0;font:inherit;line-height:1.2}
+.formation-matchup .lab-training-rosters .lab-team-member-stats{display:block;margin:0;line-height:1.28;overflow-wrap:anywhere;color:#ebd8bd;font-size:.8rem}
+.workshop-shell .formation-matchup .lab-team-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.28rem .65rem;margin:.3rem 0}
+.workshop-shell .formation-matchup .lab-team-tools>.lab-compare-actions,.formation-matchup .lab-team-tools>.lab-choice-group{margin:0;align-items:center}
+.formation-matchup .lab-team-tools>.lab-choice-group{display:flex;align-items:center;flex-wrap:wrap}
+.formation-matchup .lab-setup-status:empty,.formation-matchup [data-lab-follow-button][hidden]{display:none}
+.formation-matchup .lab-setup-status{margin:.24rem 0}
+@media(max-width:1000px) and (min-width:701px){.formation-matchup .lab-training-rosters [data-lab-members]:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+ .formation-matchup .lab-training-rosters [data-lab-members]:not(:empty){grid-template-columns:1fr}
+ .formation-matchup .lab-training-rosters .lab-team-member{padding:.1rem 0}
+ .formation-matchup .lab-training-rosters .lab-team-member-stats{font-size:.78rem}
+}
+
+/* Centre phone action groups without changing roster/stat or picker-row alignment. */
+@media(max-width:700px){
+ .workshop-shell .formation-matchup .lab-team-tools,
+ .workshop-shell .formation-matchup .lab-team-tools>.lab-compare-actions,
+ .workshop-shell .formation-matchup .lab-team-tools>.lab-choice-group,
+ .formation-matchup .lab-team-heading,
+ .formation-matchup .lab-choice-buttons,
+ .formation-matchup .lab-training-toolbar,
+ .formation-matchup .lab-training-nav,
+ .formation-matchup .lab-training-swap-actions,
+ .formation-matchup .lab-enemy-warning{justify-content:center}
+ .workshop-shell .formation-matchup .lab-team-tools>.lab-compare-actions,
+ .workshop-shell .formation-matchup .lab-team-tools>.lab-choice-group,
+ .formation-matchup .lab-training-toolbar>div,
+ .formation-matchup .lab-training-nav{flex:1 1 100%}
+ .formation-matchup .lab-team-heading{flex-direction:column;align-items:center}
+ .formation-matchup .lab-team-tools details>summary{text-align:center;justify-content:center}
+ .formation-matchup :is(.lab-team-tools,.lab-team-heading,.lab-training-nav,.lab-training-swap-actions,.lab-enemy-warning) button{min-height:44px;text-align:center}
+ .formation-matchup .lab-training-rosters .lab-team-member{text-align:start}
+}
+
+/* Preview: center the setup strip at every width; keep decision data left-aligned. */
+.workshop-shell .formation-matchup .lab-team-tools,
+.workshop-shell .formation-matchup .lab-team-tools>.lab-compare-actions,
+.formation-matchup .lab-team-tools>.lab-choice-group{justify-content:center}
+.formation-matchup .lab-team-tools{text-align:center}
+.formation-matchup .lab-team-tools .formation-matchup-goals{text-align:start}
+.formation-matchup .lab-team-tools details[open]{flex:1 1 100%;min-width:0}
+.formation-matchup .lab-team-tools details>summary{min-height:44px;align-content:center}
+.formation-matchup .lab-training-rosters>section.lab-roster-a{background:#263440;border-top:3px solid var(--lab-side)}
+.formation-matchup .lab-training-rosters>section.lab-roster-b{background:#3b2a27;border-top:3px solid var(--lab-side)}
+.formation-matchup .lab-training-rosters [data-lab-members] img{width:clamp(2.7rem,3.6vw,4.2rem);height:clamp(2.7rem,3.6vw,4.2rem);object-fit:contain}
+.formation-matchup .lab-training-rosters .lab-team-member-stats{font-size:.86rem}
+.formation-matchup .lab-training-full-art{height:clamp(6rem,10vw,12rem);width:100%;object-fit:contain;object-position:center}
+.formation-matchup .lab-training-swap-visual{grid-template-columns:minmax(0,1.15fr) minmax(0,3fr) minmax(0,1.15fr);align-items:center}
+.formation-matchup .lab-hp-bullet{display:grid;text-align:start;gap:.35rem;margin:.65rem 0;padding:.55rem .7rem;border:1px solid #907b5f;border-radius:.5rem;background:#24241f}
+.formation-matchup .lab-hp-bullet h4,.formation-matchup .lab-hp-bullet p{margin:0}
+.formation-matchup .lab-hp-bullet-track{display:block;position:relative;height:10px;border-radius:3px;background:#544f45;overflow:visible}
+.formation-matchup .lab-hp-bullet-track i{display:block;height:100%;border-radius:3px;background:#acd8f2}
+.formation-matchup .lab-hp-bullet-row.is-swap i{background:#79d3b6}
+.formation-matchup .lab-hp-bullet-track b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffe39b;transform:translateX(-50%)}
+.formation-matchup .lab-hp-bullet-row{display:grid;gap:.27rem}
+.formation-matchup .lab-hp-bullet-row>span:first-child{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline}
+.formation-matchup .lab-hp-bullet p{font-size:.85rem;color:#f7e6bf}
+@media(max-width:700px){
+ .formation-matchup .lab-training-swap-visual{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formation-matchup .lab-training-full-art{height:clamp(6rem,27vw,8rem)}
+ .formation-matchup .lab-training-rosters [data-lab-members] img{width:2.85rem;height:2.85rem}
+}
+
+/* One head-to-head frame: equal sides, consistent identity/art/stat order. */
+.formation-matchup .lab-training-fighter{align-self:stretch;grid-template-rows:minmax(3.6rem,auto) auto auto;align-content:center;gap:.4rem;border:1px solid var(--fighter-side);background:var(--fighter-bg);border-radius:.55rem;padding:.6rem .3rem}
+.formation-matchup .lab-training-fighter.lab-head-a{--fighter-side:#74c5f0;--fighter-bg:#263440}
+.formation-matchup .lab-training-fighter.lab-head-b{--fighter-side:#f3a380;--fighter-bg:#3b2a27}
+.formation-matchup .lab-training-fighter figcaption{grid-template-rows:auto 1fr;align-self:stretch;align-content:start}
+.formation-matchup .lab-head-name{color:#fff1d9;font-size:1rem;line-height:1.2;overflow-wrap:anywhere}
+.formation-matchup .lab-head-art{width:min(100%,12rem);aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}
+.formation-matchup .lab-head-art .lab-training-full-art{height:100%;width:100%;max-width:100%;object-fit:contain}
+.formation-matchup .lab-head-art [data-lab-art-fit="alpha"]{position:absolute;max-width:none;object-fit:fill}
+.formation-matchup .lab-head-art .lab-head-portrait{width:73%;height:73%;object-fit:contain}
+.formation-matchup .lab-head-stats{width:min(100%,14rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem;margin:0}
+.formation-matchup .lab-head-stats>div{background:#1a1b1c;padding:.3rem .15rem;border-radius:.25rem}
+.formation-matchup .lab-head-stats dt{font-size:.75rem;color:#e5d6c0}
+.formation-matchup .lab-head-stats dd{font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:700;margin:0;color:#fff1d9}
+.formation-matchup .lab-training-swap-delta{min-width:0}
+@media(max-width:700px){
+ .formation-matchup .lab-training-fighter{grid-template-rows:minmax(5rem,auto) auto auto;padding:.4rem .26rem}
+ .formation-matchup .lab-training-fighter .lab-side-badge{font-size:.74rem;gap:.12rem;justify-content:center}
+ .formation-matchup .lab-head-name{font-size:.89rem}
+}
+
+/* Stable P1/P2 columns; the KO meter belongs to its numeric readout. */
+.formation-matchup .formation-matchup-focus{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+.formation-matchup .formation-matchup-focus .lab-combat-options{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem
+}
+.formation-matchup .formation-matchup-focus [data-lab-focus-side]{
+ align-content:start;min-width:0;padding:.45rem .55rem;border-inline-start:3px solid var(--focus-side);background:#25252b
+}
+.formation-matchup [data-lab-focus-side="a"]{--focus-side:#74c5f0}
+.formation-matchup [data-lab-focus-side="b"]{--focus-side:#f3a380}
+.formation-matchup .formation-matchup-focus .lab-combat-group-name{color:var(--focus-side);font-weight:700}
+.formation-matchup .lab-focus-brief{grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr))}
+.formation-matchup .lab-training-duel{
+ display:grid;width:min(100%,46rem);margin-inline:auto;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;gap:.4rem .65rem
+}
+.formation-matchup .lab-duel-a{justify-items:end;text-align:end}
+.formation-matchup .lab-duel-b{justify-items:start;text-align:start}
+.formation-matchup .lab-duel-a .formation-matchup-name{justify-content:end}
+.formation-matchup .lab-duel-b .formation-matchup-name{justify-content:start}
+.formation-matchup .lab-training-duel .lab-training-move{overflow-wrap:anywhere}
+.formation-matchup .lab-training-versus{align-self:center;justify-self:center;font-size:1.1rem}
+.formation-matchup .lab-training-gauges{
+ width:min(100%,26rem);margin:.6rem auto .45rem;padding:.45rem .6rem;box-sizing:border-box;
+ border:1px solid #665546;border-radius:.35rem;background:#251e20;gap:.35rem
+}
+.formation-matchup .lab-training-gauge{grid-template-columns:minmax(0,7rem) minmax(0,1fr);align-items:start}
+.formation-matchup .lab-training-gauge dd{min-width:0;grid-template-columns:minmax(0,1fr);gap:.2rem;overflow-wrap:anywhere}
+.formation-matchup .lab-training-gauge meter{width:100%;min-width:0;height:.65rem}
+.formation-matchup .lab-training-gauge .lab-gauge-value{font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .formation-matchup .formation-matchup-focus .lab-combat-options{grid-template-columns:minmax(0,1fr)}
+ .formation-matchup .lab-training-duel{gap:.25rem .42rem}
+ .formation-matchup .lab-training-duel .formation-matchup-name{align-items:center;flex-wrap:wrap}
+ .formation-matchup .lab-training-duel img{width:36px;height:36px}
+ .formation-matchup .lab-training-gauge{grid-template-columns:minmax(0,5.6rem) minmax(0,1fr)}
+}
+
+/* Pinned gear swaps use the same slot names and catalog images as Formation. */
+.formation-matchup .lab-guided-equipment{display:grid;gap:.55rem;margin:.65rem auto;max-width:76rem;text-align:start}
+.formation-matchup .lab-guided-equipment [hidden],.formation-matchup .lab-guided-equipment[hidden]{display:none}
+.formation-matchup .lab-guided-equipment h3,.formation-matchup .lab-guided-equipment h4{margin:.12rem 0}
+.formation-matchup .lab-guided-slots,.formation-matchup .lab-guided-replacements{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.45rem
+}
+.formation-matchup .lab-guided-unit{display:grid;align-content:start;gap:.28rem;min-width:0;padding:.4rem;border:1px solid #77644e;border-radius:.4rem}
+.formation-matchup .lab-guided-unit h4 .formation-matchup-name{display:flex;gap:.35rem;align-items:center}
+.formation-matchup .lab-guided-unit h4 img{object-fit:contain;width:36px;height:36px}
+.formation-matchup .lab-guided-equipment button[data-guide]{max-width:100%;min-height:44px;overflow-wrap:anywhere}
+.formation-matchup .lab-guided-equipment [data-guide="slot"],.formation-matchup .lab-guided-equipment [data-guide="choice"]{text-align:start;padding:.3rem}
+.formation-matchup .lab-guided-equipment button[aria-pressed="true"]{outline:2px solid #f2c674;outline-offset:-2px;background:#47362b}
+.formation-matchup .lab-guided-item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.45rem;min-width:0}
+.formation-matchup .lab-guided-item img{width:44px;height:44px;object-fit:contain}
+.formation-matchup .lab-guided-item-label{display:grid;gap:.08rem;overflow-wrap:anywhere;grid-column:-2/-1}
+.formation-matchup .lab-guided-item-label small{color:#ebd5a4}
+.formation-matchup .lab-guided-filter{display:flex;flex-wrap:wrap;align-items:end;justify-content:center;gap:.4rem}
+.formation-matchup .lab-guided-filter label{display:grid;gap:.18rem;max-width:100%}
+.formation-matchup .lab-guided-filter input{min-width:0;max-width:100%;min-height:44px}
+.formation-matchup .lab-guided-swap-preview{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:center;
+ max-width:40rem;width:100%;margin-inline:auto;padding:.45rem;box-sizing:border-box;border:1px solid #7f694a;border-radius:.4rem}
+.formation-matchup .lab-guided-arrow{color:#e4ba7b;font-weight:bold;text-align:center}
+.formation-matchup .lab-guided-equipment>[data-guide="check"]{justify-self:center}
+
+/* CIP: put each loadout-swap station on the same visual centerline. */
+.formation-matchup .lab-training-swap #lab-training-swap-saved{
+ display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;
+ gap:.5rem 1rem;width:min(100%,62rem);margin:.45rem auto .65rem;text-align:center;
+}
+.formation-matchup .lab-training-swap #lab-training-swap-saved>*{max-inline-size:100%;min-inline-size:0}
+.formation-matchup .lab-training-swap #lab-training-swap-saved [data-lab-swap-load]{align-self:flex-end;margin:0;min-block-size:44px}
+.formation-matchup .lab-training-swap #lab-training-swap-saved :is(.lab-choice-group,.lab-choice-options){justify-content:center;text-align:center}
+.formation-matchup .lab-training-swap #lab-training-swap-saved [data-lab-swap-variant]{margin-inline:auto}
+.formation-matchup .lab-training-swap :is([data-lab-swap-status],[data-lab-gear-status],.lab-training-picker-notes){text-align:center;margin-inline:auto}
+.formation-matchup .lab-training-swap .lab-guided-equipment>h3{text-align:center;margin-block:.25rem .5rem}
+.formation-matchup .lab-training-swap #lab-training-swap-find{text-align:center}
+.formation-matchup .lab-training-swap #lab-training-swap-find+p{text-align:center;margin-inline:auto}
+.formation-matchup .lab-training-swap #lab-training-swap-find~.lab-swap-controls{width:min(100%,66rem);margin-inline:auto}
+.formation-matchup .lab-training-swap #lab-training-swap-find~.lab-swap-controls>button{justify-self:center}
+@media(max-width:580px){
+ .formation-matchup .lab-training-swap #lab-training-swap-saved{align-items:center;gap:.4rem .75rem}
+ .formation-matchup .lab-training-swap #lab-training-swap-saved>button{align-self:center}
+ .formation-matchup .lab-training-swap #lab-training-swap-saved :is(button,summary){min-block-size:44px}
+}
+
+/* CIP: comparison inputs answer two different questions. Keep each group
+   compact, and preserve the separate benchmark and navigation actions. */
+.formation-matchup .lab-comparison-settings .lab-comparison-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+ gap:.65rem;width:min(100%,66rem);margin:.55rem auto;padding:.15rem;box-sizing:border-box;text-align:start;
+}
+.formation-matchup .lab-comparison-fieldset{
+ margin:0;min-inline-size:0;box-sizing:border-box;padding:.6rem;
+ border:1px solid var(--workshop-outline,#88704f);border-radius:.4rem;
+ display:grid;align-content:start;gap:.42rem;
+}
+.formation-matchup .lab-comparison-fieldset>legend{padding:0 .3rem;font-weight:700}
+.formation-matchup .lab-comparison-thresholds{display:flex;flex-wrap:wrap;gap:.38rem .6rem}
+.formation-matchup .lab-comparison-thresholds>label,.formation-matchup .lab-comparison-distance{
+ display:grid;gap:.15rem;flex:0 1 10rem;min-inline-size:0;max-inline-size:100%;
+}
+.formation-matchup .lab-comparison-fieldset input[type=number]{box-sizing:border-box;width:100%;min-block-size:44px}
+.formation-matchup .lab-comparison-fieldset .formation-matchup-check{min-block-size:44px;gap:.35rem;align-items:center}
+.formation-matchup .lab-comparison-fieldset .formation-matchup-check input[type=checkbox]{flex:none;margin-inline-start:0}
+.formation-matchup .lab-team-tools>.lab-benchmark-actions{justify-content:center}
+@media(max-width:720px){
+ .formation-matchup .lab-comparison-settings .lab-comparison-grid{grid-template-columns:minmax(0,1fr)}
+ .formation-matchup .lab-comparison-thresholds>label{flex:1 1 7rem}
+}
+
+/* CIP: center timing/setup headers and keep the chart labels legible on both sides. */
+.formation-matchup .formation-matchup-setup details:has(>[data-lab-agi-results]),
+.formation-matchup .formation-matchup-setup details:has(>[data-lab-setup-summary]),
+.formation-matchup .formation-matchup-setup [data-lab-openers]>details,
+.formation-matchup .formation-matchup-setup details:has(>[data-lab-finishers]){
+ max-inline-size:88rem;margin-inline:auto;
+}
+.formation-matchup .formation-matchup-setup details:has(> :is([data-lab-agi-results],[data-lab-finishers]))>summary,
+.formation-matchup .formation-matchup-setup [data-lab-setup-summary],.formation-matchup .formation-matchup-setup [data-lab-openers] summary{
+ justify-content:center;text-align:center;
+}
+.formation-matchup .formation-matchup-setup details:has(> :is([data-lab-agi-results],[data-lab-setup-summary]))>.formation-matchup-goals{
+ justify-content:center;align-items:center;
+}
+.formation-matchup .formation-matchup-setup details:has(>[data-lab-setup-summary])>p,
+.formation-matchup .formation-matchup-setup details:has(>[data-lab-agi-results])>.formation-matchup-note,
+.formation-matchup .formation-matchup-setup [data-lab-openers]>details>p{
+ text-align:center;max-inline-size:82ch;margin-inline:auto;
+}
+.formation-matchup .formation-matchup-setup [data-lab-agi-results]{max-inline-size:72rem;margin-inline:auto}
+.formation-matchup .formation-matchup-setup [data-lab-openers] ul{max-inline-size:72rem;margin-inline:auto}
+.formation-matchup .formation-matchup-setup [data-lab-finishers]>.formation-matchup-note{text-align:center;margin-inline:auto}
+.formation-matchup [data-lab-finishers]>.formation-matchup-unit{padding:.42rem .5rem;margin-block:.35rem}
+.formation-matchup [data-lab-finishers] .lab-attack-unit-title{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+.formation-matchup [data-lab-finishers] .lab-attack-unit-title small{font-size:.78rem;font-weight:normal}
+.formation-matchup [data-lab-finishers] .formation-matchup-attack{padding:.16rem .42rem;margin:.15rem 0}
+.formation-matchup .formation-matchup-setup [data-lab-finishers] .formation-matchup-attack>summary{
+ display:grid;grid-template-columns:minmax(11rem,1.2fr) minmax(18rem,1fr) minmax(9rem,.72fr);
+ align-items:center;gap:.3rem .6rem;padding:.25rem 0;min-block-size:44px;min-inline-size:0;
+}
+.formation-matchup [data-lab-finishers] .formation-matchup-attack>summary::before{content:none}
+.formation-matchup [data-lab-finishers] .lab-attack-name{display:grid;gap:.08rem;overflow-wrap:anywhere;min-inline-size:0}
+.formation-matchup [data-lab-finishers] .formation-matchup-attack>summary .lab-attack-name>strong::before{content:'▸ ';color:#e8bd73}
+.formation-matchup [data-lab-finishers] .formation-matchup-attack[open]>summary .lab-attack-name>strong::before{content:'▾ '}
+.formation-matchup [data-lab-finishers] :is(.lab-attack-meta,.lab-attack-effects){font-size:.75rem;line-height:1.35;color:#e5cfa8}
+.workshop-shell .formation-matchup [data-lab-finishers] .formation-matchup-metrics{max-inline-size:none;margin:0;gap:.12rem}
+.formation-matchup [data-lab-finishers] .formation-matchup-metrics>div{padding:.22rem .3rem;text-align:center}
+.formation-matchup [data-lab-finishers] .formation-matchup-metrics dd{font-size:.93rem;margin:.03rem 0 0}
+.formation-matchup [data-lab-finishers] .formation-matchup-signals{margin:0;justify-content:center}
+.formation-matchup [data-lab-finishers] .formation-matchup-forecast-details{padding:.25rem .45rem;max-inline-size:90ch;margin-inline:auto}
+@media(max-width:970px){
+ .formation-matchup .formation-matchup-setup [data-lab-finishers] .formation-matchup-attack>summary{grid-template-columns:minmax(0,1fr) minmax(14rem,1fr)}
+ .formation-matchup [data-lab-finishers] .formation-matchup-signals{grid-column:1/-1;justify-content:flex-start}
+}
+@media(max-width:570px){
+ .formation-matchup .formation-matchup-setup [data-lab-finishers] .formation-matchup-attack>summary{grid-template-columns:minmax(0,1fr)}
+ .formation-matchup .formation-matchup-setup [data-lab-finishers] .formation-matchup-attack{padding-inline:.32rem}
+}
+
+
+.formation-matchup .lab-quick-swap{border:1px solid #8e6d4d;border-radius:.5rem;background:#26211e;margin:.55rem 0 .8rem;padding:.65rem;min-width:0}
+.formation-matchup .lab-quick-swap[hidden],.formation-matchup .lab-quick-actions [hidden]{display:none}
+.lab-quick-heading,.lab-quick-actions{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}
+.lab-quick-heading h2{margin:0;font-size:clamp(1.05rem,3.5vw,1.55rem);line-height:1.1}
+.lab-quick-heading button,.lab-quick-actions button,.lab-quick-units button,.lab-quick-dialog button{min-block-size:44px}
+.lab-quick-versus,.lab-quick-replacement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem;margin:.42rem 0}
+.lab-quick-side{min-width:0;border:1px solid #71819a;border-radius:.4rem;padding:.35rem;background:#212934}
+.lab-quick-side-b{background:#392a27;border-color:#a67a66}
+.lab-quick-units,.lab-quick-candidates,[data-lab-quick-slots]{display:flex;flex-wrap:wrap;gap:.32rem;margin:.25rem 0}
+.lab-quick-units button{min-width:0;max-width:100%;text-align:start}
+.lab-quick-units .formation-matchup-name{display:flex;gap:.25rem;align-items:center;overflow-wrap:anywhere}
+.lab-quick-units button img{width:1.65rem;height:1.65rem;object-fit:contain}
+.lab-quick-units [aria-pressed=false]{opacity:.83}.lab-quick-units [aria-pressed=true],[data-lab-quick-slots] [aria-pressed=true]{outline:2px solid #f6ce8e;outline-offset:-2px}
+.lab-quick-replacement{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.lab-quick-item{display:flex;align-items:center;gap:.38rem;min-width:0;text-align:start;overflow-wrap:anywhere}
+.lab-quick-item small{display:block;color:#e8cba4;font-size:.77em}.lab-quick-item img{object-fit:contain;flex:none}
+.lab-quick-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.42rem 0}
+.lab-quick-metrics div{min-width:0;padding:.32rem;background:#1b1816;border-radius:.3rem;overflow-wrap:anywhere}
+.lab-quick-metrics dt{font-size:.82em;color:#e5ccab}.lab-quick-metrics dd{margin:0;color:#fff0dd;font-variant-numeric:tabular-nums}
+.lab-quick-answer{padding:.5rem 0;border-block:1px solid #66503b;margin:.5rem 0}.lab-quick-answer p{margin:.35rem 0}
+.lab-quick-ko{display:block;padding:.45rem;border-radius:.3rem;background:#513b26;color:#ffe7c4}
+.lab-quick-ko[data-ko=yes]{background:#263b2d;color:#e0f7e8}.lab-quick-ko[data-ko=no]{background:#332c27;color:#f1dfc6}
+.lab-quick-dialog label{display:block;padding-top:.4rem}.lab-quick-dialog input{max-inline-size:100%}.lab-quick-dialog button{text-align:start;max-inline-size:100%}
+@media(max-width:520px){.lab-quick-units button[aria-pressed=false]{font-size:.8rem}.lab-quick-units button[aria-pressed=false] img{display:none}.lab-quick-versus .lab-side-badge{font-size:.75rem}}
+
+
+/* Empty bench: keep P1/P2 choices side by side on phones with enough room.
+   Loaded teams retain the full-width art and readable stat columns. */
+@media(min-width:320px) and (max-width:700px){
+ .formation-matchup .lab-training-rosters:not(:has([data-lab-members]:not(:empty))){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formation-matchup .lab-training-rosters:not(:has([data-lab-members]:not(:empty))) .lab-team-heading{display:grid;gap:.25rem;justify-content:stretch}
+ .formation-matchup .lab-training-rosters:not(:has([data-lab-members]:not(:empty))) .lab-team-heading :is(h2,button){text-align:center;min-inline-size:0}
+ .formation-matchup .lab-training-rosters:not(:has([data-lab-members]:not(:empty))) .lab-team-heading button{white-space:normal;min-block-size:2.75rem;max-inline-size:100%}
+}

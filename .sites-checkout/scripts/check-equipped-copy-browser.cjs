@@ -1,0 +1,52 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+const origin=process.env.CALC_TEST_ORIGIN??'http://127.0.0.1:4191',key='visions-workshop:last-party:v1',draft='visions-workshop:damage-calc:v1';
+const q='?'+new URLSearchParams({mode:'4',unit:'UN_LW_P_ALIA_01','p2-unit':'UN_LW_P_LSWL',gear2:'AF_LW_ACC_152_6','p2-gear2':'AF_LW_ACC_152_6','vision-mastery':'0'});
+const move='SK_LW_EC_ALIA_01_C_01C', button='[data-damage-copy-equipped]', status='[data-damage-copy-equipped-status]';
+const result=p=>Promise.all(['[data-forecast-total]','[data-forecast-crit-total]','[data-damage-hit-chance]'].map(x=>p.locator(x).first().textContent()));
+async function run(b,w){
+ const c=await b.newContext({viewport:{width:w,height:900}}),p=await c.newPage();const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ try{
+  await c.addInitScript(([k,v])=>{if(!localStorage.getItem(k))localStorage.setItem(k,v)},[key,q]);
+  await p.goto(origin+'/damage-calculator');await p.waitForFunction(()=>document.querySelector('select[name=attackerSlot]')?.value==='1');
+  await p.locator('[data-forecast-pick=target]').click();
+  await p.locator('#damage-picker button').filter({hasText:/Lasswell/}).first().click();
+  assert.equal(await p.locator('select[name=target]').inputValue(),'formation:2');
+  await p.locator('select[name=ability]').evaluate((e,m)=>{e.value=m;e.dispatchEvent(new Event('change',{bubbles:true}));},move);
+  await p.locator('[data-damage-tempo] details').filter({has:p.locator('[data-tempo-add]')}).locator('summary').click();
+  await p.locator('[data-tempo-add]').click();const e=p.locator('.tempo-event');
+  await e.locator('select').nth(1).selectOption('ct');await e.locator('select').nth(2).selectOption('1');await e.getByLabel(/CT points/).fill('-20');
+  const prior=await result(p);assert.ok(prior.every(x=>/\d/.test(x)));
+  await p.locator(button).click();
+  await p.waitForFunction(s=>document.querySelector(s).textContent.trim(),status);
+  const detail=await p.locator(status).innerText();
+  assert.match(detail,/scenario copied|selected public equipped scenario link/i);
+  const url=await p.locator('[data-damage-equipped-link]').inputValue(), model=JSON.parse(decodeURIComponent(new URL(url).hash.slice(10)));
+  assert.equal(model.mode,4);assert.equal(model.move,move);assert.equal(model.events[0].amount,-20);
+  assert.equal(model.attacker.build.gear2,'AF_LW_ACC_152_6');assert.equal(model.target.build.gear2,'AF_LW_ACC_152_6');
+  assert.equal(new URL(url).search,'');
+  const fresh=await b.newContext({viewport:{width:w,height:900}});const fp=await fresh.newPage();
+  fp.on('pageerror',e=>errors.push(e.message));
+  await fp.goto(url);await fp.waitForFunction(s=>!document.querySelector(s).textContent.includes('Loading')&&document.querySelector(s).textContent.trim(),status);
+  assert.match(await fp.locator(status).innerText(),/Public equipped scenario loaded/);
+  assert.deepEqual(await result(fp),prior);
+  assert.equal(await fp.locator('.tempo-event input').nth(1).inputValue(),'-20');
+  assert.equal(await fp.evaluate(k=>localStorage.getItem(k),draft),null);
+  const wrong=new URL(url); model.attacker.projectionDigest='0'.repeat(64);
+  wrong.hash='scenario='+encodeURIComponent(JSON.stringify(model));
+  await fp.goto(wrong.href);await fp.reload();
+  await fp.waitForFunction(s=>document.querySelector(s).textContent.includes('does not match'),status);
+  assert.equal(await fp.locator('select[name=attackerSlot]').inputValue(),'');
+  assert.equal(await fp.evaluate(k=>localStorage.getItem(k),draft),null);
+  await fresh.close();
+  await e.getByLabel(/CT points/).fill('-20');
+  await p.getByLabel('Starting CT',{exact:true}).first().fill('7');
+  await p.locator(button).click();
+  assert.match(await p.locator(status).innerText(),/Clear manual damage or timing assumptions/);
+  assert.equal(await p.locator('[data-damage-equipped-link]').isVisible(),false);
+  assert.deepEqual(await result(p),prior,'a rejected link leaves the forecast intact');
+  assert.deepEqual(errors,[]);
+  console.log(w+' px: public equipped Copy Scenario, fresh anonymous tab, damage/crit/accuracy, mode and CT event match; no saved draft mutation.');
+ }finally{await c.close();}
+}
+(async()=>{const b=await chromium.launch({executablePath:process.env.CALC_CHROMIUM??'/usr/bin/chromium',headless:true,args:['--no-sandbox']});try{for(const w of [1280,390])await run(b,w)}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

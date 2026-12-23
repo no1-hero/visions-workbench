@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const worker=(await import('data:text/javascript;base64,'+Buffer.from(await readFile('dist/server/index.js')).toString('base64'))).default;
+const DB={prepare(){return{bind(){return this},async first(){return null}}},async batch(rows){return rows.map(()=>({results:[]}))}};
+const hit=async path=>{const r=await worker.fetch(new Request('https://workshop.test'+path),{DB});assert.equal(r.status,200,path);return r.text();};
+const markup=await hit('/rework-tracker');
+for(const id of ['workstreams','planned-effort','actual-progress','release-timeline'])assert.match(markup,new RegExp('data-release-panel aria-labelledby="'+id+'-title"'));
+for(const legacy of ['today-workshop','roadmap','playtest','guild-war-evidence'])assert.match(markup,new RegExp('id="'+legacy+'"'));
+assert.match(markup,/Next decision/);
+assert.match(markup,/Biggest blocker/);
+assert.doesNotMatch(markup,/<th scope="col">Owner<\/th>|data-release-owner-read|Owner not listed/);
+assert.match(markup,/name="[^"]+"|type="date"/);
+assert.match(markup,/T−30/);
+assert.match(markup,/Launch day/);
+assert.match(markup,/3,345/);
+const snapshot=JSON.parse(await readFile('worker/map-coverage-page-data.json','utf8'));
+const staged=snapshot.source.startsWith('Staged') || snapshot.source.includes('simulator audit');
+if(staged) {
+  assert.match(markup,/<th scope="row">Staged<\/th><td>3,345<\/td>/);
+  assert.ok(markup.includes('<td>'+snapshot.totals[2].toLocaleString('en-US')+'</td>'));
+} else {
+  const [roster,blocked,partial,passed,cases]=snapshot.totals;
+  const cells=[roster,blocked,partial,blocked+partial].map(v=>'<td>'+v.toLocaleString('en-US')+'</td>').join('');
+  assert.ok(markup.includes(cells), 'the live row must match the release audit');
+  assert.ok(markup.includes('<td>'+passed.toLocaleString('en-US')+' / '+cases.toLocaleString('en-US')+'</td>'));
+  assert.match(markup,/No newer staged audit in this build/);
+}
+assert.match(markup,/href="\/rework-tracker\?system=map-job-coverage"/);
+assert.match(markup,/href="\/changelog"/);
+const script=await hit('/release-board.v2.js');
+const f=vm.runInNewContext(script+'\n({releaseTotals,releaseFlags,releaseDateOffset,releaseValidDate})',{document:{querySelector(){return null;}}});
+const json=x=>JSON.parse(JSON.stringify(x));
+assert.deepEqual(json(f.releaseTotals(8,10,3)),{remaining:7,variance:-5});
+assert.deepEqual(json(f.releaseTotals('',10,3)),{remaining:7,variance:null});
+assert.deepEqual(json(f.releaseTotals(4,0,5)),{remaining:-5,variance:1});
+assert.deepEqual(json(f.releaseTotals(4,7,'')),{remaining:null,variance:null});
+assert.equal(f.releaseDateOffset('2027-01-09',-30),'2026-12-10');
+assert.equal(f.releaseDateOffset('',-30),'');
+assert.equal(f.releaseValidDate('2026-02-31'),'');
+assert.deepEqual(json(f.releaseFlags({owner:'',status:'Blocked',due:'2026-12-10',evidence:false},'2026-12-11')),['Overdue']);
+assert.deepEqual(json(f.releaseFlags({owner:'Hero',status:'Live',due:'2026-12-10',evidence:false},'2026-12-11')),['Live label has no deployment evidence']);
+assert.deepEqual(json(f.releaseFlags({owner:'Hero',status:'Live',due:'2026-12-10',evidence:true},'2026-12-11')),[]);
+const coverage=await hit('/rework-tracker?system=map-job-coverage');
+assert.match(coverage,/Map Browser Action Coverage/);
+assert.ok(coverage.includes(snapshot.source));
+assert.match(await hit('/rework-tracker?side=attack&month=2025-01'),/data-release-default="actual-progress"/);
+console.log('Release Board: four tabs, legacy routes, evidence split, blank-safe formulas, dates, capability boundaries and alerts verified.');

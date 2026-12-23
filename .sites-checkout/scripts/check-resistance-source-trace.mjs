@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
+const {default:worker,partyBuilder,teamCondition,teamEffectLabel}=await import('data:text/javascript;base64,'+
+  Buffer.from(src+'\nexport {partyBuilder,teamCondition,teamEffectLabel};').toString('base64'));
+const DB={prepare(){return {bind(){return this;},async first(){return null;},async all(){return {results:[]};}};},async batch(a){return a.map(()=>({results:[]}));}};
+const path='/party-formation';
+const base={mode:2,unit:'UN_LW_P_ENBT',gear3:'AF_ACC_LW_FINA_01_1','vision-mastery':0};
+const query=(settings={})=>new URL('https://workshop.test'+path+'?'+new URLSearchParams({...base,...settings}));
+const get=params=>worker.fetch(new Request(query(params)),{DB});
+const preview=async settings=>{
+  const response=await partyBuilder(query(settings),DB,true);
+  const result=await response.json();
+  assert.equal(response.status,200,JSON.stringify(result.details));
+  return result;
+};
+const sword={gear1:'AF_LW_SWO_045_6'}, ring={gear2:'AF_LW_RNG_005_6'};
+const stone={'trust-stones':'IT_AW_MT_I_UR_HP','trust-perks':'SK_TM_FIREDF_UR,SK_TM_HP_UR'};
+const fire=result=>result.permanent.stats.find(row=>row.key==='efi')?.value??0;
+const baseline=await preview();
+const swordOnly=await preview(sword);
+const stoneOnly=await preview(stone);
+const swordAndStone=await preview({...sword,...stone});
+assert.equal(fire(swordOnly)-fire(baseline),10,'Engelbert is eligible for Sea Deity’s Sword and gets +10 Fire Res');
+assert.equal(fire(stoneOnly)-fire(baseline),7,'same stone alone gives +7 Fire Res');
+assert.equal(fire(swordAndStone),fire(swordOnly),'individual Fire resistance does not add to the sword');
+assert.equal(swordAndStone.truststones.perks.find(row=>row.type==='HP').counted,true,'independent HP stone perk unaffected');
+assert.equal(swordAndStone.effects.find(row=>row.buff==='BUFF_LW_SWO_045_6_2').name,'All Elemental Res');
+assert.equal(teamEffectLabel(50,1),'All Elemental Attack','attack lane keeps its existing label');
+assert.match(swordAndStone.permanent.resistanceExcluded.efi[0].reason,/All Elemental Res counts instead/);
+assert.equal(fire(await preview(ring))-fire(baseline),5,'Alexandrite Ring max awakening defaults to +5');
+assert.equal(fire(await preview({...ring,'gear2-tier':1}))-fire(baseline),3,'explicit lower-tier choice remains +3');
+assert.equal(fire(await preview({gear2:'AF_LW_ACC_087_6'}))-fire(baseline),10,'Genbu Ring +6 max awakening remains +10');
+const report=await (await get({...sword,...stone,view:'party-stats'})).json();
+const fireRow=report.html.split('data-stat-detail-row="efi"')[1]?.split('</tr>')[0]??'';
+assert.match(fireRow,/<details class="stats-row-sources"><summary>Sources/);
+assert.match(fireRow,/Not counted/);
+assert.match(fireRow,/All Elemental Res counts instead/);
+const damage=await (await get({...sword,...stone,view:'damage-inputs'})).json();
+assert.equal(damage.attacker.stats.efi,fire(swordAndStone),'damage calculator import uses the same resolved build');
+const paladinCondition={mainjobs:['JB_LW_PLD_FIRE']};
+for(const [main,expected] of [['JB_LW_PLD_SHINE',true],['JB_LW_PLD_WATER',true],['JB_LW_PLD_EX_M',false],['JB_LW_KNT_SHINE',false]]){
+  assert.equal(teamCondition(paladinCondition,{id:'test',jobs:[{id:main},{id:'JB_LW_PLD_FIRE'}]},{unitMeta:{}},2),expected);
+}
+console.log('Paladin sword eligibility, +5 Alexandrite, elemental label, nonstacking stone trace, and calculator import verified.');
+
+const rawEquips={gear1:'AF_LW_SWO_045_6',gear2:'AF_LW_RNG_005_6','gear1-type':'Vital','gear2-type':'Barrier'};
+const combined=await preview(rawEquips);
+const trace=combined.permanent.gearOverlapByKey.hp;
+assert.ok(trace.entries.length>=2,'both equipment rolls are attributable');
+assert.equal(trace.entries[0].weight,100);
+assert.equal(trace.entries[1].weight,50);
+assert.equal(Math.ceil(trace.entries.reduce((acc,row)=>acc+row.weighted,0)-1e-6),trace.total);
+const hp=combined.permanent.stats.find(row=>row.key==='hp');
+assert.equal(hp.value,hp.sources.reduce((acc,row)=>acc+row.value,0),'trace does not alter the projected stat');
+const coreReport=await (await get({...rawEquips,view:'party-stats'})).json();
+const hpRow=coreReport.html.split('data-stat-detail-row="hp"')[1]?.split('</tr>')[0]??'';
+assert.match(hpRow,/Sources ·/);
+assert.match(hpRow,/Unit record/);
+assert.match(hpRow,/Gear rolls → .* after overlap/);
+assert.match(hpRow,/Alexandrite Ring/);
+assert.match(hpRow,/Sea Deity/);
+console.log('Core stat sources and named equipment rolls explain the exact effective subtotal.');

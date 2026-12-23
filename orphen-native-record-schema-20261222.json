@@ -1,0 +1,5867 @@
+{
+ "tags": {
+  "ENGINE": "read in the game's code or seen in game",
+  "OUR CHECK": "our own tools refuse it",
+  "PATTERN": "only seen in the data",
+  "UNKNOWN": "we don't know"
+ },
+ "note": "A pair or value with no record is not illegal; it is unobserved.",
+ "enums": {
+  "buff_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "BaseTop",
+    "1": "Hp",
+    "2": "Mp",
+    "3": "Ap",
+    "4": "Ct",
+    "5": "Sp",
+    "6": "BaseLast",
+    "20": "StatusTop",
+    "21": "Atk",
+    "22": "Def",
+    "23": "Mag",
+    "24": "Mnd",
+    "25": "Dex",
+    "26": "Spd",
+    "27": "Luk",
+    "28": "Mov",
+    "29": "Jmp",
+    "30": "StatusLast",
+    "40": "ElemTop",
+    "41": "ElemNone",
+    "42": "ElemFire",
+    "43": "ElemIce",
+    "44": "ElemWind",
+    "45": "ElemEarth",
+    "46": "ElemThunder",
+    "47": "ElemWater",
+    "48": "ElemShine",
+    "49": "ElemDark",
+    "50": "ElemAll",
+    "51": "ElemLast",
+    "60": "AttackTop",
+    "61": "AttackSlash",
+    "62": "AttackPierce",
+    "63": "AttackBlow",
+    "64": "AttackShot",
+    "65": "AttackMagic",
+    "66": "AttackJump",
+    "70": "AttackAll",
+    "71": "AttackLast",
+    "80": "CondTop",
+    "81": "CondHealHp",
+    "82": "CondHealMp",
+    "83": "CondHealAp",
+    "84": "CondPoison",
+    "85": "CondBlinded",
+    "86": "CondSleep",
+    "87": "CondMute",
+    "88": "CondParalysis",
+    "89": "CondConfusion",
+    "90": "CondCharm",
+    "91": "CondPetrification",
+    "92": "CondFrog",
+    "93": "CondChicken",
+    "94": "CondSneak",
+    "95": "CondHaste",
+    "96": "CondSlow",
+    "97": "CondStop",
+    "98": "CondStun",
+    "99": "CondDontMove",
+    "100": "CondDontAction",
+    "101": "CondBerserk",
+    "102": "CondDoom",
+    "103": "CondRaise",
+    "104": "CondReraise",
+    "105": "CondProtect",
+    "106": "CondShell",
+    "107": "CondReflec",
+    "108": "CondFaith",
+    "109": "CondInnocen",
+    "110": "CondLevitate",
+    "111": "CondDeath",
+    "112": "CondQuick",
+    "113": "CondGuts",
+    "114": "CondPhyPerfectAvoid",
+    "115": "CondMagPerfectAvoid",
+    "116": "CondPerfectHit",
+    "117": "CondPerfectCritical",
+    "118": "CondUnitTag",
+    "119": "CondKillerElement",
+    "120": "CondKillerSpecies",
+    "121": "CondKillerBirth",
+    "122": "CondKillerTag",
+    "123": "CondEnchant",
+    "124": "CondChangeCt",
+    "125": "CondKillerElementP",
+    "126": "CondKillerSpeciesP",
+    "127": "CondKillerBirthP",
+    "128": "CondKillerTagP",
+    "129": "CondKillerElementM",
+    "130": "CondKillerSpeciesM",
+    "131": "CondKillerBirthM",
+    "132": "CondKillerTagM",
+    "133": "CondKillerElementDamage",
+    "134": "CondKillerSpeciesDamage",
+    "135": "CondKillerBirthDamage",
+    "136": "CondKillerTagDamage",
+    "140": "CondAllEsuna",
+    "141": "CondAllDespell",
+    "142": "CondAllStrenResist",
+    "143": "CondShield",
+    "144": "CondKillerSex",
+    "145": "CondKillerSexP",
+    "146": "CondKillerSexM",
+    "147": "CondKillerSexDamage",
+    "148": "CondPetrifiedStare",
+    "149": "CondLast",
+    "150": "OtherTop",
+    "151": "OtherInitAp",
+    "152": "OtherEffectRange",
+    "153": "OtherEffectScope",
+    "154": "OtherEffectHeight",
+    "155": "OtherHit",
+    "156": "OtherAvoid",
+    "157": "OtherCrtRate",
+    "158": "OtherCrtHit",
+    "159": "OtherCrtAvoid",
+    "170": "OtherKillerElement",
+    "171": "OtherKillerSpecies",
+    "172": "OtherKillerBirth",
+    "173": "OtherKillerTag",
+    "174": "OtherKillerSex",
+    "180": "OtherHate",
+    "181": "OtherBrave",
+    "182": "OtherFaith",
+    "183": "OtherCastTime",
+    "184": "OtherAttackCastTime",
+    "190": "OtherApGain",
+    "191": "OtherSpGain",
+    "192": "OtherBraveBonus",
+    "193": "OtherFaithBonus",
+    "194": "OtherJpGain",
+    "200": "OtherDebuffResist",
+    "201": "OtherDebuffResistHp",
+    "202": "OtherDebuffResistAtk",
+    "203": "OtherDebuffResistDef",
+    "204": "OtherDebuffResistMag",
+    "205": "OtherDebuffResistMnd",
+    "206": "OtherDebuffResistDex",
+    "207": "OtherDebuffResistSpd",
+    "208": "OtherDebuffResistLuk",
+    "230": "OtherDebuffResistSlash",
+    "231": "OtherDebuffResistPierce",
+    "232": "OtherDebuffResistBlow",
+    "233": "OtherDebuffResistShot",
+    "234": "OtherDebuffResistMagic",
+    "260": "OtherDebuffResistHit",
+    "261": "OtherDebuffResistAvoid",
+    "262": "OtherDebuffResistBrave",
+    "263": "OtherDebuffResistFaith",
+    "264": "OtherDebuffResistFireR",
+    "265": "OtherDebuffResistIceR",
+    "266": "OtherDebuffResistWindR",
+    "267": "OtherDebuffResistEarthR",
+    "268": "OtherDebuffResistThunderR",
+    "269": "OtherDebuffResistWaterR",
+    "270": "OtherDebuffResistShineR",
+    "271": "OtherDebuffResistDarkR",
+    "272": "OtherDebuffResistSlashR",
+    "273": "OtherDebuffResistPierceR",
+    "274": "OtherDebuffResistBlowR",
+    "275": "OtherDebuffResistShotR",
+    "276": "OtherDebuffResistMagicR",
+    "277": "OtherDebuffResistAttackR",
+    "278": "OtherDebuffResistElementR",
+    "300": "OtherBuffTurn",
+    "301": "OtherDebuffTurn",
+    "310": "OtherOneAttackResist",
+    "311": "OtherRangeAttackResist",
+    "312": "OtherDamageMax",
+    "313": "OtherAttackSkillRank",
+    "314": "OtherPosDefIgnore",
+    "315": "OtherNegDefIgnore",
+    "316": "OtherApCostCut",
+    "317": "OtherTpDmgAvoid",
+    "318": "OtherApDmgAvoid",
+    "319": "OtherPosMndIgnore",
+    "320": "OtherNegMndIgnore",
+    "321": "OtherPosSlashIgnore",
+    "322": "OtherNegSlashIgnore",
+    "323": "OtherPosPierceIgnore",
+    "324": "OtherNegPierceIgnore",
+    "325": "OtherPosBlowIgnore",
+    "326": "OtherNegBlowIgnore",
+    "327": "OtherPosShotIgnore",
+    "328": "OtherNegShotIgnore",
+    "329": "OtherPosMagicIgnore",
+    "330": "OtherNegMagicIgnore",
+    "331": "OtherPosFireIgnore",
+    "332": "OtherNegFireIgnore",
+    "333": "OtherPosIceIgnore",
+    "334": "OtherNegIceIgnore",
+    "335": "OtherPosWindIgnore",
+    "336": "OtherNegWindIgnore",
+    "337": "OtherPosEarthIgnore",
+    "338": "OtherNegEarthIgnore",
+    "339": "OtherPosThunderIgnore",
+    "340": "OtherNegThunderIgnore",
+    "341": "OtherPosWaterIgnore",
+    "342": "OtherNegWaterIgnore",
+    "343": "OtherPosShineIgnore",
+    "344": "OtherNegShineIgnore",
+    "345": "OtherPosDarkIgnore",
+    "346": "OtherNegDarkIgnore",
+    "347": "OtherHealPow",
+    "348": "OtherIgnReact",
+    "349": "OtherIgnReactResist",
+    "350": "OtherStopReactRate",
+    "351": "OtherAvoidSlash",
+    "352": "OtherAvoidPierce",
+    "353": "OtherAvoidBlow",
+    "354": "OtherAvoidShot",
+    "355": "OtherAvoidMagic",
+    "356": "OtherChainRedRateAtk",
+    "357": "OtherChainRedRateElem",
+    "358": "OtherDamageMaxSlash",
+    "359": "OtherDamageMaxPierce",
+    "360": "OtherDamageMaxBlow",
+    "361": "OtherDamageMaxShot",
+    "362": "OtherDamageMaxMagic",
+    "363": "OtherDebuffRedRate",
+    "364": "OtherReducePhyDmgDist",
+    "365": "OtherReduceMagDmgDist",
+    "366": "OtherCriDmgResist",
+    "367": "OtherBuffRedRate",
+    "368": "OtherOneAttackResistIgnore",
+    "369": "OtherRangeAttackResistIgnore",
+    "370": "OtherAvoidOneAttack",
+    "371": "OtherAvoidRangeAttack",
+    "372": "OtherPhysicalDmgDownIgnore",
+    "373": "OtherMagicalDmgDownIgnore",
+    "374": "OtherLast",
+    "500": "CondTop2",
+    "501": "CondAbsorbHp",
+    "502": "CondFrozen",
+    "503": "CondReplaceSkill",
+    "504": "CondBarrageSlash",
+    "505": "CondBarragePierce",
+    "506": "CondBarrageBlow",
+    "507": "CondBarrageShot",
+    "508": "CondBarrageMagic",
+    "509": "CondEnchantSkill",
+    "510": "CondResistBirth",
+    "511": "CondResistSpecies",
+    "512": "CondEnchantSkillOnly",
+    "513": "CondMafuken",
+    "514": "CondEnchantAutoDmg",
+    "515": "CondEnchantAutoReraise",
+    "516": "CondEnchantAutoSkillEnd",
+    "517": "CondPhysicalDmgUp",
+    "518": "CondMagicalDmgUp",
+    "519": "CondChainKeepAttack",
+    "520": "CondChainKeepElement",
+    "521": "CondAddCostMP",
+    "522": "CondCancelPerfectHit",
+    "523": "CondAdditionalSkill",
+    "524": "CondEnchantAutoSkillDmg",
+    "525": "CondEnchantAssistSkillOnly",
+    "526": "CondAreaBuff",
+    "527": "CondPhysicalDmgDown",
+    "528": "CondMagicalDmgDown",
+    "529": "CondUnBreakablePhyBarrier",
+    "530": "CondUnBreakableMagBarrier",
+    "531": "CondUnBreakableAllBarrier",
+    "532": "CondReducePhyDmgArea",
+    "533": "CondReduceMagDmgArea",
+    "534": "CondCtUp",
+    "535": "CondCtDown",
+    "536": "CondAtkPhyDmgDown",
+    "537": "CondAtkMagDmgDown",
+    "538": "CondUnableAllDebuff",
+    "539": "CondReleaseUnableAllStrnRes",
+    "540": "CondReleaseUnableGuts",
+    "541": "CondReleaseUnableReraise",
+    "542": "CondReleaseUnableProtect",
+    "543": "CondReleaseUnableShell",
+    "544": "CondReleaseUnableHaste",
+    "545": "CondReleaseUnablePhyDmgUp",
+    "546": "CondReleaseUnableMagDmgUp",
+    "547": "CondEnchantAutoNoAttack",
+    "548": "CondEnchantAutoKnockout",
+    "549": "CondDisableHeal",
+    "550": "CondEnchantAutoSideTakedown",
+    "551": "CondEnchantAutoDmgValue",
+    "552": "CondEnchantAllySkillOnly",
+    "553": "CondDisableAdditionalAttack",
+    "554": "CondCounterShield",
+    "555": "CondUnBreakablePhyCounterShield",
+    "556": "CondUnBreakableMagCounterShield",
+    "557": "CondUnBreakableAllCounterShield",
+    "558": "CondEnchantAutoMultipleDmg",
+    "559": "CondAuraBuff",
+    "560": "CondEnchantAutoKnockout2",
+    "561": "CondIncreasePhyDmgArea",
+    "562": "CondIncreaseMagDmgArea",
+    "563": "CondDisableBuffRelease",
+    "564": "CondEnchantAutoCommandStart",
+    "565": "CondDefPhyDmgUp",
+    "566": "CondDefMagDmgUp",
+    "567": "CondDisableAbsorbHp",
+    "568": "CondReleaseUnableAllDebuff",
+    "569": "CondReleaseUnableAtkPhyDmgDown",
+    "570": "CondReleaseUnableAtkMagDmgDown",
+    "571": "CondReleaseUnableDefPhyDmgUp",
+    "572": "CondReleaseUnableDefMagDmgUp",
+    "573": "CondLast2"
+   }
+  },
+  "buff_calc": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Strength",
+    "2": "StrengthRate",
+    "3": "Resist",
+    "4": "ResistRate",
+    "10": "Heal",
+    "11": "HealMaxRate",
+    "12": "HealMagRate",
+    "20": "Damage",
+    "21": "DamageMaxRate",
+    "22": "DamageRate",
+    "30": "Grant",
+    "31": "Release",
+    "32": "ReleaseBuff",
+    "33": "ReleaseDebuff",
+    "40": "Invalid",
+    "50": "StrengthSumRateDown",
+    "51": "ResistSumRateDown"
+   }
+  },
+  "buff_timing": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "QuestStart",
+    "1": "SkillBefore",
+    "2": "SkillAfter",
+    "3": "SkillReaction",
+    "4": "Critical",
+    "5": "Damage",
+    "10": "Weather",
+    "20": "Move"
+   }
+  },
+  "buff_chktiming": {
+   "tag": "ENGINE",
+   "values": {
+    "-1": "None",
+    "0": "Eternal",
+    "1": "ActionStart",
+    "2": "ActionEnd",
+    "6": "SkillAfter",
+    "10": "ClockCountUp",
+    "20": "Weather",
+    "30": "Conditional"
+   }
+  },
+  "buff_chktgt": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Target",
+    "1": "User"
+   }
+  },
+  "buff_condition": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "SexUnkown",
+    "2": "SexMem",
+    "3": "SexWomen",
+    "10": "ElemNone",
+    "11": "ElemFire",
+    "12": "ElemIce",
+    "13": "ElemWind",
+    "14": "ElemEarth",
+    "15": "ElemThunder",
+    "16": "ElemWater",
+    "17": "ElemShine",
+    "18": "ElemDark",
+    "19": "BackStab",
+    "20": "Dying",
+    "21": "SideAlly",
+    "22": "SideEnemy",
+    "23": "Self",
+    "24": "Takedown",
+    "25": "CustomCondition",
+    "30": "SpeciesHuman",
+    "31": "SpeciesNetherBeast",
+    "32": "SpeciesBeast",
+    "33": "SpeciesDemon",
+    "34": "SpeciesDragon",
+    "35": "SpeciesPlane",
+    "36": "SpeciesBird",
+    "37": "SpeciesInsect",
+    "38": "SpeciesAquatic",
+    "39": "SpeciesMachine",
+    "40": "SpeciesSpirit",
+    "41": "SpeciesUndead",
+    "42": "SpeciesStone",
+    "43": "SpeciesMetal",
+    "44": "SpeciesMagCreature",
+    "45": "SpeciesCognition",
+    "46": "SpeciesSlime",
+    "47": "SpeciesUndefined",
+    "48": "SpeciesRaidBoss",
+    "49": "SpeciesEater",
+    "50": "SpeciesRabbit",
+    "61": "BirthUnknown",
+    "62": "BirthLeonis",
+    "63": "BirthHourn",
+    "64": "BirthFenice",
+    "65": "BirthWezett",
+    "66": "BirthCrystalFaith",
+    "67": "BirthAllyare",
+    "68": "BirthRundall",
+    "69": "BirthCyga",
+    "70": "BirthGuren",
+    "71": "BirthOwis",
+    "72": "BirthHyndra",
+    "73": "BirthFFBE",
+    "74": "BirthFF1",
+    "75": "BirthFF2",
+    "76": "BirthFF3",
+    "77": "BirthFF4",
+    "78": "BirthFF5",
+    "79": "BirthFF6",
+    "80": "BirthFF7",
+    "81": "BirthFF8",
+    "82": "BirthFF9",
+    "83": "BirthFF10",
+    "84": "BirthFF11",
+    "85": "BirthFF12",
+    "86": "BirthFF13",
+    "87": "BirthFF14",
+    "88": "BirthFF15",
+    "89": "BirthFFT",
+    "90": "BirthGoga",
+    "91": "BirthNieRAutomata",
+    "92": "BirthLykeros",
+    "93": "BirthTombRaider",
+    "94": "BirthFarplane",
+    "95": "BirthP5R",
+    "96": "BirthDQTC",
+    "97": "BirthFF7RINTERGRADE",
+    "98": "BirthApostleOfVoid",
+    "99": "BirthFMAlchemist",
+    "100": "BirthKaiou",
+    "101": "BirthFF7AC",
+    "102": "BirthEmpire",
+    "103": "BirthMN03",
+    "104": "BirthHolysee",
+    "105": "BirthFFX2",
+    "106": "BirthFF7R",
+    "107": "BirthVKPF",
+    "108": "BirthFF13L",
+    "109": "BirthFleet",
+    "110": "BirthLapis",
+    "150": "DamageHitCount01",
+    "160": "DamageHitCountMAX",
+    "170": "CondRecalcTargetTop",
+    "171": "CondHpMore10",
+    "172": "CondHpMore20",
+    "173": "CondHpMore30",
+    "174": "CondHpMore40",
+    "175": "CondHpMore50",
+    "176": "CondHpMore60",
+    "177": "CondHpMore70",
+    "178": "CondHpMore80",
+    "179": "CondHpMoreLast",
+    "180": "CondMpMoreTop",
+    "181": "CondMpMore10",
+    "182": "CondMpMore20",
+    "183": "CondMpMore30",
+    "184": "CondMpMore40",
+    "185": "CondMpMore50",
+    "186": "CondMpMore60",
+    "187": "CondMpMore70",
+    "188": "CondMpMore80",
+    "189": "CondMpMoreLast",
+    "190": "CondApMoreTop",
+    "191": "CondApMore10",
+    "192": "CondApMore20",
+    "193": "CondApMore30",
+    "194": "CondApMore40",
+    "195": "CondApMore50",
+    "196": "CondApMore60",
+    "197": "CondApMore70",
+    "198": "CondApMore80",
+    "199": "CondApMoreLast",
+    "200": "CondHpLessTop",
+    "201": "CondHpLess10",
+    "202": "CondHpLess20",
+    "203": "CondHpLess30",
+    "204": "CondHpLess40",
+    "205": "CondHpLess50",
+    "206": "CondHpLess60",
+    "207": "CondHpLess70",
+    "208": "CondHpLess80",
+    "209": "CondHpLessLast",
+    "210": "CondMpLessTop",
+    "211": "CondMpLess10",
+    "212": "CondMpLess20",
+    "213": "CondMpLess30",
+    "214": "CondMpLess40",
+    "215": "CondMpLess50",
+    "216": "CondMpLess60",
+    "217": "CondMpLess70",
+    "218": "CondMpLess80",
+    "219": "CondMpLessLast",
+    "220": "CondApLessTop",
+    "221": "CondApLess10",
+    "222": "CondApLess20",
+    "223": "CondApLess30",
+    "224": "CondApLess40",
+    "225": "CondApLess50",
+    "226": "CondApLess60",
+    "227": "CondApLess70",
+    "228": "CondApLess80",
+    "229": "CondRecalcTargetLast",
+    "230": "CondDmgValHpLessTop",
+    "231": "CondDmgValHpLess10",
+    "232": "CondDmgValHpLess20",
+    "233": "CondDmgValHpLess30",
+    "234": "CondDmgValHpLess40",
+    "235": "CondDmgValHpLess50",
+    "236": "CondDmgValHpLess60",
+    "237": "CondDmgValHpLess70",
+    "238": "CondDmgValHpLess80",
+    "239": "CondDmgValHpLessLast",
+    "240": "CondDmgValHpMoreTop",
+    "241": "CondDmgValHpMore10",
+    "242": "CondDmgValHpMore20",
+    "243": "CondDmgValHpMore30",
+    "244": "CondDmgValHpMore40",
+    "245": "CondDmgValHpMore50",
+    "246": "CondDmgValHpMore60",
+    "247": "CondDmgValHpMore70",
+    "248": "CondDmgValHpMore80",
+    "249": "CondDmgValHpMoreLast",
+    "250": "CondPhyDmgValHpLessTop",
+    "251": "CondPhyDmgValHpLess10",
+    "252": "CondPhyDmgValHpLess20",
+    "253": "CondPhyDmgValHpLess30",
+    "254": "CondPhyDmgValHpLess40",
+    "255": "CondPhyDmgValHpLess50",
+    "256": "CondPhyDmgValHpLess60",
+    "257": "CondPhyDmgValHpLess70",
+    "258": "CondPhyDmgValHpLess80",
+    "259": "CondPhyDmgValHpLessLast",
+    "260": "CondPhyDmgValHpMoreTop",
+    "261": "CondPhyDmgValHpMore10",
+    "262": "CondPhyDmgValHpMore20",
+    "263": "CondPhyDmgValHpMore30",
+    "264": "CondPhyDmgValHpMore40",
+    "265": "CondPhyDmgValHpMore50",
+    "266": "CondPhyDmgValHpMore60",
+    "267": "CondPhyDmgValHpMore70",
+    "268": "CondPhyDmgValHpMore80",
+    "269": "CondPhyDmgValHpMoreLast",
+    "270": "CondMagDmgValHpLessTop",
+    "271": "CondMagDmgValHpLess10",
+    "272": "CondMagDmgValHpLess20",
+    "273": "CondMagDmgValHpLess30",
+    "274": "CondMagDmgValHpLess40",
+    "275": "CondMagDmgValHpLess50",
+    "276": "CondMagDmgValHpLess60",
+    "277": "CondMagDmgValHpLess70",
+    "278": "CondMagDmgValHpLess80",
+    "279": "CondMagDmgValHpLessLast",
+    "280": "CondMagDmgValHpMoreTop",
+    "281": "CondMagDmgValHpMore10",
+    "282": "CondMagDmgValHpMore20",
+    "283": "CondMagDmgValHpMore30",
+    "284": "CondMagDmgValHpMore40",
+    "285": "CondMagDmgValHpMore50",
+    "286": "CondMagDmgValHpMore60",
+    "287": "CondMagDmgValHpMore70",
+    "288": "CondMagDmgValHpMore80",
+    "289": "CondMagDmgValHpMoreLast"
+   }
+  },
+  "skill_slot": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Main",
+    "2": "Sub",
+    "3": "Support",
+    "4": "Reaction",
+    "5": "NetherBeast",
+    "6": "Limit",
+    "7": "Master",
+    "8": "Party",
+    "9": "Enchant",
+    "10": "Commander"
+   }
+  },
+  "skill_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "NormalAttack",
+    "1": "CommandAction",
+    "2": "CommandReaction",
+    "3": "CommandPassive",
+    "4": "ArtifactAction",
+    "5": "ArtifactReaction",
+    "6": "ArtifactPassive",
+    "7": "VisionAction",
+    "8": "VisionReaction",
+    "9": "VisionPassive",
+    "10": "Leader",
+    "11": "Item",
+    "12": "Status",
+    "13": "ArtifactActionNoDuplicate",
+    "14": "ArtifactReactionNoDuplicate",
+    "15": "ArtifactPassiveNoDuplicate",
+    "16": "CommanderPassive"
+   }
+  },
+  "skill_timing": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Used",
+    "1": "Passive",
+    "2": "Wait",
+    "3": "Dead",
+    "4": "DamageControl",
+    "5": "Reaction",
+    "6": "FirstReaction",
+    "7": "Dying",
+    "8": "Auto",
+    "9": "AvoidReaction",
+    "10": "CommonAvoidReaction",
+    "11": "MultiDmgReaction",
+    "100": "UsedEnchant",
+    "101": "UsedAutoEnchant",
+    "102": "UsedAssistEnchant"
+   }
+  },
+  "skill_eff_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Defence",
+    "2": "Attack",
+    "3": "Absorb",
+    "4": "Buff",
+    "5": "Debuff",
+    "10": "Heal",
+    "11": "ConditionHeal",
+    "12": "ConditionInvalid",
+    "13": "BuffHeal",
+    "14": "DebuffHeal",
+    "20": "Revive"
+   }
+  },
+  "target": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Self",
+    "1": "NotSelf",
+    "2": "NotSelfOfSide",
+    "10": "SelfSide",
+    "11": "EnemySide",
+    "12": "All",
+    "20": "KnockOutSelfSide",
+    "21": "KnockOutEnemySide",
+    "22": "KnockOutAll",
+    "30": "Body",
+    "31": "Part",
+    "32": "BodyAndPart",
+    "40": "NotCenterSelfSide",
+    "41": "NotCenterEnemySide",
+    "42": "NotCenterAll",
+    "90": "Grid"
+   }
+  },
+  "range_shape": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Cross",
+    "1": "Diamond",
+    "2": "Square",
+    "3": "HorizontalLine",
+    "4": "VerticalLine",
+    "5": "DiagonalCross",
+    "6": "SquareDiagonalCross",
+    "10": "Laser",
+    "11": "LaserTwin",
+    "12": "LaserTriple",
+    "13": "LaserSpread",
+    "14": "TLaser",
+    "90": "Self",
+    "100": "All"
+   }
+  },
+  "line_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Line",
+    "2": "Parabola"
+   }
+  },
+  "atk_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "PhyAttack",
+    "2": "MagAttack",
+    "3": "PhyMagAttack"
+   }
+  },
+  "atk_base": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Atk",
+    "2": "Def",
+    "3": "Mag",
+    "4": "Mnd",
+    "5": "Dex",
+    "6": "Spd",
+    "7": "Luk",
+    "20": "AtkMag50x50",
+    "50": "HpSelf",
+    "51": "HpTarget",
+    "52": "MHpSelf",
+    "53": "MHpTarget",
+    "54": "MpSelf",
+    "55": "MpTarget",
+    "56": "MMpSelf",
+    "57": "MMpTarget",
+    "58": "ApSelf",
+    "59": "ApTarget",
+    "60": "MApSelf",
+    "61": "MApTarget",
+    "62": "CtSelf",
+    "63": "CtTarget",
+    "100": "Value",
+    "101": "KillerValue",
+    "102": "Damage",
+    "103": "DamageValue",
+    "104": "SkillDamageValue"
+   }
+  },
+  "atk_formula": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Default",
+    "1": "BraveFaith"
+   }
+  },
+  "atk_detail": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Slash",
+    "2": "Pierce",
+    "3": "Blow",
+    "4": "Shot",
+    "5": "Magic",
+    "6": "Jump"
+   }
+  },
+  "cost_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Ap",
+    "1": "Mp",
+    "2": "MpAp"
+   }
+  },
+  "damage_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "AllDamage",
+    "2": "PhyDamage",
+    "3": "MagDamage"
+   }
+  },
+  "barrier_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Guard",
+    "2": "Life",
+    "3": "Count",
+    "4": "CountLife",
+    "5": "Turn",
+    "6": "TurnLife",
+    "7": "Element",
+    "8": "CounterShieldLife",
+    "9": "CounterShieldCount",
+    "10": "CounterShieldCountLife",
+    "11": "CounterShieldTurn",
+    "12": "CounterShieldTurnLife"
+   }
+  },
+  "element": {
+   "tag": "ENGINE",
+   "values": {
+    "-1": "Unknown",
+    "0": "None",
+    "1": "Fire",
+    "2": "Ice",
+    "3": "Wind",
+    "4": "Earth",
+    "5": "Thunder",
+    "6": "Water",
+    "7": "Shine",
+    "8": "Dark"
+   }
+  },
+  "strength_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "SelfSideKncoout",
+    "2": "EnemySideKncoout",
+    "50": "SelfActionCount",
+    "51": "SelfDamageCount",
+    "52": "SelfHeigt",
+    "53": "SelfLevel",
+    "54": "SelfCt",
+    "55": "SelfAlivePart",
+    "56": "SelfDeadPart",
+    "57": "SelfCastCount",
+    "70": "TargetActionCount",
+    "71": "TargetDamageCount",
+    "72": "TargetHeight",
+    "73": "TargetLevel",
+    "74": "TargetCt",
+    "75": "TargetCount",
+    "76": "TargetDistance",
+    "77": "TargetCastCount",
+    "78": "TargetDebuffCount",
+    "99": "FixParam",
+    "100": "SkillExcParam",
+    "101": "SkillKnockOutCount",
+    "102": "SkillExcNameHandling",
+    "103": "SkillExcSerialSkill",
+    "104": "SkillExcAddSkill",
+    "120": "SelfMultiplesActCnt2",
+    "121": "SelfMultiplesActCnt3",
+    "122": "SelfMultiplesActCnt4",
+    "123": "SelfMultiplesActCnt5",
+    "124": "SelfMultiplesActCnt6",
+    "125": "SelfMultiplesActCnt7",
+    "126": "SelfMultiplesActCnt8",
+    "127": "SelfMultiplesActCnt9",
+    "128": "SelfMultiplesActCnt10",
+    "130": "AutoEnchantSetting",
+    "131": "ContentsBarrier",
+    "132": "ContentsReflec"
+   }
+  },
+  "strength_formula": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Linear",
+    "1": "ReverseLinear",
+    "2": "Fix",
+    "3": "DecayLinear",
+    "4": "DecayReverseLinear",
+    "5": "GreaterFix",
+    "6": "LessFix",
+    "7": "GreaterLessFix",
+    "20": "ModuloLinear",
+    "21": "ModuloReverseLinear",
+    "22": "ModuloFix",
+    "23": "ModuloDecayLinear",
+    "24": "ModuloDecayReverseLinear",
+    "40": "Mul",
+    "50": "Rate1",
+    "51": "GraduallyWithinRange"
+   }
+  },
+  "strength_dst": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Effect",
+    "1": "Rate",
+    "2": "Hit",
+    "3": "Avoid",
+    "4": "Critical",
+    "5": "CriticalHit",
+    "6": "CriticalAvoid",
+    "7": "BuffEffect",
+    "8": "BuffRate",
+    "9": "Absorb",
+    "10": "PassiveBuffEffect",
+    "20": "Trigger",
+    "21": "TriggerBuff"
+   }
+  },
+  "strength_calc": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Add",
+    "1": "Mul"
+   }
+  },
+  "strcnd_calc": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "AssistBuff",
+    "1": "AssistDebuf",
+    "2": "ResistBuff",
+    "3": "ResistDebuff",
+    "4": "Grant"
+   }
+  },
+  "strcnd_tar": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Self",
+    "1": "Target"
+   }
+  },
+  "cast_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Chant",
+    "2": "Jump",
+    "3": "Charge",
+    "4": "ChantOpen"
+   }
+  },
+  "knockback_dir": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Back",
+    "1": "Forward"
+   }
+  },
+  "knockback_base": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "Self",
+    "1": "Grid"
+   }
+  },
+  "reflect_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Turn",
+    "2": "Count",
+    "3": "TurnCount"
+   }
+  },
+  "panel_effect_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Ability",
+    "2": "Buff",
+    "3": "BuffLvUp",
+    "4": "LvCap",
+    "5": "LimitBurst",
+    "6": "Max"
+   }
+  },
+  "panel_unlock_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Init",
+    "2": "UnitLevel",
+    "3": "JobLevel",
+    "4": "UnitAwakeCnt",
+    "5": "Max"
+   }
+  },
+  "job_skill_info_type": {
+   "tag": "ENGINE",
+   "values": {
+    "0": "None",
+    "1": "Command",
+    "2": "Artifact",
+    "3": "Vision",
+    "4": "Summon",
+    "10": "SplMotion1",
+    "11": "SplMotion2",
+    "12": "SplMotion3",
+    "13": "SplMotion4"
+   }
+  }
+ },
+ "tables": {
+  "Skill": {
+   "key": "iname",
+   "rows": 17473,
+   "fields": {
+    "iname": {
+     "type": "string",
+     "rows_with_field": 17473,
+     "presence": "every row (PATTERN)"
+    },
+    "slot": {
+     "type": "int",
+     "rows_with_field": 13722,
+     "presence": "optional (PATTERN)",
+     "enum": "skill_slot"
+    },
+    "cap": {
+     "type": "int",
+     "rows_with_field": 17445,
+     "presence": "optional (PATTERN)"
+    },
+    "grow": {
+     "type": "string",
+     "rows_with_field": 5923,
+     "presence": "optional (PATTERN)"
+    },
+    "lvup_cost_rate": {
+     "type": "int",
+     "rows_with_field": 12099,
+     "presence": "optional (PATTERN)"
+    },
+    "skltag": {
+     "type": "int",
+     "rows_with_field": 21,
+     "presence": "optional (PATTERN)"
+    },
+    "motnm": {
+     "type": "string",
+     "rows_with_field": 6951,
+     "presence": "optional (PATTERN)"
+    },
+    "effnm": {
+     "type": "string",
+     "rows_with_field": 7300,
+     "presence": "optional (PATTERN)"
+    },
+    "collaboType": {
+     "type": "int",
+     "rows_with_field": 1673,
+     "presence": "optional (PATTERN)"
+    },
+    "movie": {
+     "type": "string",
+     "rows_with_field": 22,
+     "presence": "optional (PATTERN)"
+    },
+    "scn": {
+     "type": "string",
+     "rows_with_field": 216,
+     "presence": "optional (PATTERN)"
+    },
+    "cam_dir": {
+     "type": "int",
+     "rows_with_field": 2848,
+     "presence": "optional (PATTERN)"
+    },
+    "ischa": {
+     "type": "int",
+     "rows_with_field": 426,
+     "presence": "optional (PATTERN)"
+    },
+    "count": {
+     "type": "int",
+     "rows_with_field": 5994,
+     "presence": "optional (PATTERN)"
+    },
+    "cost_type": {
+     "type": "int",
+     "rows_with_field": 6003,
+     "presence": "optional (PATTERN)",
+     "enum": "cost_type"
+    },
+    "cost_mp": {
+     "type": "int",
+     "rows_with_field": 2152,
+     "presence": "optional (PATTERN)"
+    },
+    "cost_ap": {
+     "type": "int",
+     "rows_with_field": 3764,
+     "presence": "optional (PATTERN)"
+    },
+    "rate": {
+     "type": "int",
+     "rows_with_field": 10,
+     "presence": "optional (PATTERN)"
+    },
+    "hp_cost_rate": {
+     "type": "int",
+     "rows_with_field": 42,
+     "presence": "optional (PATTERN)"
+    },
+    "hp_cost": {
+     "type": "int",
+     "rows_with_field": 42,
+     "presence": "optional (PATTERN)"
+    },
+    "line": {
+     "type": "int",
+     "rows_with_field": 765,
+     "presence": "optional (PATTERN)",
+     "enum": "line_type"
+    },
+    "range_s": {
+     "type": "int",
+     "rows_with_field": 5079,
+     "presence": "optional (PATTERN)",
+     "enum": "range_shape"
+    },
+    "range_m": {
+     "type": "int",
+     "rows_with_field": 379,
+     "presence": "optional (PATTERN)"
+    },
+    "range_l": {
+     "type": "int",
+     "rows_with_field": 5075,
+     "presence": "optional (PATTERN)"
+    },
+    "range_w": {
+     "type": "int",
+     "rows_with_field": 262,
+     "presence": "optional (PATTERN)"
+    },
+    "range_h": {
+     "type": "int",
+     "rows_with_field": 5072,
+     "presence": "optional (PATTERN)"
+    },
+    "range_bns": {
+     "type": "int",
+     "rows_with_field": 212,
+     "presence": "optional (PATTERN)"
+    },
+    "range_mh": {
+     "type": "int",
+     "rows_with_field": 224,
+     "presence": "optional (PATTERN)"
+    },
+    "range_buff": {
+     "type": "int",
+     "rows_with_field": 455,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_s": {
+     "type": "int",
+     "rows_with_field": 2846,
+     "presence": "optional (PATTERN)",
+     "enum": "range_shape"
+    },
+    "eff_l": {
+     "type": "int",
+     "rows_with_field": 2647,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_w": {
+     "type": "int",
+     "rows_with_field": 6,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_h": {
+     "type": "int",
+     "rows_with_field": 2820,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_buff": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "selectable_target_num": {
+     "type": "int",
+     "rows_with_field": 242,
+     "presence": "optional (PATTERN)"
+    },
+    "selfsel": {
+     "type": "int",
+     "rows_with_field": 2821,
+     "presence": "optional (PATTERN)"
+    },
+    "pierce": {
+     "type": "int",
+     "rows_with_field": 187,
+     "presence": "optional (PATTERN)"
+    },
+    "ctbreak": {
+     "type": "int",
+     "rows_with_field": 29,
+     "presence": "optional (PATTERN)"
+    },
+    "there": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "reftar": {
+     "type": "int",
+     "rows_with_field": 837,
+     "presence": "optional (PATTERN)"
+    },
+    "type": {
+     "type": "int",
+     "rows_with_field": 17472,
+     "presence": "optional (PATTERN)",
+     "enum": "skill_type"
+    },
+    "timing": {
+     "type": "int",
+     "rows_with_field": 17472,
+     "presence": "optional (PATTERN)",
+     "enum": "skill_timing"
+    },
+    "cond": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "eff_type": {
+     "type": "int",
+     "rows_with_field": 17472,
+     "presence": "optional (PATTERN)",
+     "enum": "skill_eff_type"
+    },
+    "target": {
+     "type": "int",
+     "rows_with_field": 17469,
+     "presence": "optional (PATTERN)",
+     "enum": "target"
+    },
+    "invtag": {
+     "type": "int[]",
+     "rows_with_field": 39,
+     "presence": "optional (PATTERN)"
+    },
+    "klsp": {
+     "type": "int[]",
+     "rows_with_field": 126,
+     "presence": "optional (PATTERN)"
+    },
+    "klspr": {
+     "type": "int",
+     "rows_with_field": 132,
+     "presence": "optional (PATTERN)"
+    },
+    "hit": {
+     "type": "int",
+     "rows_with_field": 502,
+     "presence": "optional (PATTERN)"
+    },
+    "avd": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "crt_hit": {
+     "type": "int",
+     "rows_with_field": 169,
+     "presence": "optional (PATTERN)"
+    },
+    "crt_avd": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "crt_value": {
+     "type": "int",
+     "rows_with_field": 2,
+     "presence": "optional (PATTERN)"
+    },
+    "hp_bonus": {
+     "type": "int",
+     "rows_with_field": 32,
+     "presence": "optional (PATTERN)"
+    },
+    "atk_type": {
+     "type": "int",
+     "rows_with_field": 6407,
+     "presence": "optional (PATTERN)",
+     "enum": "atk_type"
+    },
+    "atk_base": {
+     "type": "int",
+     "rows_with_field": 4532,
+     "presence": "optional (PATTERN)",
+     "enum": "atk_base"
+    },
+    "atk_formula": {
+     "type": "int",
+     "rows_with_field": 3182,
+     "presence": "optional (PATTERN)",
+     "enum": "atk_formula"
+    },
+    "atk_formula_t1": {
+     "type": "int",
+     "rows_with_field": 3183,
+     "presence": "optional (PATTERN)"
+    },
+    "atk_formula_t2": {
+     "type": "int",
+     "rows_with_field": 2287,
+     "presence": "optional (PATTERN)"
+    },
+    "atk_formula_t3": {
+     "type": "int",
+     "rows_with_field": 2287,
+     "presence": "optional (PATTERN)"
+    },
+    "atk_rev": {
+     "type": "int",
+     "rows_with_field": 90,
+     "presence": "optional (PATTERN)"
+    },
+    "yuragi": {
+     "type": "int",
+     "rows_with_field": 13,
+     "presence": "optional (PATTERN)"
+    },
+    "atk_det": {
+     "type": "int",
+     "rows_with_field": 5009,
+     "presence": "optional (PATTERN)",
+     "enum": "atk_detail"
+    },
+    "def_weps": {
+     "type": "int",
+     "rows_with_field": 59,
+     "presence": "optional (PATTERN)"
+    },
+    "def_wep": {
+     "type": "string",
+     "rows_with_field": 5362,
+     "presence": "optional (PATTERN)",
+     "links_to": "Artifact"
+    },
+    "def_shi": {
+     "type": "string",
+     "rows_with_field": 8,
+     "presence": "optional (PATTERN)",
+     "links_to": "Artifact"
+    },
+    "force_eq": {
+     "type": "int",
+     "rows_with_field": 466,
+     "presence": "optional (PATTERN)"
+    },
+    "elem": {
+     "type": "int[]",
+     "rows_with_field": 1973,
+     "presence": "optional (PATTERN)",
+     "enum": "element"
+    },
+    "elem_pri": {
+     "type": "int",
+     "rows_with_field": 2850,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_dst": {
+     "type": "int",
+     "rows_with_field": 52,
+     "presence": "optional (PATTERN)"
+    },
+    "react_d_type": {
+     "type": "int",
+     "rows_with_field": 353,
+     "presence": "optional (PATTERN)",
+     "enum": "damage_type"
+    },
+    "react_d_det": {
+     "type": "int[]",
+     "rows_with_field": 72,
+     "presence": "optional (PATTERN)",
+     "enum": "atk_detail"
+    },
+    "ct_type": {
+     "type": "int",
+     "rows_with_field": 810,
+     "presence": "optional (PATTERN)"
+    },
+    "ct_lock": {
+     "type": "int",
+     "rows_with_field": 817,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_val": {
+     "type": "int",
+     "rows_with_field": 4520,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_range": {
+     "type": "int",
+     "rows_with_field": 1,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_rate": {
+     "type": "int",
+     "rows_with_field": 425,
+     "presence": "optional (PATTERN)"
+    },
+    "stl_val": {
+     "type": "int",
+     "rows_with_field": 10,
+     "presence": "optional (PATTERN)"
+    },
+    "ira_val": {
+     "type": "int",
+     "rows_with_field": 183,
+     "presence": "optional (PATTERN)"
+    },
+    "ct_spd": {
+     "type": "int",
+     "rows_with_field": 807,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_val1": {
+     "type": "int",
+     "rows_with_field": 4513,
+     "presence": "optional (PATTERN)"
+    },
+    "eff_range1": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "eff_rate1": {
+     "type": "int",
+     "rows_with_field": 425,
+     "presence": "optional (PATTERN)"
+    },
+    "stl_val1": {
+     "type": "int",
+     "rows_with_field": 10,
+     "presence": "optional (PATTERN)"
+    },
+    "ira_val1": {
+     "type": "int",
+     "rows_with_field": 183,
+     "presence": "optional (PATTERN)"
+    },
+    "ct_spd1": {
+     "type": "int",
+     "rows_with_field": 807,
+     "presence": "optional (PATTERN)"
+    },
+    "t_buffs": {
+     "type": "string[]",
+     "rows_with_field": 9966,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff"
+    },
+    "s_buffs": {
+     "type": "string[]",
+     "rows_with_field": 6837,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff"
+    },
+    "dupli": {
+     "type": "int",
+     "rows_with_field": 985,
+     "presence": "optional (PATTERN)"
+    },
+    "fdupli": {
+     "type": "int",
+     "rows_with_field": 16,
+     "presence": "optional (PATTERN)"
+    },
+    "gdupli": {
+     "type": "string",
+     "rows_with_field": 2059,
+     "presence": "optional (PATTERN)"
+    },
+    "combo_num": {
+     "type": "int",
+     "rows_with_field": 542,
+     "presence": "optional (PATTERN)"
+    },
+    "combo_rate": {
+     "type": "int",
+     "rows_with_field": 542,
+     "presence": "optional (PATTERN)"
+    },
+    "chang": {
+     "type": "int",
+     "rows_with_field": 4,
+     "presence": "optional (PATTERN)"
+    },
+    "ctave": {
+     "type": "int",
+     "rows_with_field": 1,
+     "presence": "optional (PATTERN)"
+    },
+    "exp": {
+     "type": "int",
+     "rows_with_field": 6,
+     "presence": "optional (PATTERN)"
+    },
+    "bbrk": {
+     "type": "int",
+     "rows_with_field": 296,
+     "presence": "optional (PATTERN)",
+     "enum": "damage_type"
+    },
+    "csbrk": {
+     "type": "int",
+     "rows_with_field": 44,
+     "presence": "optional (PATTERN)",
+     "enum": "damage_type"
+    },
+    "wth": {
+     "type": "Json_SkillParam.Wth",
+     "rows_with_field": 69,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "rate": "int",
+      "id": "string"
+     }
+    },
+    "barrier": {
+     "type": "Json_SkillParam.Barrier",
+     "rows_with_field": 543,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "type": "int",
+      "mot": "string",
+      "eff": "string",
+      "val": "int",
+      "slife": "int",
+      "elife": "int",
+      "tar": "int",
+      "scut": "int",
+      "ecut": "int",
+      "sref": "int",
+      "eref": "int",
+      "self": "int"
+     }
+    },
+    "kback": {
+     "type": "Json_SkillParam.Kback",
+     "rows_with_field": 72,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "rate": "int",
+      "val": "int",
+      "dir": "int",
+      "ds": "int"
+     }
+    },
+    "move": {
+     "type": "Json_SkillParam.Move",
+     "rows_with_field": 96,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "type": "int",
+      "flock": "int",
+      "height": "int",
+      "ismov": "int"
+     }
+    },
+    "replace": {
+     "type": "Json_SkillParam.Replace[]",
+     "rows_with_field": 1538,
+     "presence": "optional (PATTERN)",
+     "links_to": "Skill (skill_base, skill_after)",
+     "sub_fields": {
+      "skill_base": "string",
+      "skill_after": "string"
+     }
+    },
+    "strength": {
+     "type": "Json_SkillParam.Strength[]",
+     "rows_with_field": 1035,
+     "presence": "optional (PATTERN)",
+     "links_to": "SkillExc (exc)",
+     "sub_fields": {
+      "type": "int",
+      "formula": "int",
+      "dst": "int",
+      "calc": "int",
+      "val1": "int",
+      "val2": "int",
+      "rate1": "int",
+      "rate2": "int",
+      "exc": "string"
+     }
+    },
+    "acbst": {
+     "type": "int",
+     "rows_with_field": 3,
+     "presence": "optional (PATTERN)"
+    },
+    "ecbst": {
+     "type": "int",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "reflec": {
+     "type": "Json_SkillParam.Reflec",
+     "rows_with_field": 8,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "type": "int",
+      "turn": "int",
+      "scnt": "int",
+      "ecnt": "int",
+      "scut": "int",
+      "ecut": "int"
+     }
+    },
+    "mafuken": {
+     "type": "Json_SkillParam.Mafuken",
+     "rows_with_field": 2,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "type": "int",
+      "mot": "string",
+      "eff": "string",
+      "turn": "int",
+      "scnt": "int",
+      "ecnt": "int",
+      "stake": "int",
+      "etake": "int"
+     }
+    }
+   }
+  },
+  "Buff": {
+   "key": "iname",
+   "rows": 23932,
+   "fields": {
+    "iname": {
+     "type": "string",
+     "rows_with_field": 23932,
+     "presence": "every row (PATTERN)"
+    },
+    "conds": {
+     "type": "int[]",
+     "rows_with_field": 3522,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_condition"
+    },
+    "continues": {
+     "type": "int[]",
+     "rows_with_field": 3117,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_condition"
+    },
+    "rate": {
+     "type": "int",
+     "rows_with_field": 5932,
+     "presence": "optional (PATTERN)"
+    },
+    "turn": {
+     "type": "int",
+     "rows_with_field": 6605,
+     "presence": "optional (PATTERN)"
+    },
+    "timing": {
+     "type": "int",
+     "rows_with_field": 23927,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_timing"
+    },
+    "chktgt": {
+     "type": "int",
+     "rows_with_field": 23911,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_chktgt"
+    },
+    "chktiming": {
+     "type": "int",
+     "rows_with_field": 23927,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_chktiming"
+    },
+    "no_dupli": {
+     "type": "int",
+     "rows_with_field": 171,
+     "presence": "optional (PATTERN)"
+    },
+    "type1": {
+     "type": "int",
+     "rows_with_field": 23932,
+     "presence": "every row (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc1": {
+     "type": "int",
+     "rows_with_field": 23932,
+     "presence": "every row (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val1": {
+     "type": "int",
+     "rows_with_field": 21852,
+     "presence": "optional (PATTERN)"
+    },
+    "val11": {
+     "type": "int",
+     "rows_with_field": 21858,
+     "presence": "optional (PATTERN)"
+    },
+    "tag1": {
+     "type": "int[]",
+     "rows_with_field": 1226,
+     "presence": "optional (PATTERN)"
+    },
+    "id1": {
+     "type": "string",
+     "rows_with_field": 1351,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type2": {
+     "type": "int",
+     "rows_with_field": 7831,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc2": {
+     "type": "int",
+     "rows_with_field": 7831,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val2": {
+     "type": "int",
+     "rows_with_field": 7106,
+     "presence": "optional (PATTERN)"
+    },
+    "val21": {
+     "type": "int",
+     "rows_with_field": 7103,
+     "presence": "optional (PATTERN)"
+    },
+    "tag2": {
+     "type": "int[]",
+     "rows_with_field": 147,
+     "presence": "optional (PATTERN)"
+    },
+    "id2": {
+     "type": "string",
+     "rows_with_field": 497,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type3": {
+     "type": "int",
+     "rows_with_field": 2639,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc3": {
+     "type": "int",
+     "rows_with_field": 2639,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val3": {
+     "type": "int",
+     "rows_with_field": 2193,
+     "presence": "optional (PATTERN)"
+    },
+    "val31": {
+     "type": "int",
+     "rows_with_field": 2193,
+     "presence": "optional (PATTERN)"
+    },
+    "tag3": {
+     "type": "int[]",
+     "rows_with_field": 52,
+     "presence": "optional (PATTERN)"
+    },
+    "id3": {
+     "type": "string",
+     "rows_with_field": 218,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type4": {
+     "type": "int",
+     "rows_with_field": 1184,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc4": {
+     "type": "int",
+     "rows_with_field": 1184,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val4": {
+     "type": "int",
+     "rows_with_field": 859,
+     "presence": "optional (PATTERN)"
+    },
+    "val41": {
+     "type": "int",
+     "rows_with_field": 859,
+     "presence": "optional (PATTERN)"
+    },
+    "tag4": {
+     "type": "int[]",
+     "rows_with_field": 9,
+     "presence": "optional (PATTERN)"
+    },
+    "id4": {
+     "type": "string",
+     "rows_with_field": 98,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type5": {
+     "type": "int",
+     "rows_with_field": 541,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc5": {
+     "type": "int",
+     "rows_with_field": 541,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val5": {
+     "type": "int",
+     "rows_with_field": 409,
+     "presence": "optional (PATTERN)"
+    },
+    "val51": {
+     "type": "int",
+     "rows_with_field": 407,
+     "presence": "optional (PATTERN)"
+    },
+    "tag5": {
+     "type": "int[]",
+     "rows_with_field": 7,
+     "presence": "optional (PATTERN)"
+    },
+    "id5": {
+     "type": "string",
+     "rows_with_field": 41,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type6": {
+     "type": "int",
+     "rows_with_field": 237,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc6": {
+     "type": "int",
+     "rows_with_field": 237,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val6": {
+     "type": "int",
+     "rows_with_field": 204,
+     "presence": "optional (PATTERN)"
+    },
+    "val61": {
+     "type": "int",
+     "rows_with_field": 204,
+     "presence": "optional (PATTERN)"
+    },
+    "tag6": {
+     "type": "int[]",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "id6": {
+     "type": "string",
+     "rows_with_field": 24,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type7": {
+     "type": "int",
+     "rows_with_field": 125,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc7": {
+     "type": "int",
+     "rows_with_field": 125,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val7": {
+     "type": "int",
+     "rows_with_field": 102,
+     "presence": "optional (PATTERN)"
+    },
+    "val71": {
+     "type": "int",
+     "rows_with_field": 102,
+     "presence": "optional (PATTERN)"
+    },
+    "tag7": {
+     "type": "int[]",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "id7": {
+     "type": "string",
+     "rows_with_field": 9,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    },
+    "type8": {
+     "type": "int",
+     "rows_with_field": 62,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_type"
+    },
+    "calc8": {
+     "type": "int",
+     "rows_with_field": 62,
+     "presence": "optional (PATTERN)",
+     "enum": "buff_calc"
+    },
+    "val8": {
+     "type": "int",
+     "rows_with_field": 50,
+     "presence": "optional (PATTERN)"
+    },
+    "val81": {
+     "type": "int",
+     "rows_with_field": 50,
+     "presence": "optional (PATTERN)"
+    },
+    "tag8": {
+     "type": "int[]",
+     "rows_with_field": 0,
+     "presence": "never seen (UNKNOWN)"
+    },
+    "id8": {
+     "type": "string",
+     "rows_with_field": 4,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff, Skill or SkillExc, by type1 (see buff_type_links)"
+    }
+   }
+  },
+  "SkillExc": {
+   "key": "iname",
+   "rows": 593,
+   "fields": {
+    "iname": {
+     "type": "string",
+     "rows_with_field": 593,
+     "presence": "every row (PATTERN)"
+    },
+    "strcnd": {
+     "type": "Json_SkillExcParam.Strcnd[]",
+     "rows_with_field": 294,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "tar": "int",
+      "type": "int",
+      "calc": "int"
+     }
+    },
+    "targetBuff": {
+     "type": "Json_SkillExcParam.TargetBuff[]",
+     "rows_with_field": 279,
+     "presence": "optional (PATTERN)",
+     "links_to": "Buff",
+     "sub_fields": {
+      "iname": "string"
+     }
+    },
+    "addCostRate": {
+     "type": "int",
+     "rows_with_field": 5,
+     "presence": "optional (PATTERN)"
+    },
+    "HandlingType": {
+     "type": "int",
+     "rows_with_field": 8,
+     "presence": "optional (PATTERN)"
+    },
+    "serialSkill": {
+     "type": "string[]",
+     "rows_with_field": 57,
+     "presence": "optional (PATTERN)",
+     "links_to": "Skill"
+    },
+    "reduce_dmg_dist_min": {
+     "type": "int",
+     "rows_with_field": 150,
+     "presence": "optional (PATTERN)"
+    },
+    "reduce_dmg_dist_max": {
+     "type": "int",
+     "rows_with_field": 150,
+     "presence": "optional (PATTERN)"
+    },
+    "add_skill": {
+     "type": "string",
+     "rows_with_field": 1,
+     "presence": "optional (PATTERN)",
+     "links_to": "Skill"
+    },
+    "target_side": {
+     "type": "int",
+     "rows_with_field": 15,
+     "presence": "optional (PATTERN)"
+    },
+    "content_condtions": {
+     "type": "int[]",
+     "rows_with_field": 19,
+     "presence": "optional (PATTERN)"
+    },
+    "buffParams": {
+     "type": "Json_SkillExcParam.BuffParams[]",
+     "rows_with_field": 1,
+     "presence": "optional (PATTERN)",
+     "sub_fields": {
+      "type": "int",
+      "calc": "int"
+     }
+    }
+   }
+  },
+  "BuffCustomCondition": {
+   "key": "iname",
+   "rows": 402,
+   "fields": {
+    "iname": {
+     "type": "string",
+     "rows_with_field": 402,
+     "presence": "every row (PATTERN)",
+     "links_to": "Buff (same iname)"
+    },
+    "visioncard_limitedconds": {
+     "type": "Json_BuffCustomConditionParam.Visioncard_limitedconds[]",
+     "rows_with_field": 31,
+     "presence": "optional (PATTERN)",
+     "links_to": "VisionCardLimitedCondition"
+    },
+    "visioncard_jobconds": {
+     "type": "string[]",
+     "rows_with_field": 126,
+     "presence": "optional (PATTERN)",
+     "links_to": "VisionCardJobConditionGroup"
+    },
+    "content_condtions": {
+     "type": "int[]",
+     "rows_with_field": 245,
+     "presence": "optional (PATTERN)"
+    }
+   }
+  }
+ },
+ "buff_pairs": [
+  {
+   "type": 1,
+   "type_name": "Hp",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 40,
+   "example": "BUFF_UN_BD_EC_HP_200",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 1,
+   "type_name": "Hp",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 1418,
+   "example": "BUFF_HPPOTION",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 1,
+   "type_name": "Hp",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 298,
+   "example": "BUFF_CRYSTAL",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 1,
+   "type_name": "Hp",
+   "calc": 12,
+   "calc_name": "HealMagRate",
+   "buff_records": 142,
+   "example": "BUFF_ELEM_M_14",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 1,
+   "type_name": "Hp",
+   "calc": 20,
+   "calc_name": "Damage",
+   "buff_records": 1,
+   "example": "BUFF_GMK_DARK_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 2,
+   "type_name": "Mp",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 20,
+   "example": "BUFF_UN_BD_EC_MP_20",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 2,
+   "type_name": "Mp",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 205,
+   "example": "BUFF_01130310",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 2,
+   "type_name": "Mp",
+   "calc": 10,
+   "calc_name": "Heal",
+   "buff_records": 5,
+   "example": "BUFF_ETHER",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 2,
+   "type_name": "Mp",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 6,
+   "example": "BUFF_CRYSTAL",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 2,
+   "type_name": "Mp",
+   "calc": 20,
+   "calc_name": "Damage",
+   "buff_records": 2,
+   "example": "BUFF_MBAT_M_03_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 3,
+   "type_name": "Ap",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 13,
+   "example": "BUFF_UN_BD_EC_AP_20",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 3,
+   "type_name": "Ap",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 117,
+   "example": "BUFF_01130310",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 3,
+   "type_name": "Ap",
+   "calc": 10,
+   "calc_name": "Heal",
+   "buff_records": 208,
+   "example": "BUFF_EV_REMK_03_P_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 3,
+   "type_name": "Ap",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 5,
+   "example": "BUFF_CRYSTAL_04",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 3,
+   "type_name": "Ap",
+   "calc": 20,
+   "calc_name": "Damage",
+   "buff_records": 85,
+   "example": "BUFF_MAPE_01_02_3_E_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 4,
+   "type_name": "Ct",
+   "calc": 10,
+   "calc_name": "Heal",
+   "buff_records": 270,
+   "example": "BUFF_TSLP_M_02_RP1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 4,
+   "type_name": "Ct",
+   "calc": 22,
+   "calc_name": "DamageRate",
+   "buff_records": 91,
+   "example": "BUFF_OGRE_M_02_RP",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 5,
+   "type_name": "Sp",
+   "calc": 10,
+   "calc_name": "Heal",
+   "buff_records": 3,
+   "example": "BUFF_FF6_TERA_S_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 21,
+   "type_name": "Atk",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 35,
+   "example": "BUFF_UN_BD_EC_AT_30",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 21,
+   "type_name": "Atk",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 1431,
+   "example": "BUFF_HERODRINK",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 22,
+   "type_name": "Def",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 602,
+   "example": "BUFF_US_VALE_02_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 22,
+   "type_name": "Def",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 1,
+   "example": "BUFF_01130310",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 22,
+   "type_name": "Def",
+   "calc": 50,
+   "calc_name": "StrengthSumRateDown",
+   "buff_records": 9,
+   "example": "BUFF_FF7R_E_RUDE_M_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 23,
+   "type_name": "Mag",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 27,
+   "example": "BUFF_UN_BD_EC_MA_30",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 23,
+   "type_name": "Mag",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 1134,
+   "example": "BUFF_HERODRINK",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 24,
+   "type_name": "Mnd",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 490,
+   "example": "BUFF_US_VALE_02_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 25,
+   "type_name": "Dex",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 34,
+   "example": "BUFF_UN_BD_EC_DX_30",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 25,
+   "type_name": "Dex",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 231,
+   "example": "BUFF_DEXPOTION",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 26,
+   "type_name": "Spd",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 22,
+   "example": "BUFF_GARENA_00020",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 26,
+   "type_name": "Spd",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 833,
+   "example": "BUFF_SPDPOTION",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 27,
+   "type_name": "Luk",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 33,
+   "example": "BUFF_UN_BD_EC_LK_30",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 27,
+   "type_name": "Luk",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 325,
+   "example": "BUFF_01130310",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 28,
+   "type_name": "Mov",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 147,
+   "example": "BUFF_MAPE_01_01_1_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 29,
+   "type_name": "Jmp",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 65,
+   "example": "BUFF_MAPE_01_02_1_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 42,
+   "type_name": "ElemFire",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 138,
+   "example": "BUFF_ARENA_00029",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 42,
+   "type_name": "ElemFire",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 1,
+   "example": "BUFF_MAP_CMATCH_001",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 42,
+   "type_name": "ElemFire",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 132,
+   "example": "BUFF_GARENA_00002",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 43,
+   "type_name": "ElemIce",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 148,
+   "example": "BUFF_ARENA_00013",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 43,
+   "type_name": "ElemIce",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 144,
+   "example": "BUFF_GARENA_00001",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 44,
+   "type_name": "ElemWind",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 136,
+   "example": "BUFF_GVG_016",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 44,
+   "type_name": "ElemWind",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 128,
+   "example": "BUFF_GARENA_00002",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 45,
+   "type_name": "ElemEarth",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 122,
+   "example": "BUFF_MAPE_01_02_4_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 45,
+   "type_name": "ElemEarth",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 139,
+   "example": "BUFF_GARENA_00003",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 46,
+   "type_name": "ElemThunder",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 144,
+   "example": "BUFF_ARENA_00032",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 46,
+   "type_name": "ElemThunder",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 136,
+   "example": "BUFF_GARENA_00004",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 47,
+   "type_name": "ElemWater",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 131,
+   "example": "BUFF_GVG_003",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 47,
+   "type_name": "ElemWater",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 135,
+   "example": "BUFF_GARENA_00001",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 48,
+   "type_name": "ElemShine",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 152,
+   "example": "BUFF_ARENA_00009",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 48,
+   "type_name": "ElemShine",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 146,
+   "example": "BUFF_PNIX_M_05_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 49,
+   "type_name": "ElemDark",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 155,
+   "example": "BUFF_GVG_001",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 49,
+   "type_name": "ElemDark",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 184,
+   "example": "BUFF_OMEG_M_02",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 50,
+   "type_name": "ElemAll",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 57,
+   "example": "BUFF_GVG_050_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 50,
+   "type_name": "ElemAll",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 204,
+   "example": "BUFF_GARENA_00013",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 61,
+   "type_name": "AttackSlash",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 446,
+   "example": "BUFF_ARENA_00011",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 61,
+   "type_name": "AttackSlash",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 435,
+   "example": "BUFF_ARENA_00007",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 61,
+   "type_name": "AttackSlash",
+   "calc": 51,
+   "calc_name": "ResistSumRateDown",
+   "buff_records": 8,
+   "example": "BUFF_LW_ASTR_01_S_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 62,
+   "type_name": "AttackPierce",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 177,
+   "example": "BUFF_ARENA_00125",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 62,
+   "type_name": "AttackPierce",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 230,
+   "example": "BUFF_MAPE_01_02_2_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 63,
+   "type_name": "AttackBlow",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 105,
+   "example": "BUFF_ARENA_00126",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 63,
+   "type_name": "AttackBlow",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 192,
+   "example": "BUFF_MAPE_01_03_3_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 63,
+   "type_name": "AttackBlow",
+   "calc": 51,
+   "calc_name": "ResistSumRateDown",
+   "buff_records": 1,
+   "example": "BUFF_LW_KTON_02_M_2_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 64,
+   "type_name": "AttackShot",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 187,
+   "example": "BUFF_ARENA_00012",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 64,
+   "type_name": "AttackShot",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 323,
+   "example": "BUFF_ARENA_00005",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 64,
+   "type_name": "AttackShot",
+   "calc": 51,
+   "calc_name": "ResistSumRateDown",
+   "buff_records": 1,
+   "example": "BUFF_LB_LW_FDRC_B_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 65,
+   "type_name": "AttackMagic",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 279,
+   "example": "BUFF_ARENA_00004",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 65,
+   "type_name": "AttackMagic",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 363,
+   "example": "BUFF_ARENA_00031",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 65,
+   "type_name": "AttackMagic",
+   "calc": 51,
+   "calc_name": "ResistSumRateDown",
+   "buff_records": 1,
+   "example": "BUFF_MN03_CRWZ_S_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 70,
+   "type_name": "AttackAll",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_WHIT_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 70,
+   "type_name": "AttackAll",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 61,
+   "example": "BUFF_MAPE_01_03_1_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 81,
+   "type_name": "CondHealHp",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 78,
+   "example": "BUFF_HEALWATER",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 81,
+   "type_name": "CondHealHp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 2,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 81,
+   "type_name": "CondHealHp",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_BTL_INV_MKBT_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 82,
+   "type_name": "CondHealMp",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 2,
+   "example": "BUFF_ACC_FF1_WROL_1_1_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 82,
+   "type_name": "CondHealMp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_HOLYTORCH_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 82,
+   "type_name": "CondHealMp",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_BTL_INV_MKBT_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 83,
+   "type_name": "CondHealAp",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 67,
+   "example": "BUFF_FF7R_E_RFUS_S_2_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 83,
+   "type_name": "CondHealAp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 22,
+   "example": "BUFF_HOLYTORCH_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 83,
+   "type_name": "CondHealAp",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 2,
+   "example": "BUFF_BTL_INV_MKBT_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 84,
+   "type_name": "CondPoison",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 13,
+   "example": "BUFF_BTL_POIS_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 84,
+   "type_name": "CondPoison",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 43,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 84,
+   "type_name": "CondPoison",
+   "calc": 21,
+   "calc_name": "DamageMaxRate",
+   "buff_records": 106,
+   "example": "BUFF_LW_BLM_BGN_M_1_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 84,
+   "type_name": "CondPoison",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 1,
+   "example": "BUFF_YNLS_ATK",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 84,
+   "type_name": "CondPoison",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 11,
+   "example": "BUFF_ANTIDOTE",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 84,
+   "type_name": "CondPoison",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 25,
+   "example": "BUFF_DRAFTMATCH_013",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 85,
+   "type_name": "CondBlinded",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 9,
+   "example": "BUFF_BTL_DARKN_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 85,
+   "type_name": "CondBlinded",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 45,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 85,
+   "type_name": "CondBlinded",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 61,
+   "example": "BUFF_LW_BLM_BGN_S_2_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 85,
+   "type_name": "CondBlinded",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 12,
+   "example": "BUFF_EYEDROPS",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 85,
+   "type_name": "CondBlinded",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 27,
+   "example": "BUFF_CLASSMATCH_041_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 86,
+   "type_name": "CondSleep",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 4,
+   "example": "BUFF_MAPE_01_03_4_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 86,
+   "type_name": "CondSleep",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 42,
+   "example": "BUFF_CLASSMATCH_006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 86,
+   "type_name": "CondSleep",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 50,
+   "example": "BUFF_LW_BLM_BGN_S_4_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 86,
+   "type_name": "CondSleep",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 5,
+   "example": "BUFF_REMINDER",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 86,
+   "type_name": "CondSleep",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 22,
+   "example": "BUFF_CLASSMATCH_040_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 87,
+   "type_name": "CondMute",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 8,
+   "example": "BUFF_BTL_SILENCE_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 87,
+   "type_name": "CondMute",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 45,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 87,
+   "type_name": "CondMute",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 42,
+   "example": "BUFF_MABR_M_03",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 87,
+   "type_name": "CondMute",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 10,
+   "example": "BUFF_ECHODROP",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 87,
+   "type_name": "CondMute",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 14,
+   "example": "BUFF_CLASSMATCH_034_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 88,
+   "type_name": "CondParalysis",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 6,
+   "example": "BUFF_BTL_PARALYZE_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 88,
+   "type_name": "CondParalysis",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 60,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 88,
+   "type_name": "CondParalysis",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 95,
+   "example": "BUFF_ZUUU_M_02",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 88,
+   "type_name": "CondParalysis",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 10,
+   "example": "BUFF_UNICORNHORN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 88,
+   "type_name": "CondParalysis",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 24,
+   "example": "BUFF_DRAFTMATCH_024",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 89,
+   "type_name": "CondConfusion",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 6,
+   "example": "BUFF_MAPE_01_03_4_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 89,
+   "type_name": "CondConfusion",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 38,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 89,
+   "type_name": "CondConfusion",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 74,
+   "example": "BUFF_MABR_M_03",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 89,
+   "type_name": "CondConfusion",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 7,
+   "example": "BUFF_REMINDER",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 89,
+   "type_name": "CondConfusion",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 24,
+   "example": "BUFF_CLASSMATCH_035",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 90,
+   "type_name": "CondCharm",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 2,
+   "example": "BUFF_BTL_CHARM_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 90,
+   "type_name": "CondCharm",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 57,
+   "example": "BUFF_CLASSMATCH_006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 90,
+   "type_name": "CondCharm",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 21,
+   "example": "BUFF_LAMA_M_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 90,
+   "type_name": "CondCharm",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_LW_BELL_M_3_B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 90,
+   "type_name": "CondCharm",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 17,
+   "example": "BUFF_CLASSMATCH_024",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 91,
+   "type_name": "CondPetrification",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_STONE_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 91,
+   "type_name": "CondPetrification",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 20,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 91,
+   "type_name": "CondPetrification",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 15,
+   "example": "BUFF_ARMN_M_02",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 91,
+   "type_name": "CondPetrification",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 4,
+   "example": "BUFF_GOLDNEEDLE",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 91,
+   "type_name": "CondPetrification",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 6,
+   "example": "BUFF_OK_005_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 92,
+   "type_name": "CondFrog",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_TOAD_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 92,
+   "type_name": "CondFrog",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 22,
+   "example": "BUFF_DRAFTMATCH_017_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 92,
+   "type_name": "CondFrog",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 10,
+   "example": "BUFF_LW_BLM_BGN_M_3_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 92,
+   "type_name": "CondFrog",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 2,
+   "example": "BUFF_MAIDENKISS",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 92,
+   "type_name": "CondFrog",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 8,
+   "example": "BUFF_CLASSMATCH_026_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 95,
+   "type_name": "CondHaste",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 102,
+   "example": "BUFF_SHGN_03_R_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 95,
+   "type_name": "CondHaste",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 200,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 95,
+   "type_name": "CondHaste",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 34,
+   "example": "BUFF_GARENA_00027",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 96,
+   "type_name": "CondSlow",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 4,
+   "example": "BUFF_VKPF_E_LZRD_P_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 96,
+   "type_name": "CondSlow",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 44,
+   "example": "BUFF_DRAFTMATCH_017_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 96,
+   "type_name": "CondSlow",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 83,
+   "example": "BUFF_MAPE_01_03_4_P_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 96,
+   "type_name": "CondSlow",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 2,
+   "example": "BUFF_EURP_M_01_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 96,
+   "type_name": "CondSlow",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 14,
+   "example": "BUFF_DRAFTMATCH_013",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 97,
+   "type_name": "CondStop",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 8,
+   "example": "BUFF_BTL_STOP_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 97,
+   "type_name": "CondStop",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 40,
+   "example": "BUFF_CLASSMATCH_006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 97,
+   "type_name": "CondStop",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 36,
+   "example": "BUFF_SHIV_M_03",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 97,
+   "type_name": "CondStop",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 4,
+   "example": "BUFF_CHCB_M_03",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 97,
+   "type_name": "CondStop",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 27,
+   "example": "BUFF_CLASSMATCH_034_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 98,
+   "type_name": "CondStun",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 7,
+   "example": "BUFF_FFX2_CBET_M_04_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 98,
+   "type_name": "CondStun",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 38,
+   "example": "BUFF_DRAFTMATCH_017_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 98,
+   "type_name": "CondStun",
+   "calc": 21,
+   "calc_name": "DamageMaxRate",
+   "buff_records": 1,
+   "example": "BUFF_LW_MONT_10_EN_A_01_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 98,
+   "type_name": "CondStun",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 78,
+   "example": "BUFF_BHMT_M_03_RP1_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 98,
+   "type_name": "CondStun",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 3,
+   "example": "BUFF_CHCB2_M_02_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 98,
+   "type_name": "CondStun",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 17,
+   "example": "BUFF_DRAFTMATCH_002",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 99,
+   "type_name": "CondDontMove",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 11,
+   "example": "BUFF_BTL_DONMV_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 99,
+   "type_name": "CondDontMove",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 52,
+   "example": "BUFF_CLASSMATCH_006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 99,
+   "type_name": "CondDontMove",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 63,
+   "example": "BUFF_SKEL_M_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 99,
+   "type_name": "CondDontMove",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 6,
+   "example": "BUFF_ENCHANTDRAG",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 99,
+   "type_name": "CondDontMove",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 12,
+   "example": "BUFF_DRAFTMATCH_021",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 100,
+   "type_name": "CondDontAction",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 9,
+   "example": "BUFF_MAPE_01_03_4_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 100,
+   "type_name": "CondDontAction",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 34,
+   "example": "BUFF_CLASSMATCH_006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 100,
+   "type_name": "CondDontAction",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 43,
+   "example": "BUFF_SKEL_M_02",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 100,
+   "type_name": "CondDontAction",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 5,
+   "example": "BUFF_ENCHANTDRAG",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 100,
+   "type_name": "CondDontAction",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 12,
+   "example": "BUFF_CLASSMATCH_026_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 101,
+   "type_name": "CondBerserk",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 4,
+   "example": "BUFF_MAPE_01_02_2_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 101,
+   "type_name": "CondBerserk",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 44,
+   "example": "BUFF_DRAFTMATCH_017_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 101,
+   "type_name": "CondBerserk",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 30,
+   "example": "BUFF_BACCHUS",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 101,
+   "type_name": "CondBerserk",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 3,
+   "example": "BUFF_LW_FINA_02_S_1_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 101,
+   "type_name": "CondBerserk",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 29,
+   "example": "BUFF_CLASSMATCH_021",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 102,
+   "type_name": "CondDoom",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_DOOM_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 102,
+   "type_name": "CondDoom",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 20,
+   "example": "BUFF_DRAFTMATCH_017_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 102,
+   "type_name": "CondDoom",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 35,
+   "example": "BUFF_ARMN_M_03",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 102,
+   "type_name": "CondDoom",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 12,
+   "example": "BUFF_CLASSMATCH_041_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 103,
+   "type_name": "CondRaise",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 15,
+   "example": "BUFF_CLASSMATCH_008",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 103,
+   "type_name": "CondRaise",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 18,
+   "example": "BUFF_LW_WHM_BGN_M_5_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 104,
+   "type_name": "CondReraise",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 16,
+   "example": "BUFF_CLASSMATCH_008",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 104,
+   "type_name": "CondReraise",
+   "calc": 11,
+   "calc_name": "HealMaxRate",
+   "buff_records": 119,
+   "example": "BUFF_GHUL_M_04",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 104,
+   "type_name": "CondReraise",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 92,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 104,
+   "type_name": "CondReraise",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_BTL_INV_MKBT",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 105,
+   "type_name": "CondProtect",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 122,
+   "example": "BUFF_PROTECT",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 105,
+   "type_name": "CondProtect",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 76,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 105,
+   "type_name": "CondProtect",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_LW_ACC_109_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 106,
+   "type_name": "CondShell",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 84,
+   "example": "BUFF_SHELL",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 106,
+   "type_name": "CondShell",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 62,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 106,
+   "type_name": "CondShell",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_LW_ACC_109_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 107,
+   "type_name": "CondReflec",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 4,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 108,
+   "type_name": "CondFaith",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 1,
+   "example": "BUFF_LW_ACC_167_1_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 108,
+   "type_name": "CondFaith",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_HOLYTORCH_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 110,
+   "type_name": "CondLevitate",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 8,
+   "example": "BUFF_BTL_LEVT",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 110,
+   "type_name": "CondLevitate",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_HOLYTORCH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 110,
+   "type_name": "CondLevitate",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 2,
+   "example": "BUFF_BTL_INV_MKBT",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 111,
+   "type_name": "CondDeath",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_DEATH_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 111,
+   "type_name": "CondDeath",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 7,
+   "example": "BUFF_BTL_RES_DEATH_1_100_D",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 111,
+   "type_name": "CondDeath",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 12,
+   "example": "BUFF_US_VALE_03_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 111,
+   "type_name": "CondDeath",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 4,
+   "example": "BUFF_BTL_INV_DEATH",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 112,
+   "type_name": "CondQuick",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 12,
+   "example": "BUFF_AGON_M_06_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 112,
+   "type_name": "CondQuick",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 73,
+   "example": "BUFF_GARENA_00014",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 113,
+   "type_name": "CondGuts",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 144,
+   "example": "BUFF_SHGN_03_M_03_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 113,
+   "type_name": "CondGuts",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 89,
+   "example": "BUFF_LGVG_MAP_035_EN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 113,
+   "type_name": "CondGuts",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 11,
+   "example": "BUFF_CLASSMATCH_008",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 114,
+   "type_name": "CondPhyPerfectAvoid",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 39,
+   "example": "BUFF_VALE_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 115,
+   "type_name": "CondMagPerfectAvoid",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 28,
+   "example": "BUFF_VALE_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 116,
+   "type_name": "CondPerfectHit",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 19,
+   "example": "BUFF_ODIN_01_M_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 117,
+   "type_name": "CondPerfectCritical",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 7,
+   "example": "BUFF_LW_THI_M_4_S",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 119,
+   "type_name": "CondKillerElement",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 397,
+   "example": "BUFF_MAPE_01_03_1_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 120,
+   "type_name": "CondKillerSpecies",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 530,
+   "example": "BUFF_CLASSMATCH_032_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 121,
+   "type_name": "CondKillerBirth",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_UN_KL_FENE_20",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 122,
+   "type_name": "CondKillerTag",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 8,
+   "example": "BUFF_MA_LW_RART",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 123,
+   "type_name": "CondEnchant",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 28,
+   "example": "BUFF_LW_SWO_003_1_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 124,
+   "type_name": "CondChangeCt",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 18,
+   "example": "BUFF_CLASSMATCH_004",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 126,
+   "type_name": "CondKillerSpeciesP",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 220,
+   "example": "BUFF_BTL_PKILLER_MAN_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 130,
+   "type_name": "CondKillerSpeciesM",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 158,
+   "example": "BUFF_BTL_MKILLER_MAN_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 134,
+   "type_name": "CondKillerSpeciesDamage",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 3,
+   "example": "BUFF_LW_ACC_095",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 140,
+   "type_name": "CondAllEsuna",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 9,
+   "example": "BUFF_EURP_M_01_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 142,
+   "type_name": "CondAllStrenResist",
+   "calc": 32,
+   "calc_name": "ReleaseBuff",
+   "buff_records": 136,
+   "example": "BUFF_BHMT_M_03_RP1_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 142,
+   "type_name": "CondAllStrenResist",
+   "calc": 33,
+   "calc_name": "ReleaseDebuff",
+   "buff_records": 66,
+   "example": "BUFF_ICGM_M_02_RE3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 144,
+   "type_name": "CondKillerSex",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 4,
+   "example": "BUFF_FF4_ROSA_P_1_S",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 148,
+   "type_name": "CondPetrifiedStare",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 1,
+   "example": "BUFF_DMNW_M_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 148,
+   "type_name": "CondPetrifiedStare",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 4,
+   "example": "BUFF_GOLDNEEDLE",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 148,
+   "type_name": "CondPetrifiedStare",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 3,
+   "example": "BUFF_LW_RAIN_M_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 151,
+   "type_name": "OtherInitAp",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 218,
+   "example": "BUFF_LW_WHM_BGN_S",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 152,
+   "type_name": "OtherEffectRange",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 128,
+   "example": "BUFF_ARENA_00003",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 155,
+   "type_name": "OtherHit",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 961,
+   "example": "BUFF_UN_BD_EC_HIT_15",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 156,
+   "type_name": "OtherAvoid",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 444,
+   "example": "BUFF_GVG_031",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 157,
+   "type_name": "OtherCrtRate",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 428,
+   "example": "BUFF_GVG_073_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 158,
+   "type_name": "OtherCrtHit",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 571,
+   "example": "BUFF_ARENA_00024",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 159,
+   "type_name": "OtherCrtAvoid",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 482,
+   "example": "BUFF_GVG_068_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 180,
+   "type_name": "OtherHate",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 292,
+   "example": "BUFF_DRGN_M_02_RP_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 180,
+   "type_name": "OtherHate",
+   "calc": 32,
+   "calc_name": "ReleaseBuff",
+   "buff_records": 11,
+   "example": "BUFF_WOLF_M_03_PR1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 181,
+   "type_name": "OtherBrave",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 21,
+   "example": "BUFF_CRYSTAL",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 182,
+   "type_name": "OtherFaith",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 10,
+   "example": "BUFF_US_D_FAITH_N",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 183,
+   "type_name": "OtherCastTime",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 186,
+   "example": "BUFF_ARENA_00021",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 184,
+   "type_name": "OtherAttackCastTime",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 251,
+   "example": "BUFF_ARENA_00021",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 190,
+   "type_name": "OtherApGain",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 92,
+   "example": "BUFF_LW_THI_SP_2_S",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 190,
+   "type_name": "OtherApGain",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 148,
+   "example": "BUFF_VRED_QE7",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 191,
+   "type_name": "OtherSpGain",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 92,
+   "example": "BUFF_BTL_GETSP_1-999_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 192,
+   "type_name": "OtherBraveBonus",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 21,
+   "example": "BUFF_ARMN_M_01_BTL",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 192,
+   "type_name": "OtherBraveBonus",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 2,
+   "example": "BUFF_FFT_RAMZ_M_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 193,
+   "type_name": "OtherFaithBonus",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 2,
+   "example": "BUFF_LW_GLMS_S_3_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 194,
+   "type_name": "OtherJpGain",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 52,
+   "example": "BUFF_FFT_RAMZ_P_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 200,
+   "type_name": "OtherDebuffResist",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 32,
+   "example": "BUFF_EV_GLMS_03",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 201,
+   "type_name": "OtherDebuffResistHp",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_INV_HPDOWN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 202,
+   "type_name": "OtherDebuffResistAtk",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 11,
+   "example": "BUFF_BTL_RESDB_ATK_1_100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 203,
+   "type_name": "OtherDebuffResistDef",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 75,
+   "example": "BUFF_LGVG_MAP_004_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 204,
+   "type_name": "OtherDebuffResistMag",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 12,
+   "example": "BUFF_BTL_RESDB_MAG_1_100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 205,
+   "type_name": "OtherDebuffResistMnd",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 43,
+   "example": "BUFF_PT_005_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 207,
+   "type_name": "OtherDebuffResistSpd",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 6,
+   "example": "BUFF_BTL_INV_SPDDOWN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 262,
+   "type_name": "OtherDebuffResistBrave",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 3,
+   "example": "BUFF_OK_002_1_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 272,
+   "type_name": "OtherDebuffResistSlashR",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 3,
+   "example": "BUFF_BTL_RESDB_SLASH_1_100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 275,
+   "type_name": "OtherDebuffResistShotR",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_LW_PLUS6_11",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 276,
+   "type_name": "OtherDebuffResistMagicR",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 2,
+   "example": "BUFF_LW_EC_RDM_C_08B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 277,
+   "type_name": "OtherDebuffResistAttackR",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 13,
+   "example": "BUFF_BTL_RESDB_TYPEALL1_1_100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 278,
+   "type_name": "OtherDebuffResistElementR",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 29,
+   "example": "BUFF_BTL_RESDB_ELEMALL1_100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 300,
+   "type_name": "OtherBuffTurn",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 17,
+   "example": "BUFF_MAPE_01_03_2_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 301,
+   "type_name": "OtherDebuffTurn",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 11,
+   "example": "BUFF_BTL_EMEC",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 310,
+   "type_name": "OtherOneAttackResist",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 722,
+   "example": "BUFF_ARENA_00006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 310,
+   "type_name": "OtherOneAttackResist",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 1,
+   "example": "BUFF_MAPE_01_02_4_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 310,
+   "type_name": "OtherOneAttackResist",
+   "calc": 50,
+   "calc_name": "StrengthSumRateDown",
+   "buff_records": 32,
+   "example": "BUFF_FF8_EDEA_M_02",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 311,
+   "type_name": "OtherRangeAttackResist",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 988,
+   "example": "BUFF_ARENA_00008",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 311,
+   "type_name": "OtherRangeAttackResist",
+   "calc": 50,
+   "calc_name": "StrengthSumRateDown",
+   "buff_records": 38,
+   "example": "BUFF_TITN_01_M_05",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 312,
+   "type_name": "OtherDamageMax",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 125,
+   "example": "BUFF_UN_BD_EC_DL_2000",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 312,
+   "type_name": "OtherDamageMax",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 3,
+   "example": "BUFF_OK_001_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 313,
+   "type_name": "OtherAttackSkillRank",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 474,
+   "example": "BUFF_IFRT_06",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 314,
+   "type_name": "OtherPosDefIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 592,
+   "example": "BUFF_PT_005_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 316,
+   "type_name": "OtherApCostCut",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 450,
+   "example": "BUFF_VRED_QE7",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 317,
+   "type_name": "OtherTpDmgAvoid",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_TPVOI_1_999_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 318,
+   "type_name": "OtherApDmgAvoid",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_APVOI_1_999_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 319,
+   "type_name": "OtherPosMndIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 264,
+   "example": "BUFF_PT_005_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 321,
+   "type_name": "OtherPosSlashIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 463,
+   "example": "BUFF_VRED_QE8",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 323,
+   "type_name": "OtherPosPierceIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 49,
+   "example": "BUFF_VRED_QE8",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 325,
+   "type_name": "OtherPosBlowIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 68,
+   "example": "BUFF_VRED_QE8",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 327,
+   "type_name": "OtherPosShotIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 102,
+   "example": "BUFF_VRED_QE8",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 327,
+   "type_name": "OtherPosShotIgnore",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 3,
+   "example": "BUFF_MA_TOMB_LARA_2_S",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 329,
+   "type_name": "OtherPosMagicIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 217,
+   "example": "BUFF_VRED_QE8",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 331,
+   "type_name": "OtherPosFireIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_PIERCE_FIRE_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 333,
+   "type_name": "OtherPosIceIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_PIERCE_ICE_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 335,
+   "type_name": "OtherPosWindIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_PIERCE_WIND_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 337,
+   "type_name": "OtherPosEarthIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_PIERCE_SOIL_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 339,
+   "type_name": "OtherPosThunderIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 2,
+   "example": "BUFF_BTL_PIERCE_THUN_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 341,
+   "type_name": "OtherPosWaterIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_PIERCE_WATR_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 343,
+   "type_name": "OtherPosShineIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 1,
+   "example": "BUFF_BTL_PIERCE_SHIN_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 345,
+   "type_name": "OtherPosDarkIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 2,
+   "example": "BUFF_BTL_PIERCE_DARK_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 347,
+   "type_name": "OtherHealPow",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 542,
+   "example": "BUFF_ARENA_00045",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 347,
+   "type_name": "OtherHealPow",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 2,
+   "example": "BUFF_WTH_FIRE05_NOT_FIRE",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 348,
+   "type_name": "OtherIgnReact",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 104,
+   "example": "BUFF_CLASSMATCH_012",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 350,
+   "type_name": "OtherStopReactRate",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 589,
+   "example": "BUFF_GVG_072_6",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 351,
+   "type_name": "OtherAvoidSlash",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 8,
+   "example": "BUFF_LW_EC_BNI_C_01B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 352,
+   "type_name": "OtherAvoidPierce",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 3,
+   "example": "BUFF_FF7_YUFE_S_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 353,
+   "type_name": "OtherAvoidBlow",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 6,
+   "example": "BUFF_MAPE_01_03_5_E",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 354,
+   "type_name": "OtherAvoidShot",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 3,
+   "example": "BUFF_DQTC_PSAR_P_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 355,
+   "type_name": "OtherAvoidMagic",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 15,
+   "example": "BUFF_MAPE_01_03_2_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 356,
+   "type_name": "OtherChainRedRateAtk",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 125,
+   "example": "BUFF_CLASSMATCH_040_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 357,
+   "type_name": "OtherChainRedRateElem",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 151,
+   "example": "BUFF_GVG_072_5_EN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 358,
+   "type_name": "OtherDamageMaxSlash",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 22,
+   "example": "BUFF_GRAID_007",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 358,
+   "type_name": "OtherDamageMaxSlash",
+   "calc": 2,
+   "calc_name": "StrengthRate",
+   "buff_records": 1,
+   "example": "BUFF_MAPE_01_03_5_P",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 359,
+   "type_name": "OtherDamageMaxPierce",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 22,
+   "example": "BUFF_GRAID_005",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 360,
+   "type_name": "OtherDamageMaxBlow",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 19,
+   "example": "BUFF_GRAID_003",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 361,
+   "type_name": "OtherDamageMaxShot",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 22,
+   "example": "BUFF_GRAID_006",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 362,
+   "type_name": "OtherDamageMaxMagic",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 23,
+   "example": "BUFF_GRAID_003",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 363,
+   "type_name": "OtherDebuffRedRate",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 400,
+   "example": "BUFF_ARENA_00063",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 364,
+   "type_name": "OtherReducePhyDmgDist",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 185,
+   "example": "BUFF_ARENA_00088",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 364,
+   "type_name": "OtherReducePhyDmgDist",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_LB_FF15_PRMT_DSP",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 364,
+   "type_name": "OtherReducePhyDmgDist",
+   "calc": 32,
+   "calc_name": "ReleaseBuff",
+   "buff_records": 13,
+   "example": "BUFF_FF7R_E_RFUS_M_1_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 365,
+   "type_name": "OtherReduceMagDmgDist",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 155,
+   "example": "BUFF_ARENA_00088",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 365,
+   "type_name": "OtherReduceMagDmgDist",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_LB_FF15_PRMT_DSP",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 365,
+   "type_name": "OtherReduceMagDmgDist",
+   "calc": 32,
+   "calc_name": "ReleaseBuff",
+   "buff_records": 9,
+   "example": "BUFF_LW_JEDN_01_M_1_B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 366,
+   "type_name": "OtherCriDmgResist",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 50,
+   "example": "BUFF_EV_REMK_03_E_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 367,
+   "type_name": "OtherBuffRedRate",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 12,
+   "example": "BUFF_EV_TRES_01_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 368,
+   "type_name": "OtherOneAttackResistIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 191,
+   "example": "BUFF_GVG_064_4",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 369,
+   "type_name": "OtherRangeAttackResistIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 358,
+   "example": "BUFF_GVG_054_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 370,
+   "type_name": "OtherAvoidOneAttack",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 9,
+   "example": "BUFF_LW_ASS_P_1_RFAL",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 371,
+   "type_name": "OtherAvoidRangeAttack",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 7,
+   "example": "BUFF_LW_MNK_P_1_ZIZA_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 372,
+   "type_name": "OtherPhysicalDmgDownIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 115,
+   "example": "BUFF_BLDG_32",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 373,
+   "type_name": "OtherMagicalDmgDownIgnore",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 90,
+   "example": "BUFF_MDEN_13",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 501,
+   "type_name": "CondAbsorbHp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 85,
+   "example": "BUFF_GARENA_00022_D",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 501,
+   "type_name": "CondAbsorbHp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 10,
+   "example": "BUFF_ANIM_01_M_04_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 502,
+   "type_name": "CondFrozen",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 7,
+   "example": "BUFF_BTL_FROST_1-100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 502,
+   "type_name": "CondFrozen",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 29,
+   "example": "BUFF_DRAFTMATCH_017_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 502,
+   "type_name": "CondFrozen",
+   "calc": 21,
+   "calc_name": "DamageMaxRate",
+   "buff_records": 34,
+   "example": "BUFF_VALE_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 502,
+   "type_name": "CondFrozen",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 7,
+   "example": "BUFF_REMEDY",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 502,
+   "type_name": "CondFrozen",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 15,
+   "example": "BUFF_DRAFTMATCH_019_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 503,
+   "type_name": "CondReplaceSkill",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 10,
+   "example": "BUFF_FF7_TIFA_S_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 504,
+   "type_name": "CondBarrageSlash",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_LW_RAIN_01_EN_A_01_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 509,
+   "type_name": "CondEnchantSkill",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 594,
+   "example": "BUFF_GVG_072_5",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 509,
+   "type_name": "CondEnchantSkill",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 3,
+   "example": "BUFF_LW_ARC_M_2_NIVL_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 510,
+   "type_name": "CondResistBirth",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_BTL_RES_FE_1_100_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 511,
+   "type_name": "CondResistSpecies",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 110,
+   "example": "BUFF_CLASSMATCH_042_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 512,
+   "type_name": "CondEnchantSkillOnly",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 39,
+   "example": "BUFF_YNOC_M_01_S_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 512,
+   "type_name": "CondEnchantSkillOnly",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 12,
+   "example": "BUFF_AZUR_M_05_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 513,
+   "type_name": "CondMafuken",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 5,
+   "example": "BUFF_LW_LUMW_M_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 514,
+   "type_name": "CondEnchantAutoDmg",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 202,
+   "example": "BUFF_EN_SLIM_M_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 514,
+   "type_name": "CondEnchantAutoDmg",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 3,
+   "example": "BUFF_LW_EC_STRN_C_01B_B_S_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 515,
+   "type_name": "CondEnchantAutoReraise",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 48,
+   "example": "BUFF_DARE_M_02_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 516,
+   "type_name": "CondEnchantAutoSkillEnd",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 88,
+   "example": "BUFF_FF7R_E_RFUS_M_2_S",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 517,
+   "type_name": "CondPhysicalDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 323,
+   "example": "BUFF_ARENA_00054",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 517,
+   "type_name": "CondPhysicalDmgUp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 137,
+   "example": "BUFF_BHMT_M_03_RP1_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 517,
+   "type_name": "CondPhysicalDmgUp",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 2,
+   "example": "BUFF_LW_SDLX_02_EN_A_01_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 518,
+   "type_name": "CondMagicalDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 250,
+   "example": "BUFF_ARENA_00072",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 518,
+   "type_name": "CondMagicalDmgUp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 137,
+   "example": "BUFF_BHMT_M_03_RP1_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 518,
+   "type_name": "CondMagicalDmgUp",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 2,
+   "example": "BUFF_LW_SDLX_02_EN_A_01_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 519,
+   "type_name": "CondChainKeepAttack",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 4,
+   "example": "BUFF_LW_E_DRZA_M_01_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 520,
+   "type_name": "CondChainKeepElement",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 8,
+   "example": "BUFF_WOLF_M_02_RP1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 520,
+   "type_name": "CondChainKeepElement",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_BTL_INV_EXT_ECHAIN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 521,
+   "type_name": "CondAddCostMP",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 12,
+   "example": "BUFF_SNRY_32",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 522,
+   "type_name": "CondCancelPerfectHit",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 33,
+   "example": "BUFF_WRAT_M_2_PR2_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 522,
+   "type_name": "CondCancelPerfectHit",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 1,
+   "example": "BUFF_MA_LW_RIRY_3_S_EN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 523,
+   "type_name": "CondAdditionalSkill",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 29,
+   "example": "BUFF_FF7R_E_RUDE_M_1_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 524,
+   "type_name": "CondEnchantAutoSkillDmg",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 1,
+   "example": "BUFF_MGIM_R_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 525,
+   "type_name": "CondEnchantAssistSkillOnly",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 10,
+   "example": "BUFF_FF8_MNTR_M_01_S_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 525,
+   "type_name": "CondEnchantAssistSkillOnly",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 12,
+   "example": "BUFF_AZUR_M_05_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 526,
+   "type_name": "CondAreaBuff",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 122,
+   "example": "BUFF_GARENA_00022",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 526,
+   "type_name": "CondAreaBuff",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 7,
+   "example": "BUFF_GRUD_M_04",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 527,
+   "type_name": "CondPhysicalDmgDown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 376,
+   "example": "BUFF_ARENA_00073",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 527,
+   "type_name": "CondPhysicalDmgDown",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 22,
+   "example": "BUFF_MABR_06_M_04_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 528,
+   "type_name": "CondMagicalDmgDown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 302,
+   "example": "BUFF_ARENA_00083",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 528,
+   "type_name": "CondMagicalDmgDown",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 13,
+   "example": "BUFF_LW_E_GRZA_01_2_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 529,
+   "type_name": "CondUnBreakablePhyBarrier",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 1,
+   "example": "BUFF_FF13_FANG_M_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 531,
+   "type_name": "CondUnBreakableAllBarrier",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 35,
+   "example": "BUFF_TITN_01_M_02_EN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 531,
+   "type_name": "CondUnBreakableAllBarrier",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 3,
+   "example": "BUFF_LW_VOLK_01_M_2_S_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 532,
+   "type_name": "CondReducePhyDmgArea",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 193,
+   "example": "BUFF_ARENA_00070",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 532,
+   "type_name": "CondReducePhyDmgArea",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 29,
+   "example": "BUFF_UMWS_M_05_5B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 533,
+   "type_name": "CondReduceMagDmgArea",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 167,
+   "example": "BUFF_ARENA_00070",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 533,
+   "type_name": "CondReduceMagDmgArea",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 27,
+   "example": "BUFF_UMWS_M_05_5B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 534,
+   "type_name": "CondCtUp",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 38,
+   "example": "BUFF_CLASSMATCH_042_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 535,
+   "type_name": "CondCtDown",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 41,
+   "example": "BUFF_CLASSMATCH_031_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 536,
+   "type_name": "CondAtkPhyDmgDown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 45,
+   "example": "BUFF_GARENA_00013",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 536,
+   "type_name": "CondAtkPhyDmgDown",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 65,
+   "example": "BUFF_ICGM_M_02_RE3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 537,
+   "type_name": "CondAtkMagDmgDown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 40,
+   "example": "BUFF_GARENA_00013",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 537,
+   "type_name": "CondAtkMagDmgDown",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 65,
+   "example": "BUFF_ICGM_M_02_RE3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 538,
+   "type_name": "CondUnableAllDebuff",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 7,
+   "example": "BUFF_LW_SDLX_02_M_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 539,
+   "type_name": "CondReleaseUnableAllStrnRes",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 20,
+   "example": "BUFF_CACT_03_M_04_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 540,
+   "type_name": "CondReleaseUnableGuts",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 36,
+   "example": "BUFF_LW_E_GLMS_01_S_2_3_EN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 540,
+   "type_name": "CondReleaseUnableGuts",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 2,
+   "example": "BUFF_LW_SAM_S_1_ROBB_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 541,
+   "type_name": "CondReleaseUnableReraise",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 35,
+   "example": "BUFF_FF5_E_EXDT_M_2_3_EN",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 541,
+   "type_name": "CondReleaseUnableReraise",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 3,
+   "example": "BUFF_LW_SAM_S_1_ROBB_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 542,
+   "type_name": "CondReleaseUnableProtect",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 11,
+   "example": "BUFF_LW_CRLT_S_1_C_B",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 543,
+   "type_name": "CondReleaseUnableShell",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 7,
+   "example": "BUFF_LW_CRLT_S_1_C_C",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 544,
+   "type_name": "CondReleaseUnableHaste",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 20,
+   "example": "BUFF_CACT_03_M_04_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 545,
+   "type_name": "CondReleaseUnablePhyDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 18,
+   "example": "BUFF_CACT_03_M_04_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 546,
+   "type_name": "CondReleaseUnableMagDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 18,
+   "example": "BUFF_CACT_03_M_04_3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 547,
+   "type_name": "CondEnchantAutoNoAttack",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 32,
+   "example": "BUFF_LW_PLD_P_1_NASR_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 548,
+   "type_name": "CondEnchantAutoKnockout",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 3,
+   "example": "BUFF_PT_FF7R_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 549,
+   "type_name": "CondDisableHeal",
+   "calc": 1,
+   "calc_name": "Strength",
+   "buff_records": 3,
+   "example": "BUFF_BTL_CURSE_300_U",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 549,
+   "type_name": "CondDisableHeal",
+   "calc": 3,
+   "calc_name": "Resist",
+   "buff_records": 54,
+   "example": "BUFF_CLASSMATCH_041_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 549,
+   "type_name": "CondDisableHeal",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 23,
+   "example": "BUFF_SKEL_M_04_RP1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 549,
+   "type_name": "CondDisableHeal",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 4,
+   "example": "BUFF_REMEDY",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 549,
+   "type_name": "CondDisableHeal",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 10,
+   "example": "BUFF_LW_CLR_M_3_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 550,
+   "type_name": "CondEnchantAutoSideTakedown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 17,
+   "example": "BUFF_MN03_AGLA_P_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 551,
+   "type_name": "CondEnchantAutoDmgValue",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 48,
+   "example": "BUFF_LW_SWN_M_2_INIT_ORDR_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 551,
+   "type_name": "CondEnchantAutoDmgValue",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 3,
+   "example": "BUFF_LW_EC_STRN_C_01B_B_S_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 552,
+   "type_name": "CondEnchantAllySkillOnly",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 6,
+   "example": "BUFF_FF7R_E_ELNA_S_2_T",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 552,
+   "type_name": "CondEnchantAllySkillOnly",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 12,
+   "example": "BUFF_AZUR_M_05_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 553,
+   "type_name": "CondDisableAdditionalAttack",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 26,
+   "example": "BUFF_CLASSMATCH_038",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 553,
+   "type_name": "CondDisableAdditionalAttack",
+   "calc": 40,
+   "calc_name": "Invalid",
+   "buff_records": 1,
+   "example": "BUFF_LW_ROD_046_5",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 557,
+   "type_name": "CondUnBreakableAllCounterShield",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 9,
+   "example": "BUFF_LW_MGK_M_3_DRIO_C",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 558,
+   "type_name": "CondEnchantAutoMultipleDmg",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 42,
+   "example": "BUFF_FF7R_E_ELNA_S_2_S_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 558,
+   "type_name": "CondEnchantAutoMultipleDmg",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 8,
+   "example": "BUFF_LW_EC_STRN_C_01B_B_S_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 559,
+   "type_name": "CondAuraBuff",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 104,
+   "example": "BUFF_UMWS_M_05_6",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 559,
+   "type_name": "CondAuraBuff",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 18,
+   "example": "BUFF_MDEN_M_06_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 560,
+   "type_name": "CondEnchantAutoKnockout2",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 21,
+   "example": "BUFF_LW_ZZAN_P_2B_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 561,
+   "type_name": "CondIncreasePhyDmgArea",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 16,
+   "example": "BUFF_UMWS_M_08_RP_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 562,
+   "type_name": "CondIncreaseMagDmgArea",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 22,
+   "example": "BUFF_UMWS_M_08_RP_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 563,
+   "type_name": "CondDisableBuffRelease",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 31,
+   "example": "BUFF_LW_E_GLMS_01_S_3_T_1",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 564,
+   "type_name": "CondEnchantAutoCommandStart",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 16,
+   "example": "BUFF_LW_MNK_P_1_ZIZA_2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 565,
+   "type_name": "CondDefPhyDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 23,
+   "example": "BUFF_UMWS_M_05_7D",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 565,
+   "type_name": "CondDefPhyDmgUp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 65,
+   "example": "BUFF_ICGM_M_02_RE3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 566,
+   "type_name": "CondDefMagDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 22,
+   "example": "BUFF_UMWS_M_05_7D",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 566,
+   "type_name": "CondDefMagDmgUp",
+   "calc": 31,
+   "calc_name": "Release",
+   "buff_records": 65,
+   "example": "BUFF_ICGM_M_02_RE3",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 567,
+   "type_name": "CondDisableAbsorbHp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 9,
+   "example": "BUFF_EV_GLMS_01",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 568,
+   "type_name": "CondReleaseUnableAllDebuff",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_MN03_RIES_M_3_T_2_EN2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 569,
+   "type_name": "CondReleaseUnableAtkPhyDmgDown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_MN03_RIES_M_3_T_2_EN2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 570,
+   "type_name": "CondReleaseUnableAtkMagDmgDown",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_MN03_RIES_M_3_T_2_EN2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 571,
+   "type_name": "CondReleaseUnableDefPhyDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_MN03_RIES_M_3_T_2_EN2",
+   "tag": "PATTERN"
+  },
+  {
+   "type": 572,
+   "type_name": "CondReleaseUnableDefMagDmgUp",
+   "calc": 30,
+   "calc_name": "Grant",
+   "buff_records": 2,
+   "example": "BUFF_MN03_RIES_M_3_T_2_EN2",
+   "tag": "PATTERN"
+  }
+ ],
+ "buff_type_links": {
+  "123": {
+   "name": "CondEnchant",
+   "id_points_to": {
+    "Buff": 28
+   },
+   "tag": "PATTERN"
+  },
+  "364": {
+   "name": "OtherReducePhyDmgDist",
+   "id_points_to": {
+    "SkillExc": 184,
+    "none": 15
+   },
+   "tag": "PATTERN"
+  },
+  "365": {
+   "name": "OtherReduceMagDmgDist",
+   "id_points_to": {
+    "SkillExc": 154,
+    "none": 11
+   },
+   "tag": "PATTERN"
+  },
+  "509": {
+   "name": "CondEnchantSkill",
+   "id_points_to": {
+    "Buff": 671,
+    "none": 3,
+    "Skill": 1
+   },
+   "tag": "PATTERN"
+  },
+  "512": {
+   "name": "CondEnchantSkillOnly",
+   "id_points_to": {
+    "none": 12,
+    "Skill": 39
+   },
+   "tag": "PATTERN"
+  },
+  "514": {
+   "name": "CondEnchantAutoDmg",
+   "id_points_to": {
+    "Skill": 257,
+    "none": 3
+   },
+   "tag": "PATTERN"
+  },
+  "515": {
+   "name": "CondEnchantAutoReraise",
+   "id_points_to": {
+    "Skill": 80
+   },
+   "tag": "PATTERN"
+  },
+  "516": {
+   "name": "CondEnchantAutoSkillEnd",
+   "id_points_to": {
+    "Skill": 104
+   },
+   "tag": "PATTERN"
+  },
+  "521": {
+   "name": "CondAddCostMP",
+   "id_points_to": {
+    "SkillExc": 12
+   },
+   "tag": "PATTERN"
+  },
+  "523": {
+   "name": "CondAdditionalSkill",
+   "id_points_to": {
+    "Skill": 29
+   },
+   "tag": "PATTERN"
+  },
+  "524": {
+   "name": "CondEnchantAutoSkillDmg",
+   "id_points_to": {
+    "Skill": 1
+   },
+   "tag": "PATTERN"
+  },
+  "525": {
+   "name": "CondEnchantAssistSkillOnly",
+   "id_points_to": {
+    "Skill": 10,
+    "none": 12
+   },
+   "tag": "PATTERN"
+  },
+  "526": {
+   "name": "CondAreaBuff",
+   "id_points_to": {
+    "Skill": 248,
+    "none": 7
+   },
+   "tag": "PATTERN"
+  },
+  "547": {
+   "name": "CondEnchantAutoNoAttack",
+   "id_points_to": {
+    "Skill": 40
+   },
+   "tag": "PATTERN"
+  },
+  "548": {
+   "name": "CondEnchantAutoKnockout",
+   "id_points_to": {
+    "Skill": 3
+   },
+   "tag": "PATTERN"
+  },
+  "550": {
+   "name": "CondEnchantAutoSideTakedown",
+   "id_points_to": {
+    "Skill": 27
+   },
+   "tag": "PATTERN"
+  },
+  "551": {
+   "name": "CondEnchantAutoDmgValue",
+   "id_points_to": {
+    "Skill": 53,
+    "none": 3
+   },
+   "tag": "PATTERN"
+  },
+  "552": {
+   "name": "CondEnchantAllySkillOnly",
+   "id_points_to": {
+    "none": 12,
+    "Skill": 6
+   },
+   "tag": "PATTERN"
+  },
+  "558": {
+   "name": "CondEnchantAutoMultipleDmg",
+   "id_points_to": {
+    "Skill": 57,
+    "none": 8
+   },
+   "tag": "PATTERN"
+  },
+  "559": {
+   "name": "CondAuraBuff",
+   "id_points_to": {
+    "Buff": 180,
+    "none": 18
+   },
+   "tag": "PATTERN"
+  },
+  "560": {
+   "name": "CondEnchantAutoKnockout2",
+   "id_points_to": {
+    "Skill": 36
+   },
+   "tag": "PATTERN"
+  },
+  "564": {
+   "name": "CondEnchantAutoCommandStart",
+   "id_points_to": {
+    "Skill": 22
+   },
+   "tag": "PATTERN"
+  }
+ }
+}

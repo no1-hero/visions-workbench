@@ -1,0 +1,151 @@
+{
+  "updated": "2026-12-08",
+  "status": {
+    "playtest": [
+      {
+        "name": "Aileen",
+        "affiliation": "Other",
+        "element": "Earth",
+        "slug": "un-lw-p-ailt",
+        "baselineSlug": "un-lw-p-ailn",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Aranea",
+        "affiliation": "Final Fantasy XV",
+        "element": "Ice",
+        "slug": "un-ff15-p-arnt",
+        "baselineSlug": "un-ff15-p-arna",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Joker",
+        "affiliation": "Persona 5",
+        "element": "Dark",
+        "slug": "un-prs5-p-jokt",
+        "baselineSlug": "un-prs5-p-jokr",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Noctis",
+        "affiliation": "Final Fantasy XV",
+        "element": "Earth",
+        "slug": "un-ff15-p-nctt",
+        "baselineSlug": "un-ff15-p-ncts",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Prompto",
+        "affiliation": "Final Fantasy XV",
+        "element": "Dark",
+        "slug": "un-ff15-p-prmt",
+        "baselineSlug": "un-ff15-p-prmp",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Queen",
+        "affiliation": "Persona 5",
+        "element": "Lightning",
+        "slug": "un-prs5-p-qunt",
+        "baselineSlug": "un-prs5-p-quen",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Violet",
+        "affiliation": "Persona 5",
+        "element": "Light",
+        "slug": "un-prs5-p-vltt",
+        "baselineSlug": "un-prs5-p-volt",
+        "label": "Server TEST variant",
+        "proposal": true
+      },
+      {
+        "name": "Gladiolus",
+        "affiliation": "Final Fantasy XV",
+        "element": "Fire",
+        "slug": "un-ff15-p-glds",
+        "label": "FFXV custom build",
+        "customBuild": true,
+        "proposal": true
+      },
+      {
+        "name": "Ignis",
+        "affiliation": "Final Fantasy XV",
+        "element": "Wind",
+        "slug": "un-ff15-p-igns",
+        "label": "FFXV custom build",
+        "customBuild": true,
+        "proposal": true
+      }
+    ]
+  },
+  "roadmap": [
+    {
+      "title": "Final Fantasy VII",
+      "state": "Next",
+      "note": "Next collaboration to review. Start with the existing kits and where they fall short; no changes are committed."
+    },
+    {
+      "title": "Summoner rework research",
+      "state": "Research",
+      "note": "Use Evocation Magic as a design reference. No mechanics are committed."
+    },
+    {
+      "title": "Hollow Knight",
+      "state": "On hold",
+      "note": "Review WBEL fit after the current reworks are balanced. The designs are still proposals.",
+      "links": [
+        [
+          "Implementation reference",
+          "/hollow-knight/implementation"
+        ],
+        [
+          "Power budget",
+          "/hollow-knight/power-budget"
+        ]
+      ]
+    },
+    {
+      "title": "N-rarity faction soldiers",
+      "state": "Planned",
+      "note": "Design playable N-rarity rank-and-file soldiers for each kingdom and major faction, including the Ashen King's army and the Church. Explore faction-themed elements (for example, Fire for Leonis and Ice for Wezette); those pairings are not final. This is a design goal, not a release commitment."
+    },
+    {
+      "title": "Mont and Sterne",
+      "state": "Reference",
+      "notes": [
+        {
+          "name": "Mont, Guardian of Ardra",
+          "affiliation": "Leonis",
+          "element": "Wind",
+          "slug": "un-lw-p-mont-10",
+          "label": "Leonis custom unit",
+          "customBuild": true,
+          "liveBalance": "Live balance update: Teachings no longer shares HP Absorb; Realmscourge now lowers DEF by 25 and grants Hate +5; the enhanced Limit Break keeps only its turn-start heals."
+        },
+        {
+          "name": "Sterne, the Lion’s Blade",
+          "affiliation": "Leonis",
+          "element": "Light",
+          "slug": "un-lw-p-strn-10",
+          "label": "Leonis custom unit",
+          "customBuild": true,
+          "liveBalance": "Live balance update: revised Accuracy, Luck and mitigation on his support ability; Kokushin loses the specific Shell and wider-area magic reduction dispels; Shokuzai gains Area Attack Res Piercing Rate +40; Kurobara keeps the revival heal without the post-revival buffs."
+        }
+      ]
+    }
+  ],
+  "focus": {
+    "updated": "2026-12-10",
+    "title": "WBEL balance checks",
+    "detail": "Validate the existing reworks before adding more custom units. Start with Aranea: compare archived and proposed Highwind damage, piercing, and whether fully geared hits still cap.",
+    "link": "/matchup-lab",
+    "linkLabel": "Open Matchup Lab"
+  }
+}

@@ -1,0 +1,7 @@
+# Sub Vision Card effect values
+
+A card's printed conditions govern which unit or mode receives the effect. A repeated, archive-matched elemental condition is static eligibility, not a battle trigger. Merge a card's base, awakening and max-rank components for the same effect and condition before applying the Sub multiplier. Keep actual triggers out of standing stats. Direct numeric battle riders may show a scaled preview if a type ratio exists; do not rescale linked ability IDs, trigger counters or vision commands.
+
+Use the archive's per-effect Sub curve first. The missing SPR Piercing Rate curve is derived from the matching DEF/attack-type penetration family: 50% in max Standard Sub and 60% in Elder Sub. Use the archive's untyped default curve (also 50%/60%) for the audited standard effects that have no typed row: Move, Evocation Gauge Boost, Debuff Resistance and ATK Debuff Res. These are archive-derived extrapolations, not new live captures. A special effect without a supported quantity stays explicitly unresolved rather than inheriting an arbitrary multiplier.
+
+Dawntrail is a Holo card, so its recorded +25 SPR Piercing Rate uses the Standard Sub curve at max: +13 after the existing upward rounding. Count it only for its eligible main-job groups. Its other party bonuses and the Quest-only Max HP remain separate. The same resolver supplies picker values, equipped-card details, and Formation totals.

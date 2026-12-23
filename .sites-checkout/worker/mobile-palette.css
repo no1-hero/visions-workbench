@@ -1,0 +1,101 @@
+/*
+ * Phone-only chrome, adapted from the game's archive UI:
+ * jobbase_main / jobbase_sub (oxblood, warm near-black, aged metal),
+ * rankicon_off / rankicon_base_on (neutral idle, bright cool selected).
+ * Don't recolor element/rarity badges, map overlays, or combat deltas.
+ */
+@media (max-width:800px) {
+  body.workshop-shell {
+    --phone-shadow:#151217;
+    --phone-base:#1e1a1e;
+    --phone-panel:#2c2528;
+    --phone-raised:#362e30;
+    --phone-rule:#8f7662;
+    --phone-brass:#efcf99;
+    --phone-ink:#fff3e3;
+    --phone-muted:#e3d0bf;
+    --phone-wine:linear-gradient(#4e2c31,#2c2025);
+    --phone-steel:linear-gradient(#293347,#1e2433);
+    --phone-steel-active:linear-gradient(#31465a,#243241);
+    --phone-active:#a8e2f6;
+    --workshop-focus:var(--phone-active);
+    background:var(--phone-shadow);
+  }
+  .workshop-shell .player-sidebar {
+    background:var(--phone-wine);
+    border-bottom-color:var(--phone-rule);
+  }
+  .workshop-shell .player-nav-mobile summary {
+    color:var(--phone-ink);background:var(--phone-steel);
+    border:1px solid var(--phone-rule);border-radius:4px;
+  }
+  .workshop-shell .player-sidebar .player-nav-mobile nav a[aria-current="page"],
+  .workshop-shell .player-nav-mobile[open] summary {
+    color:var(--phone-ink);background:var(--phone-steel-active);
+    border-color:var(--phone-active);
+  }
+  .workshop-shell .workshop-global-search {
+    background:var(--phone-base);border-color:var(--phone-rule);
+  }
+  .workshop-shell .workshop-global-search .workshop-jump :is(input,button) {
+    color:var(--phone-ink);background:var(--phone-steel);border-color:var(--phone-rule);
+  }
+  .workshop-shell .workshop-global-search .workshop-jump input::placeholder {color:var(--phone-muted)}
+  .workshop-shell .workshop-home {
+    --home-text:var(--phone-ink);--home-soft:var(--phone-muted);
+    --home-gold:var(--phone-brass);--home-border:var(--phone-rule);
+    background:var(--phone-shadow);
+  }
+  .workshop-shell .workshop-home-hero {background:var(--phone-wine);border-color:var(--phone-rule)}
+  .workshop-shell .workshop-home-masthead {background:#2c2025}
+  .workshop-shell .workshop-home :is(.workshop-task:not(.workshop-task-main),.workshop-home-reference a) {
+    background:var(--phone-panel);color:var(--phone-ink);border-color:var(--phone-rule);
+  }
+  .workshop-shell .workshop-home .workshop-task-main {background:linear-gradient(#f1d39c,#c49e6e);border-color:#f1d39c;color:#241b18}
+  .workshop-shell .workshop-home :is(.workshop-task,.workshop-home-reference a):focus-visible {outline-color:var(--phone-active)}
+  .workshop-shell .client-titlebar,
+  .workshop-shell .roster-browser .client-titlebar {
+    background:var(--phone-wine);border-color:var(--phone-rule);box-shadow:inset 0 1px #edcda130;
+  }
+  .workshop-shell.workshop-client .roster-browser {background:var(--phone-shadow)}
+  .workshop-shell .roster-browser .roster-filters {
+    background:var(--phone-base);border-color:var(--phone-rule);
+  }
+  .workshop-shell :is(.client-enamel,.roster-browser .roster-choice,.roster-browser .roster-more-filters summary) {
+    background:var(--phone-steel);color:var(--phone-ink);border-color:var(--phone-rule);
+    box-shadow:inset 0 1px #ebd3b224,0 1px 3px #0d0b10;
+  }
+  .workshop-shell .roster-browser .roster-choice[aria-current="true"],
+  .workshop-shell .roster-browser .element-filters .roster-choice[aria-current="true"],
+  .workshop-shell .roster-browser .roster-more-filters[open] summary {
+    color:var(--phone-ink);background:var(--phone-steel-active);border-color:var(--phone-active);
+    box-shadow:inset 0 -2px var(--phone-active),0 1px 3px #0d0b10;
+  }
+  .workshop-shell.workshop-client :is(.damage-calc,.turn-tool).client-frame {
+    background:var(--phone-base);color:var(--phone-ink);border-color:var(--phone-rule);
+    box-shadow:inset 0 0 0 1px var(--phone-rule);
+  }
+  .workshop-shell :is(.damage-calc,.turn-tool) :is(.damage-intro,.battle-check-form fieldset) {
+    background:var(--phone-panel);color:var(--phone-muted);border-color:var(--phone-rule);
+  }
+  .workshop-shell :is(.damage-calc,.turn-tool) :is(.battle-check-group>h2,.battle-tool-card h3) {
+    color:var(--phone-brass);
+  }
+  .workshop-shell .battle-tool-card p {color:var(--phone-muted)}
+  .workshop-shell :is(.damage-calc,.turn-tool) {
+    --damage-surface:var(--phone-panel);--damage-inset:var(--phone-base);
+    --damage-rule:var(--phone-rule);--damage-accent:var(--phone-brass);--damage-muted:var(--phone-muted);
+  }
+  .workshop-shell :is(.damage-calc,.turn-tool) :is(.damage-panel,.battle-tool-card) {
+    background:var(--phone-panel);border-color:var(--phone-rule);box-shadow:none;
+  }
+  .workshop-shell :is(.damage-calc,.turn-tool) .damage-panel :is(h2,h3):not(.battle-tool-card h3) {
+    background:var(--phone-wine);border-color:var(--phone-rule);color:var(--phone-brass);
+  }
+  .workshop-shell :is(.reference-mobile-filters>summary,.catalog-try-dialog>header,.party-pick-dialog>header,.damage-control :is(select,input)) {
+    background-color:var(--phone-base);color:var(--phone-ink);border-color:var(--phone-rule);
+  }
+}
+@media (max-width:480px) {
+  .workshop-shell .workshop-home-grid > :last-child:nth-child(odd) {grid-column:1/-1}
+}

@@ -1,0 +1,2225 @@
+{
+  "un-adsn-p-adsn": {
+    "archivePath": "unit/collaboww/unit/adsnadsn/icon/adsnadsn_m.webp",
+    "asset": "unit-roster-un-adsn-p-adsn.webp",
+    "pictureId": "adsnadsn",
+    "source": "verified-archive"
+  },
+  "un-dqtc-p-psar": {
+    "archivePath": "unit/collabo/unit/dqtcpsar/icon/dqtcpsar_m.webp",
+    "asset": "unit-roster-un-dqtc-p-psar.webp",
+    "pictureId": "dqtcpsar",
+    "source": "verified-archive"
+  },
+  "un-dqtc-p-slim": {
+    "archivePath": "unit/collabo/unit/dqtcslim/icon/dqtcslim_m.webp",
+    "asset": "unit-roster-un-dqtc-p-slim.webp",
+    "pictureId": "dqtcslim",
+    "source": "verified-archive"
+  },
+  "un-dqtc-p-zoma": {
+    "archivePath": "unit/collabo/unit/dqtczoma/icon/dqtczoma_m.webp",
+    "asset": "unit-roster-un-dqtc-p-zoma.webp",
+    "pictureId": "dqtczoma",
+    "source": "verified-archive"
+  },
+  "un-f13l-p-ltng": {
+    "archivePath": "unit/collabo/unit/f13lltng/icon/f13lltng_m.webp",
+    "asset": "unit-roster-un-f13l-p-ltng.webp",
+    "pictureId": "f13lltng",
+    "source": "verified-archive"
+  },
+  "un-f13l-p-noel": {
+    "archivePath": "unit/collabo/unit/f13lnoel/icon/f13lnoel_m.webp",
+    "asset": "unit-roster-un-f13l-p-noel.webp",
+    "pictureId": "f13lnoel",
+    "source": "verified-archive"
+  },
+  "un-f13l-p-snow": {
+    "archivePath": "unit/collabo/unit/f13lsnow/icon/f13lsnow_m.webp",
+    "asset": "unit-roster-un-f13l-p-snow.webp",
+    "pictureId": "f13lsnow",
+    "source": "verified-archive"
+  },
+  "un-ff1-p-wrol": {
+    "archivePath": "unit/collabo/unit/ff01wrol/icon/ff01wrol_m.webp",
+    "asset": "unit-roster-un-ff1-p-wrol.webp",
+    "pictureId": "ff01wrol",
+    "source": "verified-archive"
+  },
+  "un-ff10-p-aron": {
+    "archivePath": "unit/collabo/unit/ff10aron/icon/ff10aron_m.webp",
+    "asset": "unit-roster-un-ff10-p-aron.webp",
+    "pictureId": "ff10aron",
+    "source": "verified-archive"
+  },
+  "un-ff10-p-tidu": {
+    "archivePath": "unit/collabo/unit/ff10tidu/icon/ff10tidu_m.webp",
+    "asset": "unit-roster-un-ff10-p-tidu.webp",
+    "pictureId": "ff10tidu",
+    "source": "verified-archive"
+  },
+  "un-ff10-p-yuna": {
+    "archivePath": "unit/collabo/unit/ff10yuna/icon/ff10yuna_m.webp",
+    "asset": "unit-roster-un-ff10-p-yuna.webp",
+    "pictureId": "ff10yuna",
+    "source": "verified-archive"
+  },
+  "un-ff13-p-fang": {
+    "archivePath": "unit/collabo/unit/ff13fang/icon/ff13fang_m.webp",
+    "asset": "unit-roster-un-ff13-p-fang.webp",
+    "pictureId": "ff13fang",
+    "source": "verified-archive"
+  },
+  "un-ff13-p-hope": {
+    "archivePath": "unit/collabo/unit/ff13hope/icon/ff13hope_m.webp",
+    "asset": "unit-roster-un-ff13-p-hope.webp",
+    "pictureId": "ff13hope",
+    "source": "verified-archive"
+  },
+  "un-ff13-p-ltng": {
+    "archivePath": "unit/collabo/unit/ff13ltng/icon/ff13ltng_m.webp",
+    "asset": "unit-roster-un-ff13-p-ltng.webp",
+    "pictureId": "ff13ltng",
+    "source": "verified-archive"
+  },
+  "un-ff13-p-snow": {
+    "archivePath": "unit/collabo/unit/ff13snow/icon/ff13snow_m.webp",
+    "asset": "unit-roster-un-ff13-p-snow.webp",
+    "pictureId": "ff13snow",
+    "source": "verified-archive"
+  },
+  "un-ff14-p-estn": {
+    "archivePath": "unit/collabo/unit/ff14estn/icon/ff14estn_m.webp",
+    "asset": "unit-roster-un-ff14-p-estn.webp",
+    "pictureId": "ff14estn",
+    "source": "verified-archive"
+  },
+  "un-ff14-p-grht": {
+    "archivePath": "unit/collabo/unit/ff14grht/icon/ff14grht_m.webp",
+    "asset": "unit-roster-un-ff14-p-grht.webp",
+    "pictureId": "ff14grht",
+    "source": "verified-archive"
+  },
+  "un-ff14-p-tncr": {
+    "archivePath": "unit/collabo/unit/ff14tncr/icon/ff14tncr_m.webp",
+    "asset": "unit-roster-un-ff14-p-tncr.webp",
+    "pictureId": "ff14tncr",
+    "source": "verified-archive"
+  },
+  "un-ff14-p-ystl": {
+    "archivePath": "unit/collabo/unit/ff14ystl/icon/ff14ystl_m.webp",
+    "asset": "unit-roster-un-ff14-p-ystl.webp",
+    "pictureId": "ff14ystl",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-arna": {
+    "archivePath": "unit/collabo/unit/ff15arna/icon/ff15arna_m.webp",
+    "asset": "unit-roster-un-ff15-p-arna.webp",
+    "pictureId": "ff15arna",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-arnt": {
+    "archivePath": "unit/collabo/unit/ff15arna/icon/ff15arna_90_m.webp",
+    "asset": "unit-roster-un-ff15-p-arnt.webp",
+    "pictureId": "ff15arna_90",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-glds": {
+    "archivePath": "unit/collabo/unit/ff15glad/icon/ff15glad_m.webp",
+    "asset": "unit-roster-un-ff15-p-glds.webp",
+    "pictureId": "ff15glad",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-igns": {
+    "archivePath": "unit/collabo/unit/ff15igni/icon/ff15igni_m.webp",
+    "asset": "unit-roster-un-ff15-p-igns.webp",
+    "pictureId": "ff15igni",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-ncts": {
+    "archivePath": "unit/collabo/unit/ff15ncts/icon/ff15ncts_m.webp",
+    "asset": "unit-roster-un-ff15-p-ncts.webp",
+    "pictureId": "ff15ncts",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-nctt": {
+    "archivePath": "unit/collabo/unit/ff15ncts/icon/ff15ncts_90_m.webp",
+    "asset": "unit-roster-un-ff15-p-nctt.webp",
+    "pictureId": "ff15ncts_90",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-prmp": {
+    "archivePath": "unit/collabo/unit/ff15prmp/icon/ff15prmp_m.webp",
+    "asset": "unit-roster-un-ff15-p-prmp.webp",
+    "pictureId": "ff15prmp",
+    "source": "verified-archive"
+  },
+  "un-ff15-p-prmt": {
+    "archivePath": "unit/collabo/unit/ff15prmp/icon/ff15prmp_90_m.webp",
+    "asset": "unit-roster-un-ff15-p-prmt.webp",
+    "pictureId": "ff15prmp_90",
+    "source": "verified-archive"
+  },
+  "un-ff4-p-cecl": {
+    "archivePath": "unit/collabo/unit/ff04cecl/icon/ff04cecl_m.webp",
+    "asset": "unit-roster-un-ff4-p-cecl.webp",
+    "pictureId": "ff04cecl",
+    "source": "verified-archive"
+  },
+  "un-ff4-p-glbz": {
+    "archivePath": "unit/collabo/unit/ff04glbz/icon/ff04glbz_m.webp",
+    "asset": "unit-roster-un-ff4-p-glbz.webp",
+    "pictureId": "ff04glbz",
+    "source": "verified-archive"
+  },
+  "un-ff4-p-kain": {
+    "archivePath": "unit/collabo/unit/ff04kain/icon/ff04kain_m.webp",
+    "asset": "unit-roster-un-ff4-p-kain.webp",
+    "pictureId": "ff04kain",
+    "source": "verified-archive"
+  },
+  "un-ff4-p-rosa": {
+    "archivePath": "unit/collabo/unit/ff04rosa/icon/ff04rosa_m.webp",
+    "asset": "unit-roster-un-ff4-p-rosa.webp",
+    "pictureId": "ff04rosa",
+    "source": "verified-archive"
+  },
+  "un-ff5-p-batz": {
+    "archivePath": "unit/collabo/unit/ff05batz/icon/ff05batz_m.webp",
+    "asset": "unit-roster-un-ff5-p-batz.webp",
+    "pictureId": "ff05batz",
+    "source": "verified-archive"
+  },
+  "un-ff5-p-exdt": {
+    "archivePath": "unit/collabo/unit/ff05exdt/icon/ff05exdt_m.webp",
+    "asset": "unit-roster-un-ff5-p-exdt.webp",
+    "pictureId": "ff05exdt",
+    "source": "verified-archive"
+  },
+  "un-ff5-p-fris": {
+    "archivePath": "unit/collabo/unit/ff05fris/icon/ff05fris_m.webp",
+    "asset": "unit-roster-un-ff5-p-fris.webp",
+    "pictureId": "ff05fris",
+    "source": "verified-archive"
+  },
+  "un-ff5-p-glms": {
+    "archivePath": "unit/collabo/unit/ff05glms/icon/ff05glms_m.webp",
+    "asset": "unit-roster-un-ff5-p-glms.webp",
+    "pictureId": "ff05glms",
+    "source": "verified-archive"
+  },
+  "un-ff5-p-lena": {
+    "archivePath": "unit/collabo/unit/ff05lena/icon/ff05lena_m.webp",
+    "asset": "unit-roster-un-ff5-p-lena.webp",
+    "pictureId": "ff05lena",
+    "source": "verified-archive"
+  },
+  "un-ff6-p-cles": {
+    "archivePath": "unit/collabo/unit/ff06cles/icon/ff06cles_m.webp",
+    "asset": "unit-roster-un-ff6-p-cles.webp",
+    "pictureId": "ff06cles",
+    "source": "verified-archive"
+  },
+  "un-ff6-p-kfka": {
+    "archivePath": "unit/collabo/unit/ff06kfka/icon/ff06kfka_m.webp",
+    "asset": "unit-roster-un-ff6-p-kfka.webp",
+    "pictureId": "ff06kfka",
+    "source": "verified-archive"
+  },
+  "un-ff6-p-lock": {
+    "archivePath": "unit/collabo/unit/ff06lock/icon/ff06lock_m.webp",
+    "asset": "unit-roster-un-ff6-p-lock.webp",
+    "pictureId": "ff06lock",
+    "source": "verified-archive"
+  },
+  "un-ff6-p-tera": {
+    "archivePath": "unit/collabo/unit/ff06tera/icon/ff06tera_m.webp",
+    "asset": "unit-roster-un-ff6-p-tera.webp",
+    "pictureId": "ff06tera",
+    "source": "verified-archive"
+  },
+  "un-ff7-p-aert": {
+    "archivePath": "unit/collabo/unit/ff07aert/icon/ff07aert_m.webp",
+    "asset": "unit-roster-un-ff7-p-aert.webp",
+    "pictureId": "ff07aert",
+    "source": "verified-archive"
+  },
+  "un-ff7-p-bart": {
+    "archivePath": "unit/collabo/unit/ff07bart/icon/ff07bart_m.webp",
+    "asset": "unit-roster-un-ff7-p-bart.webp",
+    "pictureId": "ff07bart",
+    "source": "verified-archive"
+  },
+  "un-ff7-p-clud": {
+    "archivePath": "unit/collabo/unit/ff07clud/icon/ff07clud_m.webp",
+    "asset": "unit-roster-un-ff7-p-clud.webp",
+    "pictureId": "ff07clud",
+    "source": "verified-archive"
+  },
+  "un-ff7-p-sprt": {
+    "archivePath": "unit/collabo/unit/ff07sprt/icon/ff07sprt_m.webp",
+    "asset": "unit-roster-un-ff7-p-sprt.webp",
+    "pictureId": "ff07sprt",
+    "source": "verified-archive"
+  },
+  "un-ff7-p-tifa": {
+    "archivePath": "unit/collabo/unit/ff07tifa/icon/ff07tifa_m.webp",
+    "asset": "unit-roster-un-ff7-p-tifa.webp",
+    "pictureId": "ff07tifa",
+    "source": "verified-archive"
+  },
+  "un-ff7-p-yufe": {
+    "archivePath": "unit/collabo/unit/ff07yufe/icon/ff07yufe_m.webp",
+    "asset": "unit-roster-un-ff7-p-yufe.webp",
+    "pictureId": "ff07yufe",
+    "source": "verified-archive"
+  },
+  "un-ff7ac-p-clud": {
+    "archivePath": "unit/collabo/unit/f07aclud/icon/f07aclud_m.webp",
+    "asset": "unit-roster-un-ff7ac-p-clud.webp",
+    "pictureId": "f07aclud",
+    "source": "verified-archive"
+  },
+  "un-ff7ac-p-kdaj": {
+    "archivePath": "unit/collabo/unit/f07akdaj/icon/f07akdaj_m.webp",
+    "asset": "unit-roster-un-ff7ac-p-kdaj.webp",
+    "pictureId": "f07akdaj",
+    "source": "verified-archive"
+  },
+  "un-ff7ac-p-sprt": {
+    "archivePath": "unit/collabo/unit/f07asprt/icon/f07asprt_m.webp",
+    "asset": "unit-roster-un-ff7ac-p-sprt.webp",
+    "pictureId": "f07asprt",
+    "source": "verified-archive"
+  },
+  "un-ff7ac-p-tifa": {
+    "archivePath": "unit/collabo/unit/f07atifa/icon/f07atifa_m.webp",
+    "asset": "unit-roster-un-ff7ac-p-tifa.webp",
+    "pictureId": "f07atifa",
+    "source": "verified-archive"
+  },
+  "un-ff7r-p-elna": {
+    "archivePath": "unit/collabo/unit/f07relna/icon/f07relna_m.webp",
+    "asset": "unit-roster-un-ff7r-p-elna.webp",
+    "pictureId": "f07relna",
+    "source": "verified-archive"
+  },
+  "un-ff7r-p-rfus": {
+    "archivePath": "unit/collabo/unit/f07rrfus/icon/f07rrfus_m.webp",
+    "asset": "unit-roster-un-ff7r-p-rfus.webp",
+    "pictureId": "f07rrfus",
+    "source": "verified-archive"
+  },
+  "un-ff7r-p-rude": {
+    "archivePath": "unit/collabo/unit/f07rrude/icon/f07rrude_m.webp",
+    "asset": "unit-roster-un-ff7r-p-rude.webp",
+    "pictureId": "f07rrude",
+    "source": "verified-archive"
+  },
+  "un-ff7r-p-zack": {
+    "archivePath": "unit/collabo/unit/f07rzack/icon/f07rzack_m.webp",
+    "asset": "unit-roster-un-ff7r-p-zack.webp",
+    "pictureId": "f07rzack",
+    "source": "verified-archive"
+  },
+  "un-ff8-p-edea": {
+    "archivePath": "unit/collabo/unit/ff08edea/icon/ff08edea_m.webp",
+    "asset": "unit-roster-un-ff8-p-edea.webp",
+    "pictureId": "ff08edea",
+    "source": "verified-archive"
+  },
+  "un-ff8-p-irvn": {
+    "archivePath": "unit/collabo/unit/ff08irvn/icon/ff08irvn_m.webp",
+    "asset": "unit-roster-un-ff8-p-irvn.webp",
+    "pictureId": "ff08irvn",
+    "source": "verified-archive"
+  },
+  "un-ff8-p-rina": {
+    "archivePath": "unit/collabo/unit/ff08rina/icon/ff08rina_m.webp",
+    "asset": "unit-roster-un-ff8-p-rina.webp",
+    "pictureId": "ff08rina",
+    "source": "verified-archive"
+  },
+  "un-ff8-p-sifr": {
+    "archivePath": "unit/collabo/unit/ff08sifr/icon/ff08sifr_m.webp",
+    "asset": "unit-roster-un-ff8-p-sifr.webp",
+    "pictureId": "ff08sifr",
+    "source": "verified-archive"
+  },
+  "un-ff8-p-sqal": {
+    "archivePath": "unit/collabo/unit/ff08sqal/icon/ff08sqal_m.webp",
+    "asset": "unit-roster-un-ff8-p-sqal.webp",
+    "pictureId": "ff08sqal",
+    "source": "verified-archive"
+  },
+  "un-ff9-p-dagr": {
+    "archivePath": "unit/collabo/unit/ff09dagr/icon/ff09dagr_m.webp",
+    "asset": "unit-roster-un-ff9-p-dagr.webp",
+    "pictureId": "ff09dagr",
+    "source": "verified-archive"
+  },
+  "un-ff9-p-kuja": {
+    "archivePath": "unit/collabo/unit/ff09kuja/icon/ff09kuja_m.webp",
+    "asset": "unit-roster-un-ff9-p-kuja.webp",
+    "pictureId": "ff09kuja",
+    "source": "verified-archive"
+  },
+  "un-ff9-p-vivi": {
+    "archivePath": "unit/collabo/unit/ff09vivi/icon/ff09vivi_m.webp",
+    "asset": "unit-roster-un-ff9-p-vivi.webp",
+    "pictureId": "ff09vivi",
+    "source": "verified-archive"
+  },
+  "un-ff9-p-zdan": {
+    "archivePath": "unit/collabo/unit/ff09zdan/icon/ff09zdan_m.webp",
+    "asset": "unit-roster-un-ff9-p-zdan.webp",
+    "pictureId": "ff09zdan",
+    "source": "verified-archive"
+  },
+  "un-ff9-p-zdan-01": {
+    "asset": null,
+    "pictureId": "ff09zdan_01",
+    "source": "missing-exact"
+  },
+  "un-fft-p-agra": {
+    "archivePath": "unit/collabo/unit/fft0agra/icon/fft0agra_m.webp",
+    "asset": "unit-roster-un-fft-p-agra.webp",
+    "pictureId": "fft0agra",
+    "source": "verified-archive"
+  },
+  "un-fft-p-delt": {
+    "archivePath": "unit/collabo/unit/fft0delt/icon/fft0delt_m.webp",
+    "asset": "unit-roster-un-fft-p-delt.webp",
+    "pictureId": "fft0delt",
+    "source": "verified-archive"
+  },
+  "un-fft-p-gfgr": {
+    "archivePath": "unit/collabo/unit/fft0gfgr/icon/fft0gfgr_m.webp",
+    "asset": "unit-roster-un-fft-p-gfgr.webp",
+    "pictureId": "fft0gfgr",
+    "source": "verified-archive"
+  },
+  "un-fft-p-mstd": {
+    "archivePath": "unit/collabo/unit/fft0mstd/icon/fft0mstd_m.webp",
+    "asset": "unit-roster-un-fft-p-mstd.webp",
+    "pictureId": "fft0mstd",
+    "source": "verified-archive"
+  },
+  "un-fft-p-ornd": {
+    "archivePath": "unit/collabo/unit/fft0ornd/icon/fft0ornd_m.webp",
+    "asset": "unit-roster-un-fft-p-ornd.webp",
+    "pictureId": "fft0ornd",
+    "source": "verified-archive"
+  },
+  "un-fft-p-ramz": {
+    "archivePath": "unit/collabo/unit/fft0ramz/icon/fft0ramz_m.webp",
+    "asset": "unit-roster-un-fft-p-ramz.webp",
+    "pictureId": "fft0ramz",
+    "source": "verified-archive"
+  },
+  "un-ffx2-p-lbln": {
+    "archivePath": "unit/collabo/unit/f102lbln/icon/f102lbln_m.webp",
+    "asset": "unit-roster-un-ffx2-p-lbln.webp",
+    "pictureId": "f102lbln",
+    "source": "verified-archive"
+  },
+  "un-ffx2-p-pain": {
+    "archivePath": "unit/collabo/unit/f102pain/icon/f102pain_m.webp",
+    "asset": "unit-roster-un-ffx2-p-pain.webp",
+    "pictureId": "f102pain",
+    "source": "verified-archive"
+  },
+  "un-ffx2-p-rikk": {
+    "archivePath": "unit/collabo/unit/f102rikk/icon/f102rikk_m.webp",
+    "asset": "unit-roster-un-ffx2-p-rikk.webp",
+    "pictureId": "f102rikk",
+    "source": "verified-archive"
+  },
+  "un-ffx2-p-yuna": {
+    "archivePath": "unit/collabo/unit/f102yuna/icon/f102yuna_m.webp",
+    "asset": "unit-roster-un-ffx2-p-yuna.webp",
+    "pictureId": "f102yuna",
+    "source": "verified-archive"
+  },
+  "un-fmam-p-alpn": {
+    "archivePath": "unit/collabo/unit/fmamalpn/icon/fmamalpn_m.webp",
+    "asset": "unit-roster-un-fmam-p-alpn.webp",
+    "pictureId": "fmamalpn",
+    "source": "verified-archive"
+  },
+  "un-fmam-p-brdl": {
+    "archivePath": "unit/collabo/unit/fmambrdl/icon/fmambrdl_m.webp",
+    "asset": "unit-roster-un-fmam-p-brdl.webp",
+    "pictureId": "fmambrdl",
+    "source": "verified-archive"
+  },
+  "un-fmam-p-edwd": {
+    "archivePath": "unit/collabo/unit/fmamedwd/icon/fmamedwd_m.webp",
+    "asset": "unit-roster-un-fmam-p-edwd.webp",
+    "pictureId": "fmamedwd",
+    "source": "verified-archive"
+  },
+  "un-fmam-p-roym": {
+    "archivePath": "unit/collabo/unit/fmamroym/icon/fmamroym_m.webp",
+    "asset": "unit-roster-un-fmam-p-roym.webp",
+    "pictureId": "fmamroym",
+    "source": "verified-archive"
+  },
+  "un-hk-p-horn": {
+    "asset": "unit-roster-un-hk-p-horn-painted.webp",
+    "source": "Workshop fan artwork"
+  },
+  "un-hk-p-kngt": {
+    "asset": "unit-roster-un-hk-p-kngt-painted.webp",
+    "source": "Workshop fan artwork"
+  },
+  "un-hk-p-lace": {
+    "asset": "unit-roster-un-hk-p-lace-painted.webp",
+    "source": "Workshop fan artwork"
+  },
+  "un-lw-p-abot": {
+    "archivePath": "unit/lapis/unit/lapsabot/icon/lapsabot_m.webp",
+    "asset": "unit-roster-un-lw-p-abot.webp",
+    "pictureId": "lapsabot",
+    "source": "verified-archive"
+  },
+  "un-lw-p-adld": {
+    "archivePath": "unit/lapis/unit/lapsadld/icon/lapsadld_m.webp",
+    "asset": "unit-roster-un-lw-p-adld.webp",
+    "pictureId": "lapsadld",
+    "source": "verified-archive"
+  },
+  "un-lw-p-adld-01": {
+    "archivePath": "unit/lapis/unit/lapsadld/icon/lapsadld_01_m.webp",
+    "asset": "unit-roster-un-lw-p-adld-01.webp",
+    "pictureId": "lapsadld_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ailn": {
+    "archivePath": "unit/lapis/unit/lapsailn/icon/lapsailn_m.webp",
+    "asset": "unit-roster-un-lw-p-ailn.webp",
+    "pictureId": "lapsailn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ailt": {
+    "archivePath": "unit/lapis/unit/lapsailn/icon/lapsailn_90_m.webp",
+    "asset": "unit-roster-un-lw-p-ailt.webp",
+    "pictureId": "lapsailn_90",
+    "source": "verified-archive"
+  },
+  "un-lw-p-akst": {
+    "archivePath": "unit/lapis/unit/lapsakst/icon/lapsakst_m.webp",
+    "asset": "unit-roster-un-lw-p-akst.webp",
+    "pictureId": "lapsakst",
+    "source": "verified-archive"
+  },
+  "un-lw-p-alia": {
+    "archivePath": "unit/lapis/unit/lapsalia/icon/lapsalia_m.webp",
+    "asset": "unit-roster-un-lw-p-alia.webp",
+    "pictureId": "lapsalia",
+    "source": "verified-archive"
+  },
+  "un-lw-p-alia-01": {
+    "archivePath": "unit/lapis/unit/lapsalia/icon/lapsalia_01_m.webp",
+    "asset": "unit-roster-un-lw-p-alia-01.webp",
+    "pictureId": "lapsalia_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-alia-02": {
+    "archivePath": "unit/lapis/unit/lapsalia/icon/lapsalia_02_m.webp",
+    "asset": "unit-roster-un-lw-p-alia-02.webp",
+    "pictureId": "lapsalia_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-alia-03": {
+    "archivePath": "unit/lapis/unit/lapsalia/icon/lapsalia_03_m.webp",
+    "asset": "unit-roster-un-lw-p-alia-03.webp",
+    "pictureId": "lapsalia_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-alim": {
+    "archivePath": "unit/lapis/unit/lapsalim/icon/lapsalim_m.webp",
+    "asset": "unit-roster-un-lw-p-alim.webp",
+    "pictureId": "lapsalim",
+    "source": "verified-archive"
+  },
+  "un-lw-p-amnr": {
+    "archivePath": "unit/lapis/unit/lapsamnr/icon/lapsamnr_m.webp",
+    "asset": "unit-roster-un-lw-p-amnr.webp",
+    "pictureId": "lapsamnr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-amnr-01": {
+    "archivePath": "unit/lapis/unit/lapsamnr/icon/lapsamnr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-amnr-01.webp",
+    "pictureId": "lapsamnr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-astr": {
+    "archivePath": "unit/lapis/unit/lapsastr/icon/lapsastr_m.webp",
+    "asset": "unit-roster-un-lw-p-astr.webp",
+    "pictureId": "lapsastr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-astr-01": {
+    "archivePath": "unit/lapis/unit/lapsastr/icon/lapsastr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-astr-01.webp",
+    "pictureId": "lapsastr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ayka": {
+    "archivePath": "unit/lapis/unit/lapsayka/icon/lapsayka_m.webp",
+    "asset": "unit-roster-un-lw-p-ayka.webp",
+    "pictureId": "lapsayka",
+    "source": "verified-archive"
+  },
+  "un-lw-p-bell": {
+    "archivePath": "unit/lapis/unit/lapsbell/icon/lapsbell_m.webp",
+    "asset": "unit-roster-un-lw-p-bell.webp",
+    "pictureId": "lapsbell",
+    "source": "verified-archive"
+  },
+  "un-lw-p-bels": {
+    "archivePath": "unit/lapis/unit/lapsbels/icon/lapsbels_m.webp",
+    "asset": "unit-roster-un-lw-p-bels.webp",
+    "pictureId": "lapsbels",
+    "source": "verified-archive"
+  },
+  "un-lw-p-biga": {
+    "archivePath": "unit/lapis/unit/lapsbiga/icon/lapsbiga_m.webp",
+    "asset": "unit-roster-un-lw-p-biga.webp",
+    "pictureId": "lapsbiga",
+    "source": "verified-archive"
+  },
+  "un-lw-p-bral": {
+    "archivePath": "unit/lapis/unit/lapsbral/icon/lapsbral_m.webp",
+    "asset": "unit-roster-un-lw-p-bral.webp",
+    "pictureId": "lapsbral",
+    "source": "verified-archive"
+  },
+  "un-lw-p-brwl": {
+    "archivePath": "unit/lapis/unit/lapsbrwl/icon/lapsbrwl_m.webp",
+    "asset": "unit-roster-un-lw-p-brwl.webp",
+    "pictureId": "lapsbrwl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-bylo": {
+    "archivePath": "unit/lapis/unit/lapsbylo/icon/lapsbylo_m.webp",
+    "asset": "unit-roster-un-lw-p-bylo.webp",
+    "pictureId": "lapsbylo",
+    "source": "verified-archive"
+  },
+  "un-lw-p-cean": {
+    "archivePath": "unit/lapis/unit/lapscean/icon/lapscean_m.webp",
+    "asset": "unit-roster-un-lw-p-cean.webp",
+    "pictureId": "lapscean",
+    "source": "verified-archive"
+  },
+  "un-lw-p-chel": {
+    "archivePath": "unit/lapis/unit/lapschel/icon/lapschel_m.webp",
+    "asset": "unit-roster-un-lw-p-chel.webp",
+    "pictureId": "lapschel",
+    "source": "verified-archive"
+  },
+  "un-lw-p-chrz": {
+    "archivePath": "unit/lapis/unit/lapschrz/icon/lapschrz_m.webp",
+    "asset": "unit-roster-un-lw-p-chrz.webp",
+    "pictureId": "lapschrz",
+    "source": "verified-archive"
+  },
+  "un-lw-p-cley": {
+    "archivePath": "unit/lapis/unit/lapscley/icon/lapscley_m.webp",
+    "asset": "unit-roster-un-lw-p-cley.webp",
+    "pictureId": "lapscley",
+    "source": "verified-archive"
+  },
+  "un-lw-p-cmlo": {
+    "archivePath": "unit/lapis/unit/lapscmlo/icon/lapscmlo_m.webp",
+    "asset": "unit-roster-un-lw-p-cmlo.webp",
+    "pictureId": "lapscmlo",
+    "source": "verified-archive"
+  },
+  "un-lw-p-cmrl": {
+    "archivePath": "unit/lapis/unit/lapscmrl/icon/lapscmrl_m.webp",
+    "asset": "unit-roster-un-lw-p-cmrl.webp",
+    "pictureId": "lapscmrl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-cris": {
+    "archivePath": "unit/lapis/unit/lapscris/icon/lapscris_m.webp",
+    "asset": "unit-roster-un-lw-p-cris.webp",
+    "pictureId": "lapscris",
+    "source": "verified-archive"
+  },
+  "un-lw-p-crlt": {
+    "archivePath": "unit/lapis/unit/lapscrlt/icon/lapscrlt_m.webp",
+    "asset": "unit-roster-un-lw-p-crlt.webp",
+    "pictureId": "lapscrlt",
+    "source": "verified-archive"
+  },
+  "un-lw-p-cwel": {
+    "archivePath": "unit/lapis/unit/lapscwel/icon/lapscwel_m.webp",
+    "asset": "unit-roster-un-lw-p-cwel.webp",
+    "pictureId": "lapscwel",
+    "source": "verified-archive"
+  },
+  "un-lw-p-dard": {
+    "archivePath": "unit/lapis/unit/lapsdard/icon/lapsdard_m.webp",
+    "asset": "unit-roster-un-lw-p-dard.webp",
+    "pictureId": "lapsdard",
+    "source": "verified-archive"
+  },
+  "un-lw-p-dean": {
+    "archivePath": "unit/lapis/unit/lapsdean/icon/lapsdean_m.webp",
+    "asset": "unit-roster-un-lw-p-dean.webp",
+    "pictureId": "lapsdean",
+    "source": "verified-archive"
+  },
+  "un-lw-p-diaa": {
+    "archivePath": "unit/lapis/unit/lapsdiaa/icon/lapsdiaa_m.webp",
+    "asset": "unit-roster-un-lw-p-diaa.webp",
+    "pictureId": "lapsdiaa",
+    "source": "verified-archive"
+  },
+  "un-lw-p-drio": {
+    "archivePath": "unit/lapis/unit/lapsdrio/icon/lapsdrio_m.webp",
+    "asset": "unit-roster-un-lw-p-drio.webp",
+    "pictureId": "lapsdrio",
+    "source": "verified-archive"
+  },
+  "un-lw-p-drio-01": {
+    "archivePath": "unit/lapis/unit/lapsdrio/icon/lapsdrio_01_m.webp",
+    "asset": "unit-roster-un-lw-p-drio-01.webp",
+    "pictureId": "lapsdrio_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-dris": {
+    "archivePath": "unit/lapis/unit/lapsdris/icon/lapsdris_m.webp",
+    "asset": "unit-roster-un-lw-p-dris.webp",
+    "pictureId": "lapsdris",
+    "source": "verified-archive"
+  },
+  "un-lw-p-drnd": {
+    "archivePath": "unit/lapis/unit/lapsdrnd/icon/lapsdrnd_m.webp",
+    "asset": "unit-roster-un-lw-p-drnd.webp",
+    "pictureId": "lapsdrnd",
+    "source": "verified-archive"
+  },
+  "un-lw-p-drza": {
+    "archivePath": "unit/lapis/unit/lapsdrza/icon/lapsdrza_m.webp",
+    "asset": "unit-roster-un-lw-p-drza.webp",
+    "pictureId": "lapsdrza",
+    "source": "verified-archive"
+  },
+  "un-lw-p-edrc": {
+    "archivePath": "unit/lapis/unit/lapsedrc/icon/lapsedrc_m.webp",
+    "asset": "unit-roster-un-lw-p-edrc.webp",
+    "pictureId": "lapsedrc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-efng": {
+    "archivePath": "unit/lapis/unit/lapsefng/icon/lapsefng_m.webp",
+    "asset": "unit-roster-un-lw-p-efng.webp",
+    "pictureId": "lapsefng",
+    "source": "verified-archive"
+  },
+  "un-lw-p-elde": {
+    "archivePath": "unit/lapis/unit/lapselde/icon/lapselde_m.webp",
+    "asset": "unit-roster-un-lw-p-elde.webp",
+    "pictureId": "lapselde",
+    "source": "verified-archive"
+  },
+  "un-lw-p-elde-01": {
+    "archivePath": "unit/lapis/unit/lapselde/icon/lapselde_02_m.webp",
+    "asset": "unit-roster-un-lw-p-elde-01.webp",
+    "pictureId": "lapselde_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-elsi": {
+    "archivePath": "unit/lapis/unit/lapselsi/icon/lapselsi_m.webp",
+    "asset": "unit-roster-un-lw-p-elsi.webp",
+    "pictureId": "lapselsi",
+    "source": "verified-archive"
+  },
+  "un-lw-p-elsr": {
+    "archivePath": "unit/lapis/unit/lapselsr/icon/lapselsr_m.webp",
+    "asset": "unit-roster-un-lw-p-elsr.webp",
+    "pictureId": "lapselsr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-elsr-01": {
+    "archivePath": "unit/lapis/unit/lapselsr/icon/lapselsr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-elsr-01.webp",
+    "pictureId": "lapselsr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-elsr-02": {
+    "archivePath": "unit/lapis/unit/lapselsr/icon/lapselsr_02_m.webp",
+    "asset": "unit-roster-un-lw-p-elsr-02.webp",
+    "pictureId": "lapselsr_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-enbt": {
+    "archivePath": "unit/lapis/unit/lapsenbt/icon/lapsenbt_m.webp",
+    "asset": "unit-roster-un-lw-p-enbt.webp",
+    "pictureId": "lapsenbt",
+    "source": "verified-archive"
+  },
+  "un-lw-p-eran": {
+    "archivePath": "unit/lapis/unit/lapseran/icon/lapseran_m.webp",
+    "asset": "unit-roster-un-lw-p-eran.webp",
+    "pictureId": "lapseran",
+    "source": "verified-archive"
+  },
+  "un-lw-p-estr": {
+    "archivePath": "unit/lapis/unit/lapsestr/icon/lapsestr_m.webp",
+    "asset": "unit-roster-un-lw-p-estr.webp",
+    "pictureId": "lapsestr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-etre": {
+    "archivePath": "unit/lapis/unit/lapsetre/icon/lapsetre_m.webp",
+    "asset": "unit-roster-un-lw-p-etre.webp",
+    "pictureId": "lapsetre",
+    "source": "verified-archive"
+  },
+  "un-lw-p-exia": {
+    "archivePath": "unit/lapis/unit/lapsexia/icon/lapsexia_01_m.webp",
+    "asset": "unit-roster-un-lw-p-exia.webp",
+    "pictureId": "lapsexia_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-exia-02": {
+    "archivePath": "unit/lapis/unit/lapsexia/icon/lapsexia_02_m.webp",
+    "asset": "unit-roster-un-lw-p-exia-02.webp",
+    "pictureId": "lapsexia_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-falm": {
+    "archivePath": "unit/lapis/unit/lapsfalm/icon/lapsfalm_m.webp",
+    "asset": "unit-roster-un-lw-p-falm.webp",
+    "pictureId": "lapsfalm",
+    "source": "verified-archive"
+  },
+  "un-lw-p-fdrc": {
+    "archivePath": "unit/lapis/unit/lapsfdrc/icon/lapsfdrc_m.webp",
+    "asset": "unit-roster-un-lw-p-fdrc.webp",
+    "pictureId": "lapsfdrc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-fdrc-01": {
+    "archivePath": "unit/lapis/unit/lapsfdrc/icon/lapsfdrc_01_m.webp",
+    "asset": "unit-roster-un-lw-p-fdrc-01.webp",
+    "pictureId": "lapsfdrc_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-fina": {
+    "archivePath": "unit/lapis/unit/lapsfina/icon/lapsfina_m.webp",
+    "asset": "unit-roster-un-lw-p-fina.webp",
+    "pictureId": "lapsfina",
+    "source": "verified-archive"
+  },
+  "un-lw-p-fina-01": {
+    "archivePath": "unit/lapis/unit/lapsfina/icon/lapsfina_01_m.webp",
+    "asset": "unit-roster-un-lw-p-fina-01.webp",
+    "pictureId": "lapsfina_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-fina-02": {
+    "archivePath": "unit/lapis/unit/lapsfina/icon/lapsfina_02_m.webp",
+    "asset": "unit-roster-un-lw-p-fina-02.webp",
+    "pictureId": "lapsfina_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-fraz": {
+    "archivePath": "unit/lapis/unit/lapsfraz/icon/lapsfraz_m.webp",
+    "asset": "unit-roster-un-lw-p-fraz.webp",
+    "pictureId": "lapsfraz",
+    "source": "verified-archive"
+  },
+  "un-lw-p-frva": {
+    "archivePath": "unit/lapis/unit/lapsfrva/icon/lapsfrva_m.webp",
+    "asset": "unit-roster-un-lw-p-frva.webp",
+    "pictureId": "lapsfrva",
+    "source": "verified-archive"
+  },
+  "un-lw-p-gabl": {
+    "archivePath": "unit/lapis/unit/lapsgabl/icon/lapsgabl_m.webp",
+    "asset": "unit-roster-un-lw-p-gabl.webp",
+    "pictureId": "lapsgabl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-glar": {
+    "archivePath": "unit/lapis/unit/lapsglar/icon/lapsglar_m.webp",
+    "asset": "unit-roster-un-lw-p-glar.webp",
+    "pictureId": "lapsglar",
+    "source": "verified-archive"
+  },
+  "un-lw-p-glms": {
+    "archivePath": "unit/lapis/unit/lapsglms/icon/lapsglms_m.webp",
+    "asset": "unit-roster-un-lw-p-glms.webp",
+    "pictureId": "lapsglms",
+    "source": "verified-archive"
+  },
+  "un-lw-p-glms-01": {
+    "archivePath": "unit/lapis/unit/lapsglms/icon/lapsglms_01_m.webp",
+    "asset": "unit-roster-un-lw-p-glms-01.webp",
+    "pictureId": "lapsglms_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-glzk": {
+    "archivePath": "unit/lapis/unit/lapsglzk/icon/lapsglzk_m.webp",
+    "asset": "unit-roster-un-lw-p-glzk.webp",
+    "pictureId": "lapsglzk",
+    "source": "verified-archive"
+  },
+  "un-lw-p-gnbc": {
+    "archivePath": "unit/lapis/unit/lapsgnbc/icon/lapsgnbc_m.webp",
+    "asset": "unit-roster-un-lw-p-gnbc.webp",
+    "pictureId": "lapsgnbc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grfd": {
+    "archivePath": "unit/lapis/unit/lapsgrfd/icon/lapsgrfd_m.webp",
+    "asset": "unit-roster-un-lw-p-grfd.webp",
+    "pictureId": "lapsgrfd",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grgs": {
+    "archivePath": "unit/lapis/unit/lapsgrgs/icon/lapsgrgs_m.webp",
+    "asset": "unit-roster-un-lw-p-grgs.webp",
+    "pictureId": "lapsgrgs",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grso": {
+    "archivePath": "unit/lapis/unit/lapsgrso/icon/lapsgrso_m.webp",
+    "asset": "unit-roster-un-lw-p-grso.webp",
+    "pictureId": "lapsgrso",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grsr": {
+    "archivePath": "unit/lapis/unit/lapsgrsr/icon/lapsgrsr_m.webp",
+    "asset": "unit-roster-un-lw-p-grsr.webp",
+    "pictureId": "lapsgrsr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grsr-01": {
+    "archivePath": "unit/lapis/unit/lapsgrsr/icon/lapsgrsr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-grsr-01.webp",
+    "pictureId": "lapsgrsr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grsr-02": {
+    "archivePath": "unit/lapis/unit/lapsgrsr/icon/lapsgrsr_02_m.webp",
+    "asset": "unit-roster-un-lw-p-grsr-02.webp",
+    "pictureId": "lapsgrsr_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grsr-03": {
+    "archivePath": "unit/lapis/unit/lapsgrsr/icon/lapsgrsr_03_m.webp",
+    "asset": "unit-roster-un-lw-p-grsr-03.webp",
+    "pictureId": "lapsgrsr_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grsr-04": {
+    "archivePath": "unit/lapis/unit/lapsgrsr/icon/lapsgrsr_04_m.webp",
+    "asset": "unit-roster-un-lw-p-grsr-04.webp",
+    "pictureId": "lapsgrsr_04",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grth": {
+    "archivePath": "unit/lapis/unit/lapsgrth/icon/lapsgrth_m.webp",
+    "asset": "unit-roster-un-lw-p-grth.webp",
+    "pictureId": "lapsgrth",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grza": {
+    "archivePath": "unit/lapis/unit/lapsgrza/icon/lapsgrza_m.webp",
+    "asset": "unit-roster-un-lw-p-grza.webp",
+    "pictureId": "lapsgrza",
+    "source": "verified-archive"
+  },
+  "un-lw-p-grza-01": {
+    "archivePath": "unit/lapis/unit/lapsgrza/icon/lapsgrza_01_m.webp",
+    "asset": "unit-roster-un-lw-p-grza-01.webp",
+    "pictureId": "lapsgrza_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-gync": {
+    "archivePath": "unit/lapis/unit/lapsgync/icon/lapsgync_m.webp",
+    "asset": "unit-roster-un-lw-p-gync.webp",
+    "pictureId": "lapsgync",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hlna": {
+    "archivePath": "unit/lapis/unit/lapshlna/icon/lapshlna_m.webp",
+    "asset": "unit-roster-un-lw-p-hlna.webp",
+    "pictureId": "lapshlna",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hlna-01": {
+    "archivePath": "unit/lapis/unit/lapshlna/icon/lapshlna_01_m.webp",
+    "asset": "unit-roster-un-lw-p-hlna-01.webp",
+    "pictureId": "lapshlna_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hlna-02": {
+    "archivePath": "unit/lapis/unit/lapshlna/icon/lapshlna_02_m.webp",
+    "asset": "unit-roster-un-lw-p-hlna-02.webp",
+    "pictureId": "lapshlna_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hlna-03": {
+    "archivePath": "unit/lapis/unit/lapshlna/icon/lapshlna_04_m.webp",
+    "asset": "unit-roster-un-lw-p-hlna-03.webp",
+    "pictureId": "lapshlna_04",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hlna-05": {
+    "archivePath": "unit/lapis/unit/lapshlna/icon/lapshlna_05_m.webp",
+    "asset": "unit-roster-un-lw-p-hlna-05.webp",
+    "pictureId": "lapshlna_05",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hwlt": {
+    "archivePath": "unit/lapis/unit/lapshwlt/icon/lapshwlt_m.webp",
+    "asset": "unit-roster-un-lw-p-hwlt.webp",
+    "pictureId": "lapshwlt",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hwlt-01": {
+    "archivePath": "unit/lapis/unit/lapshwlt/icon/lapshwlt_01_m.webp",
+    "asset": "unit-roster-un-lw-p-hwlt-01.webp",
+    "pictureId": "lapshwlt_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-hyoo": {
+    "archivePath": "unit/lapis/unit/lapshyoo/icon/lapshyoo_m.webp",
+    "asset": "unit-roster-un-lw-p-hyoo.webp",
+    "pictureId": "lapshyoo",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ibra": {
+    "archivePath": "unit/lapis/unit/lapsibra/icon/lapsibra_m.webp",
+    "asset": "unit-roster-un-lw-p-ibra.webp",
+    "pictureId": "lapsibra",
+    "source": "verified-archive"
+  },
+  "un-lw-p-igen": {
+    "archivePath": "unit/lapis/unit/lapsigen/icon/lapsigen_m.webp",
+    "asset": "unit-roster-un-lw-p-igen.webp",
+    "pictureId": "lapsigen",
+    "source": "verified-archive"
+  },
+  "un-lw-p-irdl": {
+    "archivePath": "unit/lapis/unit/lapsirdl/icon/lapsirdl_m.webp",
+    "asset": "unit-roster-un-lw-p-irdl.webp",
+    "pictureId": "lapsirdl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-irdl-01": {
+    "archivePath": "unit/lapis/unit/lapsirdl/icon/lapsirdl_01_m.webp",
+    "asset": "unit-roster-un-lw-p-irdl-01.webp",
+    "pictureId": "lapsirdl_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-irez": {
+    "archivePath": "unit/lapis/unit/lapsirez/icon/lapsirez_m.webp",
+    "asset": "unit-roster-un-lw-p-irez.webp",
+    "pictureId": "lapsirez",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jedn": {
+    "archivePath": "unit/lapis/unit/lapsjedn/icon/lapsjedn_m.webp",
+    "asset": "unit-roster-un-lw-p-jedn.webp",
+    "pictureId": "lapsjedn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jedn-01": {
+    "archivePath": "unit/lapis/unit/lapsjedn/icon/lapsjedn_01_m.webp",
+    "asset": "unit-roster-un-lw-p-jedn-01.webp",
+    "pictureId": "lapsjedn_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jedn-02": {
+    "archivePath": "unit/lapis/unit/lapsjedn/icon/lapsjedn_02_m.webp",
+    "asset": "unit-roster-un-lw-p-jedn-02.webp",
+    "pictureId": "lapsjedn_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jedn-03": {
+    "archivePath": "unit/lapis/unit/lapsjedn/icon/lapsjedn_03_m.webp",
+    "asset": "unit-roster-un-lw-p-jedn-03.webp",
+    "pictureId": "lapsjedn_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jedn-04": {
+    "archivePath": "unit/lapis/unit/lapsjedn/icon/lapsjedn_04_m.webp",
+    "asset": "unit-roster-un-lw-p-jedn-04.webp",
+    "pictureId": "lapsjedn_04",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jetr": {
+    "archivePath": "unit/lapis/unit/lapsjetr/icon/lapsjetr_m.webp",
+    "asset": "unit-roster-un-lw-p-jetr.webp",
+    "pictureId": "lapsjetr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jral": {
+    "archivePath": "unit/lapis/unit/lapsjral/icon/lapsjral_m.webp",
+    "asset": "unit-roster-un-lw-p-jral.webp",
+    "pictureId": "lapsjral",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jume": {
+    "archivePath": "unit/lapis/unit/lapsjume/icon/lapsjume_m.webp",
+    "asset": "unit-roster-un-lw-p-jume.webp",
+    "pictureId": "lapsjume",
+    "source": "verified-archive"
+  },
+  "un-lw-p-jume-01": {
+    "archivePath": "unit/lapis/unit/lapsjume/icon/lapsjume_01_m.webp",
+    "asset": "unit-roster-un-lw-p-jume-01.webp",
+    "pictureId": "lapsjume_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-kadi": {
+    "archivePath": "unit/lapis/unit/lapskadi/icon/lapskadi_m.webp",
+    "asset": "unit-roster-un-lw-p-kadi.webp",
+    "pictureId": "lapskadi",
+    "source": "verified-archive"
+  },
+  "un-lw-p-kshe": {
+    "archivePath": "unit/lapis/unit/lapskshe/icon/lapskshe_m.webp",
+    "asset": "unit-roster-un-lw-p-kshe.webp",
+    "pictureId": "lapskshe",
+    "source": "verified-archive"
+  },
+  "un-lw-p-kton": {
+    "archivePath": "unit/lapis/unit/lapskton/icon/lapskton_m.webp",
+    "asset": "unit-roster-un-lw-p-kton.webp",
+    "pictureId": "lapskton",
+    "source": "verified-archive"
+  },
+  "un-lw-p-kton-01": {
+    "archivePath": "unit/lapis/unit/lapskton/icon/lapskton_01_m.webp",
+    "asset": "unit-roster-un-lw-p-kton-01.webp",
+    "pictureId": "lapskton_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-kton-02": {
+    "archivePath": "unit/lapis/unit/lapskton/icon/lapskton_02_m.webp",
+    "asset": "unit-roster-un-lw-p-kton-02.webp",
+    "pictureId": "lapskton_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lath": {
+    "archivePath": "unit/lapis/unit/lapslath/icon/lapslath_m.webp",
+    "asset": "unit-roster-un-lw-p-lath.webp",
+    "pictureId": "lapslath",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lath-01": {
+    "archivePath": "unit/lapis/unit/lapslath/icon/lapslath_01_m.webp",
+    "asset": "unit-roster-un-lw-p-lath-01.webp",
+    "pictureId": "lapslath_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lath-02": {
+    "archivePath": "unit/lapis/unit/lapslath/icon/lapslath_02_m.webp",
+    "asset": "unit-roster-un-lw-p-lath-02.webp",
+    "pictureId": "lapslath_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lbrk": {
+    "archivePath": "unit/lapis/unit/lapslbrk/icon/lapslbrk_m.webp",
+    "asset": "unit-roster-un-lw-p-lbrk.webp",
+    "pictureId": "lapslbrk",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lcio": {
+    "archivePath": "unit/lapis/unit/lapslcio/icon/lapslcio_m.webp",
+    "asset": "unit-roster-un-lw-p-lcio.webp",
+    "pictureId": "lapslcio",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lcio-01": {
+    "archivePath": "unit/lapis/unit/lapslcio/icon/lapslcio_01_m.webp",
+    "asset": "unit-roster-un-lw-p-lcio-01.webp",
+    "pictureId": "lapslcio_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lcio-02": {
+    "archivePath": "unit/lapis/unit/lapslcio/icon/lapslcio_02_m.webp",
+    "asset": "unit-roster-un-lw-p-lcio-02.webp",
+    "pictureId": "lapslcio_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lgza": {
+    "archivePath": "unit/lapis/unit/lapslgza/icon/lapslgza_m.webp",
+    "asset": "unit-roster-un-lw-p-lgza.webp",
+    "pictureId": "lapslgza",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lils": {
+    "archivePath": "unit/lapis/unit/lapslils/icon/lapslils_m.webp",
+    "asset": "unit-roster-un-lw-p-lils.webp",
+    "pictureId": "lapslils",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lils-01": {
+    "archivePath": "unit/lapis/unit/lapslils/icon/lapslils_01_m.webp",
+    "asset": "unit-roster-un-lw-p-lils-01.webp",
+    "pictureId": "lapslils_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lils-02": {
+    "archivePath": "unit/lapis/unit/lapslils/icon/lapslils_02_m.webp",
+    "asset": "unit-roster-un-lw-p-lils-02.webp",
+    "pictureId": "lapslils_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-llga": {
+    "archivePath": "unit/lapis/unit/lapsllga/icon/lapsllga_m.webp",
+    "asset": "unit-roster-un-lw-p-llga.webp",
+    "pictureId": "lapsllga",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lmid": {
+    "archivePath": "unit/lapis/unit/lapslmid/icon/lapslmid_m.webp",
+    "asset": "unit-roster-un-lw-p-lmid.webp",
+    "pictureId": "lapslmid",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lmig": {
+    "archivePath": "unit/lapis/unit/lapslmig/icon/lapslmig_m.webp",
+    "asset": "unit-roster-un-lw-p-lmig.webp",
+    "pictureId": "lapslmig",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lmre": {
+    "archivePath": "unit/lapis/unit/lapslmre/icon/lapslmre_m.webp",
+    "asset": "unit-roster-un-lw-p-lmre.webp",
+    "pictureId": "lapslmre",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lnan": {
+    "archivePath": "unit/lapis/unit/lapslnan/icon/lapslnan_m.webp",
+    "asset": "unit-roster-un-lw-p-lnan.webp",
+    "pictureId": "lapslnan",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lrnz": {
+    "archivePath": "unit/lapis/unit/lapslrnz/icon/lapslrnz_m.webp",
+    "asset": "unit-roster-un-lw-p-lrnz.webp",
+    "pictureId": "lapslrnz",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lste": {
+    "archivePath": "unit/lapis/unit/lapslste/icon/lapslste_m.webp",
+    "asset": "unit-roster-un-lw-p-lste.webp",
+    "pictureId": "lapslste",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lswl": {
+    "archivePath": "unit/lapis/unit/lapslswl/icon/lapslswl_m.webp",
+    "asset": "unit-roster-un-lw-p-lswl.webp",
+    "pictureId": "lapslswl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-luca": {
+    "archivePath": "unit/lapis/unit/lapsluca/icon/lapsluca_m.webp",
+    "asset": "unit-roster-un-lw-p-luca.webp",
+    "pictureId": "lapsluca",
+    "source": "verified-archive"
+  },
+  "un-lw-p-luca-01": {
+    "archivePath": "unit/lapis/unit/lapsluca/icon/lapsluca_01_m.webp",
+    "asset": "unit-roster-un-lw-p-luca-01.webp",
+    "pictureId": "lapsluca_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-luca-02": {
+    "archivePath": "unit/lapis/unit/lapsluca/icon/lapsluca_02_m.webp",
+    "asset": "unit-roster-un-lw-p-luca-02.webp",
+    "pictureId": "lapsluca_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lves": {
+    "archivePath": "unit/lapis/unit/lapslves/icon/lapslves_m.webp",
+    "asset": "unit-roster-un-lw-p-lves.webp",
+    "pictureId": "lapslves",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lves-01": {
+    "archivePath": "unit/lapis/unit/lapslves/icon/lapslves_01_m.webp",
+    "asset": "unit-roster-un-lw-p-lves-01.webp",
+    "pictureId": "lapslves_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lvla": {
+    "archivePath": "unit/lapis/unit/lapslvla/icon/lapslvla_m.webp",
+    "asset": "unit-roster-un-lw-p-lvla.webp",
+    "pictureId": "lapslvla",
+    "source": "verified-archive"
+  },
+  "un-lw-p-lycs": {
+    "archivePath": "unit/lapis/unit/lapslycs/icon/lapslycs_m.webp",
+    "asset": "unit-roster-un-lw-p-lycs.webp",
+    "pictureId": "lapslycs",
+    "source": "verified-archive"
+  },
+  "un-lw-p-macr": {
+    "archivePath": "unit/lapis/unit/lapsmacr/icon/lapsmacr_m.webp",
+    "asset": "unit-roster-un-lw-p-macr.webp",
+    "pictureId": "lapsmacr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-macr-01": {
+    "archivePath": "unit/lapis/unit/lapsmacr/icon/lapsmacr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-macr-01.webp",
+    "pictureId": "lapsmacr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-macr-02": {
+    "archivePath": "unit/lapis/unit/lapsmacr/icon/lapsmacr_02_m.webp",
+    "asset": "unit-roster-un-lw-p-macr-02.webp",
+    "pictureId": "lapsmacr_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mcrd": {
+    "archivePath": "unit/lapis/unit/lapsmcrd/icon/lapsmcrd_m.webp",
+    "asset": "unit-roster-un-lw-p-mcrd.webp",
+    "pictureId": "lapsmcrd",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mdna": {
+    "archivePath": "unit/lapis/unit/lapsmdna/icon/lapsmdna_m.webp",
+    "asset": "unit-roster-un-lw-p-mdna.webp",
+    "pictureId": "lapsmdna",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mgrt": {
+    "archivePath": "unit/lapis/unit/lapsmgrt/icon/lapsmgrt_m.webp",
+    "asset": "unit-roster-un-lw-p-mgrt.webp",
+    "pictureId": "lapsmgrt",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mice": {
+    "archivePath": "unit/lapis/unit/lapsmice/icon/lapsmice_m.webp",
+    "asset": "unit-roster-un-lw-p-mice.webp",
+    "pictureId": "lapsmice",
+    "source": "verified-archive"
+  },
+  "un-lw-p-miia": {
+    "archivePath": "unit/lapis/unit/lapsmiia/icon/lapsmiia_m.webp",
+    "asset": "unit-roster-un-lw-p-miia.webp",
+    "pictureId": "lapsmiia",
+    "source": "verified-archive"
+  },
+  "un-lw-p-minu": {
+    "archivePath": "unit/lapis/unit/lapsminu/icon/lapsminu_m.webp",
+    "asset": "unit-roster-un-lw-p-minu.webp",
+    "pictureId": "lapsminu",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mlna": {
+    "archivePath": "unit/lapis/unit/lapsmlna/icon/lapsmlna_m.webp",
+    "asset": "unit-roster-un-lw-p-mlna.webp",
+    "pictureId": "lapsmlna",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mlna-02": {
+    "archivePath": "unit/lapis/unit/lapsmlna/icon/lapsmlna_02_m.webp",
+    "asset": "unit-roster-un-lw-p-mlna-02.webp",
+    "pictureId": "lapsmlna_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mont": {
+    "archivePath": "unit/lapis/unit/lapsmont/icon/lapsmont_m.webp",
+    "asset": "unit-roster-un-lw-p-mont.webp",
+    "pictureId": "lapsmont",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mont-01": {
+    "archivePath": "unit/lapis/unit/lapsmont/icon/lapsmont_01_m.webp",
+    "asset": "unit-roster-un-lw-p-mont-01.webp",
+    "pictureId": "lapsmont_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mont-03": {
+    "archivePath": "unit/lapis/unit/lapsmont/icon/lapsmont_03_m.webp",
+    "asset": "unit-roster-un-lw-p-mont-03.webp",
+    "pictureId": "lapsmont_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mont-04": {
+    "archivePath": "unit/lapis/unit/lapsmont/icon/lapsmont_04_m.webp",
+    "asset": "unit-roster-un-lw-p-mont-04.webp",
+    "pictureId": "lapsmont_04",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mont-10": {
+    "asset": "unit-roster-un-lw-p-mont-10.webp",
+    "pictureId": "lapsmont_10",
+    "source": "approved-custom"
+  },
+  "un-lw-p-more": {
+    "archivePath": "unit/lapis/unit/lapsmore/icon/lapsmore_m.webp",
+    "asset": "unit-roster-un-lw-p-more.webp",
+    "pictureId": "lapsmore",
+    "source": "verified-archive"
+  },
+  "un-lw-p-more-01": {
+    "archivePath": "unit/lapis/unit/lapsmore/icon/lapsmore_01_m.webp",
+    "asset": "unit-roster-un-lw-p-more-01.webp",
+    "pictureId": "lapsmore_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-more-02": {
+    "archivePath": "unit/lapis/unit/lapsmore/icon/lapsmore_02_m.webp",
+    "asset": "unit-roster-un-lw-p-more-02.webp",
+    "pictureId": "lapsmore_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mral": {
+    "archivePath": "unit/lapis/unit/lapsmral/icon/lapsmral_m.webp",
+    "asset": "unit-roster-un-lw-p-mral.webp",
+    "pictureId": "lapsmral",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mrlk": {
+    "archivePath": "unit/lapis/unit/lapsmrlk/icon/lapsmrlk_m.webp",
+    "asset": "unit-roster-un-lw-p-mrlk.webp",
+    "pictureId": "lapsmrlk",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mrnd": {
+    "archivePath": "unit/lapis/unit/lapsmrnd/icon/lapsmrnd_m.webp",
+    "asset": "unit-roster-un-lw-p-mrnd.webp",
+    "pictureId": "lapsmrnd",
+    "source": "verified-archive"
+  },
+  "un-lw-p-mrnd-01": {
+    "archivePath": "unit/lapis/unit/lapsmrnd/icon/lapsmrnd_01_m.webp",
+    "asset": "unit-roster-un-lw-p-mrnd-01.webp",
+    "pictureId": "lapsmrnd_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-murg": {
+    "archivePath": "unit/lapis/unit/lapsmurg/icon/lapsmurg_m.webp",
+    "asset": "unit-roster-un-lw-p-murg.webp",
+    "pictureId": "lapsmurg",
+    "source": "verified-archive"
+  },
+  "un-lw-p-murm": {
+    "archivePath": "unit/lapis/unit/lapsmurm/icon/lapsmurm_m.webp",
+    "asset": "unit-roster-un-lw-p-murm.webp",
+    "pictureId": "lapsmurm",
+    "source": "verified-archive"
+  },
+  "un-lw-p-myva": {
+    "archivePath": "unit/lapis/unit/lapsmyva/icon/lapsmyva_m.webp",
+    "asset": "unit-roster-un-lw-p-myva.webp",
+    "pictureId": "lapsmyva",
+    "source": "verified-archive"
+  },
+  "un-lw-p-naia": {
+    "archivePath": "unit/lapis/unit/lapsnaia/icon/lapsnaia_m.webp",
+    "asset": "unit-roster-un-lw-p-naia.webp",
+    "pictureId": "lapsnaia",
+    "source": "verified-archive"
+  },
+  "un-lw-p-nasr": {
+    "archivePath": "unit/lapis/unit/lapsnasr/icon/lapsnasr_m.webp",
+    "asset": "unit-roster-un-lw-p-nasr.webp",
+    "pictureId": "lapsnasr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-neaa": {
+    "archivePath": "unit/lapis/unit/lapsneaa/icon/lapsneaa_m.webp",
+    "asset": "unit-roster-un-lw-p-neaa.webp",
+    "pictureId": "lapsneaa",
+    "source": "verified-archive"
+  },
+  "un-lw-p-nicl": {
+    "archivePath": "unit/lapis/unit/lapsnicl/icon/lapsnicl_m.webp",
+    "asset": "unit-roster-un-lw-p-nicl.webp",
+    "pictureId": "lapsnicl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-nivl": {
+    "archivePath": "unit/lapis/unit/lapsnivl/icon/lapsnivl_m.webp",
+    "asset": "unit-roster-un-lw-p-nivl.webp",
+    "pictureId": "lapsnivl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-obrn": {
+    "archivePath": "unit/lapis/unit/lapsobrn/icon/lapsobrn_m.webp",
+    "asset": "unit-roster-un-lw-p-obrn.webp",
+    "pictureId": "lapsobrn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-obrn-01": {
+    "archivePath": "unit/lapis/unit/lapsobrn/icon/lapsobrn_01_m.webp",
+    "asset": "unit-roster-un-lw-p-obrn-01.webp",
+    "pictureId": "lapsobrn_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-oooo": {
+    "archivePath": "unit/lapis/unit/lapsoooo/icon/lapsoooo_m.webp",
+    "asset": "unit-roster-un-lw-p-oooo.webp",
+    "pictureId": "lapsoooo",
+    "source": "verified-archive"
+  },
+  "un-lw-p-oooo-01": {
+    "archivePath": "unit/lapis/unit/lapsoooo/icon/lapsoooo_01_m.webp",
+    "asset": "unit-roster-un-lw-p-oooo-01.webp",
+    "pictureId": "lapsoooo_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ordr": {
+    "archivePath": "unit/lapis/unit/lapsordr/icon/lapsordr_m.webp",
+    "asset": "unit-roster-un-lw-p-ordr.webp",
+    "pictureId": "lapsordr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ordr-01": {
+    "archivePath": "unit/lapis/unit/lapsordr/icon/lapsordr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-ordr-01.webp",
+    "pictureId": "lapsordr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ordr-03": {
+    "archivePath": "unit/lapis/unit/lapsordr/icon/lapsordr_03_m.webp",
+    "asset": "unit-roster-un-lw-p-ordr-03.webp",
+    "pictureId": "lapsordr_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-phbe": {
+    "archivePath": "unit/lapis/unit/lapsphbe/icon/lapsphbe_m.webp",
+    "asset": "unit-roster-un-lw-p-phbe.webp",
+    "pictureId": "lapsphbe",
+    "source": "verified-archive"
+  },
+  "un-lw-p-pray": {
+    "archivePath": "unit/lapis/unit/lapspray/icon/lapspray_m.webp",
+    "asset": "unit-roster-un-lw-p-pray.webp",
+    "pictureId": "lapspray",
+    "source": "verified-archive"
+  },
+  "un-lw-p-prne": {
+    "archivePath": "unit/lapis/unit/lapsprne/icon/lapsprne_m.webp",
+    "asset": "unit-roster-un-lw-p-prne.webp",
+    "pictureId": "lapsprne",
+    "source": "verified-archive"
+  },
+  "un-lw-p-prne-01": {
+    "archivePath": "unit/lapis/unit/lapsprne/icon/lapsprne_01_m.webp",
+    "asset": "unit-roster-un-lw-p-prne-01.webp",
+    "pictureId": "lapsprne_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-qilf": {
+    "archivePath": "unit/lapis/unit/lapsqilf/icon/lapsqilf_m.webp",
+    "asset": "unit-roster-un-lw-p-qilf.webp",
+    "pictureId": "lapsqilf",
+    "source": "verified-archive"
+  },
+  "un-lw-p-qilf-01": {
+    "archivePath": "unit/lapis/unit/lapsqilf/icon/lapsqilf_01_m.webp",
+    "asset": "unit-roster-un-lw-p-qilf-01.webp",
+    "pictureId": "lapsqilf_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rain": {
+    "archivePath": "unit/lapis/unit/lapsrain/icon/lapsrain_m.webp",
+    "asset": "unit-roster-un-lw-p-rain.webp",
+    "pictureId": "lapsrain",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rain-01": {
+    "archivePath": "unit/lapis/unit/lapsrain/icon/lapsrain_01_m.webp",
+    "asset": "unit-roster-un-lw-p-rain-01.webp",
+    "pictureId": "lapsrain_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ramd": {
+    "archivePath": "unit/lapis/unit/lapsramd/icon/lapsramd_m.webp",
+    "asset": "unit-roster-un-lw-p-ramd.webp",
+    "pictureId": "lapsramd",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ramd-01": {
+    "archivePath": "unit/lapis/unit/lapsramd/icon/lapsramd_01_m.webp",
+    "asset": "unit-roster-un-lw-p-ramd-01.webp",
+    "pictureId": "lapsramd_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ramd-02": {
+    "archivePath": "unit/lapis/unit/lapsramd/icon/lapsramd_02_m.webp",
+    "asset": "unit-roster-un-lw-p-ramd-02.webp",
+    "pictureId": "lapsramd_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rard": {
+    "archivePath": "unit/lapis/unit/lapsrard/icon/lapsrard_m.webp",
+    "asset": "unit-roster-un-lw-p-rard.webp",
+    "pictureId": "lapsrard",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rart": {
+    "archivePath": "unit/lapis/unit/lapsrart/icon/lapsrart_m.webp",
+    "asset": "unit-roster-un-lw-p-rart.webp",
+    "pictureId": "lapsrart",
+    "source": "verified-archive"
+  },
+  "un-lw-p-regn": {
+    "archivePath": "unit/lapis/unit/lapsregn/icon/lapsregn_m.webp",
+    "asset": "unit-roster-un-lw-p-regn.webp",
+    "pictureId": "lapsregn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-resl": {
+    "archivePath": "unit/lapis/unit/lapsresl/icon/lapsresl_m.webp",
+    "asset": "unit-roster-un-lw-p-resl.webp",
+    "pictureId": "lapsresl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rfal": {
+    "archivePath": "unit/lapis/unit/lapsrfal/icon/lapsrfal_m.webp",
+    "asset": "unit-roster-un-lw-p-rfal.webp",
+    "pictureId": "lapsrfal",
+    "source": "verified-archive"
+  },
+  "un-lw-p-riry": {
+    "archivePath": "unit/lapis/unit/lapsriry/icon/lapsriry_m.webp",
+    "asset": "unit-roster-un-lw-p-riry.webp",
+    "pictureId": "lapsriry",
+    "source": "verified-archive"
+  },
+  "un-lw-p-riry-01": {
+    "archivePath": "unit/lapis/unit/lapsriry/icon/lapsriry_01_m.webp",
+    "asset": "unit-roster-un-lw-p-riry-01.webp",
+    "pictureId": "lapsriry_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rnel": {
+    "archivePath": "unit/lapis/unit/lapsrnel/icon/lapsrnel_m.webp",
+    "asset": "unit-roster-un-lw-p-rnel.webp",
+    "pictureId": "lapsrnel",
+    "source": "verified-archive"
+  },
+  "un-lw-p-robb": {
+    "archivePath": "unit/lapis/unit/lapsrobb/icon/lapsrobb_m.webp",
+    "asset": "unit-roster-un-lw-p-robb.webp",
+    "pictureId": "lapsrobb",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rrir": {
+    "archivePath": "unit/lapis/unit/lapsrrir/icon/lapsrrir_m.webp",
+    "asset": "unit-roster-un-lw-p-rrir.webp",
+    "pictureId": "lapsrrir",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rsnc": {
+    "archivePath": "unit/lapis/unit/lapsrsnc/icon/lapsrsnc_m.webp",
+    "asset": "unit-roster-un-lw-p-rsnc.webp",
+    "pictureId": "lapsrsnc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rsnc-01": {
+    "archivePath": "unit/lapis/unit/lapsrsnc/icon/lapsrsnc_m.webp",
+    "asset": "unit-roster-un-lw-p-rsnc-01.webp",
+    "pictureId": "lapsrsnc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rsnc-02": {
+    "archivePath": "unit/lapis/unit/lapsrsnc/icon/lapsrsnc_02_m.webp",
+    "asset": "unit-roster-un-lw-p-rsnc-02.webp",
+    "pictureId": "lapsrsnc_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rtal": {
+    "archivePath": "unit/lapis/unit/lapsrtal/icon/lapsrtal_m.webp",
+    "asset": "unit-roster-un-lw-p-rtal.webp",
+    "pictureId": "lapsrtal",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ruff": {
+    "archivePath": "unit/lapis/unit/lapsruff/icon/lapsruff_m.webp",
+    "asset": "unit-roster-un-lw-p-ruff.webp",
+    "pictureId": "lapsruff",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ruff-01": {
+    "archivePath": "unit/lapis/unit/lapsruff/icon/lapsruff_01_m.webp",
+    "asset": "unit-roster-un-lw-p-ruff-01.webp",
+    "pictureId": "lapsruff_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rval": {
+    "archivePath": "unit/lapis/unit/lapsrval/icon/lapsrval_m.webp",
+    "asset": "unit-roster-un-lw-p-rval.webp",
+    "pictureId": "lapsrval",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ryel": {
+    "archivePath": "unit/lapis/unit/lapsryel/icon/lapsryel_m.webp",
+    "asset": "unit-roster-un-lw-p-ryel.webp",
+    "pictureId": "lapsryel",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ryer": {
+    "archivePath": "unit/lapis/unit/lapsryer/icon/lapsryer_m.webp",
+    "asset": "unit-roster-un-lw-p-ryer.webp",
+    "pictureId": "lapsryer",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ryer-01": {
+    "archivePath": "unit/lapis/unit/lapsryer/icon/lapsryer_01_m.webp",
+    "asset": "unit-roster-un-lw-p-ryer-01.webp",
+    "pictureId": "lapsryer_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ryer-02": {
+    "archivePath": "unit/lapis/unit/lapsryer/icon/lapsryer_02_m.webp",
+    "asset": "unit-roster-un-lw-p-ryer-02.webp",
+    "pictureId": "lapsryer_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ryer-03": {
+    "archivePath": "unit/lapis/unit/lapsryer/icon/lapsryer_03_m.webp",
+    "asset": "unit-roster-un-lw-p-ryer-03.webp",
+    "pictureId": "lapsryer_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-rzrn": {
+    "archivePath": "unit/lapis/unit/lapsrzrn/icon/lapsrzrn_m.webp",
+    "asset": "unit-roster-un-lw-p-rzrn.webp",
+    "pictureId": "lapsrzrn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sakr": {
+    "archivePath": "unit/lapis/unit/lapssakr/icon/lapssakr_m.webp",
+    "asset": "unit-roster-un-lw-p-sakr.webp",
+    "pictureId": "lapssakr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-scal": {
+    "archivePath": "unit/lapis/unit/lapsscal/icon/lapsscal_m.webp",
+    "asset": "unit-roster-un-lw-p-scal.webp",
+    "pictureId": "lapsscal",
+    "source": "verified-archive"
+  },
+  "un-lw-p-scia": {
+    "archivePath": "unit/lapis/unit/lapsscia/icon/lapsscia_m.webp",
+    "asset": "unit-roster-un-lw-p-scia.webp",
+    "pictureId": "lapsscia",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sdle": {
+    "archivePath": "unit/lapis/unit/lapssdle/icon/lapssdle_m.webp",
+    "asset": "unit-roster-un-lw-p-sdle.webp",
+    "pictureId": "lapssdle",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sdle-01": {
+    "archivePath": "unit/lapis/unit/lapssdle/icon/lapssdle_02_m.webp",
+    "asset": "unit-roster-un-lw-p-sdle-01.webp",
+    "pictureId": "lapssdle_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sdlx": {
+    "archivePath": "unit/lapis/unit/lapssdlx/icon/lapssdlx_m.webp",
+    "asset": "unit-roster-un-lw-p-sdlx.webp",
+    "pictureId": "lapssdlx",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sdlx-01": {
+    "archivePath": "unit/lapis/unit/lapssdlx/icon/lapssdlx_01_m.webp",
+    "asset": "unit-roster-un-lw-p-sdlx-01.webp",
+    "pictureId": "lapssdlx_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sdlx-02": {
+    "archivePath": "unit/lapis/unit/lapssdlx/icon/lapssdlx_02_m.webp",
+    "asset": "unit-roster-un-lw-p-sdlx-02.webp",
+    "pictureId": "lapssdlx_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-serl": {
+    "archivePath": "unit/lapis/unit/lapsserl/icon/lapsserl_m.webp",
+    "asset": "unit-roster-un-lw-p-serl.webp",
+    "pictureId": "lapsserl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sevr": {
+    "archivePath": "unit/lapis/unit/lapssevr/icon/lapssevr_m.webp",
+    "asset": "unit-roster-un-lw-p-sevr.webp",
+    "pictureId": "lapssevr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-shls": {
+    "archivePath": "unit/lapis/unit/lapsshls/icon/lapsshls_m.webp",
+    "asset": "unit-roster-un-lw-p-shls.webp",
+    "pictureId": "lapsshls",
+    "source": "verified-archive"
+  },
+  "un-lw-p-shnc": {
+    "archivePath": "unit/lapis/unit/lapsshnc/icon/lapsshnc_m.webp",
+    "asset": "unit-roster-un-lw-p-shnc.webp",
+    "pictureId": "lapsshnc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-simr": {
+    "archivePath": "unit/lapis/unit/lapssimr/icon/lapssimr_m.webp",
+    "asset": "unit-roster-un-lw-p-simr.webp",
+    "pictureId": "lapssimr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sirm": {
+    "archivePath": "unit/lapis/unit/lapssirm/icon/lapssirm_m.webp",
+    "asset": "unit-roster-un-lw-p-sirm.webp",
+    "pictureId": "lapssirm",
+    "source": "verified-archive"
+  },
+  "un-lw-p-slen": {
+    "archivePath": "unit/lapis/unit/lapsslen/icon/lapsslen_m.webp",
+    "asset": "unit-roster-un-lw-p-slen.webp",
+    "pictureId": "lapsslen",
+    "source": "verified-archive"
+  },
+  "un-lw-p-slva": {
+    "archivePath": "unit/lapis/unit/lapsslva/icon/lapsslva_m.webp",
+    "asset": "unit-roster-un-lw-p-slva.webp",
+    "pictureId": "lapsslva",
+    "source": "verified-archive"
+  },
+  "un-lw-p-slve": {
+    "archivePath": "unit/lapisww/unit/lapsslve/icon/lapsslve_m.webp",
+    "asset": "unit-roster-un-lw-p-slve.webp",
+    "pictureId": "lapsslve",
+    "source": "verified-archive"
+  },
+  "un-lw-p-soll": {
+    "archivePath": "unit/lapis/unit/lapssoll/icon/lapssoll_m.webp",
+    "asset": "unit-roster-un-lw-p-soll.webp",
+    "pictureId": "lapssoll",
+    "source": "verified-archive"
+  },
+  "un-lw-p-sonl": {
+    "archivePath": "unit/lapis/unit/lapssonl/icon/lapssonl_m.webp",
+    "asset": "unit-roster-un-lw-p-sonl.webp",
+    "pictureId": "lapssonl",
+    "source": "verified-archive"
+  },
+  "un-lw-p-srjs": {
+    "archivePath": "unit/lapis/unit/lapssrjs/icon/lapssrjs_m.webp",
+    "asset": "unit-roster-un-lw-p-srjs.webp",
+    "pictureId": "lapssrjs",
+    "source": "verified-archive"
+  },
+  "un-lw-p-srkn": {
+    "archivePath": "unit/lapis/unit/lapssrkn/icon/lapssrkn_m.webp",
+    "asset": "unit-roster-un-lw-p-srkn.webp",
+    "pictureId": "lapssrkn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-stia": {
+    "archivePath": "unit/lapis/unit/lapsstia/icon/lapsstia_m.webp",
+    "asset": "unit-roster-un-lw-p-stia.webp",
+    "pictureId": "lapsstia",
+    "source": "verified-archive"
+  },
+  "un-lw-p-strn": {
+    "archivePath": "unit/lapis/unit/lapsstrn/icon/lapsstrn_m.webp",
+    "asset": "unit-roster-un-lw-p-strn.webp",
+    "pictureId": "lapsstrn",
+    "source": "verified-archive"
+  },
+  "un-lw-p-strn-01": {
+    "archivePath": "unit/lapis/unit/lapsstrn/icon/lapsstrn_01_m.webp",
+    "asset": "unit-roster-un-lw-p-strn-01.webp",
+    "pictureId": "lapsstrn_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-strn-02": {
+    "archivePath": "unit/lapis/unit/lapsstrn/icon/lapsstrn_02_m.webp",
+    "asset": "unit-roster-un-lw-p-strn-02.webp",
+    "pictureId": "lapsstrn_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-strn-10": {
+    "asset": "unit-roster-un-lw-p-strn-10.webp",
+    "pictureId": "lapsstrn_10",
+    "source": "approved-custom"
+  },
+  "un-lw-p-szrt": {
+    "archivePath": "unit/lapis/unit/lapsszrt/icon/lapsszrt_m.webp",
+    "asset": "unit-roster-un-lw-p-szrt.webp",
+    "pictureId": "lapsszrt",
+    "source": "verified-archive"
+  },
+  "un-lw-p-thla": {
+    "archivePath": "unit/lapis/unit/lapsthla/icon/lapsthla_m.webp",
+    "asset": "unit-roster-un-lw-p-thla.webp",
+    "pictureId": "lapsthla",
+    "source": "verified-archive"
+  },
+  "un-lw-p-thla-01": {
+    "archivePath": "unit/lapis/unit/lapsthla/icon/lapsthla_01_m.webp",
+    "asset": "unit-roster-un-lw-p-thla-01.webp",
+    "pictureId": "lapsthla_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-thla-02": {
+    "archivePath": "unit/lapis/unit/lapsthla/icon/lapsthla_02_m.webp",
+    "asset": "unit-roster-un-lw-p-thla-02.webp",
+    "pictureId": "lapsthla_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-thla-03": {
+    "archivePath": "unit/lapis/unit/lapsthla/icon/lapsthla_03_m.webp",
+    "asset": "unit-roster-un-lw-p-thla-03.webp",
+    "pictureId": "lapsthla_03",
+    "source": "verified-archive"
+  },
+  "un-lw-p-titu": {
+    "archivePath": "unit/lapis/unit/lapstitu/icon/lapstitu_m.webp",
+    "asset": "unit-roster-un-lw-p-titu.webp",
+    "pictureId": "lapstitu",
+    "source": "verified-archive"
+  },
+  "un-lw-p-trel": {
+    "archivePath": "unit/lapis/unit/lapstrel/icon/lapstrel_m.webp",
+    "asset": "unit-roster-un-lw-p-trel.webp",
+    "pictureId": "lapstrel",
+    "source": "verified-archive"
+  },
+  "un-lw-p-unii": {
+    "archivePath": "unit/lapis/unit/lapsunii/icon/lapsunii_m.webp",
+    "asset": "unit-roster-un-lw-p-unii.webp",
+    "pictureId": "lapsunii",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ural": {
+    "archivePath": "unit/lapis/unit/lapsural/icon/lapsural_m.webp",
+    "asset": "unit-roster-un-lw-p-ural.webp",
+    "pictureId": "lapsural",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vadm": {
+    "archivePath": "unit/lapis/unit/lapsvadm/icon/lapsvadm_m.webp",
+    "asset": "unit-roster-un-lw-p-vadm.webp",
+    "pictureId": "lapsvadm",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vern": {
+    "archivePath": "unit/lapis/unit/lapsvern/icon/lapsvern_m.webp",
+    "asset": "unit-roster-un-lw-p-vern.webp",
+    "pictureId": "lapsvern",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vktr": {
+    "archivePath": "unit/lapis/unit/lapsvktr/icon/lapsvktr_m.webp",
+    "asset": "unit-roster-un-lw-p-vktr.webp",
+    "pictureId": "lapsvktr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vktr-01": {
+    "archivePath": "unit/lapis/unit/lapsvktr/icon/lapsvktr_01_m.webp",
+    "asset": "unit-roster-un-lw-p-vktr-01.webp",
+    "pictureId": "lapsvktr_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vlrc": {
+    "archivePath": "unit/lapis/unit/lapsvlrc/icon/lapsvlrc_m.webp",
+    "asset": "unit-roster-un-lw-p-vlrc.webp",
+    "pictureId": "lapsvlrc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vluc": {
+    "archivePath": "unit/lapis/unit/lapsvluc/icon/lapsvluc_m.webp",
+    "asset": "unit-roster-un-lw-p-vluc.webp",
+    "pictureId": "lapsvluc",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vnla": {
+    "archivePath": "unit/lapis/unit/lapsvnla/icon/lapsvnla_m.webp",
+    "asset": "unit-roster-un-lw-p-vnla.webp",
+    "pictureId": "lapsvnla",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vnla-01": {
+    "archivePath": "unit/lapis/unit/lapsvnla/icon/lapsvnla_01_m.webp",
+    "asset": "unit-roster-un-lw-p-vnla-01.webp",
+    "pictureId": "lapsvnla_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vnla-02": {
+    "archivePath": "unit/lapis/unit/lapsvnla/icon/lapsvnla_02_m.webp",
+    "asset": "unit-roster-un-lw-p-vnla-02.webp",
+    "pictureId": "lapsvnla_02",
+    "source": "verified-archive"
+  },
+  "un-lw-p-volk": {
+    "archivePath": "unit/lapis/unit/lapsvolk/icon/lapsvolk_m.webp",
+    "asset": "unit-roster-un-lw-p-volk.webp",
+    "pictureId": "lapsvolk",
+    "source": "verified-archive"
+  },
+  "un-lw-p-volk-01": {
+    "archivePath": "unit/lapis/unit/lapsvolk/icon/lapsvolk_01_m.webp",
+    "asset": "unit-roster-un-lw-p-volk-01.webp",
+    "pictureId": "lapsvolk_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vras": {
+    "archivePath": "unit/lapis/unit/lapsvras/icon/lapsvras_m.webp",
+    "asset": "unit-roster-un-lw-p-vras.webp",
+    "pictureId": "lapsvras",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vred": {
+    "archivePath": "unit/lapis/unit/lapsvred/icon/lapsvred_m.webp",
+    "asset": "unit-roster-un-lw-p-vred.webp",
+    "pictureId": "lapsvred",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrfb": {
+    "archivePath": "unit/lapis/unit/lapsvrfb/icon/lapsvrfb_m.webp",
+    "asset": "unit-roster-un-lw-p-vrfb.webp",
+    "pictureId": "lapsvrfb",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrhw": {
+    "archivePath": "unit/lapis/unit/lapsvrhw/icon/lapsvrhw_m.webp",
+    "asset": "unit-roster-un-lw-p-vrhw.webp",
+    "pictureId": "lapsvrhw",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrid": {
+    "archivePath": "unit/lapis/unit/lapsvrid/icon/lapsvrid_m.webp",
+    "asset": "unit-roster-un-lw-p-vrid.webp",
+    "pictureId": "lapsvrid",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrre": {
+    "archivePath": "unit/lapis/unit/lapsvrre/icon/lapsvrre_m.webp",
+    "asset": "unit-roster-un-lw-p-vrre.webp",
+    "pictureId": "lapsvrre",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrrf": {
+    "archivePath": "unit/lapis/unit/lapsvrrf/icon/lapsvrrf_m.webp",
+    "asset": "unit-roster-un-lw-p-vrrf.webp",
+    "pictureId": "lapsvrrf",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrsb": {
+    "archivePath": "unit/lapis/unit/lapsvrsb/icon/lapsvrsb_m.webp",
+    "asset": "unit-roster-un-lw-p-vrsb.webp",
+    "pictureId": "lapsvrsb",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vrwb": {
+    "archivePath": "unit/lapis/unit/lapsvrwb/icon/lapsvrwb_m.webp",
+    "asset": "unit-roster-un-lw-p-vrwb.webp",
+    "pictureId": "lapsvrwb",
+    "source": "verified-archive"
+  },
+  "un-lw-p-vstr": {
+    "archivePath": "unit/lapis/unit/lapsvstr/icon/lapsvstr_m.webp",
+    "asset": "unit-roster-un-lw-p-vstr.webp",
+    "pictureId": "lapsvstr",
+    "source": "verified-archive"
+  },
+  "un-lw-p-whis": {
+    "archivePath": "unit/lapis/unit/lapswhis/icon/lapswhis_m.webp",
+    "asset": "unit-roster-un-lw-p-whis.webp",
+    "pictureId": "lapswhis",
+    "source": "verified-archive"
+  },
+  "un-lw-p-whis-01": {
+    "archivePath": "unit/lapis/unit/lapswhis/icon/lapswhis_01_m.webp",
+    "asset": "unit-roster-un-lw-p-whis-01.webp",
+    "pictureId": "lapswhis_01",
+    "source": "verified-archive"
+  },
+  "un-lw-p-wlta": {
+    "archivePath": "unit/lapis/unit/lapswlta/icon/lapswlta_m.webp",
+    "asset": "unit-roster-un-lw-p-wlta.webp",
+    "pictureId": "lapswlta",
+    "source": "verified-archive"
+  },
+  "un-lw-p-yerm": {
+    "archivePath": "unit/lapis/unit/lapsyerm/icon/lapsyerm_m.webp",
+    "asset": "unit-roster-un-lw-p-yerm.webp",
+    "pictureId": "lapsyerm",
+    "source": "verified-archive"
+  },
+  "un-lw-p-zard": {
+    "archivePath": "unit/lapis/unit/lapszard/icon/lapszard_m.webp",
+    "asset": "unit-roster-un-lw-p-zard.webp",
+    "pictureId": "lapszard",
+    "source": "verified-archive"
+  },
+  "un-lw-p-ziza": {
+    "archivePath": "unit/lapis/unit/lapsziza/icon/lapsziza_m.webp",
+    "asset": "unit-roster-un-lw-p-ziza.webp",
+    "pictureId": "lapsziza",
+    "source": "verified-archive"
+  },
+  "un-lw-p-zkal": {
+    "archivePath": "unit/lapis/unit/lapszkal/icon/lapszkal_m.webp",
+    "asset": "unit-roster-un-lw-p-zkal.webp",
+    "pictureId": "lapszkal",
+    "source": "verified-archive"
+  },
+  "un-lw-p-zzan": {
+    "archivePath": "unit/lapis/unit/lapszzan/icon/lapszzan_m.webp",
+    "asset": "unit-roster-un-lw-p-zzan.webp",
+    "pictureId": "lapszzan",
+    "source": "verified-archive"
+  },
+  "un-lw-p-zzan-01": {
+    "archivePath": "unit/lapis/unit/lapszzan/icon/lapszzan_01_m.webp",
+    "asset": "unit-roster-un-lw-p-zzan-01.webp",
+    "pictureId": "lapszzan_01",
+    "source": "verified-archive"
+  },
+  "un-mn03-p-agla": {
+    "archivePath": "unit/collabo/unit/mn03agla/icon/mn03agla_m.webp",
+    "asset": "unit-roster-un-mn03-p-agla.webp",
+    "pictureId": "mn03agla",
+    "source": "verified-archive"
+  },
+  "un-mn03-p-crwz": {
+    "archivePath": "unit/collabo/unit/mn03crwz/icon/mn03crwz_m.webp",
+    "asset": "unit-roster-un-mn03-p-crwz.webp",
+    "pictureId": "mn03crwz",
+    "source": "verified-archive"
+  },
+  "un-mn03-p-durn": {
+    "archivePath": "unit/collabo/unit/mn03durn/icon/mn03durn_m.webp",
+    "asset": "unit-roster-un-mn03-p-durn.webp",
+    "pictureId": "mn03durn",
+    "source": "verified-archive"
+  },
+  "un-mn03-p-hkey": {
+    "archivePath": "unit/collabo/unit/mn03hkey/icon/mn03hkey_m.webp",
+    "asset": "unit-roster-un-mn03-p-hkey.webp",
+    "pictureId": "mn03hkey",
+    "source": "verified-archive"
+  },
+  "un-mn03-p-ries": {
+    "archivePath": "unit/collabo/unit/mn03ries/icon/mn03ries_m.webp",
+    "asset": "unit-roster-un-mn03-p-ries.webp",
+    "pictureId": "mn03ries",
+    "source": "verified-archive"
+  },
+  "un-nier-p-adam": {
+    "archivePath": "unit/collabo/unit/nieradam/icon/nieradam_m.webp",
+    "asset": "unit-roster-un-nier-p-adam.webp",
+    "pictureId": "nieradam",
+    "source": "verified-archive"
+  },
+  "un-nier-p-eve": {
+    "archivePath": "unit/collabo/unit/niereve0/icon/niereve0_m.webp",
+    "asset": "unit-roster-un-nier-p-eve.webp",
+    "pictureId": "niereve0",
+    "source": "verified-archive"
+  },
+  "un-nier-p-n2ta": {
+    "archivePath": "unit/collabo/unit/niern2ta/icon/niern2ta_m.webp",
+    "asset": "unit-roster-un-nier-p-n2ta.webp",
+    "pictureId": "niern2ta",
+    "source": "verified-archive"
+  },
+  "un-nier-p-n2tb": {
+    "archivePath": "unit/collabo/unit/niern2tb/icon/niern2tb_m.webp",
+    "asset": "unit-roster-un-nier-p-n2tb.webp",
+    "pictureId": "niern2tb",
+    "source": "verified-archive"
+  },
+  "un-nier-p-n2tb-01": {
+    "archivePath": "unit/collabo/unit/niern2tb/icon/niern2tb_01_m.webp",
+    "asset": "unit-roster-un-nier-p-n2tb-01.webp",
+    "pictureId": "niern2tb_01",
+    "source": "verified-archive"
+  },
+  "un-nier-p-n9ts": {
+    "archivePath": "unit/collabo/unit/niern9ts/icon/niern9ts_m.webp",
+    "asset": "unit-roster-un-nier-p-n9ts.webp",
+    "pictureId": "niern9ts",
+    "source": "verified-archive"
+  },
+  "un-prs5-p-jokr": {
+    "archivePath": "unit/collabo/unit/prs5jokr/icon/prs5jokr_m.webp",
+    "asset": "unit-roster-un-prs5-p-jokr.webp",
+    "pictureId": "prs5jokr",
+    "source": "verified-archive"
+  },
+  "un-prs5-p-jokt": {
+    "archivePath": "unit/collabo/unit/prs5jokr/icon/prs5jokr_90_m.webp",
+    "asset": "unit-roster-un-prs5-p-jokt.webp",
+    "pictureId": "prs5jokr_90",
+    "source": "verified-archive"
+  },
+  "un-prs5-p-quen": {
+    "archivePath": "unit/collabo/unit/prs5quen/icon/prs5quen_m.webp",
+    "asset": "unit-roster-un-prs5-p-quen.webp",
+    "pictureId": "prs5quen",
+    "source": "verified-archive"
+  },
+  "un-prs5-p-qunt": {
+    "archivePath": "unit/collabo/unit/prs5quen/icon/prs5quen_90_m.webp",
+    "asset": "unit-roster-un-prs5-p-qunt.webp",
+    "pictureId": "prs5quen_90",
+    "source": "verified-archive"
+  },
+  "un-prs5-p-vltt": {
+    "archivePath": "unit/collabo/unit/prs5volt/icon/prs5volt_90_m.webp",
+    "asset": "unit-roster-un-prs5-p-vltt.webp",
+    "pictureId": "prs5volt_90",
+    "source": "verified-archive"
+  },
+  "un-prs5-p-volt": {
+    "archivePath": "unit/collabo/unit/prs5volt/icon/prs5volt_m.webp",
+    "asset": "unit-roster-un-prs5-p-volt.webp",
+    "pictureId": "prs5volt",
+    "source": "verified-archive"
+  },
+  "un-tomb-p-lara": {
+    "archivePath": "unit/collaboww/unit/tomblara/icon/tomblara_m.webp",
+    "asset": "unit-roster-un-tomb-p-lara.webp",
+    "pictureId": "tomblara",
+    "source": "verified-archive"
+  },
+  "un-vkpf-p-aruz": {
+    "archivePath": "unit/collabo/unit/vkpfaruz/icon/vkpfaruz_m.webp",
+    "asset": "unit-roster-un-vkpf-p-aruz.webp",
+    "pictureId": "vkpfaruz",
+    "source": "verified-archive"
+  },
+  "un-vkpf-p-frey": {
+    "archivePath": "unit/collabo/unit/vkpffrey/icon/vkpffrey_m.webp",
+    "asset": "unit-roster-un-vkpf-p-frey.webp",
+    "pictureId": "vkpffrey",
+    "source": "verified-archive"
+  },
+  "un-vkpf-p-lnth": {
+    "archivePath": "unit/collabo/unit/vkpflnth/icon/vkpflnth_m.webp",
+    "asset": "unit-roster-un-vkpf-p-lnth.webp",
+    "pictureId": "vkpflnth",
+    "source": "verified-archive"
+  },
+  "un-vkpf-p-lzrd": {
+    "archivePath": "unit/collabo/unit/vkpflzrd/icon/vkpflzrd_m.webp",
+    "asset": "unit-roster-un-vkpf-p-lzrd.webp",
+    "pictureId": "vkpflzrd",
+    "source": "verified-archive"
+  }
+}

@@ -1,0 +1,51 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const origin=process.env.CALC_TEST_ORIGIN??'http://127.0.0.1:4198';
+const key='visions-workshop:last-party:v1',q='?'+new URLSearchParams({mode:'4',unit:'UN_FFT_P_AGRA','p2-unit':'UN_LW_P_LSWL'});
+async function run(browser,width){
+ const c=await browser.newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);
+ try{
+  await c.addInitScript(([k,v])=>{if(!localStorage.getItem(k))localStorage.setItem(k,v)},[key,q]);
+  await p.goto(origin+'/damage-calculator');await p.waitForFunction(()=>document.querySelector('select[name=attackerSlot]')?.value==='1');
+  await p.locator('[data-forecast-pick=target]').click();
+  await p.locator('#damage-picker button').filter({hasText:/Lasswell/}).first().click();
+  await p.locator('select[name=ability]').evaluate(e=>{e.value='SK_FFT_EC_AGRA_C_01B_MA';e.dispatchEvent(new Event('change',{bubbles:true}));});
+  const main=p.locator('[data-damage-tempo]');
+  const compare=main.locator('[data-tempo-debuff-compare]');
+  const values=main.locator('[data-tempo-units]');
+  await values.locator('..').locator(':scope > summary').click();
+  const agi=main.getByLabel('Battle AGI override',{exact:true});
+  await agi.nth(0).fill('120');await agi.nth(1).fill('100');
+  await compare.locator(':scope > summary').click();
+  await compare.locator('[data-tempo-debuff-recipient="0"]').click();
+  const baseline=()=>main.evaluate(x=>x.workshopLocalReplay());
+  const stored=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+  const before=await baseline(),saved=await stored();
+  assert.equal(before.turns[0].unit,0);
+  await compare.getByLabel('Effective AGI points down').fill('30');
+  const result=compare.locator('[data-tempo-debuff-output]');
+  assert.match(await result.innerText(),/Who acts first\s+Agrias\s*·\s*Tick 9\s+Lasswell\s*·\s*Tick 10/i);
+  assert.deepEqual(await baseline(),before);
+  assert.equal(await stored(),saved);
+  if(process.env.TURN_SCREENSHOT&&width===390)await compare.screenshot({path:process.env.TURN_SCREENSHOT});
+  await agi.nth(0).fill('100');
+  const ct=main.getByLabel('Starting CT',{exact:true});
+  await ct.nth(0).fill('90');await ct.nth(1).fill('70');
+  await compare.getByRole('button',{name:'% of current CT down',exact:true}).click();
+  await compare.locator('[data-tempo-debuff-recipient="1"]').click();
+  await compare.getByLabel('Percent of current CT down').fill('20');
+  assert.match(await result.innerText(),/80 → 64 CT/);
+  await compare.getByRole('button',{name:'CT points down',exact:true}).click();
+  await compare.getByLabel('CT points down',{exact:true}).fill('20');
+  assert.match(await result.innerText(),/80 → 60 CT/);
+  const stats=p.locator('[data-damage-debuff-compare]');
+  await stats.locator(':scope > summary').click();
+  await stats.getByRole('button',{name:'Target AGI',exact:true}).click();
+  await stats.getByLabel('Reduction (points)',{exact:true}).fill('10');
+  await stats.getByRole('button',{name:'Compare AGI in turn timing',exact:true}).click();
+  assert.equal(await compare.getByLabel('Effective AGI points down').inputValue(),'10');
+  assert.deepEqual(errors,[]);
+  console.log(width+' px: AGI flips first actor; both CT units verified; handoff from stat panel; baseline/replay unchanged.');
+ }finally{await c.close()}
+}
+(async()=>{const b=await chromium.launch({executablePath:'/tmp/chromium',headless:true,args:['--no-sandbox']});try{for(const w of [1280,390])await run(b,w)}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

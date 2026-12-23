@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const load=async path=>import('data:text/javascript;base64,'+(await readFile(path)).toString('base64'));
+const {default:worker}=await load('dist/server/index.js');
+const DB={prepare(){return{bind(){return this},async first(){return null}}},async batch(a){return a.map(()=>({results:[]}))}};
+const get=path=>worker.fetch(new Request('https://workshop.test'+path),{DB});
+const zack=await (await get('/pages/un-ff7r-p-zack')).text();
+const trials=[...zack.matchAll(/href="(\/damage-calculator\?practice=[^"]+)">Practice this ability/g)].map(m=>m[1].replaceAll('&amp;','&'));
+assert.ok(trials.some(url=>url.includes('SK_FF7R_ZACK_EN_A_01B')), 'Embrace Your Dreams links to its resolved move');
+assert.doesNotMatch(await (await get('/pages/un-lw-p-mont')).text(),/Practice this ability/);
+for(const path of new Set(trials)){
+  const url=new URL(path,'https://workshop.test');
+  assert.equal(url.searchParams.get('target'),'custom');
+  const page=await get(path);
+  assert.equal(page.status,200);
+  const html=await page.text();
+  assert.match(html,/data-damage-state/);
+  const client=html.match(/type="module" src="([^"]*damage-calc[^"]*)"/)?.[1];
+  assert.ok(client);
+  assert.match(await (await get(client)).text(),/Return to saved Calculator/);
+  const unit=url.searchParams.get('unit'),ability=url.searchParams.get('ability');
+  const projected=(await (await get('/party-formation?view=damage-inputs&vision-mastery=0&mode=4&unit='+unit)).json()).attacker;
+  const move=projected.moves.find(row=>row.id===ability);
+  assert.ok(move?.damageState?.rules.some(row=>row.key==='debuffs'));
+  const {evaluateDamageState}=await load('worker/damage-conditional.js');
+  assert.equal(evaluateDamageState(move,{debuffs:0}).bonus,0);
+  assert.ok(evaluateDamageState(move,{debuffs:2}).bonus>0);
+}
+const calculatorSource=await readFile('worker/damage-calc.js','utf8');
+const shared=calculatorSource.match(/const draftKey=[^;]+;/)?.[0]+calculatorSource.slice(calculatorSource.indexOf('export function practiceDamageStorage'),calculatorSource.indexOf('export function panelDamageReduction'));
+const {practiceDamageStorage,saveDamageDraft,readDamageDraft}=await import('data:text/javascript;base64,'+Buffer.from(shared).toString('base64'));
+const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+saveDamageDraft(storage,{values:{base:'123'}});
+const isolated=practiceDamageStorage(storage);
+assert.equal(readDamageDraft(isolated),null);
+saveDamageDraft(isolated,{values:{base:'789'}});
+assert.equal(readDamageDraft(storage).values.base,'123');
+console.log('Zack practice links, calculator entry, exact conditional logic and draft isolation passed.');

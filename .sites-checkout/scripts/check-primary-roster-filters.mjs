@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
+const code=await readFile('dist/server/index.js');
+const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const DB={prepare(){return{bind(){return this},async first(){return null}}},async batch(rows){return rows.map(()=>({results:[]}))}};
+const read=async(path,params={})=>{
+  const url=new URL(path,'https://workshop.test');
+  url.search=new URLSearchParams(params);
+  const response=await worker.fetch(new Request(url,{headers:{'oai-authenticated-user-email':'owner@example.test'}}),{DB,WORKSHOP_OWNER_EMAIL:'owner@example.test'});
+  assert.equal(response.status,200,path);
+  return params.view==='results'?response.json():response.text();
+};
+const inPrimary=markup=>markup.match(/<div class="roster-primary-filters"[^>]*>(.*?)<\/div>/s)?.[1]??'';
+const inMore=markup=>markup.match(/<details class="roster-more-filters"[^>]*>(.*?)<\/details>/s)?.[1]??'';
+for(const path of ['/units','/custom-units','/wbel/units']){
+  const html=await read(path);
+  const primary=inPrimary(html), more=inMore(html);
+  assert.ok(primary,path);
+  assert.equal(more,'',path);
+  assert.doesNotMatch(html,/name="portrait"|With portrait|Missing portrait/);
+  assert.match(html,/<div class="workshop-filter-dock"><details class="unit-kit-search-help">/);
+  for(const key of ['relation','effect','exact-job','equip-class','job-slot','rarity','cost']){
+    assert.match(primary,new RegExp('name="'+key+'"'));
+    assert.doesNotMatch(more,new RegExp('name="'+key+'"'));
+    assert.equal([...html.matchAll(new RegExp('name="'+key+'"','g'))].length,1);
+  }
+  if(path==='/custom-units')assert.match(primary,/name="group"/);
+  assert.match(primary,/<label data-roster-job-slot hidden>Job slot<select name="job-slot" disabled>/);
+}
+const filled=await read('/units',{q:'Hope','exact-job':'Time Mage','job-slot':'sub',rarity:'UR'});
+assert.match(filled,/name="q"[^>]*value="Hope"/);
+assert.match(inPrimary(filled),/name="exact-job"[\s\S]*?<option value="Time Mage" selected>/);
+assert.match(inPrimary(filled),/<label data-roster-job-slot>Job slot<select name="job-slot">[\s\S]*?<option value="sub" selected>/);
+assert.match(inPrimary(filled),/name="rarity"[\s\S]*?<option value="UR" selected>/);
+const response=await read('/units',{view:'results',q:'Hope','exact-job':'Time Mage','job-slot':'sub',effect:'Float'});
+assert.match(response.html,/un-ff13-p-hope/);
+assert.equal(response.filterLabel,undefined);
+const wrong=await read('/units',{view:'results',q:'Hope','exact-job':'Time Mage','job-slot':'main',effect:'Float'});
+assert.doesNotMatch(wrong.html,/un-ff13-p-hope/);
+const orphan=await read('/units',{view:'results',q:'Hope','job-slot':'sub'});
+const plain=await read('/units',{view:'results',q:'Hope'});
+const portrait=await read('/units',{view:'results',q:'Hope',portrait:'no'});
+assert.deepEqual(portrait,plain,'legacy Portrait input does not filter or survive in state links');
+assert.deepEqual(orphan,plain,'job slot without exact job is irrelevant and absent from return links');
+const relation=await read('/units',{view:'results',relation:'Final Fantasy XIII'});
+assert.match(relation.html,/un-ff13-p-hope/);
+assert.doesNotMatch(relation.html,/un-ff15-p-arna/);
+const expiring=await read('/units',{view:'results',q:'Bronwell','exact-job':'Dragoon','job-slot':'sub','equip-class':'3'});
+assert.match(expiring.html,/bronwell/i);
+const client=await readFile('worker/import-buffs.js','utf8');
+const begin=client.indexOf('  function syncRosterJobSlot(){');
+const end=client.indexOf('  const schedule = (delay=0,page=',begin);
+const label={hidden:true},job={value:''},slot={value:'main',disabled:true};
+const render=runInNewContext(client.slice(begin,end)+'\nsyncRosterJobSlot',{liveFilters:{querySelector:s=>s==='[data-roster-job-slot]'?label:null,elements:{namedItem:name=>name==='exact-job'?job:slot}}});
+render();
+assert.deepEqual([label.hidden,slot.disabled,slot.value],[true,true,'']);
+job.value='Dragoon';
+render();
+assert.deepEqual([label.hidden,slot.disabled],[false,false]);
+slot.value='sub';
+render();
+assert.equal(slot.value,'sub');
+job.value='';
+render();
+assert.deepEqual([label.hidden,slot.disabled,slot.value],[true,true,'']);
+console.log('Four direct Unit Browser facets plus contextual Job slot, effect/eligibility combinations, and retained search across public/custom/WBEL catalogs.');

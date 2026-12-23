@@ -1,0 +1,34 @@
+const a=require('node:assert/strict'),{chromium}=require('playwright');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',click=(h,n)=>h.getByRole('button',{name:n,exact:true}).click();
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const p=await b.newPage({viewport:{width:1440,height:920},acceptDownloads:false});p.setDefaultTimeout(8500);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.route(/download|review-zip/i,r=>r.abort());
+ if(process.argv[2])await p.route(root+'/app.js',r=>r.fulfill({path:process.argv[2],contentType:'application/javascript'}));
+ const res=await p.goto(root+'?unit=UN_FF7_P_AERT');const ready=()=>p.waitForFunction(()=>typeof data!=='undefined'&&data?.records&&unit?.id);await ready();
+ await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable effective job assignment');await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);await ready();
+ const sets=()=>p.evaluate(()=>setKitSection('Skill Sets'));
+ const select=p.getByRole('combobox',{name:'EX main job TEST assignment',exact:true});
+ const row=p.locator('.assignment-row').filter({has:select});
+ const get=()=>p.evaluate(()=>{
+   const raw=data.records['Unit:'+unit.id].raw,material=materializeFullFork(unit),v=variants[unit.id],copy=v&&material?.['Unit:'+copies[v.key]?.iname];
+   return [raw.ccsets[0].m,copy?.ccsets[0].m,jobSlots(unit,{drafted:true}).find(x=>x.type==='ex').key,jobSlots().find(x=>x.type==='ex').key];
+ });
+ await sets();a.equal(await select.inputValue(),'JB_FF7_AERT_M');await select.selectOption('JB_FF7_AERT');
+ await p.reload();await ready();await sets();a.equal(await select.inputValue(),'JB_FF7_AERT');
+ a.deepEqual(await get(),['JB_FF7_AERT_M','JB_FF7_AERT','Job:JB_FF7_AERT','Job:JB_FF7_AERT_M']);
+ await click(row,'Open job');
+ const ex=p.locator('[data-job-assignment-role="EX main job"]'),base=p.locator('[data-job-assignment-role="Original main job"]');
+ a.equal(await ex.getAttribute('data-kit-record'),'Job:JB_FF7_AERT');a.equal(await ex.getAttribute('aria-pressed'),'true');
+ a.equal(await base.getAttribute('data-kit-record'),'Job:JB_FF7_AERT');
+ await base.click();a.equal(await base.getAttribute('aria-pressed'),'true');
+ await ex.click();a.equal(await ex.getAttribute('aria-pressed'),'true');
+ await click(p.locator('#kitDetail'),'Open skill set');
+ a.equal(await p.locator('[data-skill-set-role="EX main job"]').getAttribute('aria-pressed'),'true');
+ await click(p.locator('.assigned-skill-set'),'Open job details');
+ a.equal(await ex.getAttribute('aria-pressed'),'true');
+ a.match(await p.locator('.job-equipment-eligibility').innerText(),/Original main job equipment classes/);
+ await sets();await select.selectOption('JB_FF7_AERT_M');await p.reload();await ready();await sets();
+ a.equal(await select.inputValue(),'JB_FF7_AERT_M');await click(row,'Open job');
+ a.equal(await ex.getAttribute('data-kit-record'),'Job:JB_FF7_AERT_M');a.deepEqual(errors,[]);
+ console.log('PASS',res.headers()['x-workshop-local-revision'],'effective EX job ID across assignment, Jobs and Skill Sets, same-ID roles remain separate, native equipment scope, save/reload and restore');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

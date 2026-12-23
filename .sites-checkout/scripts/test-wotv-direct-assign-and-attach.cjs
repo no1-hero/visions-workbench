@@ -1,0 +1,35 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',id='UN_FF7_P_AERT',chosen='SK_LW_TIM_R_1',old='SK_LW_MKN_R_1',heal='SK_LB_FF7_AERT';
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+const p=await b.newPage({viewport:{width:1280,height:950}}),err=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>err.push(e.message));
+if(process.env.WB_QUICK_ASSIGN_APP)await p.route(root+'/app.js',r=>r.fulfill({path:process.env.WB_QUICK_ASSIGN_APP,contentType:'application/javascript'}));
+const d=await(await p.request.get(root+'/data')).json(),orig=d.records['UnitAbilityBoard:'+id].raw,n=orig.panels.find(n=>n.value===old);
+const panel=()=>p.getByRole('navigation',{name:'Kit editor sections'}),cat=name=>panel().getByRole('button',{name,exact:true});
+const snap=()=>p.evaluate(()=>testTargetState());
+await p.goto(root+'?unit='+id);await cat('Abilities').click();
+const ability=p.locator('[data-kit-record="Skill:'+chosen+'"]');
+if(!(await ability.count())){const show=p.getByRole('button',{name:/show subjob abilities/i});if(await show.count())await show.click();}
+await ability.click();
+const before=await snap();
+await p.locator('#kitDetail').getByRole('button',{name:'Assign to TEST slot',exact:true}).press('Enter');
+const dlg=p.getByRole('dialog');await dlg.getByRole('combobox',{name:'Compatible TEST slot'}).waitFor();assert(await dlg.getByRole('button',{name:'Assign to TEST slot',exact:true}).isDisabled());
+const compatible=dlg.getByRole('combobox',{name:'Compatible TEST slot'});
+assert.equal(await compatible.getByRole('option',{name:/· Actions ·/}).count(),0);
+const target=await compatible.locator('option').filter({hasText:'(node '+n.panel_id+')'}).getAttribute('value');assert(target);
+await compatible.selectOption(target);await dlg.getByRole('button',{name:'Assign to TEST slot',exact:true}).press('Enter');await dlg.waitFor({state:'hidden'});
+const state=()=>p.evaluate(({id,idx})=>{const v=variants[id],g=materializeFullFork(unit);return {assigned:g['UnitAbilityBoard:'+copies[v.key].iname].panels[idx],jobs:Object.keys(g).filter(x=>x.startsWith('Job:')),skills:Object.keys(g).filter(x=>x.startsWith('Skill:')),source:data.records['UnitAbilityBoard:'+id].raw}}, {id,idx:orig.panels.findIndex(r=>r.panel_id===n.panel_id)});
+const landed=await state();assert.deepEqual(landed.assigned,{...n,value:chosen});assert.deepEqual(landed.source,orig);assert.deepEqual(landed.jobs,[]);assert.deepEqual(landed.skills,[]);
+await p.reload();await p.locator('.unit-dossier-editor').waitFor();assert.deepEqual(await state(),landed);
+await cat('Effects').click();const safe=await snap();assert.notEqual(before,safe);
+await p.getByRole('button',{name:'Add an effect to an ability',exact:true}).press('Enter');
+await dlg.getByRole('combobox',{name:'Receiving TEST ability'}).selectOption('Skill:'+heal);
+await dlg.getByRole('button',{name:'Open attachment controls',exact:true}).click();
+await dlg.getByRole('button',{name:'Add target effect',exact:true}).waitFor();
+assert.match(await dlg.locator('.test-edit-body > section').first().locator('h3').textContent(),/Linked effects and upgrades/);
+await dlg.getByRole('button',{name:'Add target effect',exact:true}).click();
+await dlg.getByRole('searchbox',{name:'Search templates'}).fill('defense healing wind');
+const effect=dlg.locator('[data-template-choice="Buff:BUFF_LB_FF7_AERT_2"]');await effect.click();
+await dlg.getByRole('button',{name:'Queue TEST record',exact:true}).click();assert.equal(await snap(),safe);
+await dlg.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await snap(),safe);
+assert.deepEqual(err,[]);console.log('Passed from actual Abilities and Effects tabs: compatible unit-only assignment, native slot untouched, reload, direct attachment entry, queue/cancel with no extra draft writes.');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

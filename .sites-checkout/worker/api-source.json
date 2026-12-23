@@ -1,0 +1,18 @@
+{
+  "exportDate": "2026-12-06",
+  "source": "wotv-data-tables (2).zip",
+  "sourceSha256": "07d8eba8e7fd9052d7d9a0eec89a0f40873845c118e736d128151978d6f72d1c",
+  "previousSourceSha256": "0e886ac78c54d0f35838fa743f04f40c5624e147cfbb1ccbf2d3a74815b5cfa6",
+  "validation": "Integrity checked against the December 6 Verified archives export; indexed records rebuilt from the archive.",
+  "verification": {
+    "comparedWithRegeneratedArchiveProjection": {
+      "units": 369,
+      "abilities": 14437,
+      "effects": 15240,
+      "equipment": 3034,
+      "visionCards": 334
+    },
+    "mismatchedRecords": 0,
+    "scope": "Indexed records and exported fields only. Workshop labels, custom notes and derived interpretations are separate."
+  }
+}

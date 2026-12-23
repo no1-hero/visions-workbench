@@ -1,0 +1,9 @@
+# Target-adjacent attack relocation
+
+Hero's confirmed rule: an ability that moves the caster lands on the closest eligible panel next to the selected target on the caster's approach side.
+
+The archive exposes several distinct movement actions. The first supported family is single-recipient instant damage with movement type 2 and movement recipient mode 2. Shift Attack and Warp-Strike+ are real examples. Selecting a target still requires a known range/height, a legal target and the original line check where specified. An adjacent occupied enemy panel is never used as a landing panel. If there is no in-bounds, unblocked, empty panel on the caster side, the command cannot proceed. A caster already on the required side can stay on that panel. When both possible approach panels are equally close, Workshop does not invent a tie-break. When blocked on the only approach side, it does not substitute the far side.
+
+Preview and resolution compute accuracy, distance-dependent modifiers, and damage from the same post-landing position. The landing is carried in a typed engine result, not a generic change to unit coordinates. AP and uses are committed only once, even on a miss. Undo relies on the existing immutable action history. The ability does not spend the separate Move command in this sandbox; that turn-rule interaction needs a live-game comparison.
+
+Conservative limits: Until the exact vertical boundary for the movement field is verified, the destination must satisfy the recorded movement height relative to both the caster and the selected target. Existing KO body occupancy is preserved. Immobilize, direction ties, paths that combine piercing/knockback, support/tile movement, self-centered damage after relocating, and other movement-recipient modes remain unverified. Other listed hit effects are still separately tracked as partial. No claim of full client-game parity follows from the Workshop smoke tests.

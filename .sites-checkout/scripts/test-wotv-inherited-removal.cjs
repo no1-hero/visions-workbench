@@ -1,0 +1,65 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',uid='UN_FF7_P_AERT',skill='SK_FF7_EC_AERT_C_01B',short='SK_FF7_AERT_M_2',remove='BUFF_FF7_EC_AERT_C_01B';
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+try{const p=await b.newPage({viewport:{width:1440,height:900},acceptDownloads:true});p.setDefaultTimeout(12000);
+const errors=[];p.on('pageerror',e=>errors.push(e.message));
+if(process.env.WB_REMOVAL_APP)await p.route(root+'/app.js',r=>r.fulfill({path:process.env.WB_REMOVAL_APP,contentType:'application/javascript'}));
+await p.goto(root+'?unit='+uid);
+const open=async id=>{const card=p.locator('.unit-dossier-job-group > [data-dossier-skill="'+id+'"]');if(await card.getAttribute('open')===null)await card.locator(':scope > summary').click();await card.getByRole('button',{name:'Edit ability',exact:true}).click();return card;};
+const d=p.getByRole('dialog'),tabs=d.getByRole('group',{name:'Ability editor sections'});
+const effects=()=>tabs.getByRole('button',{name:'Effects',exact:true}).click();
+const state=()=>p.evaluate(()=>testTargetState());
+const original=await state();
+await open('SK_FF7_EC_AERT_C_02B_B');await effects();
+a.match(await d.locator('select[data-path=\'["t_buffs",0]\'] option:checked').textContent(),/HP recovery 210% MAG modifier/);
+a.match(await d.locator('select[data-path=\'["t_buffs",1]\'] option:checked').textContent(),/SPR \+15 \(3 turns\)/);
+await d.getByRole('button',{name:'Cancel',exact:true}).click();a.equal(await state(),original);
+await open(skill);await effects();await d.getByRole('button',{name:'Remove inherited effect',exact:true}).click();
+a.equal(await d.locator('[data-inherited-remove]').count(),1);await d.locator('[data-inherited-remove="'+remove+'"]').click();
+a.equal(await state(),original);
+await tabs.getByRole('button',{name:'Settings',exact:true}).click();
+const cost=d.locator('input[data-path=\'["cost_ap"]\']');await cost.fill('21');
+await d.getByRole('button',{name:'Save to TEST',exact:true}).click();
+if(await d.isVisible())throw Error(await d.getByRole('status').innerText());
+const verify=()=>p.evaluate(({skill,short})=>{
+ const k=formRecord('Skill:'+skill),c=copies[k],m=materializeFullFork(unit),r=m?.['Skill:'+c?.iname];
+ return {id:r?.iname,cost:r?.cost_ap,target:r?.t_buffs,normal:data.records['Skill:'+short].raw.t_buffs,
+   ex:data.records['Skill:'+skill].raw.t_buffs,issues:reviewTestLinks(unit).issues};
+},{skill,short});
+const got=await verify();a.equal(got.cost,21);a.deepEqual(got.target,got.normal);a.equal(got.ex.at(-1),remove);a.deepEqual(got.issues,[]);
+const ray=p.locator('.unit-dossier-job-group > [data-dossier-skill="'+skill+'"]');
+const preview=ray.locator(':scope > .unit-dossier-ability-body [aria-label="Ability effects"]');
+const visibleKit=async()=>{
+ a.equal(await p.getByRole('group',{name:'Kit being viewed'}).getByRole('button',{name:'TEST kit',exact:true}).getAttribute('aria-pressed'),'true');
+ a.equal(await ray.count(),1);
+ a.ok(await preview.isVisible());
+ a.match(await preview.innerText(),/AP reduction\s+−20/);
+ a.doesNotMatch(await preview.innerText(),/Immobilize/);
+ a.doesNotMatch(await ray.locator(':scope > .unit-dossier-ability-body').innerText(),/Active TEST ability/);
+};
+await visibleKit();
+await p.reload();await p.locator('.unit-dossier-editor').waitFor();a.deepEqual(await verify(),got);
+if(await ray.getAttribute('open')===null)await ray.locator(':scope > summary').click();
+await visibleKit();
+await p.getByRole('group',{name:'Kit being viewed'}).getByRole('button',{name:'Original kit',exact:true}).click();
+if(await ray.getAttribute('open')===null)await ray.locator(':scope > summary').click();
+await ray.locator('.dossier-archive-report[data-state="ready"]').waitFor();
+a.match(await ray.locator('.dossier-archive-report').innerText(),/Immobilize/i);
+a.match(await preview.innerText(),/Immobilize/i);
+await p.getByRole('group',{name:'Kit being viewed'}).getByRole('button',{name:'TEST kit',exact:true}).click();
+if(await ray.getAttribute('open')===null)await ray.locator(':scope > summary').click();
+await visibleKit();
+await p.locator('#reviewTab').click();a.ok(await p.locator('[data-effect-removal="'+got.id+'"]').isVisible());
+const pack=p.locator('.review-zip');await pack.locator('summary').click();await pack.getByLabel('Author',{exact:true}).fill('Disposable QA');
+await pack.getByRole('button',{name:'Validate',exact:true}).click();const download=pack.getByRole('button',{name:'Download ZIP locally'});
+try{await p.waitForFunction(()=>[...document.querySelectorAll('.review-zip button')].some(b=>b.textContent==='Download ZIP locally'&&!b.disabled),{},{timeout:30000});}
+catch{throw Error(await pack.getByRole('status').innerText());}
+const [f]=await Promise.all([p.waitForEvent('download'),download.click()]);
+const proc=spawnSync('py',['-3.12','-c','import json,zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert z.namelist()==["edit-pack.json"]; print(json.dumps(json.loads(z.read("edit-pack.json"))))',await f.path()],{encoding:'utf8',windowsHide:true});
+a.equal(proc.status,0,proc.stderr);const x=JSON.parse(proc.stdout);
+a.deepEqual(x.changes,[]);
+a.deepEqual(x.new_rows.find(y=>y.iname===got.id),{table:'Skill',copy_of:short,iname:got.id,cost_ap:21});
+a.ok(x.new_rows.some(y=>y.table==='Skill'&&y.replace?.some(e=>e.skill_after===got.id)));
+a.equal(x.new_rows.some(y=>y.table==='Buff'),false);a.deepEqual(errors,[]);
+console.log('PASS Holy Prayer exact effect values; Ray removes only Immobilize and changes cost 20 -> 21 in one locally validated ZIP with unchanged originals');
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});

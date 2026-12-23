@@ -1,0 +1,20 @@
+.battle-guide .battle-guide-lead{padding:.75rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.battle-guide-lead p{flex:1 1 18rem;margin:0;color:var(--damage-muted,#ead7b9)}
+.battle-directory-links{display:flex;flex-wrap:wrap;gap:.55rem;padding:0 1rem .7rem}
+.battle-guide>.battle-check-content,.battle-raw-checks{padding:0 1rem .8rem}
+.battle-combat-checks{margin-block:1rem}
+.battle-combat-checks>summary{padding:.3rem .2rem .55rem;font-weight:700;cursor:pointer}
+.battle-combat-checks>summary span{margin-inline-start:.6rem;color:var(--damage-muted,#ead7b9);font-weight:400;font-size:.88rem}
+.battle-raw-checks{display:grid;gap:.5rem;padding:.3rem 0 0}
+.battle-raw-check{scroll-margin-top:1rem}
+.battle-raw-check>summary{cursor:pointer}
+.battle-raw-check .battle-check-content{padding:.65rem 0 0}
+.battle-check-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(15rem,1fr);gap:.8rem;align-items:start}
+.battle-check-layout .turn-tool-form{margin:0}
+.battle-check-layout .battle-check-output{min-width:0;margin:0}
+.battle-check-layout h3{margin:.1rem 0 .7rem}
+.battle-check-content>.calculator-method{margin:.65rem 0 0}
+@media(max-width:820px){.battle-check-layout{grid-template-columns:1fr}.battle-check-layout .battle-check-output{padding:.65rem}}
+
+.battle-raw-options{grid-column:1/-1}
+.battle-raw-options[open]>fieldset{margin-top:.45rem}

@@ -1,0 +1,9 @@
+# Independent viewer audit — local build 99
+
+**Verified:** Reran the actual non-intercepted Workbench → private canonical Formation → Calculator browser regression on build 99. It passed the Healing Wind modifier and cap, Ray AP/display, Sage's Staff gear change, desktop/narrow Stats Details, saved-draft isolation, and stale-draft behavior in the recorded fixture. This is not every report or stat layer.
+
+**Reproduced failing workflow:** From Aerith's Protective Familiar card, changed native TP cost `cost_mp` from 44 to 45, saved, reloaded, confirmed the materialized TEST record is 45 and Original remains 44, and clicked **Open TEST Formation**. The popup displayed “Private Formation unavailable. Unsupported TEST ability or assignment.” In the provider, the active cost validator recognizes `cost_ap` and `cost_tp` rather than the native `cost_mp`. This is a private preview failure on an otherwise valid Workbench edit.
+
+**Coverage corrections:** The 3,035 native Artifact classification inventory already exists in `docs/workbench-formation-equipment-disposition.csv`; do not redo it or count it as proof of private eligibility/import. The stat/TMR projections Codex cited were provider-level checks, not browser authoring-to-formation journeys. The successfully imported non-healing ability was an AP-cost edit, not a successful added/removed effect through the viewer. Remaining work is those actual workflows, report/role parity, and the full 30/31 pass. Retain explicit holds for combinations lacking Launcher proof.
+
+**Ownership:** Codex still owns viewer, provider and calculator integration. Himmel owns the geometry settings labels / exact typed comparisons in the Workbench client and generator outside the viewer functions. Coordinate the shared file before editing; no production, game, account, or shop changes.

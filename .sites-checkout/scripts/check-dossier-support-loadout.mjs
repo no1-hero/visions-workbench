@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+
+const {default:worker}=await import('data:text/javascript;base64,'+
+  (await readFile('dist/server/index.js')).toString('base64'));
+const DB={prepare(){return {bind(){return this},async first(){return null}}},async batch(q){return q.map(()=>({results:[]}))}};
+const get=path=>worker.fetch(new Request('https://workshop.test'+path),{DB});
+const path='/pages/un-ff15-p-prmt';
+const initial=await get(path);
+assert.equal(initial.status,200);
+const html=await initial.text();
+for(const slot of ['support1','support2'])assert.match(html,new RegExp('data-stat-slot="'+slot+'" data-equipped-id=""'));
+assert.match(html,/data-stat-slot="gear1" data-equipped-id="AF_FF15T_GUN_000_5"/);
+const {items}=await(await get(path+'?statsView=choices&slot=support1')).json();
+const scope=items.find(row=>row.name==='Customized Scope+');
+const arsenal=items.find(row=>row.name==='Customized Arsenal');
+assert.ok(scope.effects.some(effect=>effect.includes('Range (+2)')));
+assert.ok(arsenal.effects.some(effect=>effect.includes('AGI (+12%)')));
+const report=async(params={})=>await (await get(path+'?'+new URLSearchParams({statsView:'report',...params}))).json();
+const both=await report({'stat-support1':scope.id,'stat-support2':arsenal.id});
+assert.deepEqual(both.report.members[0].supports,[scope.id,arsenal.id]);
+assert.ok(both.report.supportPreview[0].modifiers.some(([name,value])=>name==='Range'&&value==='+2'));
+assert.ok(both.report.supportPreview[0].modeled.some(([name,value])=>name==='DEF Piercing Rate'&&value==='+40'));
+assert.ok(both.report.supportPreview[1].modeled.some(([name])=>name==='AGI'));
+assert.equal(both.slots[0].id,'AF_FF15T_GUN_000_5');
+assert.match(both.html,/Equipped passives/);
+assert.match(both.html,/The raw subtotal above excludes all passives/);
+assert.deepEqual(both.report.rawStats,(await report()).report.rawStats);
+const duplicate=await report({'stat-support1':scope.id,'stat-support2':scope.id});
+assert.deepEqual(duplicate.report.members[0].supports,[scope.id,null]);
+assert.match(duplicate.report.warnings.join(' '),/already equipped in the other slot/);
+const invalid=await report({'stat-support1':'AF_FF15T_GUN_000_5','stat-support2':arsenal.id,'stat-gear1':''});
+assert.deepEqual(invalid.report.members[0].supports,[null,arsenal.id]);
+assert.equal(invalid.slots[0].id,null,'editing supports preserves the explicit removal of signature equipment');
+console.log('Prompto TEST dossier supports: resolved choices, modeled contributions, duplicate rules, and untouched raw gear.');

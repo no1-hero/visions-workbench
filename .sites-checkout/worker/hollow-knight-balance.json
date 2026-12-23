@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 3,
+  "status": "Workshop TEST kits · Lv. 20 balance revision. Workbook baselines are unchanged. These are Workshop test specifications, not native server records or a WBEL eligibility decision.",
+  "rules": [
+    "Budgeted loadout: main command, one subcommand, two supports, one reaction, Master, Dream, and one signature weapon. Normal attacks are free and unlimited. No new Limit Breaks.",
+    "AP/TP and uses are listed at base, before passives. Refunds resolve after the attack and cannot exceed Max AP. Uses are per battle.",
+    "Damage percentages are total base modifiers per target, not per hit. Damage bonuses written as modifier points add to that total. Accuracy bonuses do not make attacks Guaranteed Hits.",
+    "A one-or-two-target move chooses a primary and optionally a different second enemy. Native line, diamond and cone geometry apply. Forced movement cannot end on occupied or invalid tiles; if blocked, the attacker stays in place. Knockback stops before the blocked tile.",
+    "“Once per action” is shared by every hit and target of that action. Follow-ups and reaction events do not trigger each other or compound the attacker’s once-per-action gains. HP threshold effects resolve after surviving the hostile action, never from self-cost, friendly damage or poison.",
+    "Debuff scaling counts active removable negative stat or resistance effects, one per affected stat, before the move applies its own debuffs. It excludes ailments, marks, immunities, seals and damage over time.",
+    "CT changes are expressed on a 0–100 display scale. Status effects refresh rather than stack unless expressly stated. Revive-only effects trigger after successful revival, never on KO alone."
+  ],
+  "benchmarks": [
+    "Cecil Soldier Hazard Break: 225%, 29 AP, 3 uses, 10% max-HP cost and pre-hit Protect removal (SK_LW_SWN_M_4_SUB). Hornet inherits this exact variant.",
+    "Light Lenneth Binding Javelin: 165%, 22 AP, 4 uses (SK_LW_LLN_M_1_SUB). Its standard passive variant adds +1 Range for that skill only.",
+    "Astrius Transcendental Weaveblade: 200%, 43 AP, 1 use, pre-hit Physical Barrier destruction and a non-chaining follow-up window (SK_LB_LW_ASTR_01).",
+    "Jayden Flame Guard Command: 34 TP, 2 uses (SK_LW_JEDN_04_M_3). It is the broad utility benchmark, not a reason to put every defensive layer on one button.",
+    "Undying Court: 58 AP, 1 use, self and one ally Reraise plus add-ons (SK_LB_LW_RTAL). A TP version should have very limited availability and fewer add-ons."
+  ],
+  "units": {
+    "un-hk-p-horn": {
+      "name": "Hornet",
+      "role": "Mobile frontline breaker; swap between Pierce lines, close Slash chains, and ranged Missile pressure.",
+      "setup": [
+        "UR / Light / cost 100 / main job Princess Protector / weapon: Katana.",
+        "Max-level workbook stats: HP 4680.0, TP 119.0, AP 121.0, ATK 464.0, DEF 5.0, SPR 0.0, AGI 60.0, MAG 84.0, DEX 210.0, LUCK 236.0, MOVE 3.0, JUMP 2.0.",
+        "Attack-type resistances: Slash 15%, Pierce 15%, Strike 5%, Missile 5%, Magic 15%. Status resistances: Charm 50%, Frostbite 25%, Disable 10%. Unlisted elemental and ailment resistances: 0%.",
+        "Inherited jobs: Soldier (Light Cecil standard subcommand with Hazard Break) and Trick Lancer (Light Lenneth); maintain the exact inherited records currently linked on the workbook dossier. Signature weapon: Katana."
+      ],
+      "passives": [
+        "Master: Light allies Max HP +10% and Light Attack +15. Self AP consumption −15%, Reaction Block Rate +50 and Area Attack Res Piercing +20. Remove the unconditional two-hit mitigation; Threefold Melody is the team defensive opener.",
+        "Dream: 15% damage reduction for Wider Attack Area, +10 Area Attack Res, +15 Physical Dmg Reduction Piercing. Use the server’s native wider-area classification.",
+        "Evolved Hunter’s Crest: ATK +20%, Slash Res Piercing +30, DEF Piercing +30 and Unit Attack Res +10. At the end of a successful commanded damaging attack, gain one stack for 3 turns, max 3; each adds ATK +5%. Read stacks at action start. Clear stacks after a hostile direct action actually removes HP; misses, fully absorbed hits, poison and self-cost do not clear them.",
+        "Faydown Cloak: Move +1, Jump +1, AGI +12%. Keep standard Soldier and Trick Lancer supports; Javelineer increases Binding Javelin range only."
+      ],
+      "abilities": [
+        {
+          "name": "Normal Attack",
+          "slot": "Basic",
+          "ap": 0,
+          "tp": 0,
+          "uses": null,
+          "cast": null,
+          "aim": "Orthogonal line 2, Range Height 1; one selected enemy; native line ordering.",
+          "modifier": 100,
+          "hits": 1,
+          "damage": "ATK / physical Pierce / Light",
+          "effects": "100% test baseline; use native normal-attack AP recovery and line ordering. No secondary target or movement."
+        },
+        {
+          "name": "Threefold Melody",
+          "slot": "Main",
+          "ap": 0,
+          "tp": 36,
+          "uses": 2,
+          "cast": null,
+          "aim": "Choose Hornet’s own panel or a panel one orthogonal step away, including a legal empty panel (range 1, Height 1). Affect eligible allies on the center and four orthogonal neighboring panels; no diagonals. No ally target is required.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "Bestow a physical barrier (50%, two hits, up to 3 turns) on affected allies and Hornet. Only Hornet gains Haste and one Courage trigger for 3 turns. No barrier-break immunity, Courage-removal seal or low-HP refund."
+        },
+        {
+          "name": "Savior of Pharloom",
+          "slot": "Main",
+          "ap": 0,
+          "tp": 32,
+          "uses": 2,
+          "cast": null,
+          "aim": "Self only.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "For 3 turns, grant 20% wider-area magic damage reduction and a physical proximity reduction of 5/10/15/20% at distances 2/3/4/5 (0 outside). No repeat healing or CT gain. A commanded attack that hits the primary triggers Needle-bounce after damage, up to 4 times per cast: primary only if still alive, ATK-based non-elemental Pierce 86%, +20 Unit Res Piercing for that follow-up only, no chains or proc recursion; no forced movement. No pre-hit Critical Dmg Res debuff."
+        },
+        {
+          "name": "Sharpdart",
+          "slot": "Main",
+          "ap": 20,
+          "tp": 0,
+          "uses": 4,
+          "cast": null,
+          "aim": "Line 3, Range Height 1; one enemy; line of sight.",
+          "modifier": 165,
+          "hits": 1,
+          "damage": "ATK / physical Pierce / Light",
+          "effects": "Remove Reraise then deal damage. If this ability KOs the target, restore 15 AP once per action."
+        },
+        {
+          "name": "Silkspear",
+          "slot": "Main",
+          "ap": 29,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "Directional line 5, Range Height 1 to selected tile, Area Height 2 to affected enemies.",
+          "modifier": 200,
+          "hits": 1,
+          "damage": "ATK / physical Pierce / Light",
+          "effects": "Destroy physical barriers and physical spikes before damage on eligible enemies in line."
+        },
+        {
+          "name": "Thread Storm",
+          "slot": "Main",
+          "ap": 36,
+          "tp": 0,
+          "uses": 2,
+          "cast": null,
+          "aim": "Self-centered diamond radius 2, Area Height 2.",
+          "modifier": 200,
+          "hits": 4,
+          "damage": "ATK / physical Slash / Light",
+          "effects": "Remove Physical Dmg Reduction and lower Slash Res by 25 for 3 turns before the four hits (+50 hit). No Type Chain Res Down or cast-only Area Attack Res Piercing. Hornet retains the +20 Area Attack Res Piercing from her Master Ability."
+        },
+        {
+          "name": "Pale Nails",
+          "slot": "Main",
+          "ap": 30,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "One or two selected enemies within diamond 4, Range Height 1; no splash.",
+          "modifier": 200,
+          "hits": 2,
+          "damage": "ATK / physical Missile / Light",
+          "effects": "For this cast, +30 Missile Res Piercing and +50 hit; add 30 modifier points if Hunter’s Crest has 3 stacks at action start. No Unit Attack Res Piercing on Pale Nails itself. Any Needle-bounce uses its own separate penetration."
+        },
+        {
+          "name": "Cross Stitch & Bind",
+          "slot": "Princess Protector subcommand",
+          "ap": 0,
+          "tp": 30,
+          "uses": 2,
+          "cast": null,
+          "aim": "Self, usable at 50% HP or lower.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "Heal 40% Max HP immediately on use. Gain a 70% general barrier for two hits or one turn; while active, it nullifies Physical Barrier Destruction once. On surviving hostile direct damage during that turn, counter once per cast if the source is within diamond 4, Height 1 (200% ATK-based non-elemental Slash, ordinary accuracy and reaction suppression). No automatic heal at the threshold or deferred heal."
+        },
+        {
+          "name": "Rune Rage",
+          "slot": "Princess Protector subcommand",
+          "ap": 27,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "One enemy within diamond 4, Range Height 3.",
+          "modifier": 165,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Light",
+          "effects": "Snapshot pre-existing qualifying stat debuffs before applying own DEF Down. Then apply DEF −15 for 3 turns (two stacks max, −30 total, reapplication refreshes both) and deal damage. +10 modifier points per pre-existing stat debuff (max +30), plus +15 if the previous commanded ability was Rune Rage (does not compound; another commanded ability resets it). One modifier per stat, not per stack."
+        }
+      ],
+      "reactions": [
+        "No bespoke always-available reaction; select standard Soldier Counter Slash or Trick Lancer Counter Trick. Cross Stitch & Bind is a temporary triggered counter, not a separate slot or double-proc. No Limit Break."
+      ],
+      "weapon": [
+        "Pure Steel Needle, Katana. Standard UR katana base stats and eligibility; the passives below are its unique effects.",
+        "All eligible wielders: Slash Res Piercing +30. Hornet only: DEF Piercing +20. On first time surviving an enemy action at 10% HP or lower, own CT +15 once per battle. Do not add the workbook’s recurring blanket buff-removal protection."
+      ],
+      "testRules": {
+        "crestResetsOn": "hostile-direct-hp-loss",
+        "paleNails": {
+          "missilePiercing": 30,
+          "unitPiercing": 0
+        },
+        "threadStorm": {
+          "hits": 4,
+          "castAreaPiercing": 0,
+          "masterAreaPiercing": 20,
+          "typeChainResDown": 0
+        },
+        "bind": {
+          "uses": 2,
+          "healPercentOnUse": 40,
+          "barrierPercent": 70,
+          "barrierHits": 2,
+          "sealUses": 1,
+          "counterUses": 1
+        },
+        "threefoldMelody": {
+          "range": 1,
+          "area": "orthogonal-plus",
+          "allyReceives": [
+            "physical-barrier"
+          ],
+          "selfReceives": [
+            "physical-barrier",
+            "haste",
+            "courage"
+          ]
+        }
+      }
+    },
+    "un-hk-p-lace": {
+      "name": "Lace",
+      "role": "Fast evasive duelist; Haste opens her burst window, but dispels and accurate pressure can answer it.",
+      "setup": [
+        "UR / Earth / cost 100 / main job Manic Duelist / weapon: Katana.",
+        "Max-level workbook stats: HP 4680.0, TP 119.0, AP 121.0, ATK 464.0, DEF 0.0, SPR 0.0, AGI 64.0, MAG 84.0, DEX 210.0, LUCK 236.0, MOVE 4.0, JUMP 2.0, EVADE 22.0, CRIT RATE 20.0, CRIT DAMAGE 15.0.",
+        "Attack-type resistances: all five 0% (provisional). Status resistances: Sleep 50%, Disable 25%, Stop 10%. Unlisted elemental and ailment resistances: 0%.",
+        "Duelist: Lucio UN_LW_P_LCIO_01 slot 3. Native actions SK_LW_RAB_M_1_SUB and SK_LW_RAB_S_1 through S_4; reaction SK_LW_RAB_R_1 Mirage Feint.",
+        "Assassin: Ruin Sterne UN_LW_P_STRN_01 slot 3. Native actions SK_LW_ASS_M_1, SK_LW_ASS_M_2, SK_LW_ASS_M_3_SUB and SK_LW_ASS_S_1 through S_3; reaction SK_LW_ASS_R_1 Dark Shadow."
+      ],
+      "passives": [
+        "Master: Earth allies Max HP +10%, Earth Attack +15. Self Luck +20%, Reaction Block Rate +40, Unit Attack Res Piercing +15, Area Evasion +15.",
+        "Dream: Physical Dmg +5%, Critical Hit Rate +20, Critical Dmg +15, Physical Dmg Reduction Piercing +20, AP consumption −20%.",
+        "Grand Mother’s Favorite: ATK +24%, AGI +12%, Physical Dmg +12%, DEF and Slash Res Piercing +30 each, Evasion +15. Once per battle, a hostile direct hit that leaves Lace alive and drops her from above 50% HP to 50% or below grants one Phase 2 Balestra. No trigger from misses, KO, Reraise, poison or self-cost. This replaces the old automatic Haste and does not grant piercing, CT, healing, or an extra turn.",
+        "Silken Sway: AGI +8%, Luck +24%. Duelist supports: Fatal Bladework (+15 Crit, +20 Crit Dmg); Duelist Lore (+12 EVA, +40 DEF Piercing). Assassin: Evasion Up Lv. 1 (+15 EVA); Assassin Lore (+40 Slash Res Piercing, +50% Acquired AP)."
+      ],
+      "abilities": [
+        {
+          "name": "Normal Attack",
+          "slot": "Basic",
+          "ap": 0,
+          "tp": 0,
+          "uses": null,
+          "cast": null,
+          "aim": "Orthogonal adjacent enemy, Range Height 1.",
+          "modifier": 100,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Earth",
+          "effects": "Native katana normal attack without relocation."
+        },
+        {
+          "name": "Delight in Battle",
+          "slot": "Main",
+          "ap": 0,
+          "tp": 32,
+          "uses": 1,
+          "cast": null,
+          "aim": "Self-centered ally diamond radius 2, Area Height 2; includes self.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "Give affected units nonstacking AGI +10%, Luck +15%, and Evasion +20 for 3 turns. No Guaranteed Hit nullification or Reraise."
+        },
+        {
+          "name": "Frenzied Fray",
+          "slot": "Main",
+          "ap": 0,
+          "tp": 34,
+          "uses": 2,
+          "cast": null,
+          "aim": "Self only.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "Haste for 3 turns; Move +1 and Jump +1 while that Haste remains, capped at 3 turns. Grant 50% general barrier up to 2 landed damage instances for 3 turns. No immunity to dispel or barrier break, no AP auto-restore, and no extra reaction in v1."
+        },
+        {
+          "name": "Lunge",
+          "slot": "Main",
+          "ap": 18,
+          "tp": 0,
+          "uses": 4,
+          "cast": null,
+          "aim": "One enemy in line 5, Range Height 1.",
+          "modifier": 165,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Earth",
+          "effects": "Raise own AGI 15% for 3 turns before damage. Then move adjacent to that target’s original tile if legal. If this attack KOs the target, restore 10 AP once per action."
+        },
+        {
+          "name": "Balestra",
+          "slot": "Main",
+          "ap": 32,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "Select one enemy in diamond 4, Range Height 3. The Phase 2 cast alone extends to diamond 5.",
+          "modifier": 200,
+          "hits": 3,
+          "damage": "ATK / physical Slash / Earth",
+          "effects": "Remove Physical Dmg Reduction by Distance before damage (+50 hit). Normal Balestra is 200% and repositions by the primary target as before; no Haste damage bonus. The single banked Phase 2 cast stays in the same command slot, uses 32 AP and the same use pool, and does not move Lace. At distances 1/2/3/4/5 the total modifier is 200/200/215/230/245%. The upgrade has no timer; a legal use consumes it even on a miss."
+        },
+        {
+          "name": "Void Pin",
+          "slot": "Main",
+          "ap": 29,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "One enemy in line 4, Range Height 1; line of sight.",
+          "modifier": 200,
+          "hits": 1,
+          "damage": "ATK / physical Slash / non-elemental",
+          "effects": "Remove Courage and Reraise before damage. Guaranteed Hit. If target survives a successful hit, attempt 1-tile knockback away from Lace’s original tile; then move adjacent to the target’s resulting tile if legal."
+        },
+        {
+          "name": "Triple Cut & Flourish",
+          "slot": "Main",
+          "ap": 34,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "One selected enemy in diamond 4, Range Height 1.",
+          "modifier": 200,
+          "hits": 3,
+          "damage": "ATK / physical Slash / Earth",
+          "effects": "Before damage: DEF −20 and Type Chain Res −30 for 3 turns. Deal damage (+30 hit); on a successful hit, subtract 15 CT once."
+        },
+        {
+          "name": "Double Lunge",
+          "slot": "Manic Duelist subcommand",
+          "ap": 24,
+          "tp": 0,
+          "uses": 2,
+          "cast": null,
+          "aim": "One enemy in diamond 3, Range Height 1.",
+          "modifier": 165,
+          "hits": 2,
+          "damage": "ATK / physical Slash / Earth",
+          "effects": "Lower Slash Res by 20 for 3 turns before damage (+50 hit); no relocation."
+        },
+        {
+          "name": "Moulinet",
+          "slot": "Manic Duelist subcommand",
+          "ap": 26,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "One enemy in diamond 3, Range Height 1.",
+          "modifier": 200,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Earth",
+          "effects": "Reduce current Unit Attack Res by 60% proportionally for 3 turns (native proportional reduction, not −60 points), destroy physical barriers/spikes, then deal damage (+50 hit). Earth, not Dark, for the v1 test."
+        }
+      ],
+      "reactions": [
+        "Silken Riposte (working name), one equip slot: after a hostile attack directly targeting Lace, if she survives and at least one hit was evaded and no hit in the same action triggered Phase 2, 25% activation once per entire action. Gain ATK +15%, Physical Dmg +5%, AGI +5% for 3 turns; max 2 stacks with duration refresh. No CT gain in v1. Not a separate damage counter. Alternative equipped reactions: Mirage Feint or Dark Shadow. No Limit Break."
+      ],
+      "weapon": [
+        "Gilded Pin, Katana. Standard UR katana base stats and eligibility; the passives below are its unique effects.",
+        "General: DEF Piercing +30; after a commanded attack with at least one crit, Evasion +15 for 3 turns and +5 AP once per cast. Lace-only: Physical Dmg Reduction Piercing +20."
+      ],
+      "testRules": {
+        "phase2": {
+          "thresholdPercent": 50,
+          "usesPerBattle": 1,
+          "ap": 32,
+          "range": 5,
+          "baseRange": 4,
+          "sharesBaseUsePool": true,
+          "consumedOnMiss": true,
+          "duration": null,
+          "movements": 0,
+          "baseModifier": 200,
+          "bonusPerPanelBeyondTwo": 15,
+          "distanceCap": 5
+        }
+      }
+    },
+    "un-hk-p-kngt": {
+      "name": "The Knight",
+      "role": "Frontline hybrid; physical control and dark magic give separate answers rather than stacking both on one cast.",
+      "setup": [
+        "UR / Dark / cost 100 / main job The Vessel / weapon: Sword: Knight.",
+        "Max-level workbook stats: HP 4680.0, TP 136.0, AP 141.0, ATK 464.0, DEF 5.0, SPR 12.0, AGI 60.0, MAG 464.0, DEX 199.0, LUCK 256.0, MOVE 3.0, JUMP 1.0.",
+        "Attack-type resistances: all five 0% (provisional). Status resistances: Poison 50%, Sleep 25%, Stop 10%. Unlisted elemental and ailment resistances: 0%.",
+        "Cost 100, AoE sizes and unlisted resistances are provisional playtest choices, not workbook records.",
+        "Rune Knight: Dark source Exdeath UN_FF5_P_EXDT slot 2. Dark Blade, Darkbreak Rune, Hazard Spell, Drain Evocation; use generic Hazard Slash SK_LW_MKN_M_2_SUB without Exdeath’s unique Shell-removal upgrade. Use native reaction for the job if present.",
+        "Blade Knight: Mont Guardian shared Blade Knight job records SK_LW_SWD_M_2_SUB (Soul), SK_LW_SWD_S_1 (Swift Edge), SK_LW_SWD_S_2 (Protection), SK_LW_SWD_S_4 (Confusweep); use Dark Compound Cleave SK_LW_SWD_DARK_S_3 instead of Mont’s Wind variant. Use native reaction if present."
+      ],
+      "passives": [
+        "Master: Dark allies Max HP +10% and Dark Attack +15. Self ATK/MAG +20%, Physical/Magic Dmg taken −8%, and Reaction Block Rate +30.",
+        "Dream: Physical Dmg Reduction Piercing +20, attack cast speed +200, Curse immunity. Magic distance reduction is 6/12/18/24% at distance 2/3/4/5, 0 otherwise; highest applicable distance mitigation wins (never sum with Blade Knight Lore).",
+        "Void Heart: ATK/MAG +20%, DEF/SPR Piercing +20, Slash Res Piercing +20, all-element Res +8. No separate charge reduction or Area Pen. Mothwing Cloak: Move +1, Jump +1, AGI +8%.",
+        "Nailmaster’s Glory: one equipped support slot; +440 attack cast speed for Dash Slash, Great Slash and Cyclone Slash. No extra boost for non-attack commands, no automatic Nail-bounce, no emergency barrier. With Dream also active, their Workshop charge times are 1 / 2 / 1 ticks.",
+        "Rune Knight supports: Dark-Enhancing Rune (+25 Dark Attack, −5 Light Res); Sharp Mind (+40 SPR Piercing, +20 Accuracy). Blade Knight supports: Blade Knight Lore (+12 Slash Res, use native magical distance reduction, strongest effect only) and Knight’s Swordskills (+24% ATK, +40 Slash Res Piercing)."
+      ],
+      "abilities": [
+        {
+          "name": "Normal Attack",
+          "slot": "Basic",
+          "ap": 0,
+          "tp": 0,
+          "uses": null,
+          "cast": null,
+          "aim": "Orthogonal adjacent enemy, Range Height 1.",
+          "modifier": 100,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Dark",
+          "effects": "Native Knight sword normal attack; no extra hit from the main job."
+        },
+        {
+          "name": "King’s Brand",
+          "slot": "Main",
+          "ap": 0,
+          "tp": 36,
+          "uses": 1,
+          "cast": null,
+          "aim": "Self and one other ally within diamond 2, Range Height 1; self alone allowed.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "Grant both Reraise (20% Max HP on revival) for 3 turns, and grant caster only a general barrier (50% / 2 hits, 3 turns). Reraise is one native status and shares its slot with Blade Knight’s Soul; no stacked automatic lives. No Reraise-removal seal, lifesteal, or Boost from this skill."
+        },
+        {
+          "name": "Dash Slash",
+          "slot": "Main",
+          "ap": 20,
+          "tp": 0,
+          "uses": 4,
+          "cast": 360,
+          "aim": "Line 4, Range Height 1, enemies in line; directional cast locked at start.",
+          "modifier": 165,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Dark",
+          "effects": "At resolution move toward primary if legal (do not change cast target set from movement), raise AGI 15% for 3 turns, then deal damage. +35 modifier points only while Fury Boost is active. After each of first two casts per battle that KO an enemy, restore 10 AP once. No CT gain."
+        },
+        {
+          "name": "Great Slash",
+          "slot": "Main",
+          "ap": 30,
+          "tp": 0,
+          "uses": 3,
+          "cast": 280,
+          "aim": "Directional native cone 3, Range Height 1, Area Height 1.",
+          "modifier": 200,
+          "hits": 1,
+          "damage": "ATK / physical Slash / Dark",
+          "effects": "Lower DEF by 30 for 3 turns before damage. +35 modifier points only while Fury Boost is active."
+        },
+        {
+          "name": "Descending Dark",
+          "slot": "Main",
+          "ap": 38,
+          "tp": 0,
+          "uses": 2,
+          "cast": null,
+          "aim": "Self-centered diamond radius 2, Area Height 3.",
+          "modifier": 165,
+          "hits": 1,
+          "damage": "MAG / magic / Dark",
+          "effects": "Snapshot qualifying pre-existing target stat debuffs, +10 modifier points each up to +40 per target. +30 Magic Res Piercing for this cast. Remove Shell before damage. After damage cleanse removable stat debuffs on caster."
+        },
+        {
+          "name": "Shade Soul",
+          "slot": "Main",
+          "ap": 24,
+          "tp": 0,
+          "uses": 3,
+          "cast": null,
+          "aim": "Directional line 4, Range Height 4; Area Height 4.",
+          "modifier": 165,
+          "hits": 1,
+          "damage": "MAG / magic / Dark",
+          "effects": "Destroy magic barriers and magic spikes before damage. +30 Magic Res Piercing for this cast."
+        },
+        {
+          "name": "Abyss Shriek",
+          "slot": "Main",
+          "ap": 36,
+          "tp": 0,
+          "uses": 2,
+          "cast": null,
+          "aim": "Self-centered diamond radius 2, Area Height 1.",
+          "modifier": 200,
+          "hits": 3,
+          "damage": "MAG / magic / Dark",
+          "effects": "Lower Dark Res by 25 for 3 turns before damage. +30 Magic Res Piercing for cast. Add 20 modifier points for each extra legal enemy in the area at resolution, max +40 with 3+ enemies; one snapshot before first hit."
+        },
+        {
+          "name": "Cyclone Slash",
+          "slot": "The Vessel subcommand",
+          "ap": 32,
+          "tp": 0,
+          "uses": 3,
+          "cast": 360,
+          "aim": "Self-centered diamond radius 2, Area Height 1.",
+          "modifier": 200,
+          "hits": 3,
+          "damage": "ATK / physical Slash / Dark",
+          "effects": "Lower Type Chain Res and Element Chain Res by 30 each for 3 turns before damage. Add 35 modifier points while Fury Boost is active."
+        },
+        {
+          "name": "Dream Nail",
+          "slot": "The Vessel subcommand",
+          "ap": 24,
+          "tp": 0,
+          "uses": 2,
+          "cast": null,
+          "aim": "Directional native cone 3, Range Height 1, Area Height 1; enemy-only.",
+          "modifier": null,
+          "hits": null,
+          "damage": null,
+          "effects": "Uses native hostile support targeting; no damage and no chain. Roll Sleep at base 25% per enemy for 3 turns. Remove up to 20 AP from each enemy with a valid resolved drain; refund caster sum actually removed, capped at 20 AP total. Zero AP on all targets yields zero refund."
+        }
+      ],
+      "reactions": [
+        "No invented main-job reaction or Limit Break; use native inherited reaction records only if the chosen donor job defines one. Attack charge speeds are raw archive-style speed values, not seconds or CT gains. Use native timing modifiers; the listed 360/280/360 are before Dream and Glory. Fury of the Fallen’s existing source and thresholds are not redefined here; the older Glory-linked dispatch should be checked against a native record before any game implementation."
+      ],
+      "weapon": [
+        "Pure Nail, Sword: Knight. Standard UR Knight-sword base stats and eligibility; the passives below are its unique effects.",
+        "General DEF Piercing +20 / SPR Piercing +20. The Knight only: Dark Attack +30."
+      ],
+      "testRules": {
+        "nailArtCharge": {
+          "dream": 200,
+          "glory": 440,
+          "nailArtSpeeds": [
+            360,
+            280,
+            360
+          ],
+          "withBothTicks": [
+            1,
+            2,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "visions-workshop",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "build": "node worker/build.mjs",
+    "check:security": "node scripts/check-request-body-limits.mjs && node scripts/check-public-release-privacy.mjs && node scripts/check-party-share-links.mjs && node scripts/check-release-safeguards.mjs",
+    "check:formation-parity": "node scripts/check-wbel-formation-feature-parity.mjs && node scripts/check-wbel-formation-picker-contract.mjs",
+    "test": "node scripts/check-workshop.mjs && node scripts/check-unit-mastery.mjs && node scripts/check-statue-keyboard.mjs && node scripts/check-unique-party-tmr.mjs && node scripts/check-unique-party-espers-cards.mjs && node scripts/check-formation-penetration-kit.mjs && node scripts/check-ability-set.mjs && node scripts/check-party-bestowed.mjs && node scripts/check-reincarnation-defaults.mjs && node scripts/check-vc-job-group-agi.mjs && node scripts/check-party-share-links.mjs && node scripts/check-party-gear-filters.mjs && node scripts/check-party-vision-picker.mjs && node scripts/check-unit-roster-art.mjs && node scripts/check-roster-card-layout.mjs && node scripts/check-ffxv-custom-art.mjs && node scripts/check-dossier-basic-stats.mjs && node scripts/check-ability-description-lines.mjs && node scripts/check-mastery-effect-tags.mjs && node scripts/check-sterne-dossier-effects.mjs && node scripts/check-sterne-dossier-pilot.mjs && node scripts/check-dossier-ability-groups.mjs && node scripts/check-roster-effect-filter.mjs && node scripts/check-unit-browser-kit-filter.mjs && node scripts/check-roster-sorting.mjs && node scripts/check-hollow-knight-dossiers.mjs && node scripts/check-damage-calculator.mjs && node scripts/check-workshop-navigation.mjs && node scripts/check-workshop-interaction-css.mjs && node scripts/check-catalog-comparison.mjs && npm run check:formation-parity"
+  }
+}

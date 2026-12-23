@@ -1,0 +1,330 @@
+{
+  "sections": {
+    "Support Abilities": {
+      "title": "Support Abilities",
+      "entries": [
+        {
+          "title": "Lion's Blade",
+          "rows": [
+            [
+              "Oath of the Lion's Blade",
+              "MAG (+24%) / SPR Piercing Rate (+40) / Pierce Attack Res Piercing Rate (+40) / Area Attack Res Piercing Rate (+40) / Area Attack Res (+12). On hit, lowers the target’s Area and Unit Attack Res Piercing Rate by 30 for 4 turns. When an ally is KO’d, CT Up (+25)."
+            ],
+            [
+              "Resolved to Stand Afoul Of The Gods",
+              "Accuracy Rate (+20) / Luck (+25%) / AGI (+12%) / Phys Dmg Reduction (12%) / Magic Dmg Reduction (12%) / Dmg Reduction for Wider Attack Area (20%). At the start of battle, puts up a barrier that reduces Dmg taken by 50% (4 hits)."
+            ]
+          ]
+        },
+        {
+          "title": "Magi Striker",
+          "rows": [
+            [
+              "Speed Booster",
+              "Raises Unit Attack Res (+12) / AGI (+12%)."
+            ],
+            [
+              "Spell Booster",
+              "Raises MAG (+24%) & reduces Attack Ability Activation Time (−200) / Non-Attack Ability Activation Time (−200)."
+            ]
+          ]
+        },
+        {
+          "title": "Conjoiner",
+          "rows": [
+            [
+              "Sensitive Savant",
+              "Raises MAG (+30%) / SPR Piercing Rate (+40) & lowers DEF (−3)."
+            ],
+            [
+              "Conjoiner Lore",
+              "Raises AGI (+12%) & lowers Hate (−5)."
+            ]
+          ]
+        }
+      ]
+    },
+    "Attack-Type Abilities": {
+      "title": "Attack-Type Abilities",
+      "entries": [
+        {
+          "title": "Job Lv. 1",
+          "rows": [
+            [
+              "Effects",
+              "Removes Reraise & then deals Pierce Dmg (M) to enemies within range & absorbs Dmg dealt (20%) & when enemy KO'd, CT Up (+25) (up to 1 time) & restores HP (15% Max HP)"
+            ]
+          ],
+          "ability": {
+            "name": "Zanshin",
+            "details": [
+              [
+                "AP Cost",
+                "15"
+              ],
+              [
+                "Uses",
+                "5"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "diamond",
+              "range": 3,
+              "areaShape": "plus",
+              "area": 1,
+              "rangeHeight": 1,
+              "areaHeight": 1
+            }
+          }
+        },
+        {
+          "title": "Job Lv. 7",
+          "rows": [
+            [
+              "Effects",
+              "Lowers SPR/Light Res (-25) of enemies within range then deals 2 consecutive hits of high-accuracy (+30 Accuracy) Pierce Dmg (L) & chance of inflicting Slow (25% chance, 2 turns) on hit"
+            ]
+          ],
+          "ability": {
+            "name": "Western Art: Musō",
+            "details": [
+              [
+                "AP Cost",
+                "36"
+              ],
+              [
+                "Uses",
+                "3"
+              ],
+              [
+                "Activation Time",
+                "360"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "line",
+              "range": 3,
+              "areaShape": "line",
+              "area": 0,
+              "rangeHeight": 1
+            }
+          }
+        },
+        {
+          "title": "Job Lv. 12",
+          "rows": [
+            [
+              "Effects",
+              "Raises own Unit Attack Res Piercing Rate (20) & reduces target's Elemental Chain Res (−40), then deals Light Dmg (L) to up to 2 targets  & CT Down (25% of target CT)"
+            ]
+          ],
+          "ability": {
+            "name": "Western Art: Fukushū",
+            "details": [
+              [
+                "AP Cost",
+                "26"
+              ],
+              [
+                "Uses",
+                "3"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "diamond",
+              "range": 4,
+              "areaShape": "single",
+              "area": 0,
+              "rangeHeight": 2,
+              "targets": 2
+            }
+          }
+        },
+        {
+          "title": "Job Lv. 25",
+          "rows": [
+            [
+              "Effects",
+              "After removing the target's Magic Dmg Reduction for Wider Attack Area, raises own Area Attack Res Piercing Rate (+40), then deals 2 hits of consecutive high-accuracy (+30 Accuracy) Pierce Dmg (L) & absorbs Dmg dealt (20%) & chance of inflicting Poison (40% chance, 3 turns) / Frostbite (40% chance, 2 turns)"
+            ]
+          ],
+          "ability": {
+            "name": "Western Art: Shokuzai",
+            "details": [
+              [
+                "AP Cost",
+                "40"
+              ],
+              [
+                "Uses",
+                "2"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "diamond",
+              "range": 4,
+              "areaShape": "diamond",
+              "area": 2,
+              "rangeHeight": 2,
+              "areaHeight": 4,
+              "excludeSelf": true
+            }
+          }
+        },
+        {
+          "title": "Limit Burst",
+          "rows": [
+            [
+              "Effects",
+              "Destroys barriers/Magical Spikes & Removes All Buffs and Boost, then deals Pierce Dmg (XL) & Guaranteed Hit & bestows Haste on self for 3 turns & Remove All Buffs Nullify (1 time) & bestows AP Autorestore (30%) for 4 turns for self & Move (+1)"
+            ]
+          ],
+          "ability": {
+            "name": "Forbidden Art: Kokushin",
+            "details": [
+              [
+                "AP Cost",
+                "49"
+              ],
+              [
+                "Uses",
+                "1"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "diamond",
+              "range": 4,
+              "areaShape": "diamond",
+              "area": 1,
+              "rangeHeight": 2,
+              "areaHeight": 4
+            }
+          }
+        }
+      ]
+    },
+    "Sub Abilities": {
+      "title": "Sub Abilities",
+      "entries": [
+        {
+          "title": "Sub Ability 1",
+          "rows": [
+            [
+              "Effects",
+              "Dispels all debuffs, then bestows Protect/Shell for 3 turns & restores HP (40% Max HP) to up to 2 targets & grants self Haste"
+            ]
+          ],
+          "ability": {
+            "name": "Shadow Art: Suzuran",
+            "details": [
+              [
+                "TP Cost",
+                "24"
+              ],
+              [
+                "Uses",
+                "3"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "diamond",
+              "range": 4,
+              "areaShape": "single",
+              "area": 0,
+              "rangeHeight": 2,
+              "targets": 2
+            }
+          }
+        },
+        {
+          "title": "Sub Ability 2",
+          "rows": [
+            [
+              "Effects",
+              "Reduces All-Type Res (−20) of enemies within range, then deals Non-Elemental Pierce Dmg (L) & inflicts HP Absorb Sealed on the target for 3 turns"
+            ]
+          ],
+          "ability": {
+            "name": "Shadow Art: Higanbana",
+            "details": [
+              [
+                "AP Cost",
+                "20"
+              ],
+              [
+                "Uses",
+                "4"
+              ],
+              [
+                "Activation Time",
+                "280"
+              ]
+            ],
+            "targeting": {
+              "rangeShape": "diamond",
+              "range": 3,
+              "areaShape": "x",
+              "area": 1,
+              "rangeHeight": 2,
+              "areaHeight": 4
+            }
+          }
+        }
+      ]
+    }
+  },
+  "supportNames": {
+    "SK_LW_STRN_10_P_1": "Oath of the Lion’s Blade",
+    "SK_LW_STRN_10_P_2": "Resolved to Stand Afoul Of The Gods",
+    "SK_LW_MDA_P_1": "Speed Booster",
+    "SK_LW_MDA_P_2": "Spell Booster",
+    "SK_LW_DMC_P_1": "Sensitive Savant",
+    "SK_LW_DMC_P_2": "Conjoiner Lore"
+  },
+  "buffRows": {
+    "Hidden Art: Shishi": [
+      [
+        "Ally on cast",
+        "Bestows an ally other than self Courage (4-turn effect)."
+      ],
+      [
+        "Sterne on cast",
+        "Pierce Attack Res Piercing Rate +40 for 4 turns."
+      ],
+      [
+        "Sterne at 50% HP or below",
+        "During the 4-turn trigger window, restores 40% Max HP, grants 20% physical and magical damage reduction for 3 turns (removed after 3 hits), and raises Magic Dmg Up by 20% for 4 turns."
+      ],
+      [
+        "Follow-up from Sterne",
+        "For 4 turns, grants a follow-up that removes physical and magical damage reduction before dealing MAG-based non-elemental damage (XS). Does not affect chains."
+      ],
+      [
+        "Follow-up targeting",
+        "Centered on Sterne. Diamond, range 9, range height 9."
+      ]
+    ],
+    "Hidden Art: Kurobara": [
+      [
+        "Allies in range on cast",
+        "For 4 turns, grants Boost (Area Attack Res +25 and MAG +30%) and physical and magical damage reduction by panel (4% per panel, minimum 4%, maximum 16%)."
+      ],
+      [
+        "Recipients on hit",
+        "Crushes the target's Area Attack Res proportionally by 60%, inflicts Magic Dmg Taken Up for Wider Attack Area (20%), and seals Reraise removal for 3 turns."
+      ],
+      [
+        "Sterne on cast",
+        "Bestows Reraise (20% Max HP)."
+      ],
+      [
+        "Sterne while Reraise / Boost / Proximity-based Resistance is active",
+        "Raises All Debuff Res by 100 and Magic Dmg Up by 20%."
+      ],
+      [
+        "Sterne after reviving via Reraise (once)",
+        "Restores 70% Max HP."
+      ]
+    ]
+  }
+}

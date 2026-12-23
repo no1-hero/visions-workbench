@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',uid='UN_FF7_P_AERT',id='SK_MA_FF7_AERT_2',click=(h,n)=>h.getByRole('button',{name:n,exact:true}).click();
+const sources=['BUFF_FF5_BATZ_M_2_2','BUFF_MA_LW_RART_3_2'];
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+for(const donor of sources){
+ const p=await b.newPage({viewport:{width:1440,height:920},acceptDownloads:false});p.setDefaultTimeout(12000);const err=[];p.on('pageerror',e=>err.push(e.message));await p.route(/review-zip|download/i,r=>r.abort());
+ const res=await p.goto(root+'?unit='+uid);const ready=()=>p.waitForFunction(()=>typeof data!=='undefined'&&data?.records&&unit?.id);await ready();const revision=await p.evaluate(()=>data.revision);
+ const q=new URLSearchParams({experiment:donor,revision}),pkg=await(await fetch(root+'/template-search?'+q)).json();a.deepEqual(pkg.missing,[]);a(pkg.nodes.some(n=>n.table==='SkillExc'));const extensions=pkg.nodes.filter(n=>n.table==='SkillExc');const linked=pkg.nodes.filter(n=>n.table==='Skill'&&n.raw.strength?.some(f=>f.exc));a(linked.length>0);for(const n of linked)for(const [i,form]of n.raw.strength.entries())if(form.exc)a(n.edges.some(e=>JSON.stringify(e.path)===JSON.stringify(['strength',i,'exc'])&&e.to==='SkillExc:'+form.exc));
+ await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable independent SkillExc QA '+donor);await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);await ready();const d=p.locator('dialog[open]').last();
+ const open=async()=>{await p.locator('#kitTab').click();await click(p.locator('#kit'),'Unit');const card=p.locator('.unit-dossier-masteries [data-mastery-rank="2"]');if(await card.getAttribute('open')===null)await card.locator('summary').click();await click(card,'Open Master Ability 2 in TEST editor');await click(d,'Effects');await d.getByText('Add effect or link a template',{exact:true}).click();};
+ const save=async()=>{await click(d,'Save to TEST');if(await d.isVisible())throw Error(await d.locator('.test-edit-feedback').innerText());await p.reload();await ready();};
+ const read=()=>p.evaluate(({id,donor})=>{const key='Skill:'+id,base=data.records[key].raw,c=copies[variants[unit.id]?.kit[key]],m=materializeFullFork(unit),link=c?.attachments?.find(x=>copies[x.to].source==='Buff:'+donor),copy=link&&copies[link.to];return {base,action:c?m['Skill:'+c.iname]:base,copy,rows:m};},{id,donor});
+ await open();await click(d,'Add custom effect');await d.getByRole('combobox',{name:'Custom effect recipient'}).selectOption('s_buffs');await d.getByRole('searchbox',{name:'Find a custom effect'}).fill(donor);const row=d.locator('[data-custom-effect-references] [data-catalog-record="'+donor+'"]');await click(row,'Use in TEST');await click(row.getByRole('group',{name:'Assign copied effect'}),'Caster');await save();
+ const snap=await read(),rootOwned=snap.copy.iname;a(snap.copy.experimental.nodes.length===pkg.nodes.length);const mapped=new Map([['Buff:'+donor,rootOwned]]);
+ let n=0;for(const item of pkg.nodes){const k=item.table+':'+item.id;if(item.table!=='BuffCustomCondition'&&!mapped.has(k))mapped.set(k,rootOwned+'_R'+(++n));}
+ for(const item of pkg.nodes){const key=item.table+':'+item.id,owned=mapped.get(item.table==='BuffCustomCondition'?'Buff:'+item.id:key);const expected=structuredClone(item.raw);expected.iname=owned;for(const edge of item.edges){let r=expected;for(const field of edge.path.slice(0,-1))r=r[field];r[edge.path.at(-1)]=mapped.get(edge.to);}
+ a.deepEqual(snap.rows[item.table+':'+owned],expected);if(item.table==='SkillExc')a.notEqual(owned,item.id);}
+ const wait=p.waitForResponse(r=>r.url().endsWith('/unit-builder/import')&&r.request().method()==='POST');await click(p,'Formation View');const response=await wait;a.equal(response.status(),200,await response.text());const graph=response.request().postDataJSON().privateFormation.kitEditorGraph.rows;
+ for(const [key,value]of mapped)if(key.startsWith('SkillExc:'))a.deepEqual(graph['SkillExc:'+value],snap.rows['SkillExc:'+value]);
+ if(donor==='BUFF_MA_LW_RART_3_2')a(pkg.nodes.some(x=>x.table==='BuffCustomCondition'));
+ await open();await d.getByRole('button',{name:/^Remove attached effect:/}).last().click();await save();const clean=await read();a.deepEqual(clean.action.s_buffs,snap.base.s_buffs);a.equal(clean.copy,undefined);for(const [key,value]of mapped)if(key.startsWith('SkillExc:'))a.equal(clean.rows['SkillExc:'+value],undefined);
+ a.deepEqual(err,[]);console.log('PASS',res.headers()['x-workshop-local-revision'],donor,pkg.nodes.length,'records',linked.length,'linked Skills',extensions.length,'owned SkillExc rows; exact condition and rewire / reload / remove');await p.close();
+}
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

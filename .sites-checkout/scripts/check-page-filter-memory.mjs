@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const body=await readFile(new URL('../worker/workshop-filter-state.js',import.meta.url),'utf8');
+const make=vm.runInNewContext(body+'\nworkshopPageFilterMemory;');
+const db=new Map([['visions-workshop:roster-filters:v1:/units','q=Legacy']]);
+const store={getItem:key=>db.get(key),setItem:(key,value)=>db.set(key,value)};
+const units=make(store,'/units','catalog'),cards=make(store,'/vision-cards','catalog'),
+   pickers=make(store,'/party-formation','pickers'), wbel=make(store,'/wbel-formation','pickers');
+assert.equal(units.enabled(),false);
+assert.equal(units.load(),'');
+assert.equal(units.save('q=Denied'),false);
+assert.equal(units.setEnabled(true),true);
+assert.equal(units.save('element=1&element=2&q=Hyoh'),true);
+assert.equal(make(store,'/units','catalog').load(),'element=1&element=2&q=Hyoh');
+assert.equal(cards.load(),'');
+assert.equal(units.setEnabled(false),true);
+assert.equal(units.load(),'');
+assert.equal(pickers.setEnabled(true),true);
+assert.equal(pickers.save('{"cards":[["effect","Aim"]]}'),true);
+assert.equal(wbel.enabled(),false);
+assert.equal(wbel.load(),'');
+const blocked=make({getItem(){throw Error()},setItem(){throw Error()}},'/units','catalog');
+assert.equal(blocked.load(),'');
+assert.equal(blocked.setEnabled(true),false);
+console.log('Per-page filter memory: opt-in, old-state isolation, repeated facets, toggle-off, picker/league isolation and storage denial passed.');

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
+const source=await readFile('worker/formation-buff-scenario.js','utf8');
+const {key,snapshot,read}=runInNewContext(source+'\n({key:formationBuffStorageKey,snapshot:formationBuffScenarioSnapshot,read:formationBuffReadForecast})',{URLSearchParams});
+const a='?unit=UN_FFT_P_RAMZ&p2-unit=UN_LW_P_BELL&mode=4',b='?unit=UN_FFT_P_RAMZ&p2-unit=UN_LW_P_AKST&mode=4';
+assert.equal(key(a,'1:UN_FFT_P_RAMZ'),key('?mode=4&p2-unit=UN_LW_P_BELL&unit=UN_FFT_P_RAMZ&inspect=2','1:UN_FFT_P_RAMZ'));
+assert.notEqual(key(a,'1:UN_FFT_P_RAMZ'),key(b,'1:UN_FFT_P_RAMZ'));
+assert.notEqual(key(a,'1:UN_FFT_P_RAMZ'),key(a.replace('mode=4','mode=1'),'1:UN_FFT_P_RAMZ'));
+const m=new Map(),s={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+const unit={id:'UN_LW_P_BELL',slot:2};
+snapshot(s,a,[{unit:unit.id,slot:2,abilities:['Shout+'],rows:[{key:'atk',label:'ATK',delta:60}]}]);
+assert.equal(read(s,a,unit).rows[0].delta,60);
+assert.equal(read(s,b,unit),null);
+assert.equal(read(s,a,{...unit,slot:1}),null);
+snapshot(s,a,[]);
+assert.equal(read(s,a,unit),null);
+console.log('Formation buff scenario is scoped to exact saved team and mode, not caster or slot only.');

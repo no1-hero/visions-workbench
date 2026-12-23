@@ -1,0 +1,18 @@
+.turn-tool .turn-timeline,
+.turn-tool .turn-race-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.42rem;margin:.55rem 0 .8rem;padding:0}
+.turn-tool .turn-race-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.turn-tool :is(.turn-race-card,.turn-event){min-width:0;padding:.55rem .65rem;border:1px solid var(--damage-rule,#9d8051);border-radius:.3rem;background:var(--damage-surface,#493d33)}
+.turn-tool :is(.turn-race-card p,.turn-race-card h3,.turn-race-card h4){margin:.3rem 0}
+.turn-tool .turn-event{list-style:none;display:flex;flex-direction:column;gap:.18rem;border-inline-start:3px solid #efc482}
+.turn-tool .turn-event-b{border-inline-start-color:#9bcdd9}
+.turn-tool .turn-event small{color:var(--damage-muted,#ead7b9)}
+.turn-tool .turn-event-lap{outline:2px solid #eec681;outline-offset:-2px}
+.turn-tool .turn-lap-flag,.turn-tool .turn-race-target{color:#ffe5a4;font-weight:750}
+.turn-tool .turn-event-gap{list-style:none;align-self:center;text-align:center}
+@media(max-width:530px){.turn-tool .turn-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.turn-tool-embedded #ct-tool-title{margin-top:0}
+.turn-tool-embedded{scroll-margin-top:1rem;margin-top:1.2rem}
+.turn-tool [id=ct-calculator-result]{scroll-margin-top:1rem}
+
+.turn-tool .turn-workbook{margin-top:.65rem}

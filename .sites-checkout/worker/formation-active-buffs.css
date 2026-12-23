@@ -1,0 +1,50 @@
+.workshop-shell:not(.workshop-formation-shell) .stats-active-buffs{display:none}
+.stats-sheet-actions .stats-active-buffs{margin-inline-start:auto}
+.formation-active-buff-dialog{inline-size:min(47rem,calc(100vw - 1rem));max-block-size:calc(100dvh - 1rem)}
+.formation-active-buff-body{padding:.7rem;overflow:auto;max-block-size:calc(100dvh - 5rem)}
+.formation-active-buff-toolbar,.formation-active-buff-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem .65rem}
+.formation-active-buff-toolbar p,.formation-active-buff-list p{margin:.2rem 0;color:#ffe8ba}
+.formation-active-buff-body input{display:block;width:100%;min-height:2.6rem;margin:.24rem 0 .5rem;color:inherit;background:#2a231e;border:1px solid #a49073;padding:.35rem .5rem;border-radius:.25rem}
+.formation-active-buff-list{display:grid;gap:.35rem;list-style:none;margin:.4rem 0;padding:0}
+.formation-active-buff-list>li{min-width:0;border:1px solid #867052;border-radius:.25rem;padding:.45rem .55rem;background:#332b25}
+.formation-active-buff-row>div{min-width:0;overflow-wrap:anywhere}
+.formation-active-buff-row small{display:block;margin-block-start:.12rem;color:#dec8a1}
+.formation-active-buff-row button{flex:none}
+.formation-active-buff-row button[aria-pressed="true"]{border-color:#d5ca98;color:#fff4cc;background:#594a36}
+.formation-active-buff-list ul{margin:.22rem 0 0;padding-inline-start:1.25rem;color:#fff2d1}
+.formation-active-buff-body [data-active-buff-status]:empty{display:none}
+@media(max-width:480px){.formation-active-buff-body{padding:.45rem}.formation-active-buff-toolbar{flex-wrap:wrap}.stats-sheet-actions .stats-active-buffs{margin-inline-start:0}}
+
+
+.formation-buff-summary[hidden]{display:none}
+.formation-buff-summary{margin:.65rem 0;padding:.6rem .75rem;border:1px solid #677d76;border-radius:6px;background:#1d2b2b;color:#edf6f1}
+.formation-buff-summary h3{margin:0 0 .35rem}
+.formation-buff-summary ul{display:grid;gap:.2rem;margin:0;padding:0;list-style:none}
+.formation-buff-summary li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:.75rem;font-variant-numeric:tabular-nums}
+.formation-active-total{position:relative;display:block;white-space:nowrap;color:#d2f4d9;font-weight:700;font-variant-numeric:tabular-nums}
+
+.formation-active-buff-list label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-block:.35rem}
+.formation-active-buff-list select{max-inline-size:100%;min-block-size:2.25rem;background:#2a231e;color:inherit;border:1px solid #a49073;border-radius:.25rem;padding:.2rem .35rem}
+
+/* Team controls stay together at the Formation footer and at the top of the modal. */
+.formation-battle-commands,.party-buff-actions{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap}
+.party-buff-body .party-buff-toolbar{
+  position:sticky;inset-block-start:-.7rem;z-index:1;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:.32rem .65rem;margin:-.7rem -.7rem 0;
+  padding:.55rem .7rem;background:#392e28;border-block-end:1px solid #a28a63;
+}
+.party-buff-toolbar [role=status]{margin:0;color:#ffe8ba;font-variant-numeric:tabular-nums}
+.party-buff-body .party-buff-note{margin:.48rem 0;color:#e9d6b5;font-size:.88rem}
+.party-buff-unit{margin:.65rem 0;padding:.45rem .5rem;border:1px solid #776448;border-radius:.3rem;background:#382e29}
+.party-buff-unit h3,.party-buff-unit h4{margin:0;color:#ffe7b6}
+.party-buff-unit h3{padding-block-end:.24rem;border-block-end:1px solid #866d4e}
+.party-buff-unit h4{margin-block-start:.48rem;font-size:.88rem}
+.party-buff-unit .formation-active-buff-list>li p{font-size:.875rem;line-height:1.4}
+.party-buff-unit .formation-active-buff-row button{min-inline-size:3rem;min-block-size:2.45rem}
+.party-buff-unit summary{margin-block-start:.27rem;color:#ecd6b5;font-size:.85rem;cursor:pointer}
+.party-buff-unit details select{margin-block-start:.3rem}
+.party-buff-unit input[type=checkbox]{display:inline-block;inline-size:1rem;min-block-size:0;margin:0;accent-color:#e7c486}
+@media(max-width:480px){
+  .party-buff-body .party-buff-toolbar{inset-block-start:-.45rem;margin:-.45rem -.45rem 0;padding:.4rem .45rem}
+  .party-buff-actions .button,.party-buff-unit .formation-active-buff-row button{min-block-size:2.75rem}
+}

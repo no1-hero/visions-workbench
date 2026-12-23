@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const w=(await import(url(await readFile('dist/server/index.js')))).default;
+const DB={prepare(){return{bind(){return this},async first(){return null}}},async batch(rows){return rows.map(()=>({results:[]}))}};
+const get=p=>w.fetch(new Request('https://workshop.test'+p),{DB});
+const asset=async p=>(await get('/'+p)).text();
+const calc=url(await asset('damage-calc.map-parity-v4.js'));
+const commons=url(await asset('calculator-inputs.js'));
+const healing=url((await asset('battle-calculators.js')).replace("'./calculator-inputs.js'",JSON.stringify(commons)));
+const turns=url((await asset('turn-calculator.js')).replace("'./calculator-inputs.js'",JSON.stringify(commons)));
+const build=await readFile('worker/build.mjs','utf8');
+const {resolveMapAction,previewMapAction,effectiveReport,prepareMapCast,resolvePendingMapCast,previewPendingMapCast,battleActionOptions}=await import(url((await asset(build.match(/'\/(map-turn-actions\.v\d+\.js)'/)[1]))
+ .replace("'./battle-calculators.js'",JSON.stringify(healing)).replace("'./damage-calc.map-parity-v4.js'",JSON.stringify(calc))));
+const resolve=async (unit,subjob)=>(await (await get('/party-formation?'+new URLSearchParams({unit,subjob,mode:4,view:'damage-inputs',battle:'map',coverage:'components'}))).json()).attacker;
+const engine=await import(url((await asset(build.match(/'\/(map-turn-engine\.v\d+\.js)'/)[1])).replace("'./turn-calculator.js'",JSON.stringify(turns))));
+const id='SK_LW_MLNA_S_4', report=await resolve('UN_LW_P_MLNA','JB_LW_MLNA');
+const move=report.mapMoves.find(x=>x.id===id);
+assert.ok(move?.battle?.manualStatus,JSON.stringify(move??report.mapMoves.map(x=>x.id)));
+assert.equal(move.battle.requiresLineCheck,true);
+assert.deepEqual([move.battle.tp,move.battle.uses,move.battle.cast,move.battle.effectsFullyModeled],[18,4,'instant',false]);
+assert.deepEqual(move.targeting.range,{shape:1,radius:4,height:2,minimum:2});
+const grid=Array.from({length:49},(_,i)=>({x:i%7,y:Math.floor(i/7),z:i===11?2:i===29?3:0}));
+const unit=(key,side,x,y,z=0,res=0)=>({key,side,x,y,z,ct:100,agi:80,hp:1000,maxHp:1000,
+ tp:100,maxTp:100,ap:40,maxAp:100,move:3,jump:2,turns:0,facing:'east',status:{},
+ report:{...report,moves:report.mapMoves,stats:{...report.stats,fai:100,[move.statuses[0].key]:res,range:2}}});
+const a=unit('a','a',1,1), east=unit('east','b',4,1,2), diag=unit('diag','b',3,3,0,10), ally=unit('ally','a',1,3);
+const off=unit('off','b',2,3), far=unit('far','b',6,1), high=unit('high','b',1,4,3);
+const board=(...units)=>({terrain:grid,units:[a,...units],activeKey:'a',phase:'action',sides:['a','b'],log:[],casting:[],statusTouched:[],tick:0,nextCastId:1});
+const state=board(east,diag,off,far,high,ally);
+const aim=targetKey=>({moveId:id,targetKey});
+const legal=state=>battleActionOptions(state).find(x=>x.id===id).targets.map(x=>x.key).sort();
+assert.deepEqual(legal(state),['diag','east']);
+assert.deepEqual(legal(board(east,unit('near','a',2,1))),[],'occupied intervening panel blocks, and range 1 is too close');
+assert.deepEqual(legal({...board(east),terrain:grid.map(t=>t.x===2&&t.y===1?{...t,z:1}:t)}),[],'raised intervening panel blocks the line');
+const f=(key)=>previewMapAction(state,aim(key)).targets[0].statusChances[0].chance;
+assert.equal(f('east'),50); assert.equal(f('diag'),30); assert.equal(a.tp,100);
+const applied=resolveMapAction(state,{...aim('east'),statusOutcomes:{east:'landed'}});
+assert.ok(applied.used,applied.error);
+const patch=(r,k)=>r.changes.find(x=>x.key===k)?.patch;
+assert.equal(patch(applied,'a').tp,82);assert.equal(patch(applied,'a').uses[id],1);
+assert.equal(patch(applied,'east').status.berserk.turns,3);assert.equal(patch(applied,'diag'),undefined);
+const resisted=resolveMapAction(state,{...aim('diag'),statusOutcomes:{diag:'resisted'}});
+assert.ok(resisted.used,resisted.error);assert.equal(patch(resisted,'diag'),undefined);
+assert.equal(resolveMapAction(state,aim('far')).used,false);
+assert.equal(resolveMapAction(state,aim('ally')).used,false);
+console.log('Stimulator (Melnia): exact base line, min/max range, height, obstruction, per-unit odds, instant resolution and one payment.');

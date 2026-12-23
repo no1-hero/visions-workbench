@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
+const {partyBuilder,partyParamsFromBuild,visionMasteryData}=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport {partyBuilder,partyParamsFromBuild,visionMasteryData};').toString('base64'));
+const db={prepare(){return {bind(){return this},async first(){return null}}},async batch(a){return a.map(()=>({results:[]}))}};
+const path=query=>new URL('https://workshop.test/party-formation?unit=UN_LW_P_STRN_10&'+query);
+const preview=async q=>(await partyBuilder(path(q),db,true)).json();
+const off=await preview('mode=2');
+assert.equal(off.visionMastery.enabled,false);
+assert.deepEqual(off.visionMastery.entries,[]);
+const seen=new Set();
+for(const [mode,count] of [[1,28],[2,32],[3,33]]){
+  const on=await preview('mode='+mode+'&vision-mastery=1');
+  const baseline=await preview('mode='+mode);
+  assert.equal(on.visionMastery.enabled,true);
+  assert.equal(on.visionMastery.eligibleCards,count);
+  const cards=new Set(on.visionMastery.entries.map(e=>e.card));
+  assert.equal(cards.size,count);
+  assert.equal(Object.keys(on.members[0].loadout).length,1);
+  assert.deepEqual(on.partyBonuses,baseline.partyBonuses,'ordinary equipped party effects stay separate');
+  for(const card of cards){assert.ok(!seen.has(card));seen.add(card);}
+  const byKey=new Map(baseline.permanent.stats.map(r=>[r.key,r.value]));
+  const capAdded=on.visionMastery.entries.filter(r=>r.type===312&&r.counted).reduce((s,r)=>s+r.value,0);
+  assert.equal(on.permanent.stats.find(r=>r.key==='dmax').value,byKey.get('dmax')+capAdded);
+  assert.ok(on.visionMastery.entries.some(row=>row.calc===2&&!row.counted),'percentage effects are not fabricated as flat points');
+  const html=await (await partyBuilder(path('mode='+mode+'&vision-mastery=1'),db)).text();
+  assert.match(html,/data-party-vision-mastery checked/);
+  assert.match(html,/Vision Mastery · (Quest|Arena|Guild War)/);
+  assert.match(html,/Holo card sources/);
+  assert.ok(!on.visionMastery.entries.some(r=>r.unmapped),'all present mastery effects retain player-facing labels');
+}
+const all=await preview('mode=4&vision-mastery=1');
+assert.equal(all.modeBreakdown.arena.visionMastery.eligibleCards,32);
+assert.equal(all.modeBreakdown.guildWar.visionMastery.eligibleCards,33);
+const saved=await (await partyBuilder(path('mode=2&vision-mastery=1&view=party-export'),db)).json();
+assert.equal(saved.visionMastery,true);
+assert.equal(partyParamsFromBuild(saved).get('vision-mastery'),'1');
+assert.equal(partyParamsFromBuild({...saved,visionMastery:false}).get('vision-mastery'),'0');
+assert.equal(partyParamsFromBuild({...saved,visionMastery:undefined}).get('vision-mastery'),'0');
+assert.throws(()=>partyParamsFromBuild({...saved,visionMastery:'1'}),/on or off/);
+assert.equal(seen.size,93);
+console.log('Vision Mastery: exact mode eligibility, flat stats, non-equipped sources, split PvP, and saved build round-trip passed.');

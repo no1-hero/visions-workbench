@@ -1,0 +1,101 @@
+{
+  "sourceSha256": "2cf8f068472f0e11317137f0d34c0c1ea601442af1f0f0ee5d52e7fe0cb35df4",
+  "items": {
+    "AF_LW_ACC_077": {
+      "section": "SE_WQ_01_01",
+      "name": "Genji Glove",
+      "quest": "QE_WQ_01_01_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_SWO_041": {
+      "section": "SE_WQ_01_01",
+      "name": "Blood Sword",
+      "quest": "QE_WQ_01_01_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_BOW_018": {
+      "section": "SE_WQ_01_02",
+      "name": "Yoichi's Bow",
+      "quest": "QE_WQ_01_02_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_NKN_011": {
+      "section": "SE_WQ_01_02",
+      "name": "Murasame",
+      "quest": "QE_WQ_01_02_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_BOK_011": {
+      "section": "SE_WQ_01_03",
+      "name": "Necronomicon",
+      "quest": "QE_WQ_01_03_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_ROD_035": {
+      "section": "SE_WQ_01_03",
+      "name": "Wizard Rod",
+      "quest": "QE_WQ_01_03_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_FIS_016": {
+      "section": "SE_WQ_01_04",
+      "name": "Dragon Claws",
+      "quest": "QE_WQ_01_04_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_KAT_004": {
+      "section": "SE_WQ_01_04",
+      "name": "Heaven's Cloud",
+      "quest": "QE_WQ_01_04_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_AXE_012": {
+      "section": "SE_WQ_01_05",
+      "name": "Rune Axe",
+      "quest": "QE_WQ_01_05_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_SPE_025": {
+      "section": "SE_WQ_01_05",
+      "name": "Dragon Whisker",
+      "quest": "QE_WQ_01_05_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_DAG_016": {
+      "section": "SE_WQ_01_06",
+      "name": "Assassin's Dagger",
+      "quest": "QE_WQ_01_06_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_MAC_020": {
+      "section": "SE_WQ_01_06",
+      "name": "Zeus Mace",
+      "quest": "QE_WQ_01_06_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_ARM_039": {
+      "section": "SE_WQ_01_07",
+      "name": "Maximillian",
+      "quest": "QE_WQ_01_07_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_GLO_011": {
+      "section": "SE_WQ_01_07",
+      "name": "Solomon's Gloves",
+      "quest": "QE_WQ_01_07_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_BSW_019": {
+      "section": "SE_WQ_01_08",
+      "name": "Save the Queen",
+      "quest": "QE_WQ_01_08_01",
+      "wave": "Wave 1"
+    },
+    "AF_LW_GUN_015": {
+      "section": "SE_WQ_01_08",
+      "name": "Death Penalty",
+      "quest": "QE_WQ_01_08_01",
+      "wave": "Wave 1"
+    }
+  }
+}

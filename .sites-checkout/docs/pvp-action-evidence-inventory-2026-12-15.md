@@ -1,0 +1,17 @@
+# Playable PvP action evidence inventory
+Dec. 15, 2026 (Central Standard Time). Local Windows build 65; checkout base 55c8e4e6a7cfc57e3713085ac0d1afd726086733 plus existing changes. This is not the isolated cloud staging lane or the public build.
+
+## Scope and results
+Standard PvP mode 4, Workshop's indexed archived roster, each recorded subjob, unequipped. An action is included if the local runtime exposes its exact stable action ID in at least one audited loadout. Units with the same action share one CSV row; variants with distinct IDs are not merged. This is not WBEL legality. Standalone equipment/VC/Esper-granted actions, private post-patch additions missing from both snapshots, hidden overlays, and real server playtests are outside the denominator.
+- 369 archived units, 1,105 loadouts resolved, 3,350 distinct actions checked; two Steal rows intentionally excluded.
+- 3,348 in scope: 2,063 modeled in the fixture, 1,169 partial, 116 blocked. Modeled in the fixture does not mean independently confirmed against the game.
+- 5,013/5,013 ordinary smoke checks passed. Separate multi-selection check: 125/128 passed. Scatterburst (Yuna FFX-2), Unknown Traitor (Hyoh), and Divine Stag's Double Tap (Jayden's exact upgraded branch) did not pass the two-target fixture. Root cause not yet identified. This is not evidence of missing game records.
+
+## Evidence separated
+- No broken direct effect link for an inventoried, projected ability in the Workshop projection or the verified raw Buff table. 3,348/3,350 action IDs match a raw Skill or SkillExc record; the two unmatched IDs are Workshop-derived Darkga [Necromancer] and Shelva's Twilight Veil IDs, not two missing shipped skills.
+- 253 distinct actions have a child or condition flagged as unavailable to the runtime: 128 child, 155 condition, with 30 overlapping. Every parent appears in the raw export. Walking exact Skill/Buff-style IDs recursively through Skill, Buff, SkillExc, and BuffCustomCondition found no dangling matching reference on those paths. This checks IDs, not selector semantics, numeric conditions, or live behavior; do not call these missing archive records.
+- Five compiled actions specifically say they do not execute the two-or-more-hit reaction bookkeeping. The user confirmed that qualifying primary multi-hit and landed follow-up instances count; this rule is known, but these branches are not executed in this local audit. This does not settle every overlap or stacking case.
+- Runtime and game behavior verification are separate. The CSV shows each flagged phase, recipient, effect and audit reason. An open evidence note is a trace queue, not a claim that a new game ruling is required. The audit cannot establish deployed post-patch differences such as Valtoa's +20 Wind Res overlay from this pre-patch export alone. AI profiles are available in the archive; this audit did not validate exact Auto behavior.
+
+## Sources and verification
+Raw archive SHA-256: 2cf8f068472f0e11317137f0d34c0c1ea601442af1f0f0ee5d52e7fe0cb35df4. Local test: scripts/audit-map-action-coverage.mjs --components with a fresh temporary output. Audit output SHA-256: 38db74073f0399bd41b09a26ffb9399e79c35de69cbee77781737df78bd9f371. CSV SHA-256: 963c651c2fb0a6b6b88c2841cbf9dde95e7fc423a3c6e37afe6a0373992f4077. Reopened the CSV and verified unique IDs and bucket counts against the audit. No source, launcher, game data, or deployment changes.

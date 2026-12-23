@@ -1,0 +1,61 @@
+/* Shared player tasks sit above chrome without changing the Workshop palette. */
+.workshop-unified{
+  --ux-space-1:.35rem;
+  --ux-space-2:.65rem;
+  --ux-space-3:1rem;
+  --ux-target:2.75rem;
+  --ux-focus-offset:3px;
+}
+.workshop-unified .workshop-task-jump{
+  display:inline-flex;align-items:center;justify-self:start;
+  min-block-size:var(--ux-target);max-inline-size:100%;
+  padding-inline:var(--ux-space-2);color:var(--workshop-link);
+  text-decoration:underline;text-underline-offset:.18em;
+}
+.workshop-unified .reference-catalog-filters>.workshop-task-jump,
+.workshop-unified .roster-filters>.workshop-task-jump{
+  order:-1;inline-size:max-content;
+}
+.workshop-unified .workshop-results-heading{
+  display:flex;align-items:baseline;flex-wrap:wrap;min-inline-size:0;
+  gap:var(--ux-space-1) var(--ux-space-2);border-block-end:1px solid var(--workshop-divider);
+  margin-block:var(--ux-space-2);padding-block:var(--ux-space-1);
+}
+.workshop-unified .workshop-results-heading h2,.workshop-unified .workshop-region-title{
+  color:var(--workshop-ink);font-size:1rem;line-height:1.3;margin:0;
+  scroll-margin-block-start:var(--ux-space-3);
+}
+.workshop-unified .workshop-region-title{margin-block:var(--ux-space-2)}
+.workshop-unified .workshop-results-heading :is(p,.workshop-results-progress){margin:0;overflow-wrap:anywhere}
+.workshop-unified .workshop-results-heading .workshop-results-note{color:var(--workshop-muted);font-size:.875rem;min-inline-size:0;max-inline-size:64ch}
+.workshop-unified .workshop-results-progress{color:var(--workshop-link)}
+.workshop-unified .roster-search-first .workshop-results-heading{margin:0}
+.workshop-unified .roster-advanced-search{min-inline-size:0}
+.workshop-unified .roster-advanced-search[open]>:not(summary){margin-block-start:.48rem}
+.workshop-unified .roster-advanced-search>summary{
+  min-block-size:var(--ux-target);align-content:center;padding-inline:.55rem;
+  border:1px solid var(--workshop-divider);border-radius:.25rem;cursor:pointer;
+}
+.workshop-unified .roster-advanced-search>summary:focus-visible{
+  outline:2px solid var(--workshop-focus);outline-offset:var(--ux-focus-offset);
+}
+.workshop-unified .vc-catalog-discovery{display:grid;gap:var(--ux-space-2);min-inline-size:0}
+.workshop-unified :is(.workshop-results-heading h2,.workshop-region-title,.workshop-task-jump):focus-visible{
+  outline:2px solid var(--workshop-focus);outline-offset:var(--ux-focus-offset);
+}
+.workshop-unified [data-filter-error]:not([hidden]){
+  border-inline-start:.18rem solid var(--workshop-danger);padding:.38rem .6rem;color:var(--workshop-danger);
+}
+@media (pointer:coarse), (max-width:640px){
+  .workshop-unified :is(.reference-catalog-filters,.roster-filters) .filter-actions :is(button,a),
+  .workshop-unified :is(.reference-catalog-filters,.roster-filters) input[type=search]{
+    min-block-size:var(--ux-target);
+  }
+  .workshop-unified .reference-catalog-filters .vc-quick-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workshop-unified .reference-catalog-filters .vc-quick-filters>label{grid-column:span 1;min-inline-size:0}
+  .workshop-unified .reference-catalog-filters .vc-quick-filters>label:has(input[name=q]){grid-column:1/-1}
+  .workshop-unified .workshop-results-note{flex-basis:100%}
+}
+@media (forced-colors:active){
+  .workshop-unified :is(.workshop-results-heading h2,.workshop-region-title,.workshop-task-jump):focus-visible{outline-color:Highlight}
+}

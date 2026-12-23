@@ -1,0 +1,3344 @@
+{
+  "un-lw-p-strn-10": {
+    "title": "Sterne, the Lion's Blade (Light / Spear)",
+    "overview": [
+      {
+        "title": "BASE STATS",
+        "rows": [
+          [
+            "HP",
+            "4580",
+            "TP",
+            "136",
+            "AP",
+            "141",
+            "ATK",
+            "84"
+          ],
+          [
+            "DEF",
+            "12",
+            "SPR",
+            "5",
+            "AGI",
+            "59",
+            "MAG",
+            "464"
+          ],
+          [
+            "DEX",
+            "208",
+            "Luck",
+            "197",
+            "MOVE",
+            "3",
+            "JUMP",
+            "2"
+          ],
+          [
+            "Evasion",
+            "0",
+            "Accuracy",
+            "22",
+            "Critical Hit Rate",
+            "0",
+            "Critical Dmg",
+            "0"
+          ]
+        ]
+      },
+      {
+        "title": "MASTER ABILITY & ENHANCEMENTS",
+        "rows": [
+          [
+            "Master Ability · Light allies",
+            "Max HP (+10%) / Light Attack (+15)"
+          ],
+          [
+            "Master Ability · Self",
+            "MAG (+20%) / AP Consumption (−20%) / Reaction Block Rate (+40) / Pierce Attack Res Piercing Rate (+20) / Area Attack Res Piercing Rate (+20)"
+          ],
+          [
+            "Master Ability · Proximity-Based",
+            "Physical Proximity-based Resistance (5%: min 5%, max 25%) / Magical Proximity-based Resistance (5%: min 5%, max 25%)"
+          ],
+          [
+            "Transcendence",
+            "Magic Dmg Reduction Piercing Rate (+30) / Unit Attack Res (+20) / Magic Dmg Reduction for Wider Attack Area (20%)"
+          ]
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Unit Details",
+        "rows": [
+          [
+            "Cost",
+            100
+          ],
+          [
+            "Main Job",
+            "Lion's Blade"
+          ],
+          [
+            "Sub Job 1",
+            "Magi Striker"
+          ],
+          [
+            "Sub Job 2",
+            "Conjoiner"
+          ]
+        ]
+      },
+      {
+        "title": "Advanced Statistics",
+        "entries": [
+          {
+            "title": "Resistances & Modifiers",
+            "rows": [
+              [
+                "Physical Proximity-based Resistance",
+                "(5%: min 5%, max 25%)"
+              ],
+              [
+                "Magical Proximity-based Resistance",
+                "(5%: min 5%, max 25%)"
+              ],
+              [
+                "Physical Damage Reduction by Wider Attack Area",
+                "—"
+              ],
+              [
+                "Magical Damage Reduction by Wider Attack Area",
+                "(20%)"
+              ],
+              [
+                "Type Chain Resistance",
+                "—"
+              ],
+              [
+                "Elemental Chain Resistance",
+                "—"
+              ],
+              [
+                "Unit Attack Res",
+                "(+32)"
+              ],
+              [
+                "Area Attack Res",
+                "(+12)"
+              ],
+              [
+                "Physical Dmg Reduction",
+                "(20%)"
+              ],
+              [
+                "Magic Dmg Reduction",
+                "—"
+              ],
+              [
+                "Phys Dmg Taken Up",
+                "—"
+              ],
+              [
+                "Magic Dmg Taken Up",
+                "—"
+              ],
+              [
+                "Debuff Reduction Rate",
+                "—"
+              ],
+              [
+                "All Debuff Res",
+                "—"
+              ]
+            ]
+          },
+          {
+            "title": "Other",
+            "rows": [
+              [
+                "Healing Power",
+                "—"
+              ],
+              [
+                "Critical Damage",
+                "(0)"
+              ],
+              [
+                "Reaction Block Rate",
+                "(+40)"
+              ],
+              [
+                "CRIT",
+                "(0)"
+              ],
+              [
+                "CRIT EVADE",
+                "—"
+              ],
+              [
+                "Bravery",
+                "—"
+              ],
+              [
+                "Faith",
+                "—"
+              ],
+              [
+                "Range",
+                "(1)"
+              ],
+              [
+                "Cost",
+                "(100)"
+              ]
+            ]
+          },
+          {
+            "title": "Type Res",
+            "rows": [
+              [
+                "Slash",
+                "(+20%)"
+              ],
+              [
+                "Pierce",
+                "(+15%)"
+              ],
+              [
+                "Strike",
+                "(0%)"
+              ],
+              [
+                "Missile",
+                "(+10%)"
+              ],
+              [
+                "Magic",
+                "(-5%)"
+              ]
+            ]
+          },
+          {
+            "title": "Elemental Res",
+            "rows": [
+              [
+                "Fire",
+                "(0%)"
+              ],
+              [
+                "Ice",
+                "(0%)"
+              ],
+              [
+                "Wind",
+                "(0%)"
+              ],
+              [
+                "Earth",
+                "(0%)"
+              ],
+              [
+                "Lightning",
+                "(0%)"
+              ],
+              [
+                "Water",
+                "(0%)"
+              ],
+              [
+                "Light",
+                "(0%)"
+              ],
+              [
+                "Dark",
+                "(-10%)"
+              ]
+            ]
+          },
+          {
+            "title": "Status Ailment Res",
+            "rows": [
+              [
+                "Poison",
+                "—"
+              ],
+              [
+                "Curse",
+                "—"
+              ],
+              [
+                "Frostbite",
+                "—"
+              ],
+              [
+                "Blind",
+                "(+50%)"
+              ],
+              [
+                "Sleep",
+                "—"
+              ],
+              [
+                "Silence",
+                "—"
+              ],
+              [
+                "Paralysis",
+                "—"
+              ],
+              [
+                "Confusion",
+                "—"
+              ],
+              [
+                "Petrify",
+                "—"
+              ],
+              [
+                "Toad",
+                "—"
+              ],
+              [
+                "Charm",
+                "(+50%)"
+              ],
+              [
+                "Slow",
+                "—"
+              ],
+              [
+                "Stop",
+                "—"
+              ],
+              [
+                "Immobilize",
+                "—"
+              ],
+              [
+                "Disable",
+                "—"
+              ],
+              [
+                "Berserk",
+                "—"
+              ],
+              [
+                "Doom",
+                "(+10%)"
+              ],
+              [
+                "Stun",
+                "—"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support Abilities",
+        "entries": [
+          {
+            "title": "Speed Booster",
+            "rows": [
+              [
+                "Effects",
+                "Raises Unit Attack Res/AGI."
+              ]
+            ],
+            "raw": {
+              "abilityId": "SK_LW_MDA_P_1",
+              "parameters": {
+                "slot": 3,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "type": 3,
+                "timing": 1,
+                "eff_type": 0,
+                "target": 0,
+                "dupli": 1
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_MDA_P_1": {
+                    "iname": "BUFF_LW_MDA_P_1",
+                    "timing": 0,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 310,
+                    "calc1": 1,
+                    "val1": 5,
+                    "val11": 12,
+                    "type2": 26,
+                    "calc2": 2,
+                    "val2": 4,
+                    "val21": 12
+                  }
+                },
+                "target": {}
+              }
+            }
+          },
+          {
+            "title": "Oath of the Lion's Blade",
+            "rows": [
+              [
+                "Effects",
+                "Raises own MAG/Pierce Atk Res Piercing Rate (40)/Area Atk Res Piercing Rate (40)/SPR Piercing Rate (40)/Area Attack Res & bestows an effect on hit that lowers target's Area Atk Res Piercing Rate/Unit Atk Res Piercing Rate (-30) for 4 turns & CT Up (S) on self when an ally is KO'd."
+              ],
+              [
+                "Permanent while equipped · Self · Pierce Attack Res Piercing Rate",
+                "(40)"
+              ],
+              [
+                "Permanent while equipped · Self · Area Attack Res Piercing Rate",
+                "(40)"
+              ],
+              [
+                "Permanent while equipped · Self · SPR Piercing Rate",
+                "(40)"
+              ]
+            ],
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_P_1",
+              "parameters": {
+                "slot": 3,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "type": 3,
+                "timing": 1,
+                "eff_type": 0,
+                "target": 0,
+                "dupli": 1
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_P_1": {
+                    "iname": "BUFF_LW_STRN_10_P_1",
+                    "rate": 200,
+                    "timing": 0,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 23,
+                    "calc1": 2,
+                    "val1": 24,
+                    "val11": 24,
+                    "type2": 323,
+                    "calc2": 1,
+                    "val2": 40,
+                    "val21": 40,
+                    "type3": 369,
+                    "calc3": 1,
+                    "val3": 40,
+                    "val31": 40,
+                    "type4": 311,
+                    "calc4": 1,
+                    "val4": 12,
+                    "val41": 12,
+                    "type5": 550,
+                    "calc5": 30,
+                    "val5": 999,
+                    "val51": 999,
+                    "id5": "SK_LW_STRN_10_P_1_KO",
+                    "type6": 319,
+                    "calc6": 1,
+                    "val6": 40,
+                    "val61": 40,
+                    "type7": 509,
+                    "calc7": 30,
+                    "val7": 1,
+                    "val71": 1,
+                    "id7": "BUFF_LW_STRN_10_P_1_EN"
+                  }
+                },
+                "target": {}
+              }
+            }
+          },
+          {
+            "title": "Resolved to Stand Afoul Of The Gods",
+            "rows": [
+              [
+                "Effects",
+                "Raises own Accuracy/Luck/AGI & Phys/Magic Dmg Reduction (20%) & Phys/Magic Dmg Reduction of Wider Attack Area (30%) & puts up a barrier on self at the start of battle that reduces Dmg taken by 50% (4 hits)."
+              ]
+            ],
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_P_2",
+              "parameters": {
+                "slot": 3,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "type": 3,
+                "timing": 1,
+                "eff_type": 0,
+                "target": 0,
+                "dupli": 1,
+                "barrier": {
+                  "type": 3,
+                  "mot": "cmn_guard",
+                  "eff": "ef_com_guard_02",
+                  "val": 4,
+                  "tar": 1,
+                  "scut": 50,
+                  "ecut": 50
+                }
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_P_2": {
+                    "iname": "BUFF_LW_STRN_10_P_2",
+                    "timing": 0,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 155,
+                    "calc1": 1,
+                    "val1": 10,
+                    "val11": 10,
+                    "type2": 27,
+                    "calc2": 2,
+                    "val2": 10,
+                    "val21": 10,
+                    "type3": 26,
+                    "calc3": 2,
+                    "val3": 12,
+                    "val31": 12,
+                    "type4": 527,
+                    "calc4": 30,
+                    "val4": 20,
+                    "val41": 20,
+                    "type5": 528,
+                    "calc5": 30,
+                    "val5": 20,
+                    "val51": 20,
+                    "type6": 532,
+                    "calc6": 30,
+                    "val6": 30,
+                    "val61": 30,
+                    "type7": 533,
+                    "calc7": 30,
+                    "val7": 30,
+                    "val71": 30
+                  }
+                },
+                "target": {}
+              }
+            }
+          },
+          {
+            "title": "Sensitive Savant",
+            "rows": [
+              [
+                "Effects",
+                "Raises MAG/SPR Piercing Rate & lowers DEF."
+              ],
+              [
+                "Permanent while equipped · Self · SPR Piercing Rate",
+                "(40)"
+              ]
+            ],
+            "raw": {
+              "abilityId": "SK_LW_DMC_P_1",
+              "parameters": {
+                "slot": 3,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "type": 3,
+                "timing": 1,
+                "eff_type": 0,
+                "target": 0,
+                "dupli": 1
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_DMC_P_1": {
+                    "iname": "BUFF_LW_DMC_P_1",
+                    "timing": 0,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 23,
+                    "calc1": 2,
+                    "val1": 10,
+                    "val11": 30,
+                    "type2": 319,
+                    "calc2": 1,
+                    "val2": 20,
+                    "val21": 40,
+                    "type3": 22,
+                    "calc3": 1,
+                    "val3": -10,
+                    "val31": -3
+                  }
+                },
+                "target": {}
+              }
+            }
+          },
+          {
+            "title": "Conjoiner Lore",
+            "rows": [
+              [
+                "Effects",
+                "Raises AGI & lowers Hate."
+              ]
+            ],
+            "raw": {
+              "abilityId": "SK_LW_DMC_P_2",
+              "parameters": {
+                "slot": 3,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "type": 3,
+                "timing": 1,
+                "eff_type": 0,
+                "target": 0,
+                "dupli": 1
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_DMC_P_2_1": {
+                    "iname": "BUFF_LW_DMC_P_2_1",
+                    "timing": 0,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 26,
+                    "calc1": 2,
+                    "val1": 4,
+                    "val11": 12
+                  },
+                  "BUFF_LW_DMC_P_2_2": {
+                    "iname": "BUFF_LW_DMC_P_2_2",
+                    "timing": 0,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 180,
+                    "calc1": 1,
+                    "val1": -2,
+                    "val11": -5
+                  }
+                },
+                "target": {}
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Reaction Abilities",
+        "entries": [
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Chance of evading all attacks."
+              ]
+            ],
+            "ability": {
+              "name": "Prescience",
+              "details": [],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "single",
+                "area": 0
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_R_1",
+              "parameters": {
+                "slot": 4,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "type": 2,
+                "timing": 6,
+                "eff_type": 0,
+                "target": 0,
+                "atk_type": 1,
+                "atk_det": 0,
+                "def_wep": "AF_LW_SPE_INIT",
+                "react_d_type": 1,
+                "eff_rate": 5,
+                "eff_rate1": 15
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_R_1": {
+                    "iname": "BUFF_LW_STRN_10_R_1",
+                    "rate": 200,
+                    "timing": 3,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 114,
+                    "calc1": 30,
+                    "type2": 115,
+                    "calc2": 30
+                  }
+                },
+                "target": {}
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Chance of recovering own HP (S) when taking Dmg."
+              ]
+            ],
+            "ability": {
+              "name": "Wonderheal",
+              "details": [],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "single",
+                "area": 0
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_R_1",
+              "parameters": {
+                "slot": 4,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "selfsel": 1,
+                "type": 2,
+                "timing": 5,
+                "eff_type": 10,
+                "target": 0,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "react_d_type": 1,
+                "eff_rate": 10,
+                "eff_rate1": 20
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_R_1": {
+                    "iname": "BUFF_LW_MDA_R_1",
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 1,
+                    "calc1": 12,
+                    "val1": 90,
+                    "val11": 120
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Chance of Preemptive Strike when taking damage & absorbs portion of Dmg dealt."
+              ]
+            ],
+            "ability": {
+              "name": "Reactivity x Drain",
+              "details": [],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 3,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_R_1",
+              "parameters": {
+                "slot": 4,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "range_s": 1,
+                "range_l": 3,
+                "range_h": 1,
+                "type": 2,
+                "timing": 6,
+                "eff_type": 3,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 5,
+                "def_wep": "AF_LW_MAC_INIT",
+                "react_d_type": 1,
+                "eff_val": -5,
+                "eff_rate": 15,
+                "eff_val1": 21,
+                "eff_rate1": 30,
+                "strength": [
+                  {
+                    "type": 99,
+                    "formula": 50,
+                    "dst": 9,
+                    "calc": 1,
+                    "rate1": -50
+                  }
+                ]
+              },
+              "effects": {
+                "self": {},
+                "target": {}
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Normal Attack",
+        "entries": [
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "—"
+              ]
+            ],
+            "ability": {
+              "name": "Normal Attack",
+              "details": [],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 1,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_ATK",
+              "parameters": {
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "range_s": 0,
+                "range_l": 1,
+                "range_h": 1,
+                "type": 0,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 1,
+                "atk_base": 1,
+                "atk_det": 1,
+                "def_wep": "AF_LW_SPE_INIT",
+                "elem": [
+                  0
+                ],
+                "eff_val": -30,
+                "eff_val1": -30
+              },
+              "effects": {
+                "self": {},
+                "target": {}
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Equipment",
+        "entries": [
+          {
+            "title": "Lion's Fang",
+            "rows": [
+              [
+                "Equipment stats",
+                "HP (69) / ATK (168) / MAG (215) / Accuracy (17) / Critical Hit Rate (17)"
+              ],
+              [
+                "Equipment effects",
+                "Area Attack Res Piercing Rate (+20) / Attack Ability Activation Time (−250) / Non-Attack Ability Activation Time (−250)"
+              ],
+              [
+                "Sterne, the Lion’s Blade only",
+                "Magic Dmg Reduction Piercing Rate (+20) / Light Attack (+30) / Removes Haste on hit"
+              ]
+            ]
+          }
+        ],
+        "note": "Equipment stats use the final stat entry in the equipment table."
+      },
+      {
+        "title": "Buffs & Other Abilities",
+        "entries": [
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Bestows Courage on an ally other than self & raises own Pierce Atk Res Piercing Rate for 4 turns & bestows a follow-up on own attack abilities for 4 turns. Recovers HP (M) and bestows Phys/Magic Dmg Reduction (20%, removed after 3 hits) for 3 turns when HP drops to 50% or below."
+              ],
+              [
+                "Cast-only · Self · Pierce Attack Res Piercing Rate",
+                "(40)"
+              ]
+            ],
+            "ability": {
+              "name": "Hidden Art: Shishi",
+              "details": [
+                [
+                  "TP Cost",
+                  33
+                ],
+                [
+                  "Uses",
+                  2
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 2,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 2
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_S_2",
+              "parameters": {
+                "slot": 1,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 2,
+                "cost_type": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 2,
+                "atk_type": 1,
+                "def_wep": "AF_LW_SPE_INIT",
+                "selfsel": 0,
+                "range_s": 1,
+                "range_l": 2,
+                "range_h": 2,
+                "cost_mp": 33
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_S_2_PIE": {
+                    "iname": "BUFF_LW_STRN_10_S_2_PIE",
+                    "turn": 4,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 323,
+                    "calc1": 1,
+                    "val1": 40,
+                    "val11": 40
+                  },
+                  "BUFF_LW_STRN_10_S_2_HPT": {
+                    "iname": "BUFF_LW_STRN_10_S_2_HPT",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "conds": [
+                      205
+                    ],
+                    "type1": 514,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "SK_LW_STRN_10_S_2_HP"
+                  },
+                  "BUFF_LW_STRN_10_S_2_FU": {
+                    "iname": "BUFF_LW_STRN_10_S_2_FU",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 512,
+                    "calc1": 30,
+                    "id1": "SK_LW_STRN_10_S_2_R"
+                  }
+                },
+                "target": {
+                  "BUFF_LW_STRN_10_S_2_CRG": {
+                    "iname": "BUFF_LW_STRN_10_S_2_CRG",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 113,
+                    "calc1": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "For 4 turns, bestows Boost (raises Area Attack Res (25) and MAG (30%)) and Phys/Magic Dmg Reduction by Distance (4% per panel, max 16%) on self and allies within area & an effect on hit that lowers target's Area Attack Res by 60%, raises Magic Dmg Taken by Area (20%) and seals Reraise removal for 3 turns. Bestows Reraise (XS) on self & while Reraise/Boost/Dmg Reduction by Distance: raises own Debuff Res (100) and Magic Dmg (20%) & after reviving via Reraise (1 time), recovers HP (L), bestows Phys/Magic Dmg Reduction (20%, removed after 3 hits) for 3 turns and raises own Magic Dmg (20%) for 4 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Hidden Art: Kurobara",
+              "details": [
+                [
+                  "TP Cost",
+                  48
+                ],
+                [
+                  "Uses",
+                  4
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "plus",
+                "area": 1,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_S_4",
+              "parameters": {
+                "slot": 1,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 4,
+                "cost_type": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 10,
+                "def_wep": "AF_LW_SPE_INIT",
+                "selfsel": 1,
+                "eff_s": 0,
+                "eff_l": 1,
+                "eff_h": 1,
+                "cost_mp": 48,
+                "strength": [
+                  {
+                    "type": 100,
+                    "formula": 5,
+                    "dst": 21,
+                    "calc": 0,
+                    "val1": 1,
+                    "rate1": 100,
+                    "exc": "SKE_LW_STRN_10_S_4"
+                  }
+                ]
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_S_4_RR": {
+                    "iname": "BUFF_LW_STRN_10_S_4_RR",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 104,
+                    "calc1": 11,
+                    "val1": 10,
+                    "val11": 20
+                  },
+                  "BUFF_LW_STRN_10_S_4_DR": {
+                    "iname": "BUFF_LW_STRN_10_S_4_DR",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 200,
+                    "calc1": 1,
+                    "val1": 100,
+                    "val11": 100
+                  },
+                  "BUFF_LW_STRN_10_S_4_MDUP": {
+                    "iname": "BUFF_LW_STRN_10_S_4_MDUP",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 518,
+                    "calc1": 30,
+                    "val1": 20,
+                    "val11": 20
+                  },
+                  "BUFF_LW_STRN_10_S_4_KOT": {
+                    "iname": "BUFF_LW_STRN_10_S_4_KOT",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 515,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "SK_LW_STRN_10_S_4_KO"
+                  }
+                },
+                "target": {
+                  "BUFF_LW_STRN_10_S_4_BST": {
+                    "iname": "BUFF_LW_STRN_10_S_4_BST",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 559,
+                    "calc1": 30,
+                    "id1": "BUFF_LW_STRN_10_S_4_AD1",
+                    "type2": 559,
+                    "calc2": 30,
+                    "id2": "BUFF_LW_STRN_10_S_4_MAG"
+                  },
+                  "BUFF_LW_STRN_10_S_4_PD": {
+                    "iname": "BUFF_LW_STRN_10_S_4_PD",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 364,
+                    "calc1": 1,
+                    "val1": 4,
+                    "val11": 4,
+                    "id1": "SKE_LW_STRN_10_S_4_DIST"
+                  },
+                  "BUFF_LW_STRN_10_S_4_MD": {
+                    "iname": "BUFF_LW_STRN_10_S_4_MD",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 365,
+                    "calc1": 1,
+                    "val1": 4,
+                    "val11": 4,
+                    "id1": "SKE_LW_STRN_10_S_4_DIST"
+                  },
+                  "BUFF_LW_STRN_10_S_4_ENC": {
+                    "iname": "BUFF_LW_STRN_10_S_4_ENC",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 509,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "BUFF_LW_STRN_10_S_4_HIT"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Party Buff",
+        "rows": [
+          [
+            "Effects",
+            "For 4 turns, Boost (raises Area Attack Res (25) & MAG (30%)) / Phys Dmg Reduction by Panel (4%: min 4%, max 16%) / Magic Dmg Reduction by Panel (4%: min 4%, max 16%) of allies within range around self & bestows an effect on hit that crushes target's Area Attack Res proportionally (60%), inflicts Magic Dmg Taken Up for Wider Attack Area (20%), and inflicts Remove Reraise Sealed for 3 turns & additionally bestows Reraise (20% Max HP) on self & additional effect while Reraise/Boost/Proximity-based Resistance: raises own All Debuff Res (100), Magic Dmg Up (20%) & when self KO'd (1 time), restores HP (70% Max HP) & CT Up (+30) & grants Phys Dmg Reduction/Magic Dmg Reduction (20%, removed after 3 hits) for 3 turns & raises own Magic Dmg Up (20%) for 4 turns."
+          ]
+        ],
+        "ability": {
+          "name": "Hidden Art: Kurobara",
+          "details": [
+            [
+              "TP Cost",
+              "48"
+            ],
+            [
+              "Uses",
+              "4"
+            ]
+          ],
+          "targeting": {
+            "rangeShape": "self",
+            "range": 0,
+            "areaShape": "plus",
+            "area": 1,
+            "areaHeight": 1
+          }
+        }
+      },
+      {
+        "title": "Personal Buff",
+        "rows": [
+          [
+            "Effects",
+            "Bestows an ally other than self Courage & when health falls to 50% or below, restores HP (40% Max HP) & grants Phys Dmg Reduction/Magic Dmg Reduction (20%, removed after 3 hits) for 3 turns & raises own Pierce Attack Res Piercing Rate (+40) for 4 turns & bestows follow-up effect (removes Phys Dmg Reduction/Magic Dmg Reduction, then deals MAG-based non-elemental Dmg (XS) & does not affect chains) within area around self (shape: diamond & range 3 & range height 2)"
+          ]
+        ],
+        "ability": {
+          "name": "Hidden Art: Shishi",
+          "details": [
+            [
+              "TP Cost",
+              "33"
+            ],
+            [
+              "Uses",
+              "2"
+            ]
+          ],
+          "targeting": {
+            "rangeShape": "diamond",
+            "range": 2,
+            "areaShape": "single",
+            "area": 0,
+            "rangeHeight": 2,
+            "excludeSelf": true
+          }
+        }
+      },
+      {
+        "title": "Attack-Type Abilities",
+        "entries": [
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Destroys barriers and Magical Spikes of targets & removes all buffs, Boost, Shell and Magic Dmg Reduction by Area, then deals Pierce Dmg (XL) with guaranteed hit & bestows Haste on self for 3 turns & nullifies buff removal (2 times) & bestows AP Auto-restore for 4 turns and Move +1."
+              ]
+            ],
+            "ability": {
+              "name": "Forbidden Art: Kokushin",
+              "details": [
+                [
+                  "AP Cost",
+                  49
+                ],
+                [
+                  "Uses",
+                  1
+                ],
+                [
+                  "Hit",
+                  "Guaranteed Hit"
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "diamond",
+                "area": 1,
+                "rangeHeight": 2,
+                "areaHeight": 4
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LB_LW_STRN_10_B",
+              "parameters": {
+                "slot": 6,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "scn": "bg_battlescene_Waste2",
+                "count": 1,
+                "cost_type": 0,
+                "cost_ap": 49,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_det": 2,
+                "def_wep": "AF_LW_SPE_INIT",
+                "force_eq": 1,
+                "eff_val": 100,
+                "eff_val1": 140,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "elem_pri": 1,
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 2,
+                "eff_s": 1,
+                "eff_l": 1,
+                "eff_h": 4,
+                "hit": 100,
+                "bbrk": 1,
+                "csbrk": 3
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LB_LW_STRN_10_S1": {
+                    "iname": "BUFF_LB_LW_STRN_10_S1",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 95,
+                    "calc1": 30,
+                    "val1": 20,
+                    "val11": 42
+                  },
+                  "BUFF_LB_LW_STRN_10_S2": {
+                    "iname": "BUFF_LB_LW_STRN_10_S2",
+                    "rate": 200,
+                    "turn": 9999,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 563,
+                    "calc1": 30,
+                    "val1": 2,
+                    "val11": 2
+                  },
+                  "BUFF_LB_LW_STRN_10_S3": {
+                    "iname": "BUFF_LB_LW_STRN_10_S3",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 190,
+                    "calc1": 2,
+                    "val1": 20,
+                    "val11": 30,
+                    "type2": 28,
+                    "calc2": 1,
+                    "val2": 1,
+                    "val21": 1
+                  }
+                },
+                "target": {
+                  "BUFF_LB_LW_STRN_10_T1": {
+                    "iname": "BUFF_LB_LW_STRN_10_T1",
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 142,
+                    "calc1": 32,
+                    "type2": 106,
+                    "calc2": 31,
+                    "type3": 533,
+                    "calc3": 31
+                  },
+                  "BUFF_LB_LW_STRN_10_T2": {
+                    "iname": "BUFF_LB_LW_STRN_10_T2",
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 539,
+                    "calc1": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Removes Reraise from targets, then deals Pierce Dmg (M) & absorbs a set percentage of Dmg dealt (20%) & raises own CT (S) and recovers HP (S) when an enemy is KO'd (1 time)."
+              ]
+            ],
+            "ability": {
+              "name": "Zanshin",
+              "details": [
+                [
+                  "AP Cost",
+                  15
+                ],
+                [
+                  "Uses",
+                  5
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 3,
+                "areaShape": "plus",
+                "area": 1,
+                "rangeHeight": 1,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_EC_STRN_10_C_01_B",
+              "parameters": {
+                "slot": 1,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 5,
+                "cost_type": 0,
+                "cost_ap": 15,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_det": 2,
+                "def_wep": "AF_LW_SPE_INIT",
+                "eff_val": 30,
+                "eff_val1": 65,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "elem_pri": 1,
+                "range_s": 1,
+                "range_l": 3,
+                "range_h": 1,
+                "eff_s": 0,
+                "eff_l": 1,
+                "eff_h": 1
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_S_1_AB": {
+                    "iname": "BUFF_LW_STRN_10_S_1_AB",
+                    "rate": 200,
+                    "turn": 1,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 501,
+                    "calc1": 30,
+                    "val1": 20,
+                    "val11": 20
+                  },
+                  "BUFF_LW_STRN_10_S_1": {
+                    "iname": "BUFF_LW_STRN_10_S_1",
+                    "rate": 200,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 516,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "SK_LW_STRN_10_S_1_AD",
+                    "type2": 516,
+                    "calc2": 30,
+                    "val2": 1,
+                    "val21": 1,
+                    "id2": "SK_LW_STRN_10_S_1_AD2"
+                  }
+                },
+                "target": {
+                  "BUFF_LW_STRN_10_S_1_T": {
+                    "iname": "BUFF_LW_STRN_10_S_1_T",
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 104,
+                    "calc1": 31
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Raises own Unit Attack Res Piercing Rate (20) for 3 turns & lowers Element Chain Res of up to 2 targets, then deals Light Dmg (L) & lowers CT (M)."
+              ],
+              [
+                "Cast-only · Self · Unit Attack Res Piercing Rate",
+                "(20)"
+              ]
+            ],
+            "ability": {
+              "name": "Western Art: Fukushu",
+              "details": [
+                [
+                  "AP Cost",
+                  26
+                ],
+                [
+                  "Uses",
+                  3
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 2,
+                "targets": 2
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_EC_STRN_10_C_02_B",
+              "parameters": {
+                "slot": 1,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 0,
+                "cost_ap": 26,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_det": 2,
+                "def_wep": "AF_LW_SPE_INIT",
+                "eff_val": 65,
+                "eff_val1": 100,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "elem_pri": 1,
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 2,
+                "selectable_target_num": 2
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_M_1_S": {
+                    "iname": "BUFF_LW_STRN_10_M_1_S",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 368,
+                    "calc1": 1,
+                    "val1": 20,
+                    "val11": 20
+                  }
+                },
+                "target": {
+                  "BUFF_LW_STRN_10_M_1_T": {
+                    "iname": "BUFF_LW_STRN_10_M_1_T",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 357,
+                    "calc1": 1,
+                    "val1": -20,
+                    "val11": -40
+                  },
+                  "BUFF_LW_STRN_10_M_1_CT": {
+                    "iname": "BUFF_LW_STRN_10_M_1_CT",
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 4,
+                    "calc1": 22,
+                    "val1": 5,
+                    "val11": 15
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Lowers SPR and Light Res (-25) of targets within range for 3 turns, then deals 2 consecutive hits of Pierce Dmg (L) with high accuracy & 25% chance of inflicting Slow for 2 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Western Art: Muso",
+              "details": [
+                [
+                  "AP Cost",
+                  36
+                ],
+                [
+                  "Uses",
+                  3
+                ],
+                [
+                  "Activation Time",
+                  360
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "line",
+                "range": 3,
+                "areaShape": "line",
+                "area": 0,
+                "rangeHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_M_2",
+              "parameters": {
+                "slot": 1,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 0,
+                "cost_ap": 36,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "hit": 50,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_det": 2,
+                "def_wep": "AF_LW_SPE_INIT",
+                "eff_val": 65,
+                "eff_val1": 100,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "elem_pri": 1,
+                "range_s": 10,
+                "range_l": 3,
+                "range_h": 1,
+                "range_w": 1,
+                "combo_num": 2,
+                "combo_rate": 59,
+                "ct_type": 1,
+                "ct_spd": 160,
+                "ct_spd1": 360,
+                "ct_lock": 3
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_STRN_10_M_2_T": {
+                    "iname": "BUFF_LW_STRN_10_M_2_T",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 24,
+                    "calc1": 1,
+                    "val1": -25,
+                    "val11": -25,
+                    "type2": 48,
+                    "calc2": 3,
+                    "val2": -25,
+                    "val21": -25
+                  },
+                  "BUFF_LW_STRN_10_M_2_SLW": {
+                    "iname": "BUFF_LW_STRN_10_M_2_SLW",
+                    "rate": 25,
+                    "turn": 2,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 96,
+                    "calc1": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Removes Magic Dmg Reduction by Area from targets, raises own Area Atk Res Piercing Rate for 3 turns, then deals 2 consecutive hits of Pierce Dmg (L) with high accuracy & absorbs a set percentage of Dmg dealt (20%) & 40% chance of inflicting Poison and 40% chance of inflicting Frostbite."
+              ],
+              [
+                "Cast-only · Self · Area Attack Res Piercing Rate",
+                "(20)"
+              ]
+            ],
+            "ability": {
+              "name": "Western Art: Shokuzai",
+              "details": [
+                [
+                  "AP Cost",
+                  40
+                ],
+                [
+                  "Uses",
+                  2
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "diamond",
+                "area": 2,
+                "rangeHeight": 2,
+                "areaHeight": 4
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_EN_A_01",
+              "parameters": {
+                "slot": 1,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 2,
+                "cost_type": 0,
+                "selfsel": 0,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "def_wep": "AF_LW_SPE_INIT",
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 2,
+                "eff_val": 65,
+                "eff_val1": 100,
+                "elem_pri": 1,
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 2,
+                "eff_s": 1,
+                "eff_l": 2,
+                "eff_h": 4,
+                "hit": 50,
+                "combo_num": 2,
+                "combo_rate": 59,
+                "cost_ap": 40
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_EN_A_01_S": {
+                    "iname": "BUFF_LW_STRN_10_EN_A_01_S",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 369,
+                    "calc1": 1,
+                    "val1": 20,
+                    "val11": 20
+                  },
+                  "BUFF_LW_STRN_10_EN_A_01_AB": {
+                    "iname": "BUFF_LW_STRN_10_EN_A_01_AB",
+                    "rate": 200,
+                    "turn": 1,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 501,
+                    "calc1": 30,
+                    "val1": 20,
+                    "val11": 20
+                  }
+                },
+                "target": {
+                  "BUFF_LW_STRN_10_EN_A_01_T": {
+                    "iname": "BUFF_LW_STRN_10_EN_A_01_T",
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 533,
+                    "calc1": 31
+                  },
+                  "BUFF_LW_STRN_10_EN_A_01_PSN": {
+                    "iname": "BUFF_LW_STRN_10_EN_A_01_PSN",
+                    "rate": 40,
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 84,
+                    "calc1": 21,
+                    "val1": 5,
+                    "val11": 15
+                  },
+                  "BUFF_LW_STRN_10_EN_A_01_FRZ": {
+                    "iname": "BUFF_LW_STRN_10_EN_A_01_FRZ",
+                    "rate": 40,
+                    "turn": 2,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 502,
+                    "calc1": 21,
+                    "val1": 5,
+                    "val11": 10
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Sub Abilities",
+        "entries": [
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Recovers HP (M) of allies within range & raises Slash Attack Res/Magic Attack Res for 3 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Sparkle Cure",
+              "details": [
+                [
+                  "TP Cost",
+                  24
+                ],
+                [
+                  "Uses",
+                  4
+                ],
+                [
+                  "Activation Time",
+                  360
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 3,
+                "areaShape": "plus",
+                "area": 1,
+                "rangeHeight": 2,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_S_3",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 4,
+                "cost_type": 1,
+                "cost_mp": 24,
+                "range_s": 1,
+                "range_l": 3,
+                "range_h": 2,
+                "eff_s": 0,
+                "eff_l": 1,
+                "eff_h": 1,
+                "selfsel": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 10,
+                "target": 10,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "ct_type": 1,
+                "ct_lock": 1,
+                "ct_spd": 160,
+                "ct_spd1": 360
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_S_3_1": {
+                    "iname": "BUFF_LW_MDA_S_3_1",
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 1,
+                    "calc1": 12,
+                    "val1": 180,
+                    "val11": 210
+                  },
+                  "BUFF_LW_MDA_S_3_2": {
+                    "iname": "BUFF_LW_MDA_S_3_2",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 61,
+                    "calc1": 3,
+                    "val1": 15,
+                    "val11": 25,
+                    "type2": 65,
+                    "calc2": 3,
+                    "val2": 15,
+                    "val21": 25
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Lowers all-type Res of targets within range for 3 turns, then deals non-elemental Pierce Dmg (L) & increases in potency against fewer targets (standard damage for 3 targets or more) & seals their HP absorb for 3 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Shadow Art: Higanbana",
+              "details": [
+                [
+                  "AP Cost",
+                  20
+                ],
+                [
+                  "Uses",
+                  4
+                ],
+                [
+                  "Activation Time",
+                  280
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 3,
+                "areaShape": "x",
+                "area": 1,
+                "rangeHeight": 2,
+                "areaHeight": 4
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_S_3",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 4,
+                "cost_type": 0,
+                "cost_ap": 20,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_det": 2,
+                "def_wep": "AF_LW_SPE_INIT",
+                "eff_val": 65,
+                "eff_val1": 100,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "elem": [
+                  0
+                ],
+                "range_s": 1,
+                "range_l": 3,
+                "range_h": 2,
+                "eff_s": 5,
+                "eff_l": 1,
+                "eff_h": 4,
+                "ct_type": 1,
+                "ct_spd": 120,
+                "ct_spd1": 280,
+                "ct_lock": 1,
+                "strength": [
+                  {
+                    "type": 75,
+                    "formula": 1,
+                    "dst": 0,
+                    "calc": 0,
+                    "val1": 3,
+                    "rate1": 75
+                  }
+                ]
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_STRN_10_S_3_T1": {
+                    "iname": "BUFF_LW_STRN_10_S_3_T1",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 70,
+                    "calc1": 3,
+                    "val1": -20,
+                    "val11": -20
+                  },
+                  "BUFF_LW_STRN_10_S_3_T2": {
+                    "iname": "BUFF_LW_STRN_10_S_3_T2",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 567,
+                    "calc1": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Deals Dmg (M) to targets within range based on caster's MAG stat & chance of inflicting Stop & chance of inflicting Immobilize for 3 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Mystic Bind",
+              "details": [
+                [
+                  "AP Cost",
+                  27
+                ],
+                [
+                  "Uses",
+                  3
+                ],
+                [
+                  "Activation Time",
+                  360
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 3,
+                "areaShape": "plus",
+                "area": 1,
+                "rangeHeight": 2,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_S_4",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 0,
+                "cost_ap": 27,
+                "range_s": 1,
+                "range_l": 3,
+                "range_h": 2,
+                "eff_s": 0,
+                "eff_l": 1,
+                "eff_h": 1,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 5,
+                "def_wep": "AF_LW_MAC_INIT",
+                "elem_pri": 1,
+                "ct_type": 1,
+                "ct_lock": 1,
+                "eff_val": 50,
+                "ct_spd": 160,
+                "eff_val1": 85,
+                "ct_spd1": 360
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_S_4_1": {
+                    "iname": "BUFF_LW_MDA_S_4_1",
+                    "rate": 25,
+                    "turn": 30,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 10,
+                    "type1": 97,
+                    "calc1": 30
+                  },
+                  "BUFF_LW_MDA_S_4_2": {
+                    "iname": "BUFF_LW_MDA_S_4_2",
+                    "rate": 25,
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 99,
+                    "calc1": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Bestows Haste on self for 3 turns when HP falls below 50% when taking damage (1 time) & bestows debuff effect (Protect Remove Sealing for 3 turns) to own successful attacks for 4 turns & bestows status effects (Protect/Shell)."
+              ]
+            ],
+            "ability": {
+              "name": "ProtShell x Seal",
+              "details": [
+                [
+                  "TP Cost",
+                  23
+                ],
+                [
+                  "Uses",
+                  2
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "single",
+                "area": 0
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_S_2",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 2,
+                "cost_type": 1,
+                "cost_mp": 23,
+                "selfsel": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 0,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT"
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_DMC_S_2_INIT_1": {
+                    "iname": "BUFF_LW_DMC_S_2_INIT_1",
+                    "rate": 200,
+                    "turn": 9999,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 514,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "SK_LW_DMC_S_2_INIT_AD"
+                  },
+                  "BUFF_LW_DMC_S_2_INIT_2": {
+                    "iname": "BUFF_LW_DMC_S_2_INIT_2",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 509,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "BUFF_LW_DMC_S_2_INIT_2_EN"
+                  },
+                  "BUFF_LW_DMC_S_2_INIT_3": {
+                    "iname": "BUFF_LW_DMC_S_2_INIT_3",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 105,
+                    "calc1": 30,
+                    "val1": 10,
+                    "val11": 25,
+                    "type2": 106,
+                    "calc2": 30,
+                    "val2": 10,
+                    "val21": 25
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Lowers target's Unit Attack Res for 3 turns, then deals Dmg (M) based on caster's MAG stat & sequentially activates Drain Decoration (bestows absorption of portion of HP Dmg dealt to self and ally & raises DEF Piercing Rate/SPR Piercing Rate for 1 turn)."
+              ]
+            ],
+            "ability": {
+              "name": "Magical Strike",
+              "details": [
+                [
+                  "AP Cost",
+                  24
+                ],
+                [
+                  "Uses",
+                  4
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 5,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_M_1_SUB",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 4,
+                "cost_type": 0,
+                "cost_ap": 24,
+                "range_s": 1,
+                "range_l": 5,
+                "range_h": 1,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 5,
+                "def_wep": "AF_LW_MAC_INIT",
+                "elem_pri": 1,
+                "eff_val": 30,
+                "eff_val1": 65,
+                "strength": [
+                  {
+                    "type": 103,
+                    "exc": "SKE_LW_MDA_M_1"
+                  }
+                ]
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_M_1": {
+                    "iname": "BUFF_LW_MDA_M_1",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 310,
+                    "calc1": 1,
+                    "val1": -10,
+                    "val11": -20
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Deals Dmg (S) to targets based on caster's MAG stat & raises own CT (S) when enemy is KO'd."
+              ]
+            ],
+            "ability": {
+              "name": "Reave x Rush",
+              "details": [
+                [
+                  "AP Cost",
+                  16
+                ],
+                [
+                  "Uses",
+                  5
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 3,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_S_1",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 5,
+                "cost_type": 0,
+                "cost_ap": 16,
+                "range_s": 1,
+                "range_l": 3,
+                "range_h": 1,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 5,
+                "def_wep": "AF_LW_MAC_INIT",
+                "elem_pri": 1,
+                "eff_val": -5,
+                "eff_val1": 21
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_DMC_S_1_INIT": {
+                    "iname": "BUFF_LW_DMC_S_1_INIT",
+                    "rate": 200,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 516,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "SK_LW_DMC_S_1_AD"
+                  }
+                },
+                "target": {}
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Significantly lowers target's Reaction Ability Activation Rate for 3 turns, then deals 3-hit Dmg (M) based on caster's MAG stat."
+              ]
+            ],
+            "ability": {
+              "name": "Triple x Trounce",
+              "details": [
+                [
+                  "AP Cost",
+                  24
+                ],
+                [
+                  "Uses",
+                  3
+                ],
+                [
+                  "Activation Time",
+                  320
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_M_3_SUB",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 0,
+                "cost_ap": 24,
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 1,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "elem_pri": 1,
+                "ct_type": 1,
+                "ct_lock": 1,
+                "eff_val": 50,
+                "ira_val": 50,
+                "ct_spd": 120,
+                "eff_val1": 85,
+                "ira_val1": 100,
+                "ct_spd1": 320,
+                "combo_num": 3,
+                "combo_rate": 77
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_DMC_M_3": {
+                    "iname": "BUFF_LW_DMC_M_3",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 348,
+                    "calc1": 1,
+                    "val1": 50,
+                    "val11": 100
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Lowers Elemental Chain Res of up to 2 targets for 3 turns, then deals 2-Hit Dmg (L) based on caster's MAG stat."
+              ]
+            ],
+            "ability": {
+              "name": "Double x Duality",
+              "details": [
+                [
+                  "AP Cost",
+                  26
+                ],
+                [
+                  "Uses",
+                  3
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 5,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 1,
+                "targets": 2
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_M_1_SUB",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 0,
+                "cost_ap": 26,
+                "range_s": 1,
+                "range_l": 5,
+                "range_h": 1,
+                "selectable_target_num": 2,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 5,
+                "def_wep": "AF_LW_MAC_INIT",
+                "elem_pri": 1,
+                "eff_val": 65,
+                "eff_val1": 100,
+                "combo_num": 2,
+                "combo_rate": 55
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_DMC_M_1": {
+                    "iname": "BUFF_LW_DMC_M_1",
+                    "turn": 3,
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 357,
+                    "calc1": 1,
+                    "val1": -20,
+                    "val11": -40
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Deals Dmg (M) to targets within range based on caster's MAG stat & inflicts Magic Dmg Reduction effect for 3 turns & chance of inflicting Confusion for 3 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Green Spear Rain",
+              "details": [
+                [
+                  "AP Cost",
+                  36
+                ],
+                [
+                  "Uses",
+                  3
+                ],
+                [
+                  "Activation Time",
+                  280
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "diamond",
+                "area": 2,
+                "rangeHeight": 2,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_M_3_SUB",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 0,
+                "cost_ap": 36,
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 2,
+                "eff_s": 1,
+                "eff_l": 2,
+                "eff_h": 1,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 10,
+                "atk_det": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "elem_pri": 1,
+                "ct_type": 1,
+                "ct_lock": 1,
+                "eff_val": 50,
+                "ct_spd": 120,
+                "eff_val1": 85,
+                "ct_spd1": 280
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_M_3_1": {
+                    "iname": "BUFF_LW_MDA_M_3_1",
+                    "rate": 25,
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 89,
+                    "calc1": 30
+                  },
+                  "BUFF_LW_MDA_M_3_2": {
+                    "iname": "BUFF_LW_MDA_M_3_2",
+                    "rate": 200,
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 537,
+                    "calc1": 30,
+                    "val1": 15,
+                    "val11": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Raises AGI of allies within area around self for 4 turns & bestows Haste removal to successful attacks for 4 turns & will survive fatal Dmg to self 1 time & additional effect: raises Magic Dmg while Courage is in effect."
+              ]
+            ],
+            "ability": {
+              "name": "Steadfast x Speed",
+              "details": [
+                [
+                  "TP Cost",
+                  32
+                ],
+                [
+                  "Uses",
+                  2
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "plus",
+                "area": 1,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_M_2_SUB",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 2,
+                "cost_type": 1,
+                "cost_mp": 32,
+                "eff_s": 0,
+                "eff_l": 1,
+                "eff_h": 1,
+                "selfsel": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 10,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "strength": [
+                  {
+                    "type": 100,
+                    "formula": 5,
+                    "dst": 21,
+                    "calc": 0,
+                    "val1": 1,
+                    "rate1": 100,
+                    "exc": "SKE_LW_DMC_M_2"
+                  }
+                ]
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_DMC_M_2_S_1": {
+                    "iname": "BUFF_LW_DMC_M_2_S_1",
+                    "rate": 200,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 113,
+                    "calc1": 30
+                  },
+                  "BUFF_LW_DMC_M_2_S_2": {
+                    "iname": "BUFF_LW_DMC_M_2_S_2",
+                    "rate": 200,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 0,
+                    "type1": 518,
+                    "calc1": 30,
+                    "val1": 10,
+                    "val11": 20
+                  }
+                },
+                "target": {
+                  "BUFF_LW_DMC_M_2_T_1": {
+                    "iname": "BUFF_LW_DMC_M_2_T_1",
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 26,
+                    "calc1": 2,
+                    "val1": 5,
+                    "val11": 20
+                  },
+                  "BUFF_LW_DMC_M_2_T_2": {
+                    "iname": "BUFF_LW_DMC_M_2_T_2",
+                    "rate": 200,
+                    "turn": 4,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 509,
+                    "calc1": 30,
+                    "val1": 1,
+                    "val11": 1,
+                    "id1": "BUFF_LW_DMC_M_2_T_2_EN"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Removes all debuffs from up to 2 targets, then bestows Protect and Shell for 3 turns & recovers HP (M) & bestows Haste on self."
+              ]
+            ],
+            "ability": {
+              "name": "Shadow Art: Suzuran",
+              "details": [
+                [
+                  "TP Cost",
+                  24
+                ],
+                [
+                  "Uses",
+                  3
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 2,
+                "targets": 2
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_STRN_10_M_3",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 10,
+                "atk_type": 1,
+                "def_wep": "AF_LW_SPE_INIT",
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 2,
+                "selectable_target_num": 2,
+                "cost_mp": 24
+              },
+              "effects": {
+                "self": {
+                  "BUFF_LW_STRN_10_M_3_S": {
+                    "iname": "BUFF_LW_STRN_10_M_3_S",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 95,
+                    "calc1": 30,
+                    "val1": 20,
+                    "val11": 42
+                  }
+                },
+                "target": {
+                  "BUFF_LW_STRN_10_M_3_T1": {
+                    "iname": "BUFF_LW_STRN_10_M_3_T1",
+                    "timing": 1,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 140,
+                    "calc1": 31
+                  },
+                  "BUFF_LW_STRN_10_M_3_T2": {
+                    "iname": "BUFF_LW_STRN_10_M_3_T2",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 105,
+                    "calc1": 30,
+                    "type2": 106,
+                    "calc2": 30
+                  },
+                  "BUFF_LW_STRN_10_M_3_H": {
+                    "iname": "BUFF_LW_STRN_10_M_3_H",
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 1,
+                    "calc1": 11,
+                    "val1": 40,
+                    "val11": 40
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Chance of inflicting Toad on up to 2 targets for 3 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Toad x Toad",
+              "details": [
+                [
+                  "TP Cost",
+                  22
+                ],
+                [
+                  "Uses",
+                  3
+                ],
+                [
+                  "Activation Time",
+                  360
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "diamond",
+                "range": 4,
+                "areaShape": "single",
+                "area": 0,
+                "rangeHeight": 2,
+                "targets": 2
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_DMC_S_4",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 1,
+                "cost_mp": 22,
+                "range_s": 1,
+                "range_l": 4,
+                "range_h": 2,
+                "selectable_target_num": 2,
+                "reftar": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 5,
+                "target": 12,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "ct_type": 1,
+                "ct_lock": 1,
+                "ct_spd": 160,
+                "ct_spd1": 360
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_DMC_S_4": {
+                    "iname": "BUFF_LW_DMC_S_4",
+                    "rate": 25,
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 92,
+                    "calc1": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Bestows Shell on allies within area around self & raises Debuff Res Rate for 3 turns & bestows a barrier on self that negates a certain amount of Magic Dmg."
+              ]
+            ],
+            "ability": {
+              "name": "Cheerful Resistance",
+              "details": [
+                [
+                  "TP Cost",
+                  30
+                ],
+                [
+                  "Uses",
+                  3
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "plus",
+                "area": 1,
+                "areaHeight": 1
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_M_4_SUB",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 3,
+                "cost_type": 1,
+                "cost_mp": 30,
+                "eff_s": 0,
+                "eff_l": 1,
+                "eff_h": 1,
+                "selfsel": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 10,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT",
+                "barrier": {
+                  "type": 2,
+                  "mot": "cmn_guard",
+                  "eff": "ef_com_guard_00",
+                  "slife": 3500,
+                  "elife": 7500,
+                  "tar": 3,
+                  "self": 1
+                }
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_M_4_1": {
+                    "iname": "BUFF_LW_MDA_M_4_1",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 106,
+                    "calc1": 30,
+                    "val1": 10,
+                    "val11": 25
+                  },
+                  "BUFF_LW_MDA_M_4_2": {
+                    "iname": "BUFF_LW_MDA_M_4_2",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 363,
+                    "calc1": 1,
+                    "val1": 15,
+                    "val11": 30
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "",
+            "rows": [
+              [
+                "Effects",
+                "Raises own MAG/AGI & bestows a damage reduction effect that reduces damage taken the larger the attack range for 3 turns."
+              ]
+            ],
+            "ability": {
+              "name": "Magical Buildup",
+              "details": [
+                [
+                  "TP Cost",
+                  22
+                ],
+                [
+                  "Uses",
+                  2
+                ]
+              ],
+              "targeting": {
+                "rangeShape": "plus",
+                "range": 0,
+                "areaShape": "single",
+                "area": 0
+              }
+            },
+            "raw": {
+              "abilityId": "SK_LW_MDA_S_2",
+              "parameters": {
+                "slot": 2,
+                "cap": 20,
+                "lvup_cost_rate": 100,
+                "count": 2,
+                "cost_type": 1,
+                "cost_mp": 22,
+                "selfsel": 1,
+                "type": 1,
+                "timing": 0,
+                "eff_type": 4,
+                "target": 0,
+                "atk_type": 2,
+                "def_wep": "AF_LW_MAC_INIT"
+              },
+              "effects": {
+                "self": {},
+                "target": {
+                  "BUFF_LW_MDA_S_2_1": {
+                    "iname": "BUFF_LW_MDA_S_2_1",
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 2,
+                    "type1": 23,
+                    "calc1": 2,
+                    "val1": 20,
+                    "val11": 40
+                  },
+                  "BUFF_LW_MDA_S_2_2": {
+                    "iname": "BUFF_LW_MDA_S_2_2",
+                    "rate": 200,
+                    "turn": 3,
+                    "timing": 2,
+                    "chktgt": 0,
+                    "chktiming": 1,
+                    "type1": 26,
+                    "calc1": 2,
+                    "val1": 10,
+                    "val11": 25,
+                    "type2": 532,
+                    "calc2": 30,
+                    "val2": 15,
+                    "val21": 35,
+                    "type3": 533,
+                    "calc3": 30,
+                    "val3": 15,
+                    "val31": 35
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "Penetration by Ability",
+        "entries": [
+          {
+            "title": "Cast-only",
+            "rows": [
+              [
+                "Hidden Art: Shishi · Self · Pierce Attack Res Piercing Rate",
+                "(40)"
+              ],
+              [
+                "Western Art: Fukushu · Self · Unit Attack Res Piercing Rate",
+                "(20)"
+              ],
+              [
+                "Western Art: Shokuzai · Self · Area Attack Res Piercing Rate",
+                "(20)"
+              ]
+            ]
+          },
+          {
+            "title": "Permanent while equipped",
+            "rows": [
+              [
+                "Oath of the Lion's Blade · Self · Pierce Attack Res Piercing Rate",
+                "(40)"
+              ],
+              [
+                "Oath of the Lion's Blade · Self · Area Attack Res Piercing Rate",
+                "(40)"
+              ],
+              [
+                "Oath of the Lion's Blade · Self · SPR Piercing Rate",
+                "(40)"
+              ],
+              [
+                "Sensitive Savant · Self · SPR Piercing Rate",
+                "(40)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Data flags",
+        "rows": [
+          [
+            "Record",
+            "Missing localization: SK_LW_STRN_10_ATK (description)"
+          ]
+        ]
+      }
+    ],
+    "localizationNote": "English terminology and available ability text are from the game data export. Sterne-specific names and ability descriptions are provisional where the export has no English entry.",
+    "penetration": {
+      "stats": [
+        [
+          "314",
+          "DEF Piercing Rate"
+        ],
+        [
+          "319",
+          "SPR Piercing Rate"
+        ],
+        [
+          "321",
+          "Slash Attack Res Piercing Rate"
+        ],
+        [
+          "323",
+          "Pierce Attack Res Piercing Rate"
+        ],
+        [
+          "325",
+          "Strike Attack Res Piercing Rate"
+        ],
+        [
+          "327",
+          "Missile Attack Res Piercing Rate"
+        ],
+        [
+          "329",
+          "Magic Attack Res Piercing Rate"
+        ],
+        [
+          "368",
+          "Unit Attack Res Piercing Rate"
+        ],
+        [
+          "369",
+          "Area Attack Res Piercing Rate"
+        ],
+        [
+          "372",
+          "Phys Dmg Reduction Piercing Rate"
+        ],
+        [
+          "373",
+          "Magic Dmg Reduction Piercing Rate"
+        ]
+      ],
+      "fixed": [
+        {
+          "name": "Master Ability",
+          "values": {}
+        },
+        {
+          "name": "Transcendence",
+          "values": {
+            "373": 20,
+            "319": 15
+          }
+        }
+      ],
+      "slots": [
+        {
+          "id": "weapon",
+          "label": "Weapon",
+          "options": [
+            {
+              "id": "AF_NIER_SPE_000_6",
+              "name": "Cruel Arrogance +6",
+              "effects": {
+                "BUFF_LW_PLUS6_DEFPIERCE_10": {
+                  "314": 10
+                }
+              }
+            },
+            {
+              "id": "AF_LW_SPE_005_6",
+              "name": "Holy Lance +6",
+              "effects": {
+                "BUFF_LW_PIERCEDEF_5": {
+                  "314": 20
+                }
+              }
+            },
+            {
+              "id": "AF_LW_SPE_034_6",
+              "name": "Polar Night Spear +6",
+              "effects": {
+                "BUFF_LW_PIERCEDEF_5": {
+                  "314": 20
+                }
+              }
+            },
+            {
+              "id": "AF_LW_SPE_033_6",
+              "name": "Starburial Spear +6",
+              "effects": {
+                "BUFF_LW_PIERCESPE_5": {
+                  "323": 20
+                }
+              }
+            },
+            {
+              "id": "AF_LW_SPE_STRN_10",
+              "name": "Lion's Fang",
+              "effects": {
+                "BUFF_LW_SPE_STRN_10_1": {
+                  "373": 20
+                },
+                "BUFF_LW_SPE_STRN_10_G": {
+                  "369": 20
+                }
+              }
+            }
+          ],
+          "default": "AF_LW_SPE_STRN_10"
+        },
+        {
+          "id": "armor",
+          "label": "Armor / Accessory",
+          "options": [
+            {
+              "id": "AF_FF7_ACC_003_6",
+              "name": "Shinra Bangle +6",
+              "effects": {
+                "BUFF_LW_DEFPIERCE_5": {
+                  "314": 10
+                }
+              }
+            },
+            {
+              "id": "AF_LW_ACC_039_6",
+              "name": "Silver-Rimmed Spectacles +6",
+              "effects": {
+                "BUFF_LW_PIERCEMDEF_5": {
+                  "319": 20
+                }
+              }
+            },
+            {
+              "id": "AF_LW_ACC_002_6",
+              "name": "Soul of Thamasa +6",
+              "effects": {
+                "BUFF_LW_PIERCEMAGIC_5": {
+                  "329": 10
+                }
+              }
+            },
+            {
+              "id": "AF_LW_ACC_073_6",
+              "name": "Thornlet +6",
+              "effects": {
+                "BUFF_LW_PIERCEDEF_5": {
+                  "314": 20
+                }
+              }
+            }
+          ],
+          "default": null
+        },
+        {
+          "id": "support1",
+          "label": "Support Ability 1",
+          "options": [
+            {
+              "id": "SK_LW_MDA_P_1",
+              "name": "Speed Booster",
+              "values": {}
+            },
+            {
+              "id": "SK_LW_STRN_10_P_1",
+              "name": "Oath of the Lion's Blade",
+              "values": {
+                "323": 40,
+                "369": 40,
+                "319": 40
+              }
+            },
+            {
+              "id": "SK_LW_STRN_10_P_2",
+              "name": "Resolved to Stand Afoul Of The Gods",
+              "values": {}
+            },
+            {
+              "id": "SK_LW_DMC_P_1",
+              "name": "Sensitive Savant",
+              "values": {
+                "319": 40
+              }
+            },
+            {
+              "id": "SK_LW_DMC_P_2",
+              "name": "Conjoiner Lore",
+              "values": {}
+            }
+          ],
+          "default": "SK_LW_STRN_10_P_1"
+        },
+        {
+          "id": "support2",
+          "label": "Support Ability 2",
+          "options": [
+            {
+              "id": "SK_LW_MDA_P_1",
+              "name": "Speed Booster",
+              "values": {}
+            },
+            {
+              "id": "SK_LW_STRN_10_P_1",
+              "name": "Oath of the Lion's Blade",
+              "values": {
+                "323": 40,
+                "369": 40,
+                "319": 40
+              }
+            },
+            {
+              "id": "SK_LW_STRN_10_P_2",
+              "name": "Resolved to Stand Afoul Of The Gods",
+              "values": {}
+            },
+            {
+              "id": "SK_LW_DMC_P_1",
+              "name": "Sensitive Savant",
+              "values": {
+                "319": 40
+              }
+            },
+            {
+              "id": "SK_LW_DMC_P_2",
+              "name": "Conjoiner Lore",
+              "values": {}
+            }
+          ],
+          "default": "SK_LW_STRN_10_P_2"
+        }
+      ]
+    }
+  }
+}

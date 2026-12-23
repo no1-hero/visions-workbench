@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {tickGain,ticksToTurn,simulateTurns,affinityAgility,describeTurnLead,firstConsecutiveTurns,findConsecutiveAgility,openingRace,nearbyAgility,agilityProjection} from '../worker/turn-calculator.js';
+import site from '../dist/server/index.js';
+assert.equal(tickGain(150,'haste'),21.3);
+assert.equal(affinityAgility(150,67,20),163);
+assert.equal(ticksToTurn(150,'normal'),7);
+assert.equal(ticksToTurn(150,'haste'),5);
+assert.equal(ticksToTurn(150,'slow'),14);
+assert.equal(ticksToTurn(1,'slow'),2000);
+assert.deepEqual(simulateTurns({combatants:[{agi:80,status:'normal',start:84,spend:100},{agi:81,status:'normal',start:83.8,spend:100}],limit:2}).map(e=>e.unit),[1,0]);
+const combatants=[{agi:150,status:'haste',start:0,spend:100},{agi:100,status:'normal',start:0,spend:100}];
+assert.deepEqual(simulateTurns({combatants,limit:10}).map(({tick,unit})=>[tick,unit]),[[5,0],[10,0],[10,1]]);
+assert.equal(simulateTurns({combatants:combatants.map((u,i)=>i?u:{...u,spend:80}),limit:10})[1].tick,9);
+const sameTick=[{name:'Unit A',agi:112,status:'normal',start:0,spend:60},{name:'Unit B',agi:70,status:'normal',start:0,spend:100}];
+const outcome=simulateTurns({combatants:sameTick,limit:15});
+assert.deepEqual(outcome.slice(1).map(x=>[x.tick,Math.round(x.ct*10)/10]),[[15,108],[15,105]]);
+assert.match(describeTurnLead(outcome,sameTick),/same tick, higher CT/);
+assert.doesNotMatch(describeTurnLead(outcome,sameTick),/CT tie/);
+const tie=[outcome[0],{...outcome[1],ct:105},outcome[2]];
+assert.match(describeTurnLead(tie,sameTick),/same tick, CT tie broken by higher AGI/);
+assert.match(describeTurnLead(tie,[sameTick[0],{...sameTick[1],agi:112}]),/CT and AGI tied; input order breaks the tie/);
+assert.doesNotMatch(describeTurnLead([outcome[0],outcome[2],outcome[1]],sameTick),/second turn/);
+const lapUnits=[{name:'Unit A',agi:130,status:'normal',start:0,spend:100},{name:'Unit B',agi:100,status:'normal',start:0,spend:100}];
+assert.deepEqual(nearbyAgility(lapUnits[0],130)[5],[130,8,6,16]);
+assert.deepEqual(agilityProjection({agi:150,start:40})[5],[5,115,146.5,77.5]);
+assert.deepEqual(agilityProjection({agi:150,start:40},1.47)[5],[5,115,150.25,77.5]);
+const lapEvents=simulateTurns({combatants:lapUnits,limit:40,carry:false});
+const lap=firstConsecutiveTurns(lapEvents);
+assert.deepEqual([lap.first.tick,lap.second.tick,lap.second.unit],[32,40,0]);
+assert.equal(firstConsecutiveTurns(lapEvents,1),null);
+assert.deepEqual(findConsecutiveAgility({combatants:lapUnits,unit:1,current:100,carry:false}),{minimum:{agi:167,tick:30},next:{agi:167,tick:30}});
+assert.equal(findConsecutiveAgility({combatants:lapUnits,unit:1,current:100,carry:false,max:166}).minimum,null);
+assert.deepEqual(findConsecutiveAgility({combatants:lapUnits,unit:1,current:100,carry:false,affinity:13}),{minimum:{agi:154,tick:30},next:{agi:154,tick:30}});
+assert.equal(openingRace(lapEvents,0).delta,-6);
+assert.equal(openingRace(outcome,0).delta,0);
+assert.equal(openingRace(outcome,0).wins,true);
+const reversedOpening=[outcome[0],outcome[2],outcome[1]];
+assert.equal(openingRace(reversedOpening,0).wins,false);
+assert.equal(firstConsecutiveTurns(reversedOpening),null);
+for(const [path, text] of [['/turn-calculator.js','simulateTurns'],['/turn-calculator.v2.js','findConsecutiveAgility'],['/archive.turn-calculators-v1.css','.turn-tool.client-frame']]){
+  const response=await site.fetch(new Request('https://workshop.test'+path),{},{});
+  assert.equal(response.status,200);
+  assert.ok((await response.text()).includes(text));
+}
+for(const path of ['/agility-tracker?agi=163&hasteRate=1.42','/ct-calculator?carry=1&agi=150','/battle-calculators','/battle-calculators/turn']){
+  const hidden=await site.fetch(new Request('https://workshop.test'+path),{},{});
+  assert.equal(hidden.status,404);
+  assert.doesNotMatch(await hidden.text(),/data-turn-calculator/);
+}
+console.log('Standalone CT and Agility routes are hidden; assets, projections, and turn order still pass.');

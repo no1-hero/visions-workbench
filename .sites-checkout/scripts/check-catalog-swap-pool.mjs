@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const data=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const bundle=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
+const {default:worker}=await import(data(bundle));
+const DB={prepare(){return{bind(){return this},async first(){return null}}},async batch(a){return a.map(()=>({results:[]}))}};
+const get=path=>worker.fetch(new Request('https://workshop.test'+path),{DB});
+const fetchText=async path=>(await get(path)).text();
+const script=await (await get('/matchup-lab')).text();
+const path=script.match(/src="(\/formation-matchup\.v\d+\.js)"/)[1];
+assert.match(script,/Candidate pool and locks[\s\S]*Reserve teammate gear/);
+const turn=(await fetchText('/turn-calculator.js')).replace("'./calculator-inputs.js'",JSON.stringify(data(await fetchText('/calculator-inputs.js'))));
+const module=await import(data((await fetchText(path))
+  .replace("'/turn-calculator.js'",JSON.stringify(data(turn)))
+  .replace("'/matchup-map-handoff.v1.js'",JSON.stringify(data(await fetchText('/matchup-map-handoff.v1.js'))))
+  .replace("'/damage-calc.forecast-assumptions-v1.js'",JSON.stringify(data(await fetchText('/damage-calc.forecast-assumptions-v1.js'))))));
+const base={mode:4,inspect:1,unit:'UN_LW_P_ENBT',gear1:'AF_LW_SWO_045_5','p2-unit':'Nasha','p2-gear1':'AF_LW_SWO_045_6',
+  esper:'UN_LW_S_MDEN','p2-esper':'UN_LW_S_ODIN',card1:'VC_NIER_MV2'};
+const call=(view,q={})=>get('/party-formation?'+new URLSearchParams({...base,view,...q}));
+const scan=async q=>{const r=await call('trial-candidates',q);assert.equal(r.status,200,JSON.stringify(q));return r.json();};
+const query={'trial-field':'gear1',q:'AF_LW_SWO_045_6'};
+const reserved=await scan(query);
+assert.ok(!reserved.items.some(x=>x.id==='AF_LW_SWO_045_6'));
+assert.ok(reserved.reservedCount>0);
+const allowed=await scan({...query,'reserve-teammates':0});
+const candidate=allowed.items.find(x=>x.id==='AF_LW_SWO_045_6');
+assert.ok(candidate);
+assert.equal(candidate.from,'AF_LW_SWO_045_5');
+assert.ok(!allowed.items.some(x=>x.id===candidate.from));
+assert.equal((await scan({...query,'locked-slots':'gear1'})).total,0);
+assert.equal((await scan({'trial-field':'gear3'})).total,0,'a swap never fills an empty slot');
+assert.equal((await scan({'trial-field':'gear1',q:'Valiant'})).total,0,'Paladin cannot put a gun in Equipment 1');
+assert.ok(!(await scan({'trial-field':'esper',q:'UN_LW_S_ODIN','reserve-teammates':0})).items.some(choice=>choice.id==='UN_LW_S_ODIN'),'unique Esper remains blocked even with reservations off');
+const page1=await scan({}),page2=await scan({page:2});
+assert.equal(page1.items.length,12);assert.ok(page1.total>page1.items.length);
+const key=x=>[x.field,x.id,x.type||''].join('/');
+assert.ok(!page2.items.some(x=>new Set(page1.items.map(key)).has(key(x))));
+const empty=await call('trial-candidates',{inspect:3});assert.equal(empty.status,400);
+const bad=await call('trial-candidates',{gear1:'wrong'});assert.equal(bad.status,400);
+const left=await (await call('party-export')).json();
+const search='?'+new URLSearchParams(base);
+const alternative=module.catalogSwapSearch(search,1,candidate);
+const importVariant=view=>get('/party-formation'+alternative+'&view='+view);
+const right=await (await importVariant('party-export')).json();
+const change=module.validateSingleLoadoutSwap(left,right,search,alternative);
+assert.equal(change.from,candidate.from);assert.equal(change.to,candidate.id);
+assert.ok(module.swapUsesReservedGear(left,change));
+const exports=await (await importVariant('damage-inputs')).json();
+assert.equal(exports.attackers[0].id,'UN_LW_P_ENBT');
+assert.equal(exports.attackers[0].approximateLoadout,false);
+assert.throws(()=>module.catalogSwapSearch(search,1,{field:'gear2',id:'any'}),/replace an equipped item/);
+const esperAlternative=module.catalogSwapSearch(search+'&esper-board=1,2&esper-resonance=8&esper-stage=1',1,{field:'esper',id:'alternate'});
+const esperParams=new URLSearchParams(esperAlternative);
+assert.equal(esperParams.has('esper-board'),false);
+assert.equal(esperParams.has('esper-stage'),false);
+assert.equal(esperParams.get('esper-resonance'),'8');
+console.log('Catalog swaps: exact IDs and profile, approved active slots, no empty-slot additions, optional reservations, unique rules, pagination, and Formation revalidation.');

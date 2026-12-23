@@ -1,0 +1,66 @@
+
+const {chromium}=require('playwright'),a=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',twoB='UN_NIER_P_N2TB',tifa='UN_FF7_P_TIFA',kat='AF_LW_KAT_004_1';
+(async()=>{const d=await(await fetch(root+'/data')).json(); const native=JSON.parse(fs.readFileSync(path.join(process.env.WB_LAUNCHER,'offline/extracted/masterparam/Artifact.json'),'utf8').replace(/^\uFEFF/,'')).items.find(x=>x.iname===kat);
+a(d.formationEquipment[kat].eligible[twoB]);a(!d.formationEquipment[kat].eligible[tifa]);
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+try{
+const p=await b.newPage({viewport:{width:1440,height:950}}), errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(9000);
+if(process.env.WB_GEAR_STAGED)await p.route(root+'/app.js',r=>r.fulfill({path:process.env.WB_GEAR_STAGED,contentType:'application/javascript'}));
+const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem(storeKey)));
+await p.goto(root+'?unit='+twoB);
+const cat=p.getByRole('navigation',{name:'Kit editor sections'});
+await cat.getByRole('button',{name:'Equipment',exact:true}).click();
+await p.getByRole('button',{name:'Browse eligible gear',exact:true}).click();
+const dialog=p.getByRole('dialog'),search=dialog.getByRole('searchbox');
+await search.fill(kat);
+const item=dialog.locator('[data-formation-gear="'+kat+'"]'),before=await state();
+await item.getByText('Item attributes',{exact:true}).click();
+const attributes=item.locator('.gear-attribute-sheet');
+a.deepEqual(await attributes.locator('[data-gear-stat]').evaluateAll(nodes=>Object.fromEntries(nodes.map(node=>[node.dataset.gearStat,Number(node.lastElementChild.textContent.replaceAll(',',''))]))),Object.fromEntries(Object.entries(native.status.at(-1)).filter(([,x])=>Number.isInteger(x)&&x!==0)));
+const actual=await attributes.locator('[data-gear-eligible-unit]').evaluateAll(nodes=>nodes.map(node=>node.dataset.gearEligibleUnit));
+a.deepEqual(actual.sort(),Object.keys(d.formationEquipment[kat].eligible).sort());
+a(!actual.includes(tifa));a.deepEqual(await state(),before);
+await item.getByText('Record source',{exact:true}).click();a.match(await attributes.innerText(),new RegExp(kat));
+await dialog.getByRole('button',{name:'Close',exact:true}).click();
+await cat.getByRole('button',{name:'Unit',exact:true}).click();
+await p.getByRole('button',{name:'Edit TEST stats',exact:true}).click();
+await p.getByRole('dialog').getByRole('button',{name:'Highest tier',exact:true}).click();
+const hp=p.getByRole('dialog').locator('input[data-path=\'["status",2,"hp"]\']');
+await hp.fill(String(Number(await hp.inputValue())+1));
+await p.getByRole('dialog').getByRole('button',{name:'Save to TEST',exact:true}).click();
+const draft=await state(),panel=p.locator('#workbenchFormationPanel'),popup=panel.locator('dialog[open]').last();
+const btn=(name,where=panel)=>where.getByRole('button',{name,exact:typeof name==='string'});
+const form=()=>panel.locator('[data-party-form]').evaluate(f=>Object.fromEntries(f.workshopBuildUrl().searchParams));
+const open=async()=>{await btn('Formation View',p).click();await panel.locator('.formation-grid').waitFor();};
+const tools=async()=>{const toggle=panel.locator('summary:visible').filter({hasText:/^Saved formations/}).first();if(await toggle.isVisible()&&!await panel.locator('[data-formation-command=save]').isVisible())await toggle.click();};
+await open();await btn(/Change Gear 1 for 2B/).click();await popup.getByRole('searchbox').first().fill("Heaven's Cloud");
+await btn(/Heaven.s Cloud \+1/,popup).first().click();
+await panel.getByRole('heading',{name:/Unit 1.*2B/}).first().waitFor();
+a.equal((await form()).gear1,kat);
+await tools();await btn('Save a named copy').click();await popup.getByRole('textbox').fill('2B QA native Katana');await btn('Save copy',popup).click();await popup.waitFor({state:'hidden'});
+await p.reload();await open();await tools();await panel.locator('[data-saved-formation-picker]').click();await btn(/2B QA native Katana/,popup).click();
+await panel.locator('[data-formation-template-load]').click();await btn('Load into draft',popup).click();
+await btn(/Change Gear 1 for 2B.*Heaven.s Cloud/).waitFor();
+await panel.getByRole('heading',{name:/Unit 1.*2B/}).first().waitFor();
+a.equal((await form()).gear1,kat);a.deepEqual(await state(),draft);
+await btn('Remove Gear 1').click();
+const confirm=popup.getByRole('button',{name:/Unequip|Remove equipment/i});
+if(await confirm.first().isVisible())await confirm.first().click();
+await btn('Remove Gear 1').waitFor({state:'hidden'});
+a.equal((await form()).gear1,undefined);a.deepEqual(await state(),draft);
+await p.goto(root+'?unit=UN_FF7_P_AERT');
+await p.locator('#kitTab').click(); await p.getByRole('navigation',{name:'Kit editor sections'}).getByRole('button',{name:'Equipment',exact:true}).click();
+await p.getByRole('button',{name:'Browse eligible gear',exact:true}).click();
+await search.fill('Doom Twilight');
+const names=['AF_LW_ROD_027','AF_ROD_LW_FINA_01_2'];
+for(const id of names){
+ const row=dialog.locator('[data-formation-gear="'+id+'"]');
+ a.equal(await row.locator('[data-gear-identity]').textContent(),'Exact Launcher ID: '+id);
+ await row.getByText('Item attributes',{exact:true}).click();
+ a.deepEqual(await row.locator('[data-gear-stat]').evaluateAll(nodes=>Object.fromEntries(nodes.map(n=>[n.dataset.gearStat,Number(n.lastElementChild.textContent.replaceAll(',',''))]))),d.formationEquipment[id].stats);
+}
+a.notDeepEqual(d.formationEquipment[names[0]].stats,d.formationEquipment[names[1]].stats);
+a.deepEqual(errors,[]);console.log('PASS native max-tier stats, scoped eligibility vs no Tifa, provenance, read-only inspection, TEST assign/reload/clear.');
+}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

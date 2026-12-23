@@ -1,0 +1,4889 @@
+{
+  "schemaVersion": "visions-workshop.kit-weapon-handoff.v1",
+  "release": "4.44",
+  "kind": "developer_handoff_not_direct_import",
+  "sourceDate": "2026-12-10",
+  "provenance": {
+    "proposals": "Workshop v4.44 kit and weapon proposal",
+    "archive": "December 6 verified private-server Skill, Buff and Equipment record export",
+    "recordSnapshots": "Records in archiveRecords are unmodified baseline snapshots, not replacement arrays."
+  },
+  "scope": "Decisions resolved for this proposal. Game records are unchanged. Mont, Guardian of Ardra and Sterne, Lion’s Blade are outside this scope. The Base Stat Update is separate.",
+  "rules": [
+    "Use 240% as the Limit Burst standard. Ordinary damage abilities should generally stay at or below 200%; go above it only for an explicit thematic exception, such as Black Mage’s Flare. Budget reach, reliability and effects separately from the base modifier.",
+    "Bruisers: +40 primary attack-type pen and +40 relevant DEF or SPR pen is an acceptable baseline. An 80 lane pairs with 20 in the other; allow 80/80 only when the selected subjob explicitly provides the exception.",
+    "Scale penetration: check the applicable Unit or Area lane at its peak, including temporary sources and equipment. Cap at 40 for Tier 2 and 80 for Tier 1.",
+    "Keep a +40 passive DEF/SPR, attack-type or elemental penetration grant whole. Do not divide it into +20 on the passive and +20 somewhere else, or automatically convert it to a pair of smaller grants. Remove a full grant and add a smaller effect elsewhere only as a separate, explicitly approved design decision. Existing approved +20 Unit/Area equipment grants stay separate from any full passive removal.",
+    "Build changes from existing game effects and developer precedents. Identify the donor ability or record and preserve the relevant timing, trigger, targeting and stack behavior; if no precedent is verified, leave the replacement unassigned.",
+    "Tier 2 may receive +20 Unit or Area scale pen, with 0 Physical DR pen by default. An exception must be justified by the full MA3 power budget. Explicit +20 Magical DR pen remains Tier 1 only; no blanket Tier 2 exception. Temporary scale grants still count toward peak caps; when buff potency is halved, an active +30 becomes +15 and independent permanent gear is unchanged.",
+    "Preserve the existing passive, Dream and Mastery structure unless the listed edit moves it. Do not make custom changes to any FFT-related unit; official server MA3 releases are separate. Original Persona 5 kits stay unchanged.",
+    "Verified Tier 3 support and tank reworks do not receive permanent Unit/Area or damage-reduction pen as compensation for these cuts.",
+    "For every equipment balance pass, compare +5 with +6. Preserve known rank and wearer restrictions; label absent +6 records as proposals and do not count a +5 grant twice at +6."
+  ],
+  "rankNotes": [
+    [
+      "Elemental Spear",
+      "Existing +5 and +6. Keep +15 Pierce ATK and Earth ATK by tier (+15/+30). +6 also has +20 Reaction Block Rate. The proposed +20 Area effect on either rank applies once, to eligible non-collaboration Earth spear-main wearers."
+    ],
+    [
+      "Stoss Spear / Valiant / Ultima Blade (TEST)",
+      "Archive stops at +5. Do not report a +6 effect or a second copy of any bestowed effect."
+    ],
+    [
+      "Rebel Knife / Brass Knuckles",
+      "Archive stops at +5. The approved Joker/Queen +20 Unit grants are proposal overlays; carry the same grant forward once if a +6 version is made. No extra +6 effect specified."
+    ],
+    [
+      "Rapier",
+      "Archived +5 has no penetration. Proposed +6 keeps the archived weapon effects and adds +20 Area pen for Violet only. This takes the weapon slot Blood Sword could have used."
+    ]
+  ],
+  "units": [
+    {
+      "archiveUnitId": "UN_LW_P_AILT",
+      "displayName": "Aileen (TEST)",
+      "changes": [
+        {
+          "changeId": "aileen-01",
+          "operation": "replace_effect",
+          "mechanic": "Resolved Drill Impact",
+          "status": "developer_mapping_required",
+          "archiveBaseline": {
+            "maxPowerPct": 240,
+            "preDamageDefDown": -38,
+            "preDamageCriticalDamageResDown": -20
+          },
+          "proposed": {
+            "maxPowerPct": 240,
+            "preDamageEarthResDownAtMax": -48,
+            "turns": 3,
+            "preserveOtherIndependentEffects": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LB_LW_AILT_B",
+                "name": "Drill Impact",
+                "description": "Raises own Phys Dmg and bestows AP Auto-Restore (M) for 4 turns & lowers target's DEF (38)/Critical Dmg Res (20) for 3 turns, then deals Pierce Dmg (XL) & Guaranteed Hit & seals target's Courage removal for 3 turns on hit & will survive fatal Dmg to self 1 time & additional effect: lowers AP Consumption while Courage is in effect.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LB_LW_AILT_B_S_1",
+                    "BUFF_LB_LW_AILT_B_S_2",
+                    "BUFF_LB_LW_AILT_B_S_3",
+                    "BUFF_LB_LW_AILT_B_AP"
+                  ],
+                  "target": [
+                    "BUFF_LB_LW_AILT_B",
+                    "BUFF_LB_LW_AILT_B_SEAL"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 32,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_SPE_LW_AILN_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 100,
+                  "eff_val1": 140,
+                  "strength": [
+                    {
+                      "type": 100,
+                      "formula": 5,
+                      "dst": 21,
+                      "calc": 0,
+                      "val1": 1,
+                      "rate1": 100,
+                      "exc": "SKE_LB_LW_AILT_B"
+                    }
+                  ],
+                  "hit": 100
+                }
+              },
+              {
+                "id": "SK_LB_LW_AILN_B",
+                "name": "Drill Impact",
+                "description": "Raises own Phys Dmg for 3 turns & significantly lowers target's Earth Res for 3 turns, then deals Dmg (L) & will survive fatal Dmg to self 1 time & additional effect: lowers AP Consumption while Courage is in effect.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LB_LW_AILN_B_S_1",
+                    "BUFF_LB_LW_AILN_B_S_2",
+                    "BUFF_LB_LW_AILN_B_S_3"
+                  ],
+                  "target": [
+                    "BUFF_LB_LW_AILN_B"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 32,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_SPE_LW_AILN_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100,
+                  "strength": [
+                    {
+                      "type": 100,
+                      "formula": 5,
+                      "dst": 21,
+                      "calc": 0,
+                      "val1": 1,
+                      "rate1": 100,
+                      "exc": "SKE_LB_LW_AILN_B"
+                    }
+                  ]
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_LB_LW_AILT_B",
+                "name": "BUFF_LB_LW_AILT_B",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 22,
+                  "calc1": 1,
+                  "val1": -38,
+                  "val11": -38,
+                  "type2": 366,
+                  "calc2": 1,
+                  "val2": -20,
+                  "val21": -20
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_LW_AILN_B",
+                "name": "BUFF_LB_LW_AILN_B",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 45,
+                  "calc1": 3,
+                  "val1": -28,
+                  "val11": -48
+                },
+                "conditions": null
+              }
+            ]
+          },
+          "mappingNote": "Restore donor Earth component. Proposal clears DEF Down from this LB; confirm disposition of co-located Critical Damage Res Down (type 366) independently rather than silently deleting it."
+        },
+        {
+          "changeId": "aileen-02",
+          "operation": "add_effect",
+          "mechanic": "Soil Works",
+          "status": "developer_mapping_required",
+          "archiveBaseline": {
+            "powerMaxPct": 165,
+            "preDamageEarthResDown": -20,
+            "preDamageCriticalEvasionDown": -25
+          },
+          "proposed": {
+            "powerMaxPct": 165,
+            "preDamageDefDown": -25,
+            "preserveExistingOtherEffects": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LW_AILT_M_2",
+                "name": "Soil Works",
+                "description": "Lowers target's Earth Res (20) and Critical Evasion (25) for 3 turns, then deals Earth Pierce Dmg (M).",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_LW_AILT_M_2_T"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 28,
+                  "range_s": 0,
+                  "range_l": 3,
+                  "range_h": 1,
+                  "pierce": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_LW_SPE_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 30,
+                  "eff_val1": 65,
+                  "kback": {
+                    "rate": 100,
+                    "val": 1,
+                    "dir": 0,
+                    "ds": 0
+                  },
+                  "eff_s": 0,
+                  "eff_l": 1,
+                  "eff_h": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_LW_AILT_M_2_T",
+                "name": "BUFF_LW_AILT_M_2_T",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "turn": 3,
+                  "type1": 45,
+                  "calc1": 3,
+                  "val1": -20,
+                  "val11": -20,
+                  "type2": 159,
+                  "calc2": 1,
+                  "val2": -25,
+                  "val21": -25
+                },
+                "conditions": null
+              }
+            ]
+          },
+          "mappingNote": "Do not reinterpret existing Critical Evasion Down (type 159) as DEF Down; use the donor DEF type and confirm authored duration in the server."
+        },
+        {
+          "changeId": "aileen-03",
+          "operation": "remove_component",
+          "mechanic": "Analysis Area Pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "max": 40
+          },
+          "proposed": {
+            "removedEffectType": 369,
+            "keepDefPen": 40,
+            "retainEarthAllyCtTrigger": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LW_AILT_P_1",
+                "name": "Analysis",
+                "description": "Raises ATK/DEF Piercing Rate/Area Attack Res Piercing Rate/Physical Proximity-Based Resistance & when using attack abilities, bestows CT Up (S) and AGI up (stacks up to 2 times) on Earth allies other than self for 4 turns.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_AILT_P_1_TR"
+                  ],
+                  "target": [
+                    "BUFF_LW_AILT_P_1"
+                  ]
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_LW_AILT_P_1",
+                "name": "BUFF_LW_AILT_P_1",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 21,
+                  "calc1": 2,
+                  "val1": 12,
+                  "val11": 24,
+                  "type2": 314,
+                  "calc2": 1,
+                  "val2": 16,
+                  "val21": 40,
+                  "type3": 369,
+                  "calc3": 1,
+                  "val3": 16,
+                  "val31": 40,
+                  "type4": 364,
+                  "calc4": 1,
+                  "val4": 4,
+                  "val41": 4,
+                  "id4": "SKE_FF9_KUJA_P_2"
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LW_AILT_P_1_TR",
+                "name": "BUFF_LW_AILT_P_1_TR",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "rate": 200,
+                  "type1": 509,
+                  "calc1": 30,
+                  "val1": 1,
+                  "val11": 1,
+                  "id1": "SK_LW_AILT_P_1_AD"
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "aileen-04",
+          "operation": "add_limited_bestow",
+          "mechanic": "Elemental Spear +5/+6",
+          "status": "developer_mapping_required",
+          "archiveBaseline": {
+            "areaPenGrant": null
+          },
+          "proposed": {
+            "areaPen": 20,
+            "appliesOnce": true,
+            "rankScope": [
+              5,
+              6
+            ],
+            "recipientCondition": "Earth non-collaboration spear main jobs only",
+            "eligibleUnitIds": [
+              "UN_LW_P_AILN",
+              "UN_LW_P_AILT",
+              "UN_LW_P_LRNZ",
+              "UN_LW_P_OBRN",
+              "UN_LW_P_DARD",
+              "UN_LW_P_GRSR_04",
+              "UN_LW_P_SDLX_01"
+            ],
+            "preserveEquipabilityAndExistingEffects": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LW_SPEAR_5_SSR",
+                "name": "Pierce ATK +15",
+                "description": "Pierce Attack +15",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_SPEAR_5_SSR"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_LW_AF_SOIL_PA_1",
+                "name": "Earth Attack Up Passive",
+                "description": "",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_AF_SOIL_PA_1_S"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_LW_AF_SOIL_PA_5",
+                "name": "Earth Attack Up Passive",
+                "description": "",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_AF_SOIL_PA_5_S"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_LW_PLUS6_REACTSTP_20",
+                "name": "Reaction Block Rate +20",
+                "description": "Equipment Item +6 Specific Ability",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_PLUS6_REACTSTP_20"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_LW_SPE_003_5",
+                "name": "Elemental Spear +5",
+                "description": "Equipment type: Spear",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    10
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 7,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 65,
+                      "atk": 147,
+                      "mag": 19,
+                      "hit": 18,
+                      "crt": 16
+                    }
+                  ],
+                  "equip": "AEC_LANCE",
+                  "rtype": "AF_LOT_LW_SPE_003",
+                  "randr": [
+                    {
+                      "hp": 40,
+                      "atk": 42,
+                      "mag": 21,
+                      "hit": 17,
+                      "crt": 16
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 4,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    }
+                  ],
+                  "skl1": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1"
+                  ],
+                  "skl2": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1"
+                  ],
+                  "skl3": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1"
+                  ],
+                  "skl4": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1"
+                  ],
+                  "skl5": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_5"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_LW_SPEAR_5_SSR",
+                  "SK_LW_AF_SOIL_PA_1",
+                  "SK_LW_AF_SOIL_PA_5"
+                ]
+              },
+              {
+                "id": "AF_LW_SPE_003_6",
+                "name": "Elemental Spear +6",
+                "description": "Equipment type: Spear",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    10
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 7,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 72,
+                      "atk": 162,
+                      "mag": 21,
+                      "hit": 20,
+                      "crt": 22
+                    }
+                  ],
+                  "equip": "AEC_LANCE",
+                  "rtype": "AF_LOT_LW_SPE_003",
+                  "randr": [
+                    {
+                      "hp": 42,
+                      "atk": 46,
+                      "mag": 22,
+                      "hit": 18,
+                      "crt": 18
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 6,
+                      "def": 0,
+                      "mag": 2,
+                      "mnd": 0,
+                      "hit": 2,
+                      "avd": 0,
+                      "crt": 2
+                    }
+                  ],
+                  "skl1": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1",
+                    "SK_LW_PLUS6_REACTSTP_20"
+                  ],
+                  "skl2": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1",
+                    "SK_LW_PLUS6_REACTSTP_20"
+                  ],
+                  "skl3": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1",
+                    "SK_LW_PLUS6_REACTSTP_20"
+                  ],
+                  "skl4": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_1",
+                    "SK_LW_PLUS6_REACTSTP_20"
+                  ],
+                  "skl5": [
+                    "SK_LW_SPEAR_5_SSR",
+                    "SK_LW_AF_SOIL_PA_5",
+                    "SK_LW_PLUS6_REACTSTP_20"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_LW_SPEAR_5_SSR",
+                  "SK_LW_AF_SOIL_PA_1",
+                  "SK_LW_PLUS6_REACTSTP_20",
+                  "SK_LW_AF_SOIL_PA_5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "aileen-05",
+          "operation": "remove_component",
+          "mechanic": "Power Custom extra Physical DR pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 30,
+          "proposed": {
+            "removedEffectType": 372,
+            "preserveDefenses": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LW_AILT_S_2",
+                "name": "Power Custom",
+                "description": "Bestows a barrier on self that reduces Dmg by 50% (3 times) & raises own Area Attack Res (20)/Phys Dmg Reduction for Wider Attack Area (20)/Phys Dmg Reduction Piercing Rate (30) for 4 turns.",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_LW_AILT_S_2"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 2,
+                  "cost_type": 1,
+                  "cost_mp": 31,
+                  "selfsel": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 4,
+                  "target": 0,
+                  "atk_type": 1,
+                  "atk_det": 0,
+                  "def_wep": "AF_LW_SPE_INIT",
+                  "elem": [
+                    0
+                  ],
+                  "barrier": {
+                    "type": 3,
+                    "mot": "cmn_guard",
+                    "eff": "ef_com_guard_00",
+                    "val": 3,
+                    "tar": 1,
+                    "scut": 50,
+                    "ecut": 50,
+                    "self": 1
+                  }
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_LW_AILT_S_2",
+                "name": "BUFF_LW_AILT_S_2",
+                "description": "",
+                "data": {
+                  "timing": 2,
+                  "chktgt": 0,
+                  "chktiming": 2,
+                  "turn": 4,
+                  "type1": 311,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 20,
+                  "type2": 532,
+                  "calc2": 30,
+                  "val2": 20,
+                  "val21": 20,
+                  "type3": 372,
+                  "calc3": 1,
+                  "val3": 30,
+                  "val31": 30
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "aileen-06",
+          "operation": "retain",
+          "mechanic": "Reincarnation and Master Weaponsmith",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "physicalDrPen": 20,
+            "piercePen": 40
+          },
+          "proposed": {
+            "unchanged": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_UES_LW_AILT",
+                "name": "Aileen Reincarnation Passive Ability",
+                "description": "Raises AGI/DEF Piercing Rate & Phys Dmg Reduction Piercing Rate.",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_UES_LW_AILT"
+                  ]
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_LW_AILT_P_2",
+                "name": "Master Weaponsmith",
+                "description": "Raises Jump/Critical Hit Rate/Pierce Attack Res Piercing Rate/Phys Dmg Reduction.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_LAN_SP_1_S"
+                  ],
+                  "target": [
+                    "BUFF_LW_AILT_P_2"
+                  ]
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              },
+              {
+                "id": "SK_LW_AILT_M_1",
+                "name": "Piledriver",
+                "description": "Raises own Critical Hit Rate (30) and Unit Atk Res Piercing Rate (40) for 4 turns & lowers target's DEF (20) and Pierce Attack Res (20) for 3 turns, then deals 2-Hit Earth Pierce Dmg (L) & Guaranteed Hit.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_AILT_M_1_S"
+                  ],
+                  "target": [
+                    "BUFF_LW_AILT_M_1_T"
+                  ]
+                },
+                "data": {
+                  "slot": 2,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 24,
+                  "line": 1,
+                  "range_s": 0,
+                  "range_l": 4,
+                  "range_h": 2,
+                  "pierce": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_LW_SPE_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100,
+                  "hit": 100,
+                  "combo_num": 2,
+                  "combo_rate": 59
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Drill Impact stays 240% and restores Earth Resistance −48 before damage for 3 turns. Move DEF Down to Soil Works at −25; Soil Works stays 165%.",
+        "Remove Analysis’s permanent +40 Area pen. Add a separate +20 Area pen bestowed effect to Elemental Spear +5 (AF_LW_SPE_003_5), limited to non-collaboration Earth units whose main job uses a spear. Keep the existing +15 Pierce ATK and the archived Earth ATK ranks (+15 at the lower tier, +30 at max); normal equipability is unchanged. Carry the same single +20 Area effect to the existing +6; keep its +20 Reaction Block Rate.",
+        "Eligible records: Aileen, Aileen (TEST), Lorenzo, Oberon Heindler, Dialdo, Glaciela (Sea God’s Maiden), Shadowlynx on Ice.",
+        "Tier 1. Analysis +40 DEF, Mastery +20 DEF (count once), Aileen’s Reincarnation +20 DEF and rank-two Reincarnation +15 DEF total 95 raw DEF pen. Master Weaponsmith adds 40 Pierce. Piledriver supplies +40 Unit on the Weaponsmith subjob; the spear’s +20 Area applies only to AoE hits.",
+        "Keep the reincarnation’s +20 Physical DR pen. Remove only Power Custom’s extra +30 Physical DR pen as proposed; keep its barrier and other defenses. Leave Analysis’s Earth-ally CT trigger intact; no new per-turn limit."
+      ],
+      "workshopResolution": "Tier 1 • 95 DEF / 40 Pierce. Piledriver uses 40 Unit, while an AoE move can use the proposed spear’s 20 Area. Preserve the +20 Physical DR from Reincarnation and Analysis’s existing ally CT.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_LW_AILT",
+            "name": "Weaponsmith"
+          },
+          {
+            "id": "JB_LW_LAN_SOIL",
+            "name": "Lancer"
+          },
+          {
+            "id": "JB_LW_SWN_SOIL",
+            "name": "Soldier"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_LW_AILT",
+          "SK_MA_LW_AILT_2",
+          "SK_MA_LW_AILT_3"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_LW_AILT",
+          "abilityIds": [
+            "SK_UES_LW_AILT",
+            "SK_UES_PYS_ATAK_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_LW_AILT_M_2",
+            "SK_LW_AILT_S_1",
+            "SK_LW_AILT_S_2"
+          ],
+          "j25": [],
+          "limit": "SK_LB_LW_AILT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_FF15_P_ARNT",
+      "displayName": "Aranea (TEST)",
+      "changes": [
+        {
+          "changeId": "aranea-07",
+          "operation": "replace_components",
+          "mechanic": "Highwind",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "maxPowerPct": 240,
+            "pierceResDownAtMax": -50,
+            "application": "before_damage",
+            "moveOnlyPiercePen": 40
+          },
+          "proposed": {
+            "maxPowerPct": 200,
+            "powerReferenceRaw": {
+              "eff_val": 65,
+              "eff_val1": 100
+            },
+            "pierceResDownAtMax": -38,
+            "pierceResDownAtMin": -18,
+            "application": "after_damage",
+            "turns": 3,
+            "moveOnlyPiercePenRemoved": true,
+            "retainPreHitDefPen": 40,
+            "retainPreHitReraiseRemoval": true,
+            "retainPostHitTempo": true,
+            "remainsImmediate": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LB_FF15_ARNT",
+                "name": "Highwind",
+                "description": "Raises own DEF Piercing Rate/Pierce Attack Res Piercing Rate & removes Reraise from targets within range, then deals Dmg (XL) & significantly lowers Pierce Res for 3 turns & bestows Haste on self for 3 turns & raises own AGI/Phys Dmg for 3 turns & raises own CT (M) when enemy is KO'd.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LB_FF15_ARNT_S",
+                    "BUFF_LB_FF15_ARNT_HASTE",
+                    "BUFF_LB_FF15_ARNT_UP",
+                    "BUFF_LB_FF15_ARNT_KO_T"
+                  ],
+                  "target": [
+                    "BUFF_LB_FF15_ARNT_GUTS",
+                    "BUFF_LB_FF15_ARNT_T"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 27,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 3,
+                  "eff_s": 2,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 1,
+                  "atk_formula_t1": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_SPE_FF15_ARNA_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 100,
+                  "eff_val1": 140
+                }
+              },
+              {
+                "id": "SK_LB_FF15_ARNA",
+                "name": "Highwind",
+                "description": "Raises own DEF Piercing Rate, then deals Dmg (L) to targets within range & lowers Pierce Res for 3 turns.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LB_FF15_ARNA_S"
+                  ],
+                  "target": [
+                    "BUFF_LB_FF15_ARNA_T"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 43,
+                  "range_s": 1,
+                  "range_l": 3,
+                  "range_h": 3,
+                  "eff_s": 2,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 1,
+                  "atk_formula_t1": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_SPE_FF15_ARNA_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_LB_FF15_ARNT_T",
+                "name": "BUFF_LB_FF15_ARNT_T",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 62,
+                  "calc1": 3,
+                  "val1": -25,
+                  "val11": -50
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_ARNA_T",
+                "name": "BUFF_LB_FF15_ARNA_T",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 62,
+                  "calc1": 3,
+                  "val1": -18,
+                  "val11": -38
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_ARNT_S",
+                "name": "BUFF_LB_FF15_ARNT_S",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 2,
+                  "type1": 314,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 40,
+                  "type2": 323,
+                  "calc2": 1,
+                  "val2": 20,
+                  "val21": 40
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_ARNT_GUTS",
+                "name": "BUFF_LB_FF15_ARNT_GUTS",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 104,
+                  "calc1": 31
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_ARNT_HASTE",
+                "name": "BUFF_LB_FF15_ARNT_HASTE",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 95,
+                  "calc1": 30,
+                  "val1": 20,
+                  "val11": 42
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_ARNT_UP",
+                "name": "BUFF_LB_FF15_ARNT_UP",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "turn": 3,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 26,
+                  "calc1": 2,
+                  "val1": 25,
+                  "val11": 25,
+                  "type2": 517,
+                  "calc2": 30,
+                  "val2": 20,
+                  "val21": 20
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_ARNT_KO_T",
+                "name": "BUFF_LB_FF15_ARNT_KO_T",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "chktiming": 2,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "type1": 516,
+                  "calc1": 30,
+                  "val1": 1,
+                  "val11": 1,
+                  "id1": "SK_LB_FF15_ARNT_KO"
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "aranea-08",
+          "operation": "replace_component",
+          "mechanic": "Stoss Spear +5 (TEST)",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 20,
+          "proposed": {
+            "piercePen": 15,
+            "retainLimitedUnitPen": 20,
+            "retainLimitedPhysicalDrPen": 20,
+            "noPlus6InArchive": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_SPE_FF15_ARNT",
+                "name": "Aranea Specific Passive Ability",
+                "description": "Unit Attack Res Piercing Rate +20/Phys Dmg Reduction Piercing Rate +20",
+                "effectIds": {
+                  "self": [
+                    "BUFF_SPE_FF15_ARNT_U"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_SPE_FF15_ARNT_P5",
+                "name": "Pierce Attack Res Piercing Rate +20",
+                "description": "Pierce Attack Res Piercing Rate +20/Pierce ATK +15",
+                "effectIds": {
+                  "self": [
+                    "BUFF_SPE_FF15_ARNT_P5"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_SPE_FF15_ARNT_P5",
+                "name": "BUFF_SPE_FF15_ARNT_P5",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktiming": 0,
+                  "chktgt": 0,
+                  "type1": 323,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 20,
+                  "type2": 62,
+                  "calc2": 1,
+                  "val2": 15,
+                  "val21": 15
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_SPE_FF15_ARNT_U",
+                "name": "BUFF_SPE_FF15_ARNT_U",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktiming": 0,
+                  "chktgt": 0,
+                  "type1": 368,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 20,
+                  "type2": 372,
+                  "calc2": 1,
+                  "val2": 20,
+                  "val21": 20
+                },
+                "conditions": null
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_FF15T_SPE_000_5",
+                "name": "Stoss Spear +5 (TEST)",
+                "description": "Equipment type: Spear",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    10
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 8,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 65,
+                      "atk": 201,
+                      "mag": 19,
+                      "hit": 21,
+                      "crt": 15
+                    }
+                  ],
+                  "equip": "AEC_LANCE",
+                  "rtype": "AF_LOT_FF15_SPE_000",
+                  "randr": [
+                    {
+                      "hp": 40,
+                      "atk": 42,
+                      "mag": 21,
+                      "hit": 18,
+                      "crt": 16
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 4,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    }
+                  ],
+                  "passives_condition": [
+                    "APC_AF_FF15T_SPE_000"
+                  ],
+                  "skl1": [
+                    "SK_SPE_FF15_ARNT",
+                    "SK_SPE_FF15_ARNT_P5"
+                  ],
+                  "skl2": [
+                    "SK_SPE_FF15_ARNT",
+                    "SK_SPE_FF15_ARNT_P5"
+                  ],
+                  "skl3": [
+                    "SK_SPE_FF15_ARNT",
+                    "SK_SPE_FF15_ARNT_P5"
+                  ],
+                  "skl4": [
+                    "SK_SPE_FF15_ARNT",
+                    "SK_SPE_FF15_ARNT_P5"
+                  ],
+                  "skl5": [
+                    "SK_SPE_FF15_ARNT",
+                    "SK_SPE_FF15_ARNT_P5"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_SPE_FF15_ARNT",
+                  "SK_SPE_FF15_ARNT_P5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "aranea-09",
+          "operation": "retain",
+          "mechanic": "Support and action scope",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "electricActuator": "main-job support",
+            "trickLancerLore": "Trick Lancer support",
+            "aerialSupremacyActiveDefPen": 30,
+            "aerialSupremacyActiveUnitPen": 30,
+            "dragoonDiveCharges": true
+          },
+          "proposed": {
+            "unchanged": true,
+            "dontStackHighwindDef40AndAerial30": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_ARNT_P_2",
+                "name": "Electric Actuator",
+                "description": "Raises ATK/DEF/DEF Piercing Rate/Pierce Attack Res Piercing Rate.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_ARNT_P_2"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              },
+              {
+                "id": "SK_LW_LLN_P_1",
+                "name": "Trick Lancer Lore",
+                "description": "Raises Critical Hit Rate/DEF Piercing Rate.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_LLN_P_1"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              },
+              {
+                "id": "SK_FF15_EC_ARNT_A_01",
+                "name": "Aerial Supremacy",
+                "description": "Significantly raises Accuracy Rate/Pierce ATK/ATK of allies within area around self for 3 turns & raises own DEF Piercing Rate/Unit Attack Res Piercing Rate for 3 turns & will survive fatal Dmg to self 1 time & bestows Protect/Shell on self & bestows pre-damage effect (inflicts Protect/Shell/Courage Remove Sealing for 3 turns on targets this unit wins first strike against) to self for 3 turns.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_EC_ARNT_A_01_S",
+                    "BUFF_FF15_EC_ARNT_A_01_GUTS",
+                    "BUFF_FF15_EC_ARNT_A_01_PS",
+                    "BUFF_FF15_EC_ARNT_A_01_SEAL_T"
+                  ],
+                  "target": [
+                    "BUFF_FF15_EC_ARNT_A_01_T"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 2,
+                  "cost_type": 1,
+                  "cost_mp": 30,
+                  "eff_s": 0,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "selfsel": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 4,
+                  "target": 10,
+                  "atk_type": 1,
+                  "def_wep": "AF_LW_SPE_INIT"
+                }
+              },
+              {
+                "id": "SK_FF15_ARNT_M_1C",
+                "name": "Dragoon Dive",
+                "description": "Destroys any barrier that reduces Phys Dmg on target, then lowers target's Unit Attack Res for 3 turns & significantly lowers Pierce Res (this attack only), then deals Dmg (L) to target after Jump delay & Guaranteed Hit.",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_FF15_ARNT_M_1",
+                    "BUFF_FF15_ARNT_M_1_P"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 26,
+                  "range_s": 1,
+                  "range_l": 6,
+                  "range_h": 4,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "hit": 100,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 1,
+                  "atk_formula_t1": 20,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 0,
+                  "atk_det": 2,
+                  "def_wep": "AF_LW_SPE_INIT",
+                  "elem_pri": 1,
+                  "ct_type": 2,
+                  "ct_lock": 1,
+                  "eff_val": 65,
+                  "ct_spd": 120,
+                  "eff_val1": 100,
+                  "ct_spd1": 280,
+                  "bbrk": 2
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_ARNT_P_2",
+                "name": "BUFF_FF15_ARNT_P_2",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 22,
+                  "calc1": 1,
+                  "val1": 5,
+                  "val11": 12,
+                  "type2": 314,
+                  "calc2": 1,
+                  "val2": 20,
+                  "val21": 40,
+                  "type3": 21,
+                  "calc3": 2,
+                  "val3": 5,
+                  "val31": 15,
+                  "type4": 323,
+                  "calc4": 1,
+                  "val4": 8,
+                  "val41": 20
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LW_LLN_P_1",
+                "name": "BUFF_LW_LLN_P_1",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 158,
+                  "calc1": 1,
+                  "val1": 10,
+                  "val11": 25,
+                  "type2": 314,
+                  "calc2": 1,
+                  "val2": 10,
+                  "val21": 40
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_FF15_EC_ARNT_A_01_S",
+                "name": "BUFF_FF15_EC_ARNT_A_01_S",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "chktiming": 2,
+                  "type1": 314,
+                  "calc1": 1,
+                  "val1": 10,
+                  "val11": 30,
+                  "type2": 368,
+                  "calc2": 1,
+                  "val2": 10,
+                  "val21": 30
+                },
+                "conditions": null
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Tier 1. Highwind: lower the max modifier from 240% to 200%, matching Original Highwind. Replace its −50 pre-hit Pierce Res break with Original Highwind’s −38 Pierce Res for 3 turns after damage. Keep pre-hit Reraise removal and +40 DEF pen, and preserve the existing post-hit tempo. Remove the previously identified move-only +40 Pierce. Highwind stays immediate; Dragoon Dive stays charged.",
+        "Stoss Spear +5 (TEST) goes from +20 to +15 Pierce and retains +20 Unit and +20 Physical DR. Keep Aerial Supremacy’s +30 DEF and +30 Unit. Do not add its +30 DEF to Highwind’s +40 as a separate timed layer.",
+        "With Electric Actuator, mastery, both max Reincarnation passives and Stoss Spear, Highwind projects 115 raw DEF (100 effective), 55 Pierce, 0 Area and 20 Physical DR. The same loadout with Aerial Supremacy active gives Dragoon Dive 105 raw DEF (100 effective), 55 Pierce, 50 Unit and 20 Physical DR. Trick Lancer Lore is a legal second support and adds 40 raw DEF, not more effective DEF on those two hits."
+      ],
+      "workshopResolution": "Highwind drops to 200% and applies the original −38 Pierce Res after damage. Its hit uses Area, not the build’s +50 Unit.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_FF15_ARNT",
+            "name": "Airborne Division Commodore"
+          },
+          {
+            "id": "JB_LW_LLN_ICE",
+            "name": "Trick Lancer"
+          },
+          {
+            "id": "JB_LW_BEA_ICE",
+            "name": "Pugilist"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_FF15_ARNT",
+          "SK_MA_FF15_ARNT_2"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_FF15_ARNT",
+          "abilityIds": [
+            "SK_UES_FF15_ARNT",
+            "SK_UES_PYS_ATAK_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_FF15_ARNT_S_1",
+            "SK_FF15_ARNT_S_2",
+            "SK_FF15_ARNT_M_1",
+            "SK_FF15_ARNT_M_2",
+            "SK_FF15_ARNT_M_3",
+            "SK_FF15_EC_ARNT_A_01"
+          ],
+          "j25": [
+            "SK_FF15_EC_ARNT_A_01"
+          ],
+          "limit": "SK_LB_FF15_ARNT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_FF15_P_PRMT",
+      "displayName": "Prompto (TEST)",
+      "changes": [
+        {
+          "changeId": "prompto-10",
+          "operation": "coordinate_with_bsu",
+          "mechanic": "Final raw DEX",
+          "status": "developer_mapping_required",
+          "archiveBaseline": 121,
+          "proposed": 124,
+          "archiveRecords": {},
+          "mappingNote": "Cross-reference the separate BSU handoff; do not apply this as a second stat adjustment."
+        },
+        {
+          "changeId": "prompto-11",
+          "operation": "remove_component",
+          "mechanic": "Customized Scope+ Unit pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 368,
+            "retainMissilePen": 40,
+            "retainDefPen": 40
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_EC_PRMT_C_02B",
+                "name": "Customized Scope+",
+                "description": "Range +2 & raises Acquired AP/ATK/DEF Piercing Rate/Missile Attack Res Piercing Rate/Unit Attack Res Piercing Rate.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_EC_PRMT_C_02B"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_EC_PRMT_C_02B",
+                "name": "BUFF_FF15_EC_PRMT_C_02B",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 152,
+                  "calc1": 1,
+                  "val1": 2,
+                  "val11": 2,
+                  "type2": 190,
+                  "calc2": 1,
+                  "val2": 20,
+                  "val21": 50,
+                  "type3": 21,
+                  "calc3": 2,
+                  "val3": 12,
+                  "val31": 24,
+                  "type4": 314,
+                  "calc4": 1,
+                  "val4": 16,
+                  "val41": 40,
+                  "type5": 327,
+                  "calc5": 1,
+                  "val5": 16,
+                  "val51": 40,
+                  "type6": 368,
+                  "calc6": 1,
+                  "val6": 16,
+                  "val61": 40
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "prompto-12",
+          "operation": "remove_component",
+          "mechanic": "Piercer move-only Missile pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 327,
+            "retainExistingDefPen": 40
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_PRMT_M_1",
+                "name": "Piercer",
+                "description": "Raises own DEF Piercing Rate/Missile Attack Res Piercing Rate, then deals high-accuracy Dmg (M) to target & Piercing & deals extra damage to targets affected by Poison/Blind/Paralysis/Slow/Dark Res Down.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_PRMT_M_1"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 4,
+                  "cost_type": 0,
+                  "cost_ap": 24,
+                  "line": 1,
+                  "range_s": 1,
+                  "range_m": 2,
+                  "range_l": 5,
+                  "range_h": 1,
+                  "range_buff": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 35,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 10,
+                  "atk_det": 4,
+                  "def_wep": "AF_LW_GUN_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 30,
+                  "eff_val1": 65,
+                  "strength": [
+                    {
+                      "type": 100,
+                      "formula": 40,
+                      "dst": 0,
+                      "calc": 0,
+                      "val1": 1,
+                      "rate1": 60,
+                      "exc": "SKE_FF15_PRMT_M_1"
+                    }
+                  ],
+                  "pierce": 1,
+                  "hit": 30
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_PRMT_M_1",
+                "name": "BUFF_FF15_PRMT_M_1",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 2,
+                  "type1": 314,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 40,
+                  "type2": 327,
+                  "calc2": 1,
+                  "val2": 16,
+                  "val21": 40
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "prompto-13",
+          "operation": "remove_component",
+          "mechanic": "Valiant +5 (TEST) Physical DR pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 20,
+          "proposed": {
+            "removedEffectType": 372,
+            "retainEquipmentUnitPen": 20,
+            "retainEquipmentDefPen": 20,
+            "noPlus6InArchive": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_GUN_FF15_PRMT",
+                "name": "Prompto Specific Passive Ability",
+                "description": "Unit Attack Res Piercing Rate +20/Phys Dmg Reduction Piercing Rate +20",
+                "effectIds": {
+                  "self": [
+                    "BUFF_GUN_FF15_PRMT_U"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_LW_PIERCEDEF_5",
+                "name": "DEF Piercing Rate +20",
+                "description": "DEF Piercing Rate +20",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_PIERCEDEF_5"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_GUN_FF15_PRMT_U",
+                "name": "BUFF_GUN_FF15_PRMT_U",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktiming": 0,
+                  "chktgt": 0,
+                  "type1": 368,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 20,
+                  "type2": 372,
+                  "calc2": 1,
+                  "val2": 20,
+                  "val21": 20
+                },
+                "conditions": null
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_FF15T_GUN_000_5",
+                "name": "Valiant +5 (TEST)",
+                "description": "Equipment type: Gun",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    14
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 4,
+                      "atk": 8,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "spd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 81,
+                      "atk": 182,
+                      "mag": 24,
+                      "spd": 0,
+                      "hit": 31,
+                      "crt": 22
+                    }
+                  ],
+                  "equip": "AEC_GUN",
+                  "rtype": "AF_LOT_FF15_GUN_000",
+                  "randr": [
+                    {
+                      "hp": 36,
+                      "atk": 42,
+                      "mag": 36,
+                      "hit": 17,
+                      "spd": 21,
+                      "crt": 17
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 4,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "spd": 1,
+                      "avd": 0,
+                      "crt": 1
+                    }
+                  ],
+                  "passives_condition": [
+                    "APC_AF_FF15T_GUN_000"
+                  ],
+                  "skl1": [
+                    "SK_GUN_FF15_PRMT",
+                    "SK_LW_PIERCEDEF_5"
+                  ],
+                  "skl2": [
+                    "SK_GUN_FF15_PRMT",
+                    "SK_LW_PIERCEDEF_5"
+                  ],
+                  "skl3": [
+                    "SK_GUN_FF15_PRMT",
+                    "SK_LW_PIERCEDEF_5"
+                  ],
+                  "skl4": [
+                    "SK_GUN_FF15_PRMT",
+                    "SK_LW_PIERCEDEF_5"
+                  ],
+                  "skl5": [
+                    "SK_GUN_FF15_PRMT",
+                    "SK_LW_PIERCEDEF_5"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_GUN_FF15_PRMT",
+                  "SK_LW_PIERCEDEF_5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "prompto-14",
+          "operation": "retain",
+          "mechanic": "Dark Parabellum and Trigger-Happy",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "darkParabellumPreHitUnitPen": 20,
+            "triggerHappyPreHitMissileResDown": -38
+          },
+          "proposed": {
+            "unchanged": true,
+            "sameHitDarkParabellumAndValiantUnitPen": 40
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_EC_PRMT_C_01C",
+                "name": "Dark Parabellum",
+                "description": "Raises own Unit Attack Res Piercing Rate & lowers Dark Res of up to 2 targets for 3 turns & chance of inflicting Blind for 3 turns, then deals high-accuracy Dmg (L) & Piercing & 1-panel Knockback.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_EC_PRMT_C_01_S"
+                  ],
+                  "target": [
+                    "BUFF_FF15_EC_PRMT_C_01B_1",
+                    "BUFF_FF15_EC_PRMT_C_01C"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 28,
+                  "line": 1,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 1,
+                  "range_buff": 1,
+                  "pierce": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 35,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 10,
+                  "atk_det": 4,
+                  "def_wep": "AF_LW_GUN_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100,
+                  "selectable_target_num": 2,
+                  "kback": {
+                    "rate": 100,
+                    "val": 1,
+                    "dir": 0,
+                    "ds": 0
+                  },
+                  "hit": 30
+                }
+              },
+              {
+                "id": "SK_LB_FF15_PRMT",
+                "name": "Trigger-Happy",
+                "description": "Lowers target's Missile Res (-38) for 3 turns, destroys barriers that reduce Dmg and removes Phys/Magic Dmg Reduction by Distance, then deals 3-Hit Missile Dmg (XL) & chance of inflicting Poison (67%) for 3 turns & while the target is Poisoned, lowers its AGI (-25%)/DEF (-20)/Type Chain Res (-80) for 3 turns.",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_LB_FF15_PRMT_RES",
+                    "BUFF_LB_FF15_PRMT_DSP",
+                    "BUFF_LB_FF15_PRMT",
+                    "BUFF_LB_FF15_PRMT_PSN"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 43,
+                  "line": 1,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 2,
+                  "range_buff": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 35,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 10,
+                  "atk_det": 4,
+                  "def_wep": "AF_GUN_FF15_PRMP_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 100,
+                  "eff_val1": 140,
+                  "combo_num": 3,
+                  "combo_rate": 77,
+                  "bbrk": 1,
+                  "strength": [
+                    {
+                      "type": 100,
+                      "formula": 5,
+                      "dst": 21,
+                      "calc": 0,
+                      "val1": 1,
+                      "rate1": 100,
+                      "exc": "SKE_LB_FF15_PRMT"
+                    }
+                  ]
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_EC_PRMT_C_01_S",
+                "name": "BUFF_FF15_EC_PRMT_C_01_S",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktiming": 2,
+                  "chktgt": 0,
+                  "type1": 368,
+                  "calc1": 1,
+                  "val1": 10,
+                  "val11": 20
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_FF15_PRMT_RES",
+                "name": "BUFF_LB_FF15_PRMT_RES",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 64,
+                  "calc1": 3,
+                  "val1": -38,
+                  "val11": -38
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "prompto-15",
+          "operation": "select_exact_components",
+          "mechanic": "Redundant chain imperils",
+          "status": "developer_mapping_required",
+          "archiveBaseline": null,
+          "proposed": {
+            "removeOnlyPreviouslyApprovedRedundantChainImperils": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_LB_FF15_PRMT",
+                "name": "Trigger-Happy",
+                "description": "Lowers target's Missile Res (-38) for 3 turns, destroys barriers that reduce Dmg and removes Phys/Magic Dmg Reduction by Distance, then deals 3-Hit Missile Dmg (XL) & chance of inflicting Poison (67%) for 3 turns & while the target is Poisoned, lowers its AGI (-25%)/DEF (-20)/Type Chain Res (-80) for 3 turns.",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_LB_FF15_PRMT_RES",
+                    "BUFF_LB_FF15_PRMT_DSP",
+                    "BUFF_LB_FF15_PRMT",
+                    "BUFF_LB_FF15_PRMT_PSN"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 43,
+                  "line": 1,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 2,
+                  "range_buff": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 35,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 10,
+                  "atk_det": 4,
+                  "def_wep": "AF_GUN_FF15_PRMP_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 100,
+                  "eff_val1": 140,
+                  "combo_num": 3,
+                  "combo_rate": 77,
+                  "bbrk": 1,
+                  "strength": [
+                    {
+                      "type": 100,
+                      "formula": 5,
+                      "dst": 21,
+                      "calc": 0,
+                      "val1": 1,
+                      "rate1": 100,
+                      "exc": "SKE_LB_FF15_PRMT"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "SK_FF15_EC_PRMT_C_01C",
+                "name": "Dark Parabellum",
+                "description": "Raises own Unit Attack Res Piercing Rate & lowers Dark Res of up to 2 targets for 3 turns & chance of inflicting Blind for 3 turns, then deals high-accuracy Dmg (L) & Piercing & 1-panel Knockback.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_EC_PRMT_C_01_S"
+                  ],
+                  "target": [
+                    "BUFF_FF15_EC_PRMT_C_01B_1",
+                    "BUFF_FF15_EC_PRMT_C_01C"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 28,
+                  "line": 1,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 1,
+                  "range_buff": 1,
+                  "pierce": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 35,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 10,
+                  "atk_det": 4,
+                  "def_wep": "AF_LW_GUN_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100,
+                  "selectable_target_num": 2,
+                  "kback": {
+                    "rate": 100,
+                    "val": 1,
+                    "dir": 0,
+                    "ds": 0
+                  },
+                  "hit": 30
+                }
+              }
+            ]
+          },
+          "mappingNote": "Exact subset not pinned down in v4.44 prose; do not blanket-delete chain effects."
+        }
+      ],
+      "workshopProposalNotes": [
+        "Tier 2. TEST final raw DEX 121 → 124; the original unit is already 124.",
+        "Keep Customized Scope+’s full +40 Missile pen and +40 DEF pen on the passive. The existing +20 Missile pen from Reincarnation stays where it is; add nothing to Mastery. Remove Piercer’s separate move-only +40 Missile as proposed. Remove all of Scope+’s passive +40 Unit; Valiant’s existing +20 Unit stays a separate equipment effect.",
+        "Keep Valiant +5 (TEST) at +20 Unit and remove its +20 Physical DR for Tier 2. Dark Parabellum’s own +20 Unit is a pre-hit action grant, separate from the permanent weapon bonus: 40 Unit on that move and 20 from the weapon otherwise.",
+        "Keep the pre-hit −38 Missile on Trigger-Happy and the previously identified redundant chain imperil cuts. Do not make an additional DEF or accuracy cut in this pass.",
+        "With Valiant +5 (TEST), Piercer still projects 130 raw DEF (100 effective) and 60 Missile after the proposed cut. An ordinary Missile hit has 90 DEF; the Sniper subjob can bring its own Target setup. Dark Parabellum is the 40 Unit hit; Piercer is not."
+      ],
+      "workshopResolution": "Tier 2 • Scope+ keeps its full +40 DEF / +40 Missile, without a Mastery transfer. Valiant keeps +20 Unit; Dark Parabellum projects 40 Unit with the weapon. No Physical DR from Valiant.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_FF15_PRMT",
+            "name": "Crownsguard Marksman"
+          },
+          {
+            "id": "JB_LW_ARC_DARK",
+            "name": "Sniper"
+          },
+          {
+            "id": "JB_LW_ASS_DARK",
+            "name": "Assassin"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_FF15_PRMT",
+          "SK_MA_FF15_PRMT_2"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_FF15_PRMT",
+          "abilityIds": [
+            "SK_UES_FF15_PRMT",
+            "SK_UES_PYS_SHOT_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_FF15_PRMT_S_1",
+            "SK_FF15_PRMT_S_2",
+            "SK_FF15_PRMT_M_1",
+            "SK_FF15_PRMT_M_3",
+            "SK_FF15_PRMT_M_2",
+            "SK_FF15_EC_PRMT_A_01"
+          ],
+          "j25": [
+            "SK_FF15_EC_PRMT_A_01"
+          ],
+          "limit": "SK_LB_FF15_PRMT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_PRS5_P_JOKT",
+      "displayName": "Joker (TEST)",
+      "changes": [
+        {
+          "changeId": "joker-16",
+          "operation": "remove_component",
+          "mechanic": "Take Your Heart Unit pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 368
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_PRS5_EC_JOKT_C_02B",
+                "name": "Take Your Heart",
+                "description": "Raises AGI/Accuracy Rate/DEF Piercing Rate/Unit Attack Res Piercing Rate/Area Attack Res.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_JOKT_P_1",
+                    "BUFF_PRS5_EC_JOKT_C_02B"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_PRS5_EC_JOKT_C_02B",
+                "name": "BUFF_PRS5_EC_JOKT_C_02B",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 311,
+                  "calc1": 1,
+                  "val1": 5,
+                  "val11": 15,
+                  "type2": 368,
+                  "calc2": 1,
+                  "val2": 16,
+                  "val21": 40,
+                  "type3": 155,
+                  "calc3": 1,
+                  "val3": 12,
+                  "val31": 30
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "joker-17",
+          "operation": "add_limited_bestow",
+          "mechanic": "Craftable Rebel Knife",
+          "status": "developer_mapping_required",
+          "archiveBaseline": {
+            "unitPenGrant": null
+          },
+          "proposed": {
+            "unitPen": 20,
+            "recipient": "Joker only",
+            "preserveAlwaysCraftable": true,
+            "doNotUseSyntheticLevel99Item": true,
+            "carryForwardOnceIfPlus6IsCreated": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_PRS5_DAG_000_5",
+                "name": "Rebel Knife",
+                "description": "",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_DAG_000_5_S"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_PRS5_DAG_000",
+                "name": "Rebel Knife",
+                "description": "Equipment type: Dagger",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    1
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 8,
+                      "atk": 10,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 105,
+                      "atk": 197,
+                      "mag": 10,
+                      "hit": 15,
+                      "crt": 12
+                    }
+                  ],
+                  "equip": "AEC_DAGGER",
+                  "rtype": "AF_LOT_PRS5_DAG_000",
+                  "randr": [
+                    {
+                      "hp": 32,
+                      "atk": 36,
+                      "mag": 16,
+                      "hit": 12,
+                      "crt": 12
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 3,
+                      "atk": 6,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    }
+                  ]
+                },
+                "abilityIds": []
+              },
+              {
+                "id": "AF_PRS5_DAG_000_5",
+                "name": "Rebel Knife +5",
+                "description": "Equipment type: Dagger",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    1
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 8,
+                      "atk": 10,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 105,
+                      "atk": 197,
+                      "mag": 10,
+                      "hit": 15,
+                      "crt": 12
+                    }
+                  ],
+                  "equip": "AEC_DAGGER",
+                  "rtype": "AF_LOT_PRS5_DAG_000",
+                  "randr": [
+                    {
+                      "hp": 42,
+                      "atk": 46,
+                      "mag": 21,
+                      "hit": 17,
+                      "crt": 17
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 3,
+                      "atk": 6,
+                      "def": 0,
+                      "mag": 1,
+                      "mnd": 0,
+                      "hit": 1,
+                      "avd": 0,
+                      "crt": 1
+                    }
+                  ],
+                  "skl1": [
+                    "SK_PRS5_DAG_000_5"
+                  ],
+                  "skl2": [
+                    "SK_PRS5_DAG_000_5"
+                  ],
+                  "skl3": [
+                    "SK_PRS5_DAG_000_5"
+                  ],
+                  "skl4": [
+                    "SK_PRS5_DAG_000_5"
+                  ],
+                  "skl5": [
+                    "SK_PRS5_DAG_000_5"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_PRS5_DAG_000_5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "joker-18",
+          "operation": "remove_component",
+          "mechanic": "Reincarnation Physical DR pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 20,
+          "proposed": {
+            "removedEffectType": 372,
+            "retainRiotGunMoveGatedPhysicalDrPen": 20
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_UES_PRS5_JOKT",
+                "name": "Joker Reincarnation Passive Ability",
+                "description": "Own Max HP +15%/Strike Attack +15/Phys Dmg Reduction 15%/Phys Dmg Reduction Piercing Rate +20\n\nEnhances Full Power!: Also raises own AGI/Accuracy Rate & Range by 1 for 3 turns & bestows debuff effect (Barrier Destroy Sealing for 3 turns) to successful attacks for 4 turns.\nEnhances Range. Destroys any barrier that reduces Phys Dmg on target, then deals Dark Dmg (L).",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_UES_PRS5_JOKT",
+                    "BUFF_UES_PRS5_JOKT_2"
+                  ]
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "replace": [
+                    {
+                      "skill_base": "SK_PRS5_EC_JOKT_A_01",
+                      "skill_after": "SK_UES_B_PRS5_JOKT"
+                    },
+                    {
+                      "skill_base": "SK_PRS5_JOKT_S_2",
+                      "skill_after": "SK_UES_C_PRS5_JOKT"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "SK_LB_PRS5_JOKT",
+                "name": "Riot Gun",
+                "description": "Raises own DEF Piercing Rate/Phys Dmg Reduction Piercing Rate for 3 turns & raises own Phys Dmg for 3 turns, then deals Dmg (XL) to targets within range & Guaranteed Hit & halves CT of targets & raises own CT (S).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LB_PRS5_JOKT",
+                    "BUFF_LB_PRS5_JOKT_2",
+                    "BUFF_LB_PRS5_JOKT_CT_S"
+                  ],
+                  "target": [
+                    "BUFF_LB_PRS5_JOKT_CT_T"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "scn": "bg_battlescene_black",
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 49,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 1,
+                  "range_buff": 1,
+                  "eff_s": 0,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "hit": 100,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 35,
+                  "atk_formula_t2": 0,
+                  "atk_formula_t3": 10,
+                  "atk_det": 4,
+                  "def_wep": "AF_DAG_PRS5_JOKR_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 100,
+                  "eff_val1": 140
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_UES_PRS5_JOKT_2",
+                "name": "BUFF_UES_PRS5_JOKT_2",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "type1": 527,
+                  "calc1": 30,
+                  "val1": 3,
+                  "val11": 15,
+                  "type2": 372,
+                  "calc2": 1,
+                  "val2": 20,
+                  "val21": 20
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_PRS5_JOKT_2",
+                "name": "BUFF_LB_PRS5_JOKT_2",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "turn": 3,
+                  "timing": 2,
+                  "chktiming": 2,
+                  "type1": 517,
+                  "calc1": 30,
+                  "val1": 5,
+                  "val11": 20
+                },
+                "conditions": null
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Tier 1. Move Take Your Heart’s permanent +40 Unit to +20 on the craftable Rebel Knife family (AF_PRS5_DAG_000, not the synthetic Lv99 item). Make it a Joker-only limited bestowed effect.",
+        "MA3 trim: use one +20 Physical DR source rather than crediting Riot Gun and Dream as two simultaneous grants. Prefer Riot Gun’s move-gated +20 and remove Dream’s duplicate; preserve Riot Gun’s timing and payoff.",
+        "Riot Gun is AoE Missile: the Rebel Knife’s Unit pen does not apply to that hit. Its proposed hit uses 80 DEF, 0 Area and 20 Physical DR before optional gear; the weapon’s +20 Unit applies on actual Unit hits."
+      ],
+      "workshopResolution": "Riot Gun is the sole +20 Physical DR penetration source; remove Dream’s duplicate. Keep the archived Riot Gun duration.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_PRS5_JOKT",
+            "name": "Wild Card"
+          },
+          {
+            "id": "JB_LW_MSW_DARK",
+            "name": "Nightblade"
+          },
+          {
+            "id": "JB_LW_GUN_DARK",
+            "name": "Gunner"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_PRS5_JOKT"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_PRS5_JOKT",
+          "abilityIds": [
+            "SK_UES_PRS5_JOKT",
+            "SK_UES_PYS_AVOI_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_PRS5_JOKT_S_1",
+            "SK_PRS5_JOKT_S_2",
+            "SK_PRS5_JOKT_M_1",
+            "SK_PRS5_JOKT_M_2",
+            "SK_PRS5_JOKT_M_3",
+            "SK_PRS5_EC_JOKT_A_01"
+          ],
+          "j25": [
+            "SK_PRS5_EC_JOKT_A_01"
+          ],
+          "limit": "SK_LB_PRS5_JOKT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_PRS5_P_QUNT",
+      "displayName": "Queen (TEST)",
+      "changes": [
+        {
+          "changeId": "queen-19",
+          "operation": "remove_component",
+          "mechanic": "Gifted and Upstanding Student Enhanced Unit pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 368
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_UES_C_PRS5_QUNT",
+                "name": "Gifted and Upstanding Student Enhanced",
+                "description": "Raises ATK/MAG/DEF Piercing Rate/SPR Piercing Rate/Unit Attack Res Piercing Rate & raises Phys Dmg/Magic Dmg.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_QUNT_P_1",
+                    "BUFF_PRS5_EC_QUNT_C_02B",
+                    "BUFF_UES_C_PRS5_QUNT_1"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_UES_C_PRS5_QUNT_1",
+                "name": "BUFF_UES_C_PRS5_QUNT_1",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "type1": 517,
+                  "calc1": 30,
+                  "val1": 10,
+                  "val11": 10,
+                  "type2": 518,
+                  "calc2": 30,
+                  "val2": 10,
+                  "val21": 10,
+                  "type3": 319,
+                  "calc3": 1,
+                  "val3": 10,
+                  "val31": 40,
+                  "type4": 368,
+                  "calc4": 1,
+                  "val4": 10,
+                  "val41": 40
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "queen-20",
+          "operation": "add_limited_bestow",
+          "mechanic": "Brass Knuckles",
+          "status": "developer_mapping_required",
+          "archiveBaseline": {
+            "unitPenGrant": null
+          },
+          "proposed": {
+            "unitPen": 20,
+            "recipient": "Queen only",
+            "carryForwardOnceIfPlus6IsCreated": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_PRS5_FIS_000_5",
+                "name": "Brass Knuckles",
+                "description": "",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_FIS_000_5_S"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_PRS5_FIS_000",
+                "name": "Brass Knuckles",
+                "description": "Equipment type: Fists",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    16
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 7,
+                      "def": 0,
+                      "mag": 7,
+                      "mnd": 0,
+                      "hit": 1,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 51,
+                      "atk": 228,
+                      "def": 0,
+                      "mag": 228,
+                      "mnd": 0,
+                      "hit": 15,
+                      "crt": 10
+                    }
+                  ],
+                  "equip": "AEC_HAND",
+                  "rtype": "AF_LOT__PRS5_FIS_000",
+                  "randr": [
+                    {
+                      "hp": 30,
+                      "atk": 32,
+                      "mag": 32,
+                      "hit": 12,
+                      "crt": 12
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 1,
+                      "atk": 6,
+                      "mag": 6,
+                      "hit": 1,
+                      "crt": 1
+                    }
+                  ]
+                },
+                "abilityIds": []
+              },
+              {
+                "id": "AF_PRS5_FIS_000_5",
+                "name": "Brass Knuckles +5",
+                "description": "Equipment type: Fists",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    16
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 7,
+                      "def": 0,
+                      "mag": 7,
+                      "mnd": 0,
+                      "hit": 1,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 51,
+                      "atk": 228,
+                      "def": 0,
+                      "mag": 228,
+                      "mnd": 0,
+                      "hit": 15,
+                      "crt": 10
+                    }
+                  ],
+                  "equip": "AEC_HAND",
+                  "rtype": "AF_LOT__PRS5_FIS_000",
+                  "randr": [
+                    {
+                      "hp": 40,
+                      "atk": 42,
+                      "mag": 42,
+                      "hit": 17,
+                      "crt": 17
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 1,
+                      "atk": 6,
+                      "mag": 6,
+                      "hit": 1,
+                      "crt": 1
+                    }
+                  ],
+                  "skl1": [
+                    "SK_PRS5_FIS_000_5"
+                  ],
+                  "skl2": [
+                    "SK_PRS5_FIS_000_5"
+                  ],
+                  "skl3": [
+                    "SK_PRS5_FIS_000_5"
+                  ],
+                  "skl4": [
+                    "SK_PRS5_FIS_000_5"
+                  ],
+                  "skl5": [
+                    "SK_PRS5_FIS_000_5"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_PRS5_FIS_000_5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "queen-21",
+          "operation": "retain",
+          "mechanic": "Mafreidyne Area pen and Warrior’s Spirit",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "actionAreaPen": 40
+          },
+          "proposed": {
+            "unchanged": true,
+            "dontInferDefSprDrChoiceFromAttackName": true,
+            "bruiseHpHandledInBsu": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_PRS5_QUNT_M_1",
+                "name": "Mafreidyne",
+                "description": "Raises own Area Attack Res Piercing Rate for this attack, destroys all barriers that reduce Dmg on targets within range, then deals Magic Dmg (M) based on caster's MAG stat.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_QUNT_M_1_PEN"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 28,
+                  "range_s": 1,
+                  "range_l": 3,
+                  "range_h": 2,
+                  "eff_s": 0,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "reftar": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 3,
+                  "atk_base": 3,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 5,
+                  "def_wep": "AF_LW_FIS_INIT",
+                  "elem_pri": 1,
+                  "ct_type": 1,
+                  "ct_lock": 1,
+                  "eff_val": 50,
+                  "ct_spd": 120,
+                  "eff_val1": 85,
+                  "ct_spd1": 280,
+                  "bbrk": 1
+                }
+              },
+              {
+                "id": "SK_UES_B_PRS5_QUNT",
+                "name": "Mafreidyne",
+                "description": "Raises own Area Attack Res Piercing Rate for this attack, destroys all barriers that reduce Dmg on targets within range, then deals Magic Dmg (L) based on caster's MAG stat.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_QUNT_M_1_PEN"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 28,
+                  "range_s": 1,
+                  "range_l": 3,
+                  "range_h": 2,
+                  "eff_s": 0,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "reftar": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 3,
+                  "atk_base": 3,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 5,
+                  "def_wep": "AF_LW_FIS_INIT",
+                  "elem_pri": 1,
+                  "ct_type": 1,
+                  "ct_lock": 1,
+                  "eff_val": 85,
+                  "ct_spd": 120,
+                  "eff_val1": 120,
+                  "ct_spd1": 280,
+                  "bbrk": 1
+                }
+              },
+              {
+                "id": "SK_LW_BEA_P_2",
+                "name": "Warrior's Spirit",
+                "description": "Raises Max HP/ATK.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_BEA_P_2"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_PRS5_QUNT_M_1_PEN",
+                "name": "BUFF_PRS5_QUNT_M_1_PEN",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 6,
+                  "turn": 1,
+                  "type1": 369,
+                  "calc1": 1,
+                  "val1": 40,
+                  "val11": 40
+                },
+                "conditions": null
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Tier 1. Move Gifted and Upstanding Student Enhanced’s +40 Unit into a +20 Queen-only limited bestowed effect on the craftable Brass Knuckles family (AF_PRS5_FIS_000).",
+        "Use the already approved TEST bruiser HP: 2,458 → 1,528 Raw (6,513 → 4,049 Basic, before boards, mastery and gear). This is the existing BSU override, not a second stat edit. Keep Warrior’s Spirit and leave the Original kit alone.",
+        "Keep Mafreidyne’s +40 Area as its action-specific lane; do not turn it into another permanent bonus.",
+        "Mafreidyne has 20 Magic-type pen and its own 40 Area; the weapon’s Unit effect is for Unit hits, such as Atomic Flare. The archive uses a separate hit-type code for Mafreidyne; its DEF/SPR/DR selection is not verified."
+      ],
+      "workshopResolution": "Use the approved TEST bruiser HP: 1,528 Raw / 4,049 Basic. Do not apply the HP change twice.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_PRS5_QUNT",
+            "name": "Priestess"
+          },
+          {
+            "id": "JB_LW_GUN_THUN",
+            "name": "Gunner"
+          },
+          {
+            "id": "JB_LW_BEA_THUN",
+            "name": "Pugilist"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_PRS5_QUNT"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_PRS5_QUNT",
+          "abilityIds": [
+            "SK_UES_PRS5_QUNT",
+            "SK_UES_MAG_TANK_01_B"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_PRS5_QUNT_S_1",
+            "SK_PRS5_QUNT_S_2",
+            "SK_PRS5_QUNT_M_1",
+            "SK_PRS5_QUNT_M_2",
+            "SK_PRS5_QUNT_M_3",
+            "SK_PRS5_EC_QUNT_A_01"
+          ],
+          "j25": [
+            "SK_PRS5_EC_QUNT_A_01"
+          ],
+          "limit": "SK_LB_PRS5_QUNT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_PRS5_P_VLTT",
+      "displayName": "Violet (TEST)",
+      "changes": [
+        {
+          "changeId": "violet-22",
+          "operation": "add_rank_and_limited_bestow",
+          "mechanic": "Rapier +6",
+          "status": "developer_mapping_required",
+          "archiveBaseline": {
+            "highestArchivedRank": 5,
+            "areaPenGrant": null
+          },
+          "proposed": {
+            "rank": 6,
+            "newRecordId": null,
+            "baseOnExistingRank": 5,
+            "areaPen": 20,
+            "recipient": "Violet only",
+            "addSlashPen": false,
+            "preserveExistingWeaponEffects": true,
+            "occupiesBloodSwordWeaponSlot": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_PRS5_SWO_000_5",
+                "name": "Rapier",
+                "description": "",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_SWO_000_5"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_LW_SLASH_5_SSR",
+                "name": "Slash ATK +15",
+                "description": "Slash ATK +15",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LW_SLASH_5_SSR"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_PRS5_SWO_000",
+                "name": "Rapier",
+                "description": "Equipment type: Sword",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    2
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 8,
+                      "def": 0,
+                      "mag": 3,
+                      "mnd": 0,
+                      "hit": 1,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 65,
+                      "atk": 162,
+                      "mag": 66,
+                      "hit": 16,
+                      "crt": 60
+                    }
+                  ],
+                  "equip": "AEC_SWORD",
+                  "rtype": "AF_LOT_PRS5_SWO_000",
+                  "randr": [
+                    {
+                      "hp": 32,
+                      "atk": 36,
+                      "mag": 32,
+                      "hit": 13,
+                      "crt": 24
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 4,
+                      "mag": 2,
+                      "hit": 1,
+                      "crt": 1
+                    }
+                  ]
+                },
+                "abilityIds": []
+              },
+              {
+                "id": "AF_PRS5_SWO_000_5",
+                "name": "Rapier +5",
+                "description": "Equipment type: Sword",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    2
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 8,
+                      "def": 0,
+                      "mag": 3,
+                      "mnd": 0,
+                      "hit": 1,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 65,
+                      "atk": 162,
+                      "mag": 66,
+                      "hit": 16,
+                      "crt": 60
+                    }
+                  ],
+                  "equip": "AEC_SWORD",
+                  "rtype": "AF_LOT_PRS5_SWO_000",
+                  "randr": [
+                    {
+                      "hp": 42,
+                      "atk": 46,
+                      "mag": 42,
+                      "hit": 18,
+                      "crt": 34
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 4,
+                      "mag": 2,
+                      "hit": 1,
+                      "crt": 1
+                    }
+                  ],
+                  "skl1": [
+                    "SK_LW_SLASH_5_SSR",
+                    "SK_PRS5_SWO_000_5"
+                  ],
+                  "skl2": [
+                    "SK_LW_SLASH_5_SSR",
+                    "SK_PRS5_SWO_000_5"
+                  ],
+                  "skl3": [
+                    "SK_LW_SLASH_5_SSR",
+                    "SK_PRS5_SWO_000_5"
+                  ],
+                  "skl4": [
+                    "SK_LW_SLASH_5_SSR",
+                    "SK_PRS5_SWO_000_5"
+                  ],
+                  "skl5": [
+                    "SK_LW_SLASH_5_SSR",
+                    "SK_PRS5_SWO_000_5"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_LW_SLASH_5_SSR",
+                  "SK_PRS5_SWO_000_5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "violet-23",
+          "operation": "retain",
+          "mechanic": "Action-specific penetration lanes",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "graceAndPoiseSlash": 40,
+            "swordDanceUnit": 30,
+            "perfectTenEvadeCounterUnit": 30,
+            "perfectTenEvadeCounterSlash": 30
+          },
+          "proposed": {
+            "unchanged": true,
+            "neverStackTwoActionWindows": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_PRS5_VLTT_P_1",
+                "name": "Grace and Poise",
+                "description": "Raises ATK/AGI/Critical Hit Rate/Slash Attack Res Piercing Rate.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_VLTT_P_1"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              },
+              {
+                "id": "SK_LB_PRS5_VLTT",
+                "name": "Sword Dance",
+                "description": "Raises own Unit Attack Res Piercing Rate & decreases target Critical Damage Res for 3 turns, then deals 3-Hit Damage (XL) to target & Guaranteed Crit & raises own Phys Damage for 3 turns",
+                "effectIds": {
+                  "self": [
+                    "BUFF_LB_PRS5_VLTT_S",
+                    "BUFF_LB_PRS5_VLTT_P"
+                  ],
+                  "target": [
+                    "BUFF_LB_PRS5_VLTT_T"
+                  ]
+                },
+                "data": {
+                  "slot": 6,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "scn": "bg_battlescene_black",
+                  "count": 1,
+                  "cost_type": 0,
+                  "cost_ap": 43,
+                  "range_s": 1,
+                  "range_l": 4,
+                  "range_h": 2,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "crt_hit": 100,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 30,
+                  "atk_formula_t2": 15,
+                  "atk_formula_t3": 15,
+                  "atk_det": 1,
+                  "def_wep": "AF_SWO_PRS5_VOLT_2",
+                  "force_eq": 1,
+                  "elem_pri": 1,
+                  "eff_val": 100,
+                  "eff_val1": 140,
+                  "combo_num": 3,
+                  "combo_rate": 77
+                }
+              },
+              {
+                "id": "SK_PRS5_EC_VLTT_C_01B",
+                "name": "A Perfect Ten!",
+                "description": "When evading physical attacks, raises own Slash Attack Res Piercing Rate & Unit Attack Res Piercing Rate, then Counterattacks & Guaranteed Hit",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_EC_VLTT_C_01B"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 4,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "range_s": 1,
+                  "range_l": 5,
+                  "range_h": 1,
+                  "type": 2,
+                  "timing": 9,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 30,
+                  "atk_formula_t2": 15,
+                  "atk_formula_t3": 15,
+                  "atk_det": 1,
+                  "def_wep": "AF_LW_SWO_INIT",
+                  "elem": [
+                    0
+                  ],
+                  "react_d_type": 2,
+                  "eff_val": -5,
+                  "eff_rate": 200,
+                  "eff_val1": 21,
+                  "eff_rate1": 200,
+                  "hit": 100
+                }
+              },
+              {
+                "id": "SK_PRS5_EC_VLTT_C_02B",
+                "name": "Vorpal Blade",
+                "description": "Deals Dmg (M) to targets within range & reduces AP upon Critical Hit & recovers own AP.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_PRS5_EC_VLTT_C_02B"
+                  ],
+                  "target": [
+                    "BUFF_PRS5_VLTT_M_1"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 27,
+                  "range_s": 1,
+                  "range_l": 3,
+                  "range_h": 1,
+                  "eff_s": 1,
+                  "eff_l": 2,
+                  "eff_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 30,
+                  "atk_formula_t2": 15,
+                  "atk_formula_t3": 15,
+                  "atk_det": 1,
+                  "def_wep": "AF_LW_SWO_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 30,
+                  "eff_val1": 65
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_PRS5_VLTT_P_1",
+                "name": "BUFF_PRS5_VLTT_P_1",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 21,
+                  "calc1": 2,
+                  "val1": 12,
+                  "val11": 24,
+                  "type2": 158,
+                  "calc2": 1,
+                  "val2": 5,
+                  "val21": 15,
+                  "type3": 321,
+                  "calc3": 1,
+                  "val3": 16,
+                  "val31": 40,
+                  "type4": 26,
+                  "calc4": 2,
+                  "val4": 5,
+                  "val41": 12
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_LB_PRS5_VLTT_P",
+                "name": "BUFF_LB_PRS5_VLTT_P",
+                "description": "",
+                "data": {
+                  "turn": 1,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 6,
+                  "type1": 368,
+                  "calc1": 1,
+                  "val1": 30,
+                  "val11": 30
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_PRS5_EC_VLTT_C_01B",
+                "name": "BUFF_PRS5_EC_VLTT_C_01B",
+                "description": "",
+                "data": {
+                  "turn": 1,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 6,
+                  "type1": 321,
+                  "calc1": 1,
+                  "val1": 30,
+                  "val11": 30,
+                  "type2": 368,
+                  "calc2": 1,
+                  "val2": 30,
+                  "val21": 30
+                },
+                "conditions": null
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Tier 1. Grace and Poise keeps the full +40 Slash; max Reincarnation supplies a separate +20 Slash. Mastery retains +20 Unit. Give the proposed Rapier +6 a Violet-only +20 Area pen effect, with no added Slash pen and no penalty to the passive. It is an alternative to equipping Blood Sword, not a change to Blood Sword.",
+        "The resolved effects for Sword Dance and A Perfect Ten! each grant +30 Unit for their own damage window. Keep them action-local: Sword Dance only on the LB, and A Perfect Ten! only on the successful evade counter, which also retains its own +30 Slash. Neither grant carries into the other action. With Mastery’s +20, either eligible hit projects 50 Unit, not 80. No replacement Crit layer is needed.",
+        "Rapier’s Area pen applies to Vorpal Blade, not Sword Dance or A Perfect Ten!. With Duelist Lore and max Reincarnation, Sword Dance uses 50 DEF / 60 Slash / 50 Unit; A Perfect Ten! uses 50 DEF / 90 Slash / 50 Unit on a physical evade counter. Vorpal Blade uses 50 DEF / 60 Slash / 20 Area with Rapier +6."
+      ],
+      "workshopResolution": "Keep Grace and Poise at +40 Slash. Proposed Rapier +6 adds +20 Area for Violet; it does not stack with Sword Dance’s Unit lane.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_PRS5_VLTT",
+            "name": "Faith"
+          },
+          {
+            "id": "JB_LW_RAB_SHINE",
+            "name": "Duelist"
+          },
+          {
+            "id": "JB_LW_GUN_SHINE",
+            "name": "Gunner"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_PRS5_VLTT"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_PRS5_VLTT",
+          "abilityIds": [
+            "SK_UES_PRS5_VLTT",
+            "SK_UES_PYS_AVOI_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_PRS5_VLTT_S_1",
+            "SK_PRS5_VLTT_S_2",
+            "SK_PRS5_VLTT_M_3",
+            "SK_PRS5_VLTT_M_2",
+            "SK_PRS5_VLTT_M_1",
+            "SK_PRS5_EC_VLTT_A_01"
+          ],
+          "j25": [
+            "SK_PRS5_EC_VLTT_A_01"
+          ],
+          "limit": "SK_LB_PRS5_VLTT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_FF15_P_NCTT",
+      "displayName": "Noctis (TEST)",
+      "changes": [
+        {
+          "changeId": "noctis-24",
+          "operation": "remove_component",
+          "mechanic": "Heir to the Lucian Throne Unit pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 368,
+            "retainSeparateCT": {
+              "barPct": 15,
+              "maxProcs": 3,
+              "trigger": "take two or more instances of damage at once"
+            }
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_NCTT_P_1",
+                "name": "Heir to the Lucian Throne",
+                "description": "Raises ATK/MAG/DEF Piercing Rate/SPR Piercing Rate/Slash Attack Res Piercing Rate/Unit Attack Res Piercing Rate/All Elemental Res/Healing Power & recovers own HP (S) & AP & raises CT (S) when taking two or more instances of Dmg at once (up to 3 times).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_NCTT_P_1",
+                    "BUFF_FF15_NCTT_P_1_HIT"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_NCTT_P_1",
+                "name": "BUFF_FF15_NCTT_P_1",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 21,
+                  "calc1": 2,
+                  "val1": 10,
+                  "val11": 24,
+                  "type2": 23,
+                  "calc2": 2,
+                  "val2": 10,
+                  "val21": 24,
+                  "type3": 314,
+                  "calc3": 1,
+                  "val3": 16,
+                  "val31": 40,
+                  "type4": 319,
+                  "calc4": 1,
+                  "val4": 16,
+                  "val41": 40,
+                  "type5": 50,
+                  "calc5": 3,
+                  "val5": 4,
+                  "val51": 12,
+                  "type6": 347,
+                  "calc6": 1,
+                  "val6": 8,
+                  "val61": 20,
+                  "type7": 321,
+                  "calc7": 1,
+                  "val7": 40,
+                  "val71": 40,
+                  "type8": 368,
+                  "calc8": 1,
+                  "val8": 40,
+                  "val81": 40
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_FF15_NCTT_P_1_HIT",
+                "name": "BUFF_FF15_NCTT_P_1_HIT",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "turn": 9999,
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 558,
+                  "calc1": 30,
+                  "val1": 3,
+                  "val11": 3,
+                  "id1": "SK_FF15_NCTT_P_1_B"
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "noctis-25",
+          "operation": "retain",
+          "mechanic": "Warp-Strike / Warp-Strike+ CT",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "minBarPct": 10,
+            "maxBarPct": 25
+          },
+          "proposed": {
+            "unchanged": true,
+            "instancesPerResolvedAction": 1,
+            "notPerHit": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_NCTT_M_1",
+                "name": "Warp-Strike",
+                "description": "Lowers target's Unit Attack Res by a set percentage for 3 turns after movement to target panel, then deals Dmg (L) & raises own CT (S).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_NCTT_M_1_CT"
+                  ],
+                  "target": [
+                    "BUFF_FF15_NCTT_M_1_UR"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 4,
+                  "cost_type": 0,
+                  "cost_ap": 17,
+                  "range_s": 1,
+                  "range_m": 1,
+                  "range_l": 5,
+                  "range_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 1,
+                  "def_wep": "AF_LW_SWO_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100,
+                  "move": {
+                    "type": 2,
+                    "flock": 2,
+                    "height": 1,
+                    "ismov": 1
+                  }
+                }
+              },
+              {
+                "id": "SK_FF15_EC_NCTT_C_01B",
+                "name": "Warp-Strike+",
+                "description": "Significantly lowers target's reaction ability activation rate & lowers Unit Attack Res by a set percentage for 3 turns after movement to target panel, then deals Dmg (L) & raises own CT (S).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_NCTT_M_1_CT"
+                  ],
+                  "target": [
+                    "BUFF_FF15_EC_NCTT_C_01B",
+                    "BUFF_FF15_NCTT_M_1_UR"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 4,
+                  "cost_type": 0,
+                  "cost_ap": 17,
+                  "range_s": 1,
+                  "range_m": 1,
+                  "range_l": 5,
+                  "range_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 1,
+                  "def_wep": "AF_LW_SWO_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "ira_val": 50,
+                  "eff_val1": 100,
+                  "ira_val1": 100,
+                  "move": {
+                    "type": 2,
+                    "flock": 2,
+                    "height": 1,
+                    "ismov": 1
+                  }
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_NCTT_M_1_CT",
+                "name": "BUFF_FF15_NCTT_M_1_CT",
+                "description": "",
+                "data": {
+                  "timing": 2,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 4,
+                  "calc1": 10,
+                  "val1": 100,
+                  "val11": 250
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "noctis-26",
+          "operation": "retain",
+          "mechanic": "Sky Hammer and Ultima Blade +5 (TEST)",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "skyHammerAreaPen": 40,
+            "weaponSlashPen": 30,
+            "weaponPhysicalDrPen": 20,
+            "weaponMagicalDrPen": 20
+          },
+          "proposed": {
+            "unchanged": true,
+            "preserveTargetCountScaling": true,
+            "noPlus6InArchive": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_NCTT_M_2",
+                "name": "Sky Hammer",
+                "description": "Raises own Area Attack Res Piercing Rate, then deals Dmg (L) to targets within range & increases in potency against fewer targets (standard damage for 3 targets or more) & lowers CT (S) & Guaranteed Hit.",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_NCTT_M_2_S"
+                  ],
+                  "target": [
+                    "BUFF_FF15_NCTT_M_2"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 3,
+                  "cost_type": 0,
+                  "cost_ap": 21,
+                  "range_s": 1,
+                  "range_l": 3,
+                  "range_h": 1,
+                  "eff_s": 0,
+                  "eff_l": 1,
+                  "eff_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "hit": 100,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 2,
+                  "def_wep": "AF_LW_SWO_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 65,
+                  "eff_val1": 100,
+                  "strength": [
+                    {
+                      "type": 75,
+                      "formula": 1,
+                      "dst": 0,
+                      "calc": 0,
+                      "val1": 3,
+                      "rate1": 75
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "SK_SWO_FF15_NCTT",
+                "name": "Noctis Specific Passive Ability",
+                "description": "ATK +30%/MAG +30%/Phys Dmg Reduction Piercing Rate +20/Magic Dmg Reduction Piercing Rate +20/Man Eater Upon Phys Attack +15 & recovers a set percentage of own HP & recovers own AP when enemy is KO'd",
+                "effectIds": {
+                  "self": [
+                    "BUFF_SWO_FF15_NCTT_U",
+                    "BUFF_SWO_FF15_NCTT_HP_KO_T",
+                    "BUFF_SWO_FF15_NCTT_AP_KO_T"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              },
+              {
+                "id": "SK_SWO_FF15_NCTT_SLA",
+                "name": "Slash Attack Res Piercing Rate +30",
+                "description": "Slash Attack Res Piercing Rate +30",
+                "effectIds": {
+                  "self": [
+                    "BUFF_SWO_FF15_NCTT_SLA"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "cap": 50,
+                  "grow": "ARTIFACT_50",
+                  "lvup_cost_rate": 100,
+                  "type": 6,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_NCTT_M_2_S",
+                "name": "BUFF_FF15_NCTT_M_2_S",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktiming": 2,
+                  "chktgt": 0,
+                  "type1": 369,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 40
+                },
+                "conditions": null
+              }
+            ],
+            "equipment": [
+              {
+                "id": "AF_FF15T_SWO_000_5",
+                "name": "Ultima Blade +5 (TEST)",
+                "description": "Equipment type: Sword",
+                "data": {
+                  "type": 0,
+                  "cat": [
+                    2
+                  ],
+                  "rare": 3,
+                  "status": [
+                    {
+                      "hp": 3,
+                      "atk": 8,
+                      "def": 0,
+                      "mag": 8,
+                      "mnd": 0,
+                      "hit": 1,
+                      "crt": 1
+                    },
+                    {
+                      "hp": 61,
+                      "atk": 218,
+                      "mag": 223,
+                      "hit": 24,
+                      "crt": 10
+                    }
+                  ],
+                  "equip": "AEC_SWORD",
+                  "rtype": "AF_LOT_FF15_SWO_000",
+                  "randr": [
+                    {
+                      "hp": 42,
+                      "atk": 46,
+                      "mag": 46,
+                      "hit": 18,
+                      "crt": 18
+                    }
+                  ],
+                  "randa": [
+                    {
+                      "hp": 2,
+                      "atk": 4,
+                      "mag": 3,
+                      "hit": 1,
+                      "crt": 1
+                    }
+                  ],
+                  "passives_condition": [
+                    "APC_AF_FF15T_SWO_000"
+                  ],
+                  "skl1": [
+                    "SK_SWO_FF15_NCTT",
+                    "SK_SWO_FF15_NCTT_SLA"
+                  ],
+                  "skl2": [
+                    "SK_SWO_FF15_NCTT",
+                    "SK_SWO_FF15_NCTT_SLA"
+                  ],
+                  "skl3": [
+                    "SK_SWO_FF15_NCTT",
+                    "SK_SWO_FF15_NCTT_SLA"
+                  ],
+                  "skl4": [
+                    "SK_SWO_FF15_NCTT",
+                    "SK_SWO_FF15_NCTT_SLA"
+                  ],
+                  "skl5": [
+                    "SK_SWO_FF15_NCTT",
+                    "SK_SWO_FF15_NCTT_SLA"
+                  ]
+                },
+                "abilityIds": [
+                  "SK_SWO_FF15_NCTT",
+                  "SK_SWO_FF15_NCTT_SLA"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Tier 1. Use the archived single-instance Warp-Strike / Warp-Strike+ gain once per resolved action: +10% of the full CT bar at minimum to +25% at maximum. In the proposed 40 × multiplier notation those endpoints are 0.25 and 0.625; use the archive’s existing scaling rather than inventing intermediate steps or granting CT per hit.",
+        "Heir is separate: +15% per qualifying proc when taking two or more instances of damage at once, up to three procs. Do not reuse Warp-Strike’s curve for Heir.",
+        "Sky Hammer is correct: keep its +40 Area on that action and its existing target-count behavior.",
+        "MA3 trim: remove Heir’s permanent +40 Unit rather than replacing it with another always-on lane. Keep his hybrid DEF/SPR identity and Sky Hammer’s situational Area pen.",
+        "Ultima Blade +5 (TEST) already adds +30 Slash, +20 Physical DR and +20 Magical DR to Noctis’s loadout. Sky Hammer is physical Pierce: 80 DEF / 0 Pierce / 40 Area / 20 Physical DR. The +70 Slash and Magic DR pen belong to other eligible moves."
+      ],
+      "workshopResolution": "Warp-Strike grants 10%–25% CT once per action using the archive curve. Heir stays at 15% per qualifying proc, up to three.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_FF15_NCTT",
+            "name": "Prince of Lucis"
+          },
+          {
+            "id": "JB_LW_RDM_SOIL",
+            "name": "Red Mage"
+          },
+          {
+            "id": "JB_LW_NIN_SOIL",
+            "name": "Ninja"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_FF15_NCTT",
+          "SK_MA_FF15_NCTT_2"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_FF15_NCTT",
+          "abilityIds": [
+            "SK_UES_FF15_NCTT",
+            "SK_UES_PYS_ATAK_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_FF15_NCTT_S_1",
+            "SK_FF15_NCTT_S_2",
+            "SK_FF15_NCTT_M_1",
+            "SK_FF15_NCTT_M_2",
+            "SK_FF15_NCTT_M_3",
+            "SK_FF15_EC_NCTT_A_01"
+          ],
+          "j25": [
+            "SK_FF15_EC_NCTT_A_01"
+          ],
+          "limit": "SK_LB_FF15_NCTT"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_FF15_P_IGNS",
+      "displayName": "Ignis (custom)",
+      "changes": [
+        {
+          "changeId": "ignis-27",
+          "operation": "remove_component",
+          "mechanic": "Advisor’s Insight Unit pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 368,
+            "noEquipmentTransfer": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_IGNS_P_1",
+                "name": "Advisor's Insight",
+                "description": "Raises ATK/MAG/DEF Piercing Rate/SPR Piercing Rate/All Elemental Res/Evasion Rate/Slash Attack Res Piercing Rate/Unit Attack Res Piercing Rate (40).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_IGNS_P_1"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_IGNS_P_1",
+                "name": "BUFF_FF15_IGNS_P_1",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 21,
+                  "calc1": 2,
+                  "val1": 10,
+                  "val11": 24,
+                  "type2": 50,
+                  "calc2": 3,
+                  "val2": 4,
+                  "val21": 12,
+                  "type3": 23,
+                  "calc3": 2,
+                  "val3": 10,
+                  "val31": 24,
+                  "type4": 314,
+                  "calc4": 1,
+                  "val4": 16,
+                  "val41": 40,
+                  "type5": 319,
+                  "calc5": 1,
+                  "val5": 16,
+                  "val51": 40,
+                  "type6": 156,
+                  "calc6": 1,
+                  "val6": 8,
+                  "val61": 25,
+                  "type7": 321,
+                  "calc7": 1,
+                  "val7": 40,
+                  "val71": 40,
+                  "type8": 368,
+                  "calc8": 1,
+                  "val8": 40,
+                  "val81": 40
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "ignis-28",
+          "operation": "remove_components",
+          "mechanic": "Reincarnation DR penetration",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "physical": 20,
+            "magical": 20
+          },
+          "proposed": {
+            "removedEffectTypes": [
+              372,
+              373
+            ],
+            "noReplacement": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_UES_FF15_IGNS",
+                "name": "Ignis Reincarnation Passive Ability",
+                "description": "Raises Evasion Rate (35)/Slash Evasion Rate (20)/Reaction Block Rate (40)/Phys Dmg Reduction (15%)/Magic Dmg Reduction (15%)/Phys Dmg Reduction Piercing Rate (20)/Magic Dmg Reduction Piercing Rate (20). Raises own ATK/MAG/Wind Dmg for 3 turns & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains).",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_UES_FF15_IGNS"
+                  ]
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "replace": [
+                    {
+                      "skill_base": "SK_FF15_EC_IGNS_C_02B",
+                      "skill_after": "SK_FF15_EC_IGNS_C_02C"
+                    }
+                  ]
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_UES_FF15_IGNS",
+                "name": "BUFF_UES_FF15_IGNS",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 517,
+                  "calc1": 30,
+                  "val1": 3,
+                  "val11": 15,
+                  "type2": 156,
+                  "calc2": 1,
+                  "val2": 35,
+                  "val21": 35,
+                  "type3": 351,
+                  "calc3": 1,
+                  "val3": 20,
+                  "val31": 20,
+                  "type4": 350,
+                  "calc4": 1,
+                  "val4": 40,
+                  "val41": 40,
+                  "type5": 372,
+                  "calc5": 1,
+                  "val5": 20,
+                  "val51": 20,
+                  "type6": 373,
+                  "calc6": 1,
+                  "val6": 20,
+                  "val61": 20,
+                  "type7": 527,
+                  "calc7": 30,
+                  "val7": 15,
+                  "val71": 15,
+                  "type8": 528,
+                  "calc8": 30,
+                  "val8": 15,
+                  "val81": 15
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "ignis-29",
+          "operation": "retain",
+          "mechanic": "Mark",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": {
+            "linkedFollowUpUnitPen": 20,
+            "allyFollowUpUses": 1
+          },
+          "proposed": {
+            "unchanged": true,
+            "retainBothChainResistanceReductions": true,
+            "markOpeningHitDoesNotReceiveLinkedFollowUpPen": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_IGNS_S_3",
+                "name": "Mark",
+                "description": "Lowers target's Type Chain Res (40)/Element Chain Res (40) for 3 turns, then deals 3-Hit Slash Dmg (M) & Guaranteed Hit & for 3 turns, triggers a follow-up by Ignis when allies excluding self within area around self (diamond, range 4, range height 1) deal Dmg with an attack ability (1 time).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_IGNS_S_3_END"
+                  ],
+                  "target": [
+                    "BUFF_FF15_IGNS_S_3_CHN"
+                  ]
+                },
+                "data": {
+                  "slot": 2,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "count": 4,
+                  "cost_type": 0,
+                  "cost_ap": 18,
+                  "range_s": 0,
+                  "range_l": 2,
+                  "range_h": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 1,
+                  "def_wep": "AF_LW_GLO_INIT",
+                  "elem_pri": 1,
+                  "eff_val": 30,
+                  "eff_val1": 65,
+                  "combo_num": 3,
+                  "combo_rate": 77,
+                  "hit": 100
+                }
+              },
+              {
+                "id": "SK_FF15_IGNS_S_3_AL",
+                "name": "SK_FF15_IGNS_S_3_AL",
+                "description": "",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_FF15_IGNS_S_3_ALY"
+                  ]
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "selfsel": 1,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 4,
+                  "target": 2,
+                  "eff_s": 1,
+                  "eff_l": 4,
+                  "eff_h": 1
+                }
+              },
+              {
+                "id": "SK_FF15_IGNS_S_3_FU",
+                "name": "SK_FF15_IGNS_S_3_FU",
+                "description": "",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_IGNS_S_3_FU_PEN",
+                    "BUFF_FF15_IGNS_S_3_FU_ABS"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 1,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "collaboType": 1,
+                  "cost_type": 0,
+                  "cost_ap": 0,
+                  "range_s": 1,
+                  "range_l": 9,
+                  "range_h": 9,
+                  "type": 1,
+                  "timing": 0,
+                  "eff_type": 2,
+                  "target": 12,
+                  "atk_type": 1,
+                  "atk_base": 1,
+                  "atk_formula": 0,
+                  "atk_formula_t1": 40,
+                  "atk_formula_t2": 20,
+                  "atk_formula_t3": 20,
+                  "atk_det": 1,
+                  "def_wep": "AF_LW_GLO_INIT",
+                  "elem": [
+                    0
+                  ],
+                  "eff_val": -40,
+                  "eff_val1": -14
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_IGNS_S_3_END",
+                "name": "BUFF_FF15_IGNS_S_3_END",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "chktiming": 2,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "type1": 516,
+                  "calc1": 30,
+                  "val1": 1,
+                  "val11": 1,
+                  "id1": "SK_FF15_IGNS_S_3_AL"
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_FF15_IGNS_S_3_CHN",
+                "name": "BUFF_FF15_IGNS_S_3_CHN",
+                "description": "",
+                "data": {
+                  "turn": 3,
+                  "timing": 1,
+                  "chktgt": 0,
+                  "chktiming": 1,
+                  "type1": 356,
+                  "calc1": 1,
+                  "val1": -40,
+                  "val11": -40,
+                  "type2": 357,
+                  "calc2": 1,
+                  "val2": -40,
+                  "val21": -40
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_FF15_IGNS_S_3_ALY",
+                "name": "BUFF_FF15_IGNS_S_3_ALY",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "turn": 3,
+                  "chktiming": 2,
+                  "timing": 2,
+                  "chktgt": 0,
+                  "type1": 552,
+                  "calc1": 30,
+                  "val1": 1,
+                  "val11": 1,
+                  "id1": "SK_FF15_IGNS_S_3_FU"
+                },
+                "conditions": null
+              },
+              {
+                "id": "BUFF_FF15_IGNS_S_3_FU_PEN",
+                "name": "BUFF_FF15_IGNS_S_3_FU_PEN",
+                "description": "",
+                "data": {
+                  "timing": 1,
+                  "chktiming": 2,
+                  "chktgt": 0,
+                  "type1": 368,
+                  "calc1": 1,
+                  "val1": 20,
+                  "val11": 20
+                },
+                "conditions": null
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Verified Tier 3. No gear addition, transfer, or playtest request.",
+        "MA3 trim: remove Advisor’s Insight’s permanent +40 Unit and Dream’s +20 Physical / +20 Magical DR pen without replacement. Keep Mark’s one-use ally follow-up and its action-specific +20 Unit.",
+        "Keep both of Mark’s present chain-resistance reductions in this pass. Do not add a second cut without evidence. If one is ever needed, prefer keeping Type Chain Res Down, which serves Mark’s Slash hit and follow-up, and cut Element Chain Res Down first."
+      ],
+      "workshopResolution": "No second cut in this pass. Keep both of Mark’s chain reductions and its one-use follow-up.",
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_FF15_IGNS",
+            "name": "Prince's Advisor"
+          },
+          {
+            "id": "JB_LW_NIN_WIND",
+            "name": "Ninja"
+          },
+          {
+            "id": "JB_LW_ASS_WIND",
+            "name": "Assassin"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_FF15_IGNS",
+          "SK_MA_FF15_IGNS_2"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_FF15_IGNS",
+          "abilityIds": [
+            "SK_UES_FF15_IGNS",
+            "SK_UES_PYS_ATAK_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_FF15_IGNS_S_1",
+            "SK_FF15_IGNS_S_2",
+            "SK_FF15_IGNS_M_1",
+            "SK_FF15_IGNS_M_2",
+            "SK_FF15_IGNS_M_3",
+            "SK_FF15_EC_IGNS_A_01"
+          ],
+          "j25": [
+            "SK_FF15_EC_IGNS_A_01"
+          ],
+          "limit": "SK_LB_FF15_IGNS"
+        }
+      }
+    },
+    {
+      "archiveUnitId": "UN_FF15_P_GLDS",
+      "displayName": "Gladiolus (custom)",
+      "changes": [
+        {
+          "changeId": "gladiolus-30",
+          "operation": "remove_component",
+          "mechanic": "Royal Shield Area pen",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 40,
+          "proposed": {
+            "removedEffectType": 369,
+            "keepDefPen": 20,
+            "keepSlashPen": 20,
+            "noEquipmentTransfer": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_FF15_GLDS_P_1",
+                "name": "Royal Shield",
+                "description": "Raises ATK/MAG/Slash Attack Res Piercing Rate/DEF Piercing Rate/All Elemental Res/Unit Attack Res/Area Attack Res (20)/Area Attack Res Piercing Rate (40).",
+                "effectIds": {
+                  "self": [
+                    "BUFF_FF15_GLDS_P_1"
+                  ],
+                  "target": []
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "lvup_cost_rate": 100,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "dupli": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_FF15_GLDS_P_1",
+                "name": "BUFF_FF15_GLDS_P_1",
+                "description": "",
+                "data": {
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 21,
+                  "calc1": 2,
+                  "val1": 5,
+                  "val11": 15,
+                  "type2": 23,
+                  "calc2": 2,
+                  "val2": 5,
+                  "val21": 15,
+                  "type3": 321,
+                  "calc3": 1,
+                  "val3": 8,
+                  "val31": 20,
+                  "type4": 314,
+                  "calc4": 1,
+                  "val4": 8,
+                  "val41": 20,
+                  "type5": 50,
+                  "calc5": 3,
+                  "val5": 4,
+                  "val51": 12,
+                  "type6": 310,
+                  "calc6": 1,
+                  "val6": 4,
+                  "val61": 12,
+                  "type7": 311,
+                  "calc7": 1,
+                  "val7": 20,
+                  "val71": 20,
+                  "type8": 369,
+                  "calc8": 1,
+                  "val8": 40,
+                  "val81": 40
+                },
+                "conditions": null
+              }
+            ]
+          }
+        },
+        {
+          "changeId": "gladiolus-31",
+          "operation": "remove_component",
+          "mechanic": "Reincarnation Physical DR penetration",
+          "status": "archive_anchored_proposal",
+          "archiveBaseline": 20,
+          "proposed": {
+            "removedEffectType": 372,
+            "noReplacement": true
+          },
+          "archiveRecords": {
+            "abilities": [
+              {
+                "id": "SK_UES_FF15_GLDS",
+                "name": "Gladiolus Reincarnation Passive Ability",
+                "description": "Raises Phys Dmg/Area Attack Res/Phys Dmg Reduction (15%)/Magic Dmg Reduction (15%)/Phys Dmg Reduction Piercing Rate (20). Raises own ATK/Hate/Unit Attack Res/Area Attack Res for 3 turns & bestows a barrier on self that significantly reduces Phys Dmg (3 times) & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's ATK stat & does not affect chains).",
+                "effectIds": {
+                  "self": [],
+                  "target": [
+                    "BUFF_UES_FF15_GLDS"
+                  ]
+                },
+                "data": {
+                  "slot": 3,
+                  "cap": 20,
+                  "type": 3,
+                  "timing": 1,
+                  "eff_type": 0,
+                  "target": 0,
+                  "replace": [
+                    {
+                      "skill_base": "SK_FF15_EC_GLDS_C_02B",
+                      "skill_after": "SK_FF15_EC_GLDS_C_02C"
+                    }
+                  ]
+                }
+              }
+            ],
+            "effects": [
+              {
+                "id": "BUFF_UES_FF15_GLDS",
+                "name": "BUFF_UES_FF15_GLDS",
+                "description": "",
+                "data": {
+                  "rate": 200,
+                  "timing": 0,
+                  "chktgt": 0,
+                  "chktiming": 0,
+                  "type1": 517,
+                  "calc1": 30,
+                  "val1": 3,
+                  "val11": 15,
+                  "type2": 311,
+                  "calc2": 1,
+                  "val2": 3,
+                  "val21": 15,
+                  "type3": 527,
+                  "calc3": 30,
+                  "val3": 15,
+                  "val31": 15,
+                  "type4": 528,
+                  "calc4": 30,
+                  "val4": 15,
+                  "val41": 15,
+                  "type5": 372,
+                  "calc5": 1,
+                  "val5": 20,
+                  "val51": 20
+                },
+                "conditions": null
+              }
+            ]
+          }
+        }
+      ],
+      "workshopProposalNotes": [
+        "Verified Tier 3. No gear addition or transfer.",
+        "MA3 trim: remove Royal Shield’s permanent +40 Area and Dream’s +20 Physical DR pen. Retain Royal Shield’s +20 DEF and +20 Slash and his barrier-support role.",
+        "Do not credit Defender’s Dawn and Royal Guard+ as stacking barriers: the archive shows shared barrier family, not live replacement behavior."
+      ],
+      "workshopResolution": null,
+      "archiveUnitLinks": {
+        "jobs": [
+          {
+            "id": "JB_FF15_GLDS",
+            "name": "Prince's Protector"
+          },
+          {
+            "id": "JB_LW_BFI_FIRE",
+            "name": "Martialist"
+          },
+          {
+            "id": "JB_LW_PLD_FIRE",
+            "name": "Paladin"
+          }
+        ],
+        "masteryAbilityIds": [
+          "SK_MA_FF15_GLDS",
+          "SK_MA_FF15_GLDS_2"
+        ],
+        "dreamEnhancements": {
+          "id": "UES_FF15_GLDS",
+          "abilityIds": [
+            "SK_UES_FF15_GLDS",
+            "SK_UES_PYS_ATAK_01_C"
+          ]
+        },
+        "formationAbilityIds": {
+          "mainActives": [
+            "SK_FF15_GLDS_S_1",
+            "SK_FF15_GLDS_S_2",
+            "SK_FF15_GLDS_M_1",
+            "SK_FF15_GLDS_M_2",
+            "SK_FF15_GLDS_M_3",
+            "SK_FF15_EC_GLDS_A_01"
+          ],
+          "j25": [
+            "SK_FF15_EC_GLDS_A_01"
+          ],
+          "limit": "SK_LB_FF15_GLDS"
+        }
+      }
+    }
+  ],
+  "visionCardAbility": {
+    "changes": [
+      {
+        "changeId": "christmas-32",
+        "operation": "update_gameplay_parameters",
+        "mechanic": "Christmas Triple Strike",
+        "status": "developer_mapping_required",
+        "archiveBaseline": {
+          "powerMaxPct": 200,
+          "range": 5,
+          "maxSelectedTargets": 3,
+          "guaranteedHit": true,
+          "ap": 28,
+          "uses": 2
+        },
+        "proposed": {
+          "powerMaxPct": 121,
+          "damageClass": "S",
+          "range": 4,
+          "maxSelectedTargets": 2,
+          "guaranteedHit": true,
+          "ap": 28,
+          "uses": 2,
+          "scaling": "retain archived MAG-based scaling",
+          "auto": "prefer appropriate native skills; VC ability remains fallback"
+        },
+        "archiveRecords": {
+          "abilities": [
+            {
+              "id": "SK_VC_LW_EXIA_02_PVA",
+              "name": "Christmas Triple Strike",
+              "description": "Deals MAG-based Dmg (L) to up to 3 targets & Guaranteed Hit.",
+              "effectIds": {
+                "self": [],
+                "target": []
+              },
+              "data": {
+                "slot": 1,
+                "cap": 99,
+                "grow": "VCGROW_UR",
+                "skltag": 2,
+                "count": 2,
+                "cost_type": 0,
+                "cost_ap": 28,
+                "range_s": 1,
+                "range_l": 5,
+                "range_h": 1,
+                "selectable_target_num": 3,
+                "reftar": 1,
+                "type": 7,
+                "timing": 0,
+                "eff_type": 2,
+                "target": 12,
+                "hit": 100,
+                "atk_type": 2,
+                "atk_base": 3,
+                "atk_formula": 0,
+                "atk_formula_t1": 30,
+                "atk_formula_t2": 20,
+                "atk_formula_t3": 20,
+                "atk_det": 5,
+                "def_wep": "AF_LW_GLO_INIT",
+                "elem_pri": 1,
+                "eff_val": 65,
+                "eff_val1": 100
+              }
+            }
+          ]
+        },
+        "mappingNote": "Raw target and range keys already anchored; max-power growth split and native-first Auto logic require server mapping/verification."
+      }
+    ],
+    "workshopProposal": {
+      "title": "Christmas Triple Strike",
+      "proposed": "Selected: Range 4 • Dmg (S), 121% • Select up to 2 targets • Guaranteed Hit. Keep 28 AP and 2 uses. Auto should prefer the unit’s own usable skills over this VC ability; allow it as a fallback rather than disabling it.",
+      "baseline": "Archive: 200% MAG-based, Guaranteed Hit, up to 3 selected targets, range 5, 28 AP, 2 uses.",
+      "alternatives": [
+        "Release check: when an appropriate native skill and the VC ability are both legal, Auto should pick the native skill. If only the VC ability is appropriate, it may use it. This priority is a proposal, not verified server behavior or a final tournament ruling."
+      ],
+      "resolution": "Keep 121%, range 4, select up to two, Guaranteed Hit. On Auto, native skills first; this is a fallback."
+    },
+    "visionCardArchiveMatches": [
+      {
+        "id": "VC_LW_EXIA_02",
+        "name": "Two Dancing on a Holy Night",
+        "description": "",
+        "data": {
+          "type": 0,
+          "rare": 4,
+          "cost": 90,
+          "status": [
+            {
+              "hp": 61,
+              "mag": 46,
+              "spd": 1,
+              "luk": 6
+            },
+            {
+              "hp": 477,
+              "mag": 181,
+              "spd": 4,
+              "luk": 20
+            }
+          ],
+          "card_buffs": [
+            {
+              "cnds_iname": "VLC_THUNDER",
+              "card_skill": "SK_VC_LW_EXIA_02_GS_4",
+              "add_card_skill_buff_awake": "SK_VC_LW_EXIA_02_GS_AW_4",
+              "add_card_skill_buff_lvmax": "SK_VC_LW_EXIA_02_GSMAX_4"
+            },
+            {
+              "cnds_iname": "VLC_SWA_AXE_KAT_GLO",
+              "card_skill": "SK_VC_LW_EXIA_02_GS",
+              "add_card_skill_buff_awake": "SK_VC_LW_EXIA_02_GS_AW",
+              "add_card_skill_buff_lvmax": "SK_VC_LW_EXIA_02_GSMAX"
+            },
+            {
+              "cnds_iname": "VLC_SWA_AXE_KAT_GLO",
+              "card_skill": "SK_VC_LW_EXIA_02_GS_2",
+              "add_card_skill_buff_awake": "SK_VC_LW_EXIA_02_GS_AW_2",
+              "add_card_skill_buff_lvmax": "SK_VC_LW_EXIA_02_GSMAX_2"
+            },
+            {
+              "cnds_iname": "VLC_SWA_AXE_KAT_GLOD",
+              "card_skill": "SK_VC_LW_EXIA_02_GS_3",
+              "add_card_skill_buff_awake": "SK_VC_LW_EXIA_02_GS_AW_3",
+              "add_card_skill_buff_lvmax": "SK_VC_LW_EXIA_02_GSMAX_3"
+            }
+          ],
+          "self_buffs": [
+            {
+              "self_buff": "SK_VC_LW_EXIA_02_P",
+              "add_self_buff_awake": "SK_VC_LW_EXIA_02_PAW",
+              "add_self_buff_lvmax": "SK_VC_LW_EXIA_02_PMAX"
+            },
+            {
+              "buff_cond": "VLC_S_GLO",
+              "self_buff": "SK_VC_LW_EXIA_02_PVA"
+            }
+          ],
+          "mastery_id": "VCM_LW_EXIA_02"
+        },
+        "abilityIds": [
+          "SK_VC_LW_EXIA_02_GS_4",
+          "SK_VC_LW_EXIA_02_GS_AW_4",
+          "SK_VC_LW_EXIA_02_GSMAX_4",
+          "SK_VC_LW_EXIA_02_GS",
+          "SK_VC_LW_EXIA_02_GS_AW",
+          "SK_VC_LW_EXIA_02_GSMAX",
+          "SK_VC_LW_EXIA_02_GS_2",
+          "SK_VC_LW_EXIA_02_GS_AW_2",
+          "SK_VC_LW_EXIA_02_GSMAX_2",
+          "SK_VC_LW_EXIA_02_GS_3",
+          "SK_VC_LW_EXIA_02_GS_AW_3",
+          "SK_VC_LW_EXIA_02_GSMAX_3",
+          "SK_VC_LW_EXIA_02_P",
+          "SK_VC_LW_EXIA_02_PAW",
+          "SK_VC_LW_EXIA_02_PMAX",
+          "SK_VC_LW_EXIA_02_PVA"
+        ]
+      }
+    ]
+  },
+  "changeCount": 32
+}

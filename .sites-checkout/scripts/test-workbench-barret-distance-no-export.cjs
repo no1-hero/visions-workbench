@@ -1,0 +1,50 @@
+const a=require('node:assert/strict'),{chromium}=require('playwright');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',uid='UN_FF7_P_BART',parent='BUFF_UES_PYS_SHOT_01_C',ext='SKE_UES_2';
+const click=(h,n)=>h.getByRole('button',{name:n,exact:true}).click();
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+const p=await b.newPage({viewport:{width:1440,height:950},acceptDownloads:false});p.setDefaultTimeout(9000);const errors=[];
+p.on('pageerror',e=>errors.push(e.message));await p.route(/review-zip|download/i,r=>r.abort());
+const res=await p.goto(root+'?unit='+uid);
+const ready=()=>p.waitForFunction(id=>typeof unit!=='undefined'&&unit?.id===id&&data?.records,uid);await ready();
+await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable dual distance links');
+await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);await ready();
+await p.locator('#kitTab').click();await click(p.getByRole('group',{name:'Unit dossier categories'}),'Record editor');
+await click(p.getByLabel('Record editor tables'),'Effects');
+await p.getByRole('searchbox',{name:'Find a record'}).fill(parent);
+await p.locator('[data-record-desk-key="Buff:'+parent+'"]').click();
+await p.locator('[data-record-desk-link="SkillExc:'+ext+'"]').first().click();
+const max=p.locator('[data-inline-test-editor] input[data-path=\'["reduce_dmg_dist_max"]\']');
+a.equal(await max.inputValue(),'7');await max.fill('8');await click(p,'Save to TEST');await p.reload();await ready();
+const snapshot=()=>p.evaluate(({parent,ext})=>{
+ const m=materializeFullFork(unit),k=variants[unit.id]?.kit??{},be=copies[k['Buff:'+parent]]?.iname,ex=copies[k['SkillExc:'+ext]]?.iname;
+ const old=data.records['Buff:'+parent].raw, oldx=data.records['SkillExc:'+ext].raw, edited=m['Buff:'+be], rule=m['SkillExc:'+ex];
+ return {be,ex,old,oldx,edited,rule};
+},{parent,ext});
+const s=await snapshot();
+a.deepEqual([s.old.id3,s.old.id4,s.oldx.reduce_dmg_dist_max],[ext,ext,7]);
+a.deepEqual([s.edited.id3,s.edited.id4,s.rule.reduce_dmg_dist_max],[s.ex,s.ex,8]);a.notEqual(s.ex,ext);
+await p.locator('#reviewTab').click();
+const check=p.locator('[aria-label="Distance-effect check"]').first();
+a.equal(await check.getAttribute('data-issues'),'0');
+const seed=await p.evaluate(()=>({key:storeKey,value:localStorage.getItem(storeKey)}));
+await p.evaluate(({seed,owner})=>{
+ const v=JSON.parse(seed.value), key=Object.keys(v.copies).find(k=>v.copies[k].iname===owner);
+ if(!key)throw Error('Expected recipient-owned linked Buff');
+ const path=['id3'];
+ const before=data.records['Buff:BUFF_UES_PYS_SHOT_01_C'].raw.id3;
+ v.draft[entryKey(unit.id,key,path)]={unit:unit.id,key,path,before,after:'SKE_WB_QA_MISSING'};
+
+ localStorage.setItem(seed.key,JSON.stringify(v));
+},{seed,owner:s.be});
+await p.reload();await ready();await p.locator('#reviewTab').click();
+a.equal(await check.locator('[data-distance-issue=skipped]').count(),1,await check.innerText());
+await p.evaluate(seed=>localStorage.setItem(seed.key,seed.value),seed);
+await p.reload();await ready();await p.locator('#reviewTab').click();
+a.equal(await check.getAttribute('data-issues'),'0');
+await p.evaluate(({seed,owner})=>{const v=JSON.parse(seed.value),key=Object.keys(v.copies).find(k=>v.copies[k].iname===owner),other=Object.values(v.copies).find(x=>x.source==='SkillExc:SKE_UES_2'),distinct=effectCopyName('SkillExc:SKE_UES_2');v.copies['copy:9999']={...other,iname:distinct};const path=['id3'],before=data.records['Buff:BUFF_UES_PYS_SHOT_01_C'].raw.id3;v.draft[entryKey(unit.id,key,path)]={unit:unit.id,key,path,before,after:'copy:9999'};localStorage.setItem(seed.key,JSON.stringify(v));},{seed,owner:s.be});
+await p.reload();await ready();await p.locator('#reviewTab').click();a.equal(await check.locator('[data-distance-issue=split]').count(),1,await check.innerText());
+await p.evaluate(seed=>localStorage.setItem(seed.key,seed.value),seed);await p.reload();await ready();await p.locator('#reviewTab').click();a.equal(await check.getAttribute('data-issues'),'0');
+await p.locator('.review-row').filter({hasText:/Maximum reduction distance|Maximum distance|reduce_dmg_dist_max/i}).getByRole('button',{name:/Discard proposal/}).click();
+await p.getByRole('button',{name:'Undo last draft edit',exact:true}).click();await p.reload();await ready();const undone=await snapshot();a.equal(undone.rule.reduce_dmg_dist_max,8);a.deepEqual([undone.edited.id3,undone.edited.id4],[undone.ex,undone.ex]);await p.locator('#reviewTab').click();await p.locator('.review-row').filter({hasText:/Maximum reduction distance|Maximum distance|reduce_dmg_dist_max/i}).getByRole('button',{name:/Discard proposal/}).click();await p.reload();await ready();const after=await snapshot();a.equal(after.rule?.reduce_dmg_dist_max??7,7);a.deepEqual(after.old,s.old);a.deepEqual(errors,[]);
+console.log('PASS',res.headers()['x-workshop-local-revision'],'Barret dual native links, missing and true split rejected, Undo/reload and discard. No export.');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

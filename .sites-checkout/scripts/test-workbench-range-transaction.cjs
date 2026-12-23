@@ -1,0 +1,80 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',id='SK_FF7_EC_BART_C_02B';
+const click=(x,name)=>x.getByRole('button',{name,exact:true}).click();
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+try{
+ const p=await b.newPage({viewport:{width:1600,height:1000},acceptDownloads:false});p.setDefaultTimeout(10000);
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.route(/review-zip|download/i,r=>{errors.push(r.request().url());return r.abort()});
+ const res=await p.goto(root+'?unit=UN_FF7_P_BART');
+ await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable range transaction');
+ await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);
+ const d=p.getByRole('dialog');
+ let savedSwitch=false;
+ const open=async()=>{
+ await p.goto(p.url().split('&unit=')[0]+'&unit=UN_FF7_P_BART');
+ await p.locator('.unit-dossier-editor').waitFor();
+ const c=p.locator('.unit-dossier-job-group > [data-dossier-skill="'+id+'"]').first();
+ if(await c.getAttribute('open')===null)await c.locator(':scope > summary').click();
+ await click(c,'Edit ability');
+ if(p.viewportSize().width>=1050){
+   const index=d.locator('.ability-index');
+   await index.waitFor();
+   const current=index.locator('[aria-pressed=true]');
+   a.equal(await current.getAttribute('title'),id);
+   const settings=await d.locator('[data-ability-workspace-zone=settings]').boundingBox();
+   const targeting=await d.locator('[data-ability-workspace-zone=targeting]').boundingBox();
+   a.ok(settings.x+settings.width<=targeting.x&&settings.y===targeting.y);
+   if(!savedSwitch){
+     const other=index.locator('button[aria-pressed=false]').first();
+     const otherId=await other.getAttribute('title');
+     await other.click();
+     a.equal(await current.getAttribute('title'),otherId);
+     await index.locator('[title="'+id+'"]').click();
+     a.equal(await current.getAttribute('title'),id);
+     savedSwitch=true;
+   }
+ }else a.equal(await d.locator('[data-ability-workspace-zone]:visible').count(),1);
+ await click(d,'Targeting');
+ };
+ const min=d.locator('select[data-path*=range_m]:visible').first(),max=d.locator('input[data-path*=range_l]:visible').first();
+ await open();
+ a.equal(await min.inputValue(),'1');a.equal(await max.inputValue(),'3');
+ await min.selectOption('2');
+ if(savedSwitch){
+   await d.locator('.ability-index button[aria-pressed=false]').first().click();
+   a.match(await d.locator('.test-edit-feedback').innerText(),/before switching abilities/);
+   a.equal(await min.inputValue(),'2');
+ }
+ await click(d,'Review changes');
+ a.ok(await d.locator('.test-editor-sections [data-pending]').count());
+ await click(d,'All fields');
+ a.ok(await d.locator('[data-ability-workspace-zone]:visible').count()>1);
+ a.equal(await min.inputValue(),'2');
+ await click(d,'Targeting');await click(d,'Save to TEST');await d.waitFor({state:'hidden'});
+ await open();a.equal(await min.inputValue(),'2');
+ const snap=()=>p.evaluate(()=>testTargetState());
+ const saved=await snap();
+ const tuple=d.locator('[data-preview-tuple]');
+ await tuple.locator('summary').click();
+ a.equal(await tuple.locator('dt').count(),8);
+ const row=tuple.locator('[data-preview-key=range_l]');
+ const range=row.getByRole('spinbutton');
+ await range.fill('4');
+ await row.filter({hasText:'3 → 4'}).waitFor();
+ a.ok(await range.evaluate(x=>document.activeElement===x));
+ a.equal(await max.inputValue(),'4');
+ await range.fill('1');await d.locator('.test-edit-feedback').filter({hasText:/Minimum cast range/}).waitFor();
+ await click(d,'Save to TEST');a.equal(await snap(),saved);
+ await min.selectOption('1');await click(d,'Save to TEST');await d.waitFor({state:'hidden'});
+ await open();a.equal(await min.inputValue(),'1');a.equal(await max.inputValue(),'1');
+ await min.selectOption('2');
+ await click(d,'Review changes');
+ a.ok(await d.locator('.test-editor-sections [data-pending]').count());
+ await click(d,'All fields');
+ a.ok(await d.locator('[data-ability-workspace-zone]:visible').count()>1);
+ a.equal(await min.inputValue(),'2');
+ await click(d,'Targeting');await max.fill('4');await click(d,'Save to TEST');await d.waitFor({state:'hidden'});
+ await open();a.equal(await min.inputValue(),'2');a.equal(await max.inputValue(),'4');
+ a.deepEqual(errors,[]);console.log('PASS',res.headers()['x-workshop-local-revision'],'Focused Shot+ min/max both orders, no partial save, reload');
+}finally{await b.close()}})();

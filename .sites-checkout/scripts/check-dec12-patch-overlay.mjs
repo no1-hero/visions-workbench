@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { default as worker } from '../dist/server/index.js';
+
+const DB={prepare(){return{bind(){return this},async first(){return null},async all(){return{results:[]}}}},async batch(a){return a.map(()=>({results:[]}))}};
+const get=async path=>{
+ const res=await worker.fetch(new Request('https://workshop.test'+path),{DB});
+ assert.equal(res.status,200,path);return res;
+};
+const api=async path=>(await get('/api/v1/'+path)).json();
+const expected=JSON.parse(fs.readFileSync('worker/dec12-patch-overlay.json'));
+const revision=await api('revision');
+assert.equal(revision.snapshot.sourceSha256,expected.baseSha256);
+assert.equal(revision.serverNoteOverlay.date,'2026-12-12');
+assert.equal(revision.serverNoteOverlay.counts.masterySlots,93);
+const d=await api('mastery-abilities/UN_LW_P_DRZA');
+const note=d.serverNoteOverlay;
+assert.deepEqual(note.reportedMasteryUnlockLevels,[40,80,99]);
+assert.deepEqual(note.archiveMasteryIds,['SK_MA_LW_FALM','SK_MA_LW_FALM_2','SK_MA_LW_FALM_3']);
+assert.ok(d.abilityIds.every(x=>x.startsWith('SK_WORKSHOP_DEC12_')));
+for(const a of d.abilities){
+ assert.match(a.description,/Fire Unit Allies' Max HP \+10%\/Fire Attack \+15/);
+ const buff=await api('effects/'+a.effectIds.target[0]);
+ assert.deepEqual(buff.data.conds,[11]);assert.deepEqual(buff.data.continues,[11]);
+ assert.equal(buff.data.type2,42);assert.equal(buff.data.val21,15);
+}
+const kit=await api('unit-kit/UN_LW_P_DRZA');
+assert.ok(kit.abilities.some(a=>a.name==='Katon'));
+assert.ok(!kit.abilities.some(a=>a.name==='Suiton'));
+const dossier=await(await get('/pages/un-lw-p-drza')).text();
+assert.match(dossier, /Katon/);
+assert.doesNotMatch(dossier, /Suiton/);
+assert.match(dossier, /Fire Attack/);
+const grantNote = /In-game quest grants are not verified/;
+assert.match(dossier, grantNote);
+assert.doesNotMatch(await (await get('/pages/un-lw-p-falm')).text(), grantNote);
+const rawDonor=await api('mastery-abilities/UN_LW_P_FALM');
+assert.deepEqual(rawDonor.abilityIds,note.archiveMasteryIds);
+assert.match(rawDonor.abilities.at(-1).description,/Water Unit Allies/);
+const edea=await api('unit-kit/UN_FF8_P_EDEA');
+assert.ok(edea.abilities.some(a=>a.name==='Thundaga [Disposer]'));
+assert.ok(edea.abilities.some(a=>a.name==='Light Staff'));
+assert.ok(!edea.abilities.some(a=>/Banishaga/.test(a.name)));
+const edeaPage=await (await get('/pages/un-ff8-p-edea')).text();
+assert.match(edeaPage,/J25 selection bug/);
+assert.match(edeaPage,/Banishaga \[Sorceress\] is missing/);
+const lezard=await api('unit-kit/UN_VKPF_P_LZRD');
+assert.ok(lezard.abilities.some(a=>a.name==='Darkga [Necromancer]'));
+assert.ok(lezard.abilities.some(a=>a.name==='Darkga'));
+assert.ok(!lezard.abilities.some(a=>a.name==='Thundaga [Disposer]'));
+const leb=await api('unit-kit/UN_FFX2_P_LBLN');
+assert.ok(leb.abilities.some(a=>a.name==='Thundaga [Disposer]'));
+const formation=await (await get('/party-formation?unit=UN_LW_P_DRZA')).text();
+assert.match(formation,/Doluza/);
+assert.match(formation, grantNote);
+assert.doesNotMatch(await (await get('/party-formation?unit=UN_LW_P_FALM')).text(), grantNote);
+assert.match(await (await get('/party-formation?unit=UN_LW_P_GYNC')).text(), grantNote);
+const valtoa=await api('mastery-abilities/UN_LW_P_WLTA');
+const valtoaMa3=valtoa.abilities.at(-1);
+assert.equal(valtoaMa3.patchSourceId,'SK_MA_LW_MGRT_3');
+assert.match(valtoaMa3.description,/raises Wind Res by 20/);
+const valtoaAura=await api('effects/'+valtoaMa3.effectIds.self[1]);
+const archivedAura=await api('effects/BUFF_MA_LW_MGRT_3_S_2');
+assert.equal(valtoaAura.patchSourceId,archivedAura.id);
+assert.deepEqual(valtoaAura.data,{...archivedAura.data,id1:valtoaAura.data.id1});
+assert.notEqual(valtoaAura.data.id1,archivedAura.data.id1);
+assert.deepEqual(valtoaAura.conditions.content_condtions,archivedAura.conditions.content_condtions);
+const wind=await api('abilities/'+valtoaAura.data.id1);
+const ice=await api('abilities/'+archivedAura.data.id1);
+assert.equal(wind.patchSourceId,ice.id);
+assert.deepEqual(wind.data,ice.data);
+assert.deepEqual([wind.data.target,wind.data.eff_s,wind.data.eff_l,wind.data.eff_h],[10,1,4,1]);
+const [windRes]=wind.effects, [iceRes]=ice.effects;
+assert.equal(windRes.patchSourceId,iceRes.id);
+assert.deepEqual(windRes.data,{...iceRes.data,type1:44});
+assert.deepEqual([iceRes.data.type1,windRes.data.calc1,windRes.data.val11],[43,3,20]);
+const seal=await api('abilities/'+valtoaAura.data.id2);
+assert.deepEqual([seal.effects[0].data.type1,seal.effects[0].data.calc1],[531,40]);
+const scope='Duel opening aura · Allies within 4 panels · Diamond · Height 1';
+assert.deepEqual(valtoa.latest.groups.find(g=>g.scope===scope)?.values,[
+ 'Wind Res (+20%) · 5 turns from battle start',
+ 'Nullifies Barrier Destruction Seal · 5 turns from battle start',
+]);
+assert.ok(valtoa.latest.archiveValues.some(r=>r.scope===scope&&r.label==='Wind Res'&&r.value==='+20%'&&r.turns===5));
+assert.ok(!valtoa.latest.groups.some(g=>g.scope.includes('Self')&&g.values.some(v=>/Wind Res|Ice Res/.test(v))));
+assert.ok(valtoa.comparison.delta.some(g=>g.scope===scope&&g.added.some(v=>v.includes('Wind Res (+20%)'))));
+assert.ok(!revision.serverNoteOverlay.counts.heldSlotMappings.some(([unit])=>unit==='Valtoa'));
+const margritte=await api('mastery-abilities/UN_LW_P_MGRT');
+assert.equal(margritte.abilities.at(-1).effectIds.self[1],archivedAura.id);
+assert.match(margritte.abilities.at(-1).description,/raises Ice Res/);
+assert.ok(margritte.latest.archiveValues.some(r=>r.scope.includes('Aura')&&r.label==='Ice Res'&&r.value==='+20%'));
+const valtoaPage=await (await get('/pages/un-lw-p-wlta')).text();
+assert.match(valtoaPage,/<h4>Ability Effects<\/h4><span>Dec\. 12 Workshop overlay<\/span>/);
+assert.match(valtoaPage,/title="Duel opening aura"[^>]*>[^<]*<\/span> <span[^>]*title="Allies within 4 panels"/);
+assert.match(valtoaPage,/<span>Wind Res<\/span> <strong>\+20%<\/strong> <small>5 turns<\/small>/);
+assert.doesNotMatch(valtoaPage,/raises Ice Res/);
+const forecast=async(mode,unit='UN_LW_P_WLTA',battle='map')=>(await(await get(
+ '/party-formation?view=damage-inputs&battle='+battle+'&mode='+mode+'&unit='+unit)).json()).attacker;
+const openingNotice=/Valtoa’s Duel opening aura/;
+assert.match((await forecast(4)).forecastOmissions?.[0]??'',openingNotice);
+assert.match((await forecast(4,'UN_LW_P_WLTA','damage')).forecastOmissions?.[0]??'',openingNotice);
+assert.equal((await forecast(1)).forecastOmissions,undefined);
+assert.equal((await forecast(4,'UN_LW_P_MGRT')).forecastOmissions,undefined);
+const all=Object.entries(expected.units).filter(([,u])=>u.workshopServerPatch.reportedMasteryUnlockLevels);
+assert.equal(all.length,31);
+for(const [id,u] of all){
+ const got=await api('mastery-abilities/'+id);
+ assert.deepEqual(got.abilityIds,u.masteryAbilityIds);
+ assert.equal(got.abilities.length,3);
+}
+console.log('Passed: 93 mastery slots; Valtoa opening Wind aura and Margritte Ice control; Doluza Fire and Katon; Pharm unchanged; Edea dispute; Lezard and Leblanc controls; Formation renders.');

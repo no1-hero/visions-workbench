@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../dist/server/index.js',import.meta.url));
+const {default:worker}=await import('data:text/javascript;base64,'+src.toString('base64'));
+const DB={prepare(){return{bind(){return this},async first(){return null}}},async batch(a){return a.map(()=>({results:[]}))}};
+const get=async slug=>{
+  const result=await worker.fetch(new Request('https://workshop.test/pages/'+slug),{DB});
+  assert.equal(result.status,200,slug);
+  return result.text();
+};
+const view=(html,id)=>html.split('data-report-view="report-'+id+'"')[1]?.split(/data-report-view="report-/)[0]||'';
+const aerith=await get('un-ff7-p-aert');
+const active=view(aerith,'active-abilities');
+const limit=active.split('<h3>Limit Break</h3>')[1]||'';
+assert.equal([...active.matchAll(/data-skill-name="Healing Wind"/g)].length,1,'One Healing Wind row in Active Abilities');
+const card=limit.split('data-skill-name="Healing Wind"')[1]?.split('</details>')[0]||'';
+assert.match(card,/data-ability-report="Healing Wind"/);
+assert.match(card,/Heal 310%/);
+assert.match(card,/58 AP/);
+assert.match(card,/raises DEF for 3 turns/);
+assert.doesNotMatch(view(aerith,'non-attack-abilities'),/data-skill-name="Healing Wind"/);
+const tifa=await get('un-ff7-p-tifa');
+assert.match(view(tifa,'active-abilities'),/<h3>Limit Break<\/h3>[\s\S]*?data-skill-name="Somersault Combo"/);
+console.log('Healing Wind has one real Limit Break row with the archive heal, DEF buff and AP cost; Tifa’s attack LB stays grouped.');

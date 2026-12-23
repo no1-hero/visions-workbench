@@ -1,0 +1,3252 @@
+{
+  "title": "Hollow Knight power budget",
+  "target": 1800,
+  "scale": 1.2,
+  "bands": [
+    "This is a comparative game-design budget, not a WotV stat, a gameplay simulation or a guarantee of equal win rate. One normalized point = 1.2 raw spend; 2,160 raw is the target. The same scale, feature prices, and loadout allowance are applied to all three revisions and their prior v1 drafts.",
+    "Stat chassis: 250 raw for the cost-100 baseline, including basic attack. Add 35 per Move above 3, ±10 per Jump relative to 2, 5 per AGI above 60, 35 for a second full offense stat, 30 for Lace’s innate evade/crit package, and small additions for recorded innate resistances, DEF/SPR and AP headroom. Use largest allowed loadout, not the sum of all alternate jobs.",
+    "Each custom command: 30 raw access; 20 / 30 / 40 / 50 / 60 for modifier up to 120 / 169 / 209 / 249 / above 249%; +5 per additional hit. Add 0–35 for reach or coverage (0 self, 15 typical single target, 20 extended single target, 25 modest area/mobility, 30 wide area, 35 long line or selectable pair). Apply use, cost and cast-speed adjustments, then price secondary effects separately.",
+    "Availability: 1/2/3/4 uses add 5/10/20/25 raw. AP/TP ≤20 adds 10; 21–29 adds 0; 30–35 subtracts 5; 36+ subtracts 10. Charged actions subtract 10 at speed 350+ and 15 below 350, before passive reduction. Stat and trait bundles use explicit raw prices shown in the ledger.",
+    "Offense, utility, survival and tempo are priced individually. The scarce effects are worth more: self Reraise 45, self Guaranteed Hit protection 45, Guaranteed Hit 30, full buff removal 65, and repeatable follow-up 70 (raw). Signature riders count as part of the all-in kit, while the basic weapon chassis does not. The unit-only subtotal excludes these signature riders.",
+    "Scope: before means v1 revised gameplay, not the original workbook; after means this 1,800-point revision. Totals aggregate raw points first, then divide by 1.2 and round to nearest whole point. Rounded deltas can differ by a point from raw conversion."
+  ],
+  "prices": {
+    "Offense": {
+      "Hit packet": 5,
+      "Accuracy +30": 10,
+      "Accuracy +50": 15,
+      "Guaranteed hit": 30,
+      "Temporary damage or piercing (minor)": 10,
+      "Temporary damage or piercing (major)": 20,
+      "Conditional scaling (+30 to +40)": 20,
+      "Conditional scaling (two gates)": 30,
+      "Reactive attack": 30,
+      "Limited repeatable follow-up": 55,
+      "Repeatable follow-up": 70
+    },
+    "Utility": {
+      "Single protection removal": 20,
+      "Double protection removal": 35,
+      "Wide or broad removal": 40,
+      "Full buff dispel": 65,
+      "Mild resistance or defense debuff": 15,
+      "Strong resistance or defense debuff": 25,
+      "Chain resistance debuff": 15,
+      "Heavy chain resistance debuff": 25,
+      "Minor status or stat rider": 10,
+      "Major status rider": 20,
+      "Two status chances": 20,
+      "Wide/deeper debuff premium": 15,
+      "Knockback": 10,
+      "Cleanse": 20,
+      "AP denial": 25
+    },
+    "Survival": {
+      "Self courage": 35,
+      "Self Reraise": 45,
+      "Ally Reraise option": 30,
+      "Minor mitigation": 15,
+      "Wide or repeated mitigation": 25,
+      "Self two-hit barrier": 30,
+      "Ally two-hit barrier option": 20,
+      "One-hit emergency barrier": 25,
+      "Repeatable self heal": 35,
+      "One-shot self heal": 20,
+      "Self Guaranteed Hit protection": 45,
+      "Party evasion buff": 25,
+      "Self recovery on revive": 20
+    },
+    "Tempo": {
+      "One AP refund": 15,
+      "Large or repeatable AP refund": 25,
+      "Cast-only AP recovery": 10,
+      "Conditional CT swing": 25,
+      "One-shot CT swing": 15,
+      "Self Haste": 30,
+      "Ally Haste option": 20,
+      "Party stat tempo boost": 35,
+      "Lighter party tempo boost": 25,
+      "Personal mobility buff": 15,
+      "Attack relocation": 15,
+      "Hate shift": 10,
+      "AGI rider": 15
+    }
+  },
+  "units": {
+    "un-hk-p-horn": {
+      "name": "Hornet",
+      "changes": [
+        "Faydown Cloak: AGI +8% → +12%; Move and Jump stay +1.",
+        "Savior of Pharloom: Needle-bounce 3 → 4 triggers per cast. Its 3-turn window, one follow-up per action, and 86% damage stay the same.",
+        "Cross Stitch & Bind: stop one Physical Barrier Destruction attempt while its low-HP barrier remains. Keeps its 1-use limit; no protection against general dispel."
+      ],
+      "before": [
+        {
+          "label": "Stat chassis",
+          "group": "Chassis",
+          "components": [
+            {
+              "label": "C100 standard chassis",
+              "points": 250,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Attack resistance profile",
+              "points": 30,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Status resistance profile",
+              "points": 20,
+              "lane": "Chassis"
+            },
+            {
+              "label": "DEF/SPR profile",
+              "points": 5,
+              "lane": "Chassis"
+            }
+          ],
+          "note": "Fixed chassis includes the basic attack and ordinary class resource rules; the second attack stat is priced for access, not added to damage."
+        },
+        {
+          "label": "Master Ability",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Elemental ally Master package",
+              "points": 25,
+              "lane": "Offense"
+            },
+            {
+              "label": "AP discount and Reaction Block",
+              "points": 25,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Area piercing",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dream Enhancement",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Wider mitigation and Area Res",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Physical Reduction piercing",
+              "points": 15,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Custom support choices",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Hunter’s Crest passive offense and 3-stack boost",
+              "points": 90,
+              "lane": "Offense"
+            },
+            {
+              "label": "Faydown Move/Jump/AGI",
+              "points": 45,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Custom support rows price the two-slot ceiling, not every support across the roster."
+        },
+        {
+          "label": "Inherited job access",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Standard alternate commands, passives and reactions; one subcommand and one reaction equipped",
+              "points": 100,
+              "lane": "Utility"
+            }
+          ],
+          "note": "Same flat access allowance across all three; individual standard moves are not charged again."
+        },
+        {
+          "label": "Main-job reaction",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "No additional main-job reaction",
+              "points": 0,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Signature weapon riders",
+          "group": "Gear",
+          "components": [
+            {
+              "label": "General Slash +30 and exclusive DEF/physical penetration",
+              "points": 55,
+              "lane": "Offense"
+            },
+            {
+              "label": "One-shot low-HP CT",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Premium over standard gear; excludes the ordinary katana or knight-sword chassis."
+        },
+        {
+          "label": "Threefold Melody",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Self Haste",
+              "points": 30,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Ally Haste option",
+              "points": 20,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            },
+            {
+              "label": "Ally two-hit barrier option",
+              "points": 20,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self courage",
+              "points": 35,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Savior of Pharloom",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or repeated mitigation",
+              "points": 25,
+              "lane": "Survival"
+            },
+            {
+              "label": "Minor mitigation",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Repeatable self heal",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Limited repeatable follow-up",
+              "points": 55,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Sharpdart",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 25,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Single protection removal",
+              "points": 20,
+              "lane": "Utility"
+            },
+            {
+              "label": "Large or repeatable AP refund",
+              "points": 25,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Silkspear",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Thread Storm",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Heavy chain resistance debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Pale Nails",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 5,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Cross Stitch & Bind",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reactive attack",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            },
+            {
+              "label": "One-shot self heal",
+              "points": 20,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Rune Rage",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 20,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional scaling (two gates)",
+              "points": 30,
+              "lane": "Offense"
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Stat chassis",
+          "group": "Chassis",
+          "components": [
+            {
+              "label": "C100 standard chassis",
+              "points": 250,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Attack resistance profile",
+              "points": 30,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Status resistance profile",
+              "points": 20,
+              "lane": "Chassis"
+            },
+            {
+              "label": "DEF/SPR profile",
+              "points": 5,
+              "lane": "Chassis"
+            }
+          ],
+          "note": "Fixed chassis includes the basic attack and ordinary class resource rules; the second attack stat is priced for access, not added to damage."
+        },
+        {
+          "label": "Master Ability",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Elemental ally Master package",
+              "points": 25,
+              "lane": "Offense"
+            },
+            {
+              "label": "AP discount and Reaction Block",
+              "points": 25,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Area piercing",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dream Enhancement",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Wider mitigation and Area Res",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Physical Reduction piercing",
+              "points": 15,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Custom support choices",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Hunter’s Crest passive offense and 3-stack boost",
+              "points": 90,
+              "lane": "Offense"
+            },
+            {
+              "label": "Faydown Move/Jump/AGI (12%)",
+              "points": 55,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Custom support rows price the two-slot ceiling, not every support across the roster."
+        },
+        {
+          "label": "Inherited job access",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Standard alternate commands, passives and reactions; one subcommand and one reaction equipped",
+              "points": 100,
+              "lane": "Utility"
+            }
+          ],
+          "note": "Same flat access allowance across all three; individual standard moves are not charged again."
+        },
+        {
+          "label": "Main-job reaction",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "No additional main-job reaction",
+              "points": 0,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Signature weapon riders",
+          "group": "Gear",
+          "components": [
+            {
+              "label": "General Slash +30 and exclusive DEF/physical penetration",
+              "points": 55,
+              "lane": "Offense"
+            },
+            {
+              "label": "One-shot low-HP CT",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Premium over standard gear; excludes the ordinary katana or knight-sword chassis."
+        },
+        {
+          "label": "Threefold Melody",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Self Haste",
+              "points": 30,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Ally Haste option",
+              "points": 20,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            },
+            {
+              "label": "Ally two-hit barrier option",
+              "points": 20,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self courage",
+              "points": 35,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Savior of Pharloom",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or repeated mitigation",
+              "points": 25,
+              "lane": "Survival"
+            },
+            {
+              "label": "Minor mitigation",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Repeatable self heal",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Repeatable follow-up",
+              "points": 70,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Sharpdart",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 25,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Single protection removal",
+              "points": 20,
+              "lane": "Utility"
+            },
+            {
+              "label": "Large or repeatable AP refund",
+              "points": 25,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Silkspear",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Thread Storm",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Heavy chain resistance debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Pale Nails",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 5,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Cross Stitch & Bind",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reactive attack",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            },
+            {
+              "label": "One-shot self heal",
+              "points": 20,
+              "lane": "Survival"
+            },
+            {
+              "label": "Minor mitigation",
+              "points": 15,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Rune Rage",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 20,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional scaling (two gates)",
+              "points": 30,
+              "lane": "Offense"
+            }
+          ]
+        }
+      ]
+    },
+    "un-hk-p-lace": {
+      "name": "Lace",
+      "changes": [
+        "Keep self-only Guaranteed Hit protection, Evasion +20 for allies and self, and Lace’s Reraise. Delight in Battle: 2 → 1 use, party AGI +15% → +10%, Luck +20% → +15%; remove Hate and extra revival effects.",
+        "Lunge KO refund 20 → 10 AP. Balestra keeps two targets, three hits and +40 modifier points under Haste; remove only distance-based Physical Dmg Reduction now, with no Silence/Blind.",
+        "Triple Cut & Flourish: 2 → 1 target, DEF −25 → −20; keep Type Chain Res −30 and CT −15, remove Element Chain Res and AGI Down. Double Lunge: 2 → 1 target, 3 → 2 uses, Slash Res −25 → −20.",
+        "Master: remove Acquired AP +50% and reduce Unit Piercing +25 → +15. Favorite keeps low-HP Haste, drops Unit Piercing and cleanse. Silken Sway drops Area Res. Gilded Pin keeps EVA +15 and 5 AP on crit, drops Accuracy Down and revive CT."
+      ],
+      "before": [
+        {
+          "label": "Stat chassis",
+          "group": "Chassis",
+          "components": [
+            {
+              "label": "C100 standard chassis",
+              "points": 250,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Move above 3",
+              "points": 35.0,
+              "lane": "Chassis"
+            },
+            {
+              "label": "AGI above 60",
+              "points": 20.0,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Evasion/Crit package",
+              "points": 30,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Status resistance profile",
+              "points": 20,
+              "lane": "Chassis"
+            }
+          ],
+          "note": "Fixed chassis includes the basic attack and ordinary class resource rules; the second attack stat is priced for access, not added to damage."
+        },
+        {
+          "label": "Master Ability",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Elemental ally Master package",
+              "points": 25,
+              "lane": "Offense"
+            },
+            {
+              "label": "Luck and Area Evasion",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Acquired AP and Reaction Block",
+              "points": 30,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Unit penetration",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dream Enhancement",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Damage, Crit and Physical Reduction piercing",
+              "points": 45,
+              "lane": "Offense"
+            },
+            {
+              "label": "AP discount",
+              "points": 20,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Custom support choices",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Favorite offense/piercing/boost on threshold",
+              "points": 65,
+              "lane": "Offense"
+            },
+            {
+              "label": "Two-slot AGI/Haste package",
+              "points": 45,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Two-slot EVA, Luck, Area Res and cleanse",
+              "points": 50,
+              "lane": "Survival"
+            }
+          ],
+          "note": "Custom support rows price the two-slot ceiling, not every support across the roster."
+        },
+        {
+          "label": "Inherited job access",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Standard alternate commands, passives and reactions; one subcommand and one reaction equipped",
+              "points": 100,
+              "lane": "Utility"
+            }
+          ],
+          "note": "Same flat access allowance across all three; individual standard moves are not charged again."
+        },
+        {
+          "label": "Main-job reaction",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Silken Riposte, capped offense/AGI",
+              "points": 30,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Signature weapon riders",
+          "group": "Gear",
+          "components": [
+            {
+              "label": "DEF and two exclusive piercing riders",
+              "points": 55,
+              "lane": "Offense"
+            },
+            {
+              "label": "Crit-triggered EVA and Accuracy Down",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Flat AP plus one revive CT trigger",
+              "points": 30,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Premium over standard gear; excludes the ordinary katana or knight-sword chassis."
+        },
+        {
+          "label": "Delight in Battle",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Party stat tempo boost",
+              "points": 35,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Party evasion buff",
+              "points": 25,
+              "lane": "Survival"
+            },
+            {
+              "label": "Hate shift",
+              "points": 10,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Self Guaranteed Hit protection",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self Reraise",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self recovery on revive",
+              "points": 20,
+              "lane": "Survival"
+            },
+            {
+              "label": "One AP refund",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Frenzied Fray",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Self Haste",
+              "points": 30,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Personal mobility buff",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Lunge",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 25,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "AGI rider",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Large or repeatable AP refund",
+              "points": 25,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Balestra",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Two status chances",
+              "points": 20,
+              "lane": "Utility"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Void Pin",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 20,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Double protection removal",
+              "points": 35,
+              "lane": "Utility"
+            },
+            {
+              "label": "Guaranteed hit",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Knockback",
+              "points": 10,
+              "lane": "Utility"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Triple Cut & Flourish",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Accuracy +30",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Minor status or stat rider",
+              "points": 10,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional CT swing",
+              "points": 25,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Double Lunge",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 5,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Moulinet",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Double protection removal",
+              "points": 35,
+              "lane": "Utility"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Stat chassis",
+          "group": "Chassis",
+          "components": [
+            {
+              "label": "C100 standard chassis",
+              "points": 250,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Move above 3",
+              "points": 35.0,
+              "lane": "Chassis"
+            },
+            {
+              "label": "AGI above 60",
+              "points": 20.0,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Evasion/Crit package",
+              "points": 30,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Status resistance profile",
+              "points": 20,
+              "lane": "Chassis"
+            }
+          ],
+          "note": "Fixed chassis includes the basic attack and ordinary class resource rules; the second attack stat is priced for access, not added to damage."
+        },
+        {
+          "label": "Master Ability",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Elemental ally Master package",
+              "points": 25,
+              "lane": "Offense"
+            },
+            {
+              "label": "Luck and Area Evasion",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self Reaction Block only",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Reduced Unit penetration",
+              "points": 10,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dream Enhancement",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Damage, Crit and Physical Reduction piercing",
+              "points": 45,
+              "lane": "Offense"
+            },
+            {
+              "label": "AP discount",
+              "points": 20,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Custom support choices",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Favorite offense and DEF/Slash piercing only",
+              "points": 50,
+              "lane": "Offense"
+            },
+            {
+              "label": "Two-slot AGI/Haste package",
+              "points": 45,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Two-slot EVA and Luck, no Area Res or cleanse",
+              "points": 20,
+              "lane": "Survival"
+            }
+          ],
+          "note": "Custom support rows price the two-slot ceiling, not every support across the roster."
+        },
+        {
+          "label": "Inherited job access",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Standard alternate commands, passives and reactions; one subcommand and one reaction equipped",
+              "points": 100,
+              "lane": "Utility"
+            }
+          ],
+          "note": "Same flat access allowance across all three; individual standard moves are not charged again."
+        },
+        {
+          "label": "Main-job reaction",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Silken Riposte, capped offense/AGI",
+              "points": 30,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Signature weapon riders",
+          "group": "Gear",
+          "components": [
+            {
+              "label": "DEF and two exclusive piercing riders",
+              "points": 55,
+              "lane": "Offense"
+            },
+            {
+              "label": "Crit-triggered EVA only",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Once-per-action crit AP only",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Premium over standard gear; excludes the ordinary katana or knight-sword chassis."
+        },
+        {
+          "label": "Delight in Battle",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Party evasion buff",
+              "points": 25,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self Guaranteed Hit protection",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self Reraise",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Lighter party tempo boost",
+              "points": 25,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Frenzied Fray",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Self Haste",
+              "points": 30,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Personal mobility buff",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Lunge",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 25,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "AGI rider",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "One AP refund",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Balestra",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 35,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Single protection removal",
+              "points": 20,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Void Pin",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 20,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Double protection removal",
+              "points": 35,
+              "lane": "Utility"
+            },
+            {
+              "label": "Guaranteed hit",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Knockback",
+              "points": 10,
+              "lane": "Utility"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Triple Cut & Flourish",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 20,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Accuracy +30",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional CT swing",
+              "points": 25,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Mild resistance or defense debuff",
+              "points": 15,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Double Lunge",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 5,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Mild resistance or defense debuff",
+              "points": 15,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Moulinet",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Double protection removal",
+              "points": 35,
+              "lane": "Utility"
+            },
+            {
+              "label": "Accuracy +50",
+              "points": 15,
+              "lane": "Offense"
+            }
+          ]
+        }
+      ]
+    },
+    "un-hk-p-kngt": {
+      "name": "The Knight",
+      "changes": [
+        "Master mitigation 12% → 8%; remove Dream’s extra Reaction Block +25, keeping Master +30.",
+        "Nailmaster’s Glory: 2 → 1 use; preserve Nail-bounce, elemental resistance and Fury’s one-hit barrier and typed Boost. Remove flat Physical/Magic Dmg buffs and Fury’s AP refund and cleanse.",
+        "Great Slash keeps DEF Down but loses Debuff Reduction Down. Descending Dark removes Shell and Boost rather than every buff and no longer raises Dmg Limit; keep its scaling, Magic Pen and self-cleanse.",
+        "Abyss Shriek keeps Dark Res Down and hit-count scaling; remove SPR Down. Dream Nail keeps Sleep and AP drain, drops Poison. Pure Nail drops the revival CT rider.",
+        "Mothwing keeps Move/Jump +1, with AGI +12% → +8%. Pure Nail keeps both single-target defensive penetration lanes and its reduction penetration, but drops Area Piercing."
+      ],
+      "before": [
+        {
+          "label": "Stat chassis",
+          "group": "Chassis",
+          "components": [
+            {
+              "label": "C100 standard chassis",
+              "points": 250,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Jump relative to 2",
+              "points": -10.0,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Second full offensive stat",
+              "points": 35,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Status resistance profile",
+              "points": 20,
+              "lane": "Chassis"
+            },
+            {
+              "label": "DEF/SPR profile",
+              "points": 15,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Secondary stat headroom",
+              "points": 10,
+              "lane": "Chassis"
+            }
+          ],
+          "note": "Fixed chassis includes the basic attack and ordinary class resource rules; the second attack stat is priced for access, not added to damage."
+        },
+        {
+          "label": "Master Ability",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Elemental ally Master package",
+              "points": 25,
+              "lane": "Offense"
+            },
+            {
+              "label": "Dual ATK/MAG",
+              "points": 35,
+              "lane": "Offense"
+            },
+            {
+              "label": "Damage taken reduction and reaction blocking",
+              "points": 30,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Dream Enhancement",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Distance magic reduction, Curse immunity and Reaction Block",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Physical reduction piercing",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Cast acceleration",
+              "points": 30,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Custom support choices",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Void Heart offense and dual piercing",
+              "points": 90,
+              "lane": "Offense"
+            },
+            {
+              "label": "Void Heart element resistance",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Mothwing Move/Jump/AGI",
+              "points": 45,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Custom support rows price the two-slot ceiling, not every support across the roster."
+        },
+        {
+          "label": "Inherited job access",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Standard alternate commands, passives and reactions; one subcommand and one reaction equipped",
+              "points": 100,
+              "lane": "Utility"
+            }
+          ],
+          "note": "Same flat access allowance across all three; individual standard moves are not charged again."
+        },
+        {
+          "label": "Main-job reaction",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "No additional main-job reaction",
+              "points": 0,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Signature weapon riders",
+          "group": "Gear",
+          "components": [
+            {
+              "label": "General and exclusive pen, Dark Attack",
+              "points": 75,
+              "lane": "Offense"
+            },
+            {
+              "label": "One-shot revive CT",
+              "points": 15,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Premium over standard gear; excludes the ordinary katana or knight-sword chassis."
+        },
+        {
+          "label": "King’s Brand",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Self Reraise",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Ally Reraise option",
+              "points": 30,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Nailmaster’s Glory",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Minor mitigation",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Temporary damage or piercing (minor)",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Repeatable follow-up",
+              "points": 70,
+              "lane": "Offense"
+            },
+            {
+              "label": "One-hit emergency barrier",
+              "points": 25,
+              "lane": "Survival"
+            },
+            {
+              "label": "Cleanse",
+              "points": 20,
+              "lane": "Utility"
+            },
+            {
+              "label": "One AP refund",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dash Slash",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 25,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Charged action tradeoff",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "AGI rider",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "One AP refund",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Great Slash",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Charged action tradeoff",
+              "points": -15,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Mild resistance or defense debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Descending Dark",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Full buff dispel",
+              "points": 65,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Cleanse",
+              "points": 20,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Shade Soul",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Abyss Shriek",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Cyclone Slash",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Charged action tradeoff",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dream Nail",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Two status chances",
+              "points": 20,
+              "lane": "Utility"
+            },
+            {
+              "label": "AP denial",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Cast-only AP recovery",
+              "points": 10,
+              "lane": "Tempo"
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Stat chassis",
+          "group": "Chassis",
+          "components": [
+            {
+              "label": "C100 standard chassis",
+              "points": 250,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Jump relative to 2",
+              "points": -10.0,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Second full offensive stat",
+              "points": 35,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Status resistance profile",
+              "points": 20,
+              "lane": "Chassis"
+            },
+            {
+              "label": "DEF/SPR profile",
+              "points": 15,
+              "lane": "Chassis"
+            },
+            {
+              "label": "Secondary stat headroom",
+              "points": 10,
+              "lane": "Chassis"
+            }
+          ],
+          "note": "Fixed chassis includes the basic attack and ordinary class resource rules; the second attack stat is priced for access, not added to damage."
+        },
+        {
+          "label": "Master Ability",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Elemental ally Master package",
+              "points": 25,
+              "lane": "Offense"
+            },
+            {
+              "label": "Dual ATK/MAG",
+              "points": 35,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reduced mitigation plus Master Reaction Block",
+              "points": 20,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Dream Enhancement",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Distance magic reduction and Curse immunity",
+              "points": 35,
+              "lane": "Survival"
+            },
+            {
+              "label": "Physical reduction piercing",
+              "points": 15,
+              "lane": "Offense"
+            },
+            {
+              "label": "Cast acceleration",
+              "points": 30,
+              "lane": "Tempo"
+            }
+          ]
+        },
+        {
+          "label": "Custom support choices",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Void Heart offense and dual piercing",
+              "points": 90,
+              "lane": "Offense"
+            },
+            {
+              "label": "Void Heart element resistance",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Mothwing Move/Jump/AGI (8%)",
+              "points": 35,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Custom support rows price the two-slot ceiling, not every support across the roster."
+        },
+        {
+          "label": "Inherited job access",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "Standard alternate commands, passives and reactions; one subcommand and one reaction equipped",
+              "points": 100,
+              "lane": "Utility"
+            }
+          ],
+          "note": "Same flat access allowance across all three; individual standard moves are not charged again."
+        },
+        {
+          "label": "Main-job reaction",
+          "group": "Traits",
+          "components": [
+            {
+              "label": "No additional main-job reaction",
+              "points": 0,
+              "lane": "Utility"
+            }
+          ]
+        },
+        {
+          "label": "Signature weapon riders",
+          "group": "Gear",
+          "components": [
+            {
+              "label": "General DEF/SPR penetration, Dark Attack and physical/magic reduction penetration",
+              "points": 60,
+              "lane": "Offense"
+            },
+            {
+              "label": "No revival CT rider",
+              "points": 0,
+              "lane": "Tempo"
+            }
+          ],
+          "note": "Premium over standard gear; excludes the ordinary katana or knight-sword chassis."
+        },
+        {
+          "label": "King’s Brand",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 15,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Self Reraise",
+              "points": 45,
+              "lane": "Survival"
+            },
+            {
+              "label": "Ally Reraise option",
+              "points": 30,
+              "lane": "Survival"
+            },
+            {
+              "label": "Self two-hit barrier",
+              "points": 30,
+              "lane": "Survival"
+            }
+          ]
+        },
+        {
+          "label": "Nailmaster’s Glory",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Minor mitigation",
+              "points": 15,
+              "lane": "Survival"
+            },
+            {
+              "label": "Repeatable follow-up",
+              "points": 70,
+              "lane": "Offense"
+            },
+            {
+              "label": "One-hit emergency barrier",
+              "points": 25,
+              "lane": "Survival"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dash Slash",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 25,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Charged action tradeoff",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "AGI rider",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Attack relocation",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "One AP refund",
+              "points": 15,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Great Slash",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Charged action tradeoff",
+              "points": -15,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Descending Dark",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Cleanse",
+              "points": 20,
+              "lane": "Utility"
+            },
+            {
+              "label": "Double protection removal",
+              "points": 35,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (minor)",
+              "points": 10,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Shade Soul",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 30,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Wide or broad removal",
+              "points": 40,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Abyss Shriek",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 30,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Strong resistance or defense debuff",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Temporary damage or piercing (major)",
+              "points": 20,
+              "lane": "Offense"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Cyclone Slash",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base modifier band",
+              "points": 40,
+              "lane": "Offense"
+            },
+            {
+              "label": "Extra hit packets",
+              "points": 10,
+              "lane": "Offense"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 20,
+              "lane": "Availability"
+            },
+            {
+              "label": "Base AP/TP cost band",
+              "points": -5,
+              "lane": "Availability"
+            },
+            {
+              "label": "Charged action tradeoff",
+              "points": -10,
+              "lane": "Availability"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Chain resistance debuff",
+              "points": 15,
+              "lane": "Utility"
+            },
+            {
+              "label": "Conditional scaling (+30 to +40)",
+              "points": 20,
+              "lane": "Offense"
+            }
+          ]
+        },
+        {
+          "label": "Dream Nail",
+          "group": "Commands",
+          "components": [
+            {
+              "label": "Command access",
+              "points": 30,
+              "lane": "Availability"
+            },
+            {
+              "label": "Reach, coverage or target count",
+              "points": 25,
+              "lane": "Reach"
+            },
+            {
+              "label": "Uses per battle",
+              "points": 10,
+              "lane": "Availability"
+            },
+            {
+              "label": "AP denial",
+              "points": 25,
+              "lane": "Utility"
+            },
+            {
+              "label": "Cast-only AP recovery",
+              "points": 10,
+              "lane": "Tempo"
+            },
+            {
+              "label": "Minor status or stat rider",
+              "points": 10,
+              "lane": "Utility"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

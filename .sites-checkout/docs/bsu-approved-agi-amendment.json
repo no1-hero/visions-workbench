@@ -1,0 +1,35 @@
+{
+  "approvedDate": "2026-12-12",
+  "status": "approved-for-handoff-not-deployed",
+  "baselineFloor": "Do not reduce any unit below its original baseline, including base stats and original ability effects. A BSU increase does not authorize reducing an otherwise untouched kit.",
+  "rows": [
+    {
+      "unitId": "UN_LW_P_BRWL",
+      "unit": "Bronwell",
+      "variant": "standard",
+      "rawField": "spd",
+      "tier": "highest raw Unit.status tier only",
+      "originalBaseline": 35,
+      "currentApprovedBsu": 35,
+      "approved": 37,
+      "projectedBasicBefore": 53,
+      "projectedBasicAfter": 56,
+      "openingTickBefore": 19,
+      "openingTickAfter": 18,
+      "fallback": "none; do not change earlier raw tiers, kit, equipment, or other stats"
+    }
+  ],
+  "doNotBuild": [
+    {
+      "unit": "King Bradley",
+      "ability": "Dawn of a New End",
+      "reason": "The original limit burst and its upgrade share the native +20 CT endpoint. +15 was only a sensitivity case and goes below baseline.",
+      "baselineCt": 20,
+      "keepCt": 20
+    },
+    {
+      "unit": "Alaya",
+      "reason": "No scope to reduce original stats or original kit effects."
+    }
+  ]
+}

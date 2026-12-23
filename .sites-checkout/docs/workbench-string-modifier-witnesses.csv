@@ -1,0 +1,382 @@
+category,native_type,native_calc,qualifier,exact_clause,ability_id,ability_name,source_table,source_id,source_lane,raw_initial,raw_max,modifier_initial,modifier_max,field_initial,field_max
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_ANIM_01_M_05,Destructive Black,Skill,SK_ANIM_01_M_05,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_ANIM_01_M_06,Destructive Darkness,Skill,SK_ANIM_01_M_06,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dark Dmg (XL),SK_ANIM_M_05,Silent Darkness,Skill,SK_ANIM_M_05,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_ARMN_03_M_01,Cura,Buff,BUFF_ARMN_03_M_01,t_buffs,1,999,1,999,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_ARMN_03_M_01_RC,Cura,Buff,BUFF_ARMN_03_M_01,t_buffs,1,999,1,999,val1,val11
+Damage power offset,2,,XL,Deals Dmg (XL),SK_BHMT_M_03_02,Heave,Skill,SK_BHMT_M_03_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_BHMT_M_03_RP1,Hurl,Skill,SK_BHMT_M_03_RP1,,150,200,250,300,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Wind Dmg (XL),SK_CACT_03_M_05,Ker Plunk,Skill,SK_CACT_03_M_05,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_CBCL_M_02,Cura,Buff,BUFF_CBCL_M_02,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_CBCL_M_02_R,Cura,Buff,BUFF_CBCL_M_02,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_CHCB_M_01,Choco Cure,Buff,BUFF_CHCB_M_01,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,Deals Dmg (XL),SK_CHRT_M_05,Avalanche Cannon,Skill,SK_CHRT_M_05,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_DABL_M_03,Curaga,Buff,BUFF_DABL_M_03,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_DABL_M_03_R,Curaga,Buff,BUFF_DABL_M_03,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_DKFN_M_4,White Wind,Buff,BUFF_DKFN_M_04,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,Deals Fire Dmg (XL),SK_DQTC_EC_SLIM_C_04B,Scorch +1,Skill,SK_DQTC_EC_SLIM_C_04B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals low-accuracy Critical Dmg (XL),SK_DQTC_PSAR_S_4,Hatchet Man,Skill,SK_DQTC_PSAR_S_4,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_ELEM_M_14,Cure,Buff,BUFF_ELEM_M_14,t_buffs,90,110,90,110,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_EURP_M_05,Electro Cannon,Skill,SK_EURP_M_05,,120,165,220,265,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_EURP_M_05_R,Electro Cannon,Skill,SK_EURP_M_05_R,,120,165,220,265,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_F13L_SNOW_S_4,Savage Impact,Skill,SK_F13L_SNOW_S_4,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_FF10_YUNA_S_1,Pray,Buff,BUFF_FF10_YUNA_S_1,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF10_YUNA_S_3,Curaga,Buff,BUFF_FF10_YUNA_S_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF10_YUNA_S_3B,Curaga,Buff,BUFF_FF10_YUNA_S_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_FF10_YUNA_S_5,Curada,Buff,BUFF_FF10_YUNA_S_5,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,Deals Dmg (XL),SK_FF13_BAHM_M_05,Inferno,Skill,SK_FF13_BAHM_M_05,,100,180,200,280,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF14_GRHT_S_3,Scion's Curaga,Buff,BUFF_FF14_GRHT_S_3_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Restores target's HP (M),SK_FF4_EC_ROSA_C_02B,Divine Prayer,Buff,BUFF_FF4_ROSA_S_4,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_FF4_ROSA_S_4,Pray,Buff,BUFF_FF4_ROSA_S_4,t_buffs,180,210,180,210,val1,val11
+Damage power offset,3,,XL,Deals Dmg (XL),SK_FF5_EC_BATZ_A_01,Blood Sword,Skill,SK_FF5_EC_BATZ_A_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,deals Dmg (XL),SK_FF5_EC_BATZ_A_01B,Blood Sword,Skill,SK_FF5_EC_BATZ_A_01B,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF5_EC_LENA_C_01B,Princess's Inspiration,Buff,BUFF_FF5_LENA_M_2_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF5_LENA_M_2,Princess's Prayer,Buff,BUFF_FF5_LENA_M_2_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_FF6_CLES_S_3,Curada,Buff,BUFF_FF6_CLES_S_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF7_AERT_M_1,Pray,Buff,BUFF_FF7_AERT_M_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF7_AERT_M_1_B,Pray,Buff,BUFF_FF7_AERT_M_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_FF7_AERT_S_4,Healing Ward,Buff,BUFF_FF7_AERT_S_4_1,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF7_EC_AERT_C_02B,Holy Prayer,Buff,BUFF_FF7_AERT_M_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF7_EC_AERT_C_02B_B,Holy Prayer,Buff,BUFF_FF7_AERT_M_1,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,Deals Dmg (XL),SK_FF7_EC_CLUD_C_02B,Cross-Slash+,Skill,SK_FF7_EC_CLUD_C_02B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_FF7_TIFA_M_2_B,Omnistrike,Skill,SK_FF7_TIFA_M_2_B,,110,150,210,250,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_FF8_EC_RINA_C_01B,Double Recover,Buff,BUFF_FF8_RINA_M_2_1,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,Deals Earth Dmg (XL),SK_FF8_MNTR_01_M_04,Mad Cow Special,Skill,SK_FF8_MNTR_01_M_04,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Earth Dmg (XL),SK_FF8_MNTR_M_05,Mad Cow Special,Skill,SK_FF8_MNTR_M_05,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_FF8_RINA_S_3,Reinvigorate,Buff,BUFF_FF8_RINA_S_3,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_FF8_SIFR_M_2,Steel Carnage,Skill,SK_FF8_SIFR_M_2,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_FF9_DAGR_M_4,Cura,Buff,BUFF_FF9_DAGR_M_4,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_FF9_DAGR_S_3,Princess's Healing,Buff,BUFF_FF9_DAGR_S_3,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,Deals 2-Hit Dmg (XL),SK_FF9_E_KUJA_M_01,Flare,Skill,SK_FF9_E_KUJA_M_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Non-Elemental Dmg (XL),SK_FF9_KUJA_S_4,Flare,Skill,SK_FF9_KUJA_S_4,,120,160,220,260,eff_val,eff_val1
+Damage power offset,2,,XL,deals Non-Elemental Dmg (XL),SK_FF9_VIVI_EN_A_01,Flare,Skill,SK_FF9_VIVI_EN_A_01,,120,160,220,260,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_FFT_ORND_M_1_MA,Divine Ruination,Skill,SK_FFT_ORND_M_1_MA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_FFT_ORND_M_2_MA,Crush Weapon,Skill,SK_FFT_ORND_M_2_MA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_FFT_RAMZ_M_2,Double Break,Skill,SK_FFT_RAMZ_M_2,,110,150,210,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_FFT_RAMZ_M_2_MA,Double Break,Skill,SK_FFT_RAMZ_M_2_MA,,110,150,210,250,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_GMK_CRSPOT,Recovery,Buff,BUFF_GMK_CRSPOT,t_buffs,90,110,90,110,val1,val11
+Damage power offset,2,,XL,deals Lightning Dmg (XL),SK_GRUD_M_05,Catastrophic Blitz,Skill,SK_GRUD_M_05,,100,150,200,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_DQTC_PSAR,Greased Lightning,Skill,SK_LB_DQTC_PSAR,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_E_LW_GLMS_01,True Raigo,Skill,SK_LB_E_LW_GLMS_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 4 consecutive hits of Dmg (XL),SK_LB_F13L_LTNG,Army of One,Skill,SK_LB_F13L_LTNG,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of Dmg (XL),SK_LB_F13L_NOEL,Gale Lance Fangs,Skill,SK_LB_F13L_NOEL,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_F13L_SNOW,Despair of the Abyss,Skill,SK_LB_F13L_SNOW,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF14_ESTN,Jet-Black Dragonfire Dive,Skill,SK_LB_FF14_ESTN,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_FF14_GRHT,Scion's Flare Star,Skill,SK_LB_FF14_GRHT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF15_ARNT,Highwind,Skill,SK_LB_FF15_ARNT,,60,100,160,200,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Missile Dmg (XL),SK_LB_FF15_PRMT,Trigger-Happy,Skill,SK_LB_FF15_PRMT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF5_BATZ_B,Blades of Legend,Skill,SK_LB_FF5_BATZ_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Non-Elemental Dmg (XL),SK_LB_FF5_EXDT,Void Flare,Skill,SK_LB_FF5_EXDT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF5_GLMS,I Made an Error of Judgment!,Skill,SK_LB_FF5_GLMS,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_FF5_LENA,Love's Zephyr,Buff,BUFF_LB_FF5_LENA_1,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_FF5_LENA_B,Love's Zephyr,Buff,BUFF_LB_FF5_LENA_1,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF7AC_CLUD,Omnislash Version 5,Skill,SK_LB_FF7AC_CLUD,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF7AC_CLUD_B,Omnislash Version 5,Skill,SK_LB_FF7AC_CLUD_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals high-accuracy Dmg (XL),SK_LB_FF7AC_KDAJ,Calamity,Skill,SK_LB_FF7AC_KDAJ,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals high-accuracy Dmg (XL),SK_LB_FF7AC_KDAJ_B,Calamity,Skill,SK_LB_FF7AC_KDAJ_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF7AC_SPRT,Slaughter,Skill,SK_LB_FF7AC_SPRT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF7AC_SPRT_B,Slaughter,Skill,SK_LB_FF7AC_SPRT_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_FF7AC_TIFA,Ultimate Heaven,Skill,SK_LB_FF7AC_TIFA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_FF7AC_TIFA_B,Ultimate Heaven,Skill,SK_LB_FF7AC_TIFA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of Dmg (XL),SK_LB_FF7R_ELNA,Turks Rumble,Skill,SK_LB_FF7R_ELNA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 4 consecutive hits of Dmg (XL),SK_LB_FF7R_ZACK,Hard Rush,Skill,SK_LB_FF7R_ZACK,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_FF7_AERT,Healing Wind,Buff,BUFF_LB_FF7_AERT_1,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,deals Non-Elemental Dmg (XL),SK_LB_FF8_RINA_B,Apocalypse,Skill,SK_LB_FF8_RINA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF8_SIFR,Demonic Render,Skill,SK_LB_FF8_SIFR,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_FF9_DAGR,Prayer of Purity,Buff,BUFF_LB_FF9_DAGR_2,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_FF9_DAGR_B,Prayer of Purity,Buff,BUFF_LB_FF9_DAGR_2,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,Deals MAG-based Dmg (XL),SK_LB_FF9_KUJA,Flare Star,Skill,SK_LB_FF9_KUJA,,75,115,175,215,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FF9_ZDAN_B,Solution 9,Skill,SK_LB_FF9_ZDAN_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FFT_AGRA_01_B_MA,Candescent Hew,Skill,SK_LB_FFT_AGRA_01_B_MA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LB_FFT_AGRA_01_MA,Candescent Hew,Skill,SK_LB_FFT_AGRA_01_MA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,Deals Dmg (XL),SK_LB_FFT_DELT_01_B_MA,Three-Stage Hallowed Bolt of Truth,Skill,SK_LB_FFT_DELT_01_B_MA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LB_FFT_DELT_01_MA,Three-Stage Hallowed Bolt of Truth,Skill,SK_LB_FFT_DELT_01_MA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FFT_ORND_C,Swordplay: Thunder God,Skill,SK_LB_FFT_ORND_C,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Non-Elemental Dmg (XL),SK_LB_FFT_RAMZ_B,Ultima,Skill,SK_LB_FFT_RAMZ_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Non-Elemental Dmg (XL),SK_LB_FFT_RAMZ_C,Ultima,Skill,SK_LB_FFT_RAMZ_C,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FFX2_PAIN,Delay Buster,Skill,SK_LB_FFX2_PAIN,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_FFX2_RIKK,Soul Swipe,Skill,SK_LB_FFX2_RIKK,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 4-Hit Dmg (XL),SK_LB_FFX2_YUNA,Trigger Happy,Skill,SK_LB_FFX2_YUNA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_FMAM_ALPN_B,Stone Enclosure,Skill,SK_LB_FMAM_ALPN_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Pierce Dmg (XL),SK_LB_LW_AILT,Drill Impact,Skill,SK_LB_LW_AILT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Pierce Dmg (XL),SK_LB_LW_AILT_B,Drill Impact,Skill,SK_LB_LW_AILT_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals high-accuracy Dmg (XL),SK_LB_LW_AKST,Bushido: Downpour,Skill,SK_LB_LW_AKST,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_ALIA_02,Black Cat in the Night,Skill,SK_LB_LW_ALIA_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_ALIA_02_B,Black Cat in the Night,Skill,SK_LB_LW_ALIA_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of MAG-based Dmg (XL),SK_LB_LW_ALIA_03,Dragon Blood Flash,Skill,SK_LB_LW_ALIA_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_AMNR_01,Raging Ice,Skill,SK_LB_LW_AMNR_01,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_AYKA,Angelic Grace,Buff,BUFF_LB_LW_AYKA_01,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_AYKA_B,Angelic Grace,Buff,BUFF_LB_LW_AYKA_01,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_AYKA_C,Angelic Grace,Buff,BUFF_LB_LW_AYKA_01,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LB_LW_BELL,Medicine from Sensei,Skill,SK_LB_LW_BELL,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_BRWL_B,Crystal Judgment,Skill,SK_LB_LW_BRWL_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,Deals Dmg (XL),SK_LB_LW_ELSR_01_B,Dreamy Typhoon,Skill,SK_LB_LW_ELSR_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,deals Dmg (XL),SK_LB_LW_ELSR_02,Awakening Hazard,Skill,SK_LB_LW_ELSR_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_EXIA_02,Phantomic Christmas,Skill,SK_LB_LW_EXIA_02,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_LW_FINA_02,Judgment Wish,Buff,BUFF_LB_LW_FINA_02_2,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_LW_FINA_02_B,Judgment Wish,Buff,BUFF_LB_LW_FINA_02_2,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_FRVA,Ice Prison,Skill,SK_LB_LW_FRVA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_GLMS_01,Reckoning,Skill,SK_LB_LW_GLMS_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_GLMS_01_B,Reckoning,Skill,SK_LB_LW_GLMS_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals high-accuracy Dmg (XL),SK_LB_LW_GLMS_B,Flash,Skill,SK_LB_LW_GLMS_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_GNBC_B,Draconic Blitz,Skill,SK_LB_LW_GNBC_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_LW_GRFD_B,Hammer of the Warmaster,Skill,SK_LB_LW_GRFD_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_GRSR_04,Fate of an Inherited Life,Skill,SK_LB_LW_GRSR_04,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_GRZA,Annihilation Art - Senpuu,Skill,SK_LB_LW_GRZA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_GRZA_01,Blade Soul Beckoning Darkness,Skill,SK_LB_LW_GRZA_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_GRZA_B,Annihilation Art - Senpuu,Skill,SK_LB_LW_GRZA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_HLNA_02_B,Mermaid Dance,Skill,SK_LB_LW_HLNA_02_B,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LB_LW_HLNA_03_2,Black Rose Healing,Buff,BUFF_LB_LW_HLNA_03_2_T,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_HLNA_03_B,Rose Fulmination,Skill,SK_LB_LW_HLNA_03_B,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_HLNA_05,To Live a Rosy Life,Buff,BUFF_LB_LW_HLNA_05_1,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_IBRA_B,Malevolent Lightning,Skill,SK_LB_LW_IBRA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_JEDN_02_B,Dance of the Stag King,Skill,SK_LB_LW_JEDN_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_JEDN_03,Magiforge Railgun,Skill,SK_LB_LW_JEDN_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of MAG-based Dmg (XL),SK_LB_LW_JEDN_03_B,Magiforge Railgun,Skill,SK_LB_LW_JEDN_03_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_JEDN_04,Bushido: Flame Vein,Skill,SK_LB_LW_JEDN_04,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_JUME_01,Springtide Tempest,Skill,SK_LB_LW_JUME_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_JUME_01_B,Springtide Tempest,Skill,SK_LB_LW_JUME_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_LW_KTON_02_B,Shattered Illusions,Skill,SK_LB_LW_KTON_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_LW_LATH_02,Vacuous Guns of Endless Destruction,Skill,SK_LB_LW_LATH_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_LCIO_01_B,King of the Dead,Skill,SK_LB_LW_LCIO_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_LCIO_B,Luminous Grace,Skill,SK_LB_LW_LCIO_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_LW_LILS_02,Radiant Obliteration,Skill,SK_LB_LW_LILS_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_LW_LILS_02_B,Radiant Obliteration,Skill,SK_LB_LW_LILS_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_LLGA_B,Terrastormer,Skill,SK_LB_LW_LLGA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_LUCA_02,Chase Explode,Skill,SK_LB_LW_LUCA_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals 2-Hit Dmg (XL),SK_LB_LW_LUCA_B,Sadistic Dance+,Skill,SK_LB_LW_LUCA_B,,113,153,213,253,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_LW_MACR_C,Radiant Twinstrike,Skill,SK_LB_LW_MACR_C,,113,153,213,253,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MDNA_C,Cosmo Plume,Skill,SK_LB_LW_MDNA_C,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of Dmg (XL),SK_LB_LW_MLNA_02,Anti-Paparazzi,Skill,SK_LB_LW_MLNA_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,Deals Dmg (XL),SK_LB_LW_MONT_01_B,King of Leonis,Skill,SK_LB_LW_MONT_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LB_LW_MONT_03,Incandescence in the Sky,Skill,SK_LB_LW_MONT_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MONT_03_B,Incandescence in the Sky,Skill,SK_LB_LW_MONT_03_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MONT_10,Leonis Will Never Fall!,Skill,SK_LB_LW_MONT_10,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MONT_10_B,Leonis Will Never Fall!,Skill,SK_LB_LW_MONT_10_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MORE_01,Festival of Flying Fortunes,Skill,SK_LB_LW_MORE_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MORE_02,Holy Guard's Death-Piercing Lance,Skill,SK_LB_LW_MORE_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MRND_B,Crimson Storm,Skill,SK_LB_LW_MRND_B,,105,145,205,245,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MYVA,Hunt of Wezette,Skill,SK_LB_LW_MYVA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_MYVA_B,Hunt of Wezette,Skill,SK_LB_LW_MYVA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Damage (XL),SK_LB_LW_NICL,Ancient Flood,Skill,SK_LB_LW_NICL,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_NICL_B,Ancient Flood,Skill,SK_LB_LW_NICL_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_OOOO_01,Ultimate Art - Musou Zessen,Skill,SK_LB_LW_OOOO_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_ORDR_03,Oldoan Bomber SP,Skill,SK_LB_LW_ORDR_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_ORDR_B,Oldoan Bomber,Skill,SK_LB_LW_ORDR_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_PRNE_01,Packed Full of Love,Skill,SK_LB_LW_PRNE_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_PRNE_01_B,Packed Full of Love,Skill,SK_LB_LW_PRNE_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_PRNE_B,Motherly Punishment,Skill,SK_LB_LW_PRNE_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of Dmg (XL),SK_LB_LW_RAIN_01,Crimson Nova,Skill,SK_LB_LW_RAIN_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_RAMD_02,Celestial Meteorlance,Skill,SK_LB_LW_RAMD_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_RAMD_02_B,Celestial Meteorlance,Skill,SK_LB_LW_RAMD_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_REGN_B,Sonic Octostrike Blade,Skill,SK_LB_LW_REGN_B,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_RSNC,Rain of Rallying,Buff,BUFF_LB_LW_RSNC_1,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_LW_RSNC_02,Fleeting Summer Memories,Buff,BUFF_LB_LW_RSNC_02_2,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_LW_RSNC_02_B,Fleeting Summer Memories,Buff,BUFF_LB_LW_RSNC_02_2,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,recovers HP (L),SK_LB_LW_RSNC_B,Rain of Rallying,Buff,BUFF_LB_LW_RSNC_1,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_RYER_02_B,Shadow in the Moonlight,Skill,SK_LB_LW_RYER_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,Deals 3 consecutive hits of MAG-based Dmg (XL),SK_LB_LW_RYER_03,Raging Meteor,Skill,SK_LB_LW_RYER_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_SAKR_B,Eternal Pain,Skill,SK_LB_LW_SAKR_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_SDLE_01,Praise Be the Light,Skill,SK_LB_LW_SDLE_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_SDLE_01_B,Praise Be the Light,Skill,SK_LB_LW_SDLE_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_LW_SDLX_01,Skatinglynx,Skill,SK_LB_LW_SDLX_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_SLEN_B,Prismatic Punishment,Skill,SK_LB_LW_SLEN_B,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_SLVE,Make a Wish,Buff,BUFF_LB_LW_SLVE_T,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LB_LW_SLVE_B,Make a Wish,Buff,BUFF_LB_LW_SLVE_T,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_SRKN,Nucleus Vultur,Skill,SK_LB_LW_SRKN,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_SRKN_B,Nucleus Vultur,Skill,SK_LB_LW_SRKN_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,deals Dmg (XL),SK_LB_LW_STRN_01_B,Destructive Fang,Skill,SK_LB_LW_STRN_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Pierce Dmg (XL),SK_LB_LW_STRN_10,Forbidden Art: Kokushin,Skill,SK_LB_LW_STRN_10,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Pierce Dmg (XL),SK_LB_LW_STRN_10_B,Forbidden Art: Kokushin,Skill,SK_LB_LW_STRN_10_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_STRN_B,Fatal Fang,Skill,SK_LB_LW_STRN_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of MAG-based Dmg (XL),SK_LB_LW_THLA_02,Feast of the End,Skill,SK_LB_LW_THLA_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of MAG-based Dmg (XL),SK_LB_LW_THLA_03,Compressed Magic Burst,Skill,SK_LB_LW_THLA_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VLRC_B,Shattering Creation,Skill,SK_LB_LW_VLRC_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VLUC_B,Blade of the Searing Winds,Skill,SK_LB_LW_VLUC_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_LW_VNLA_02,Bright Art: Blade in Bloom,Skill,SK_LB_LW_VNLA_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of Dmg (XL),SK_LB_LW_VNLA_02_B,Bright Art: Blade in Bloom,Skill,SK_LB_LW_VNLA_02_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_LW_VOLK_01,Rock-Breaking Sky-Splitting Kick,Skill,SK_LB_LW_VOLK_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRAS,Dawn of Judgment,Skill,SK_LB_LW_VRAS,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_VRAS_B,Dawn of Judgment,Skill,SK_LB_LW_VRAS_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRED,Seal of Conviction,Skill,SK_LB_LW_VRED,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRED_B,Seal of Conviction,Skill,SK_LB_LW_VRED_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_LW_VRFB,Heaven's Gavel - Ice Cage,Skill,SK_LB_LW_VRFB,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_LW_VRFB_B,Heaven's Gavel - Ice Cage,Skill,SK_LB_LW_VRFB_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LB_LW_VRRE,Demon Wall,Skill,SK_LB_LW_VRRE,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRRE_B,Demon Wall,Skill,SK_LB_LW_VRRE_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,Deals Dmg (XL),SK_LB_LW_VRRF,Burning Hellfire,Skill,SK_LB_LW_VRRF,,100,140,200,240,eff_val,eff_val1
+Damage power offset,3,,XL,deals Dmg (XL),SK_LB_LW_VRRF_B,Burning Hellfire,Skill,SK_LB_LW_VRRF_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRSB,Thunderbolt Arrow,Skill,SK_LB_LW_VRSB,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_LW_VRSB_B,Thunderbolt Arrow,Skill,SK_LB_LW_VRSB_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRWB,Aquatic Retribution,Skill,SK_LB_LW_VRWB,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_VRWB_B,Aquatic Retribution,Skill,SK_LB_LW_VRWB_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of MAG-based Dmg (XL),SK_LB_LW_WHIS_01,Emotional Bloom,Skill,SK_LB_LW_WHIS_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LB_LW_WHIS_B,White Wave+,Skill,SK_LB_LW_WHIS_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_WHIS_C,White Wave,Skill,SK_LB_LW_WHIS_C,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_YERM_C,Soaring Axe Slash,Skill,SK_LB_LW_YERM_C,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_LW_ZZAN_01_B,Undying Rampage,Skill,SK_LB_LW_ZZAN_01_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Dmg (XL),SK_LB_MN03_AGLA,Hotshot,Skill,SK_LB_MN03_AGLA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of MAG-based Dmg (XL),SK_LB_MN03_AGLA_B,Hotshot,Skill,SK_LB_MN03_AGLA_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_MN03_CRWZ,Ancient Curse,Skill,SK_LB_MN03_CRWZ,,75,115,175,215,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_MN03_CRWZ_B,Ancient Curse,Skill,SK_LB_MN03_CRWZ_B,,75,115,175,215,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2-Hit Dmg (XL),SK_LB_MN03_DURN,Rending Radiance,Skill,SK_LB_MN03_DURN,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 2 consecutive hits of Dmg (XL),SK_LB_MN03_DURN_B,Rending Radiance,Skill,SK_LB_MN03_DURN_B,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 4 consecutive hits of Dmg (XL),SK_LB_MN03_RIES,Hundred Flowers Dance,Skill,SK_LB_MN03_RIES,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_PRS5_JOKT,Riot Gun,Skill,SK_LB_PRS5_JOKT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LB_PRS5_QUNT,Atomic Flare,Skill,SK_LB_PRS5_QUNT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3-Hit Damage (XL),SK_LB_PRS5_VLTT,Sword Dance,Skill,SK_LB_PRS5_VLTT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 3 consecutive hits of Dmg (XL),SK_LB_VKPF_ARUZ,Finality Blast,Skill,SK_LB_VKPF_ARUZ,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LB_VKPF_FREY,Ether Strike,Skill,SK_LB_VKPF_FREY,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals 4 consecutive hits of Dmg (XL),SK_LB_VKPF_LNTH,Nibelung Valesti,Skill,SK_LB_VKPF_LNTH,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LVAT_01_M_02,Stygian Tide,Skill,SK_LVAT_01_M_02,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LW_ALIA_01_S_4,Ultimate Blow,Skill,SK_LW_ALIA_01_S_4,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals MAG-based Dmg (XL),SK_LW_ALIA_03_S_3,Summon Thunderbolt,Skill,SK_LW_ALIA_03_S_3,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_BELS_M_2,Ice Healing,Buff,BUFF_LW_BELS_M_2,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_BFM_S_1,Supplication,Buff,BUFF_LW_BFM_S_1,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_BFM_S_1_INIT,Supplication,Buff,BUFF_LW_BFM_S_1,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_LW_BFM_S_1_INIT_CHRZ,Supplication,Buff,BUFF_LW_BFM_S_1_INIT_CHRZ_T_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_CAL_M_3,Height 3 Cura,Buff,BUFF_LW_CAL_M_3,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_CAL_M_3_B,Height 2 Cura,Buff,BUFF_LW_CAL_M_3,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_CAL_M_3_B_SUB,Height 2 Cura,Buff,BUFF_LW_CAL_M_3,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,recovers HP (S),SK_LW_CAL_M_3_RYER_01,Height 3 Cura,Buff,BUFF_LW_CAL_M_3,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,recovers HP (S),SK_LW_CAL_M_3_RYER_01B,Height 2 Cura,Buff,BUFF_LW_CAL_M_3,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_CAL_M_3_SUB,Height 3 Cura,Buff,BUFF_LW_CAL_M_3,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,deals 2 consecutive hits of Water Dmg (XL),SK_LW_CHCB1_01_M_05,Bird-Tiger Lasso Strike,Skill,SK_LW_CHCB1_01_M_05,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_LW_CLR_S_1,Curative Prayer,Buff,BUFF_LW_CLR_S_1_T,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_LW_CLR_S_1_INIT,Curative Prayer,Buff,BUFF_LW_CLR_S_1_T,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,recovers HP (M),SK_LW_CLR_S_1_KADI,Curative Prayer,Buff,BUFF_LW_CLR_S_1_KADI_2,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_AXG_A_02B,Dispel Slam,Skill,SK_LW_EC_AXG_A_02B,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_BELS_C_01B,Snow Healing,Buff,BUFF_LW_EC_BELS_C_01B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_BELS_C_01C,Snow Healing,Buff,BUFF_LW_EC_BELS_C_01B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_CAL_C_01B,Height 3 Curaga,Buff,BUFF_LW_EC_CAL_C_01B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_CAL_C_01B_B,Height 2 Curaga,Buff,BUFF_LW_EC_CAL_C_01B,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_DRG_C_03B,Bedeviling Dive,Skill,SK_LW_EC_DRG_C_03B,,125,165,225,265,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_EC_EXIA_02_C_01B_AD,Healing Glow,Buff,BUFF_LW_EXIA_02_M_1_AD,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_FINA_02_C_01B,Prayer from Beyond,Buff,BUFF_LW_FINA_02_M_1_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LW_EC_FINA_02_C_01B_B,Prayer from Beyond,Buff,BUFF_LW_FINA_02_M_1B_1,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_FINA_C_01B,Superior Healing,Buff,BUFF_LW_EC_FINA_C_01B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_EC_FRVA_C_01B_AD,Heal & Protect,Buff,BUFF_LW_FRVA_M_1_AD_1,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_GUN_C_03B,Arm Buster,Skill,SK_LW_EC_GUN_C_03B,,110,150,210,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_GUN_C_03B_B,Arm Buster,Skill,SK_LW_EC_GUN_C_03B_B,,110,150,210,250,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_KSHE_C_01B,Twin Power,Buff,BUFF_LW_KSHE_M_1_1,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_PSI_C_01B,Twin Chi Rupture+,Skill,SK_LW_EC_PSI_C_01B,,105,145,205,245,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_RDM_C_07B,Dispelling Thrust,Skill,SK_LW_EC_RDM_C_07B,,110,150,210,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_RDM_C_07B_B,Dispelling Thrust,Skill,SK_LW_EC_RDM_C_07B_B,,110,150,210,250,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_RSNC_02_C_01B,Perfect Summer Prayer,Buff,BUFF_LW_RSNC_02_M_1,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Non-Elemental Dmg (XL),SK_LW_EC_SCR_A_01,Ultima,Skill,SK_LW_EC_SCR_A_01,,120,160,220,260,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_SCR_A_03,Law of Alleviation,Buff,BUFF_LW_EC_SCR_A_03,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_SCR_A_03_B,Law of Alleviation,Buff,BUFF_LW_EC_SCR_A_03,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_SCR_A_03_B_C,Law of Alleviation,Buff,BUFF_LW_EC_SCR_A_03_C_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_SCR_A_03_C,Law of Alleviation,Buff,BUFF_LW_EC_SCR_A_03_C_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_SCR_C_01B,Greater Law of Invigoration,Buff,BUFF_LW_SCR_M_3_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_SCR_C_01C,Greater Law of Invigoration,Buff,BUFF_LW_SCR_M_3_3,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_SWN_C_01B,Hazard Destruction,Skill,SK_LW_EC_SWN_C_01B,,115,165,215,265,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_VIK_C_01B,Conquering Blow,Skill,SK_LW_EC_VIK_C_01B,,130,170,230,270,eff_val,eff_val1
+Damage power offset,3,,XL,Deals Dmg (XL),SK_LW_EC_VRRF_C_01C,Brutal Swing,Skill,SK_LW_EC_VRRF_C_01C,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_EC_WAR_C_02B,Murderous Blade,Skill,SK_LW_EC_WAR_C_02B,,80,200,180,300,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_01B,Curaga [Panacea],Buff,BUFF_LW_EC_WHM_C_01B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_01C,Curaga [Panacea],Buff,BUFF_LW_EC_WHM_C_01B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_03B,Curaga [Benevolent],Buff,BUFF_LW_EC_WHM_C_03B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,recovers HP (M),SK_LW_EC_WHM_C_03B_B,Curaga [Benevolent],Buff,BUFF_LW_WHM_S_4_1_NAIA_2,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_03C,Curaga [Benevolent],Buff,BUFF_LW_EC_WHM_C_03B,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,recovers HP (M),SK_LW_EC_WHM_C_03C_B,Curaga [Benevolent],Buff,BUFF_LW_WHM_S_4_1_NAIA_2,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_05B,Curaga [Perseverant],Buff,BUFF_LW_EC_WHM_C_05B_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_05B_2,Curaga [Perseverant],Buff,BUFF_LW_EC_WHM_C_05B_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_EC_WHM_C_05C,Curaga [Perseverant],Buff,BUFF_LW_EC_WHM_C_05B_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_EXIA_02_M_1_AD,Healing Light,Buff,BUFF_LW_EXIA_02_M_1_AD,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LW_E_GLMS_01_M_2,Annihilation,Skill,SK_LW_E_GLMS_01_M_2,,110,150,210,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LW_E_GRZA_01_2,Unstoppable Blade: Cursed,Skill,SK_LW_E_GRZA_01_2,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_FINA_02_M_1,Hope from Beyond,Buff,BUFF_LW_FINA_02_M_1_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,L,Recovers HP (L),SK_LW_FINA_02_M_1B,Hope from Beyond,Buff,BUFF_LW_FINA_02_M_1B_1,t_buffs,280,310,280,310,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_FINA_M_1,Curaga,Buff,BUFF_LW_FINA_M_1_T,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_FINA_S_1,Cure,Buff,BUFF_LW_FINA_S_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_FINA_S_4,Cura,Buff,BUFF_LW_FINA_S_4_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_FRVA_M_1_AD,Heal & Guard,Buff,BUFF_LW_FRVA_M_1_AD_1,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,Deals MAG-based Dmg (XL),SK_LW_FRVA_S_4,Glacier Swirl,Skill,SK_LW_FRVA_S_4,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_GRSR_04_S_3,Poseidon Piercer,Skill,SK_LW_GRSR_04_S_3,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals MAG-based Dmg (XL),SK_LW_GRZA_01_S_4,Vengeful Wrath Blade,Skill,SK_LW_GRZA_01_S_4,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LW_GRZA_S_3,Chthonic Art - Shion,Skill,SK_LW_GRZA_S_3,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_HLNA_03_S_4,Rose Drops,Buff,BUFF_LW_HLNA_03_S_4,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers own HP (M),SK_LW_HLNA_05_S_4,Rosy Recovery,Buff,BUFF_LW_HLNA_05_S_4,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers own HP (M),SK_LW_HLNA_S_2,Rosy Recovery,Buff,BUFF_LW_HLNA_S_2,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_KSHE_M_1,Twin Healing,Buff,BUFF_LW_KSHE_M_1_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_KSHE_S_3,Lots of Healing,Buff,BUFF_LW_KSHE_S_3_1,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,Deals high-accuracy Dmg (XL),SK_LW_LSWL_M_3_B,Fatal Bloom,Skill,SK_LW_LSWL_M_3_B,,110,150,210,250,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_MACR_S_3,Law of Fortitude,Buff,BUFF_LW_MACR_S_3_2,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_LW_MAC_009_5,Curada,Buff,BUFF_LW_WHM_M_3_T,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_MDA_S_3,Sparkle Cure,Buff,BUFF_LW_MDA_S_3_1,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_MHA_EN_A_01,Toad's Curse,Skill,SK_LW_MHA_EN_A_01,,110,150,210,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LW_MHA_EN_A_01B,Toad's Curse,Skill,SK_LW_MHA_EN_A_01B,,110,150,210,250,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_MHA_S_3,Archaic Healing,Buff,BUFF_LW_MHA_S_3,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_PSI_M_2,Twin Chi Rupture,Skill,SK_LW_PSI_M_2,,105,145,205,245,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_PSI_M_2_SUB,Twin Chi Rupture,Skill,SK_LW_PSI_M_2_SUB,,105,145,205,245,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_RAIN_01_EN_A_01,Granschelt Saber,Skill,SK_LW_RAIN_01_EN_A_01,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_RDM_S_2,Cura,Buff,BUFF_LW_WHM_M_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_RDM_S_2_INIT,Cura,Buff,BUFF_LW_WHM_M_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_RDM_S_2_VIVI,Cura,Buff,BUFF_LW_WHM_M_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_RDM_S_3_ADLD_AD,Cura,Buff,BUFF_LW_WHM_M_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_ROD_004_5,Cura,Buff,BUFF_LW_WHM_M_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_RSNC_02_M_1,Ocean Prayer,Buff,BUFF_LW_RSNC_02_M_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_RTAL_M_2,Gracious Supplication,Buff,BUFF_LW_RTAL_M_2_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_RTAL_M_2B,Gracious Supplication,Buff,BUFF_LW_RTAL_M_2_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_RUFF_S_4,Abyssal Healing,Buff,BUFF_LW_RUFF_S_4,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_SAKR_M_3_B,Rebel Intention,Skill,SK_LW_SAKR_M_3_B,,120,165,220,265,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_SCR_M_3,Law of Invigoration,Buff,BUFF_LW_SCR_M_3_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_SCR_M_3_CRWZ,Law of Invigoration,Buff,BUFF_LW_SCR_M_3_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_SCR_M_3_SUB,Law of Invigoration,Buff,BUFF_LW_SCR_M_3_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_SCR_S_1,Cure,Buff,BUFF_LW_SCR_S_1_INIT,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_SCR_S_1_CRWZ,Cure,Buff,BUFF_LW_SCR_S_1_INIT,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_SCR_S_1_INIT,Cure,Buff,BUFF_LW_SCR_S_1_INIT,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_SCR_S_1_ZOMA,Cure,Buff,BUFF_LW_SCR_S_1_INIT,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_SCR_S_4,Cura,Buff,BUFF_LW_SCR_S_4,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_SCR_S_4_CRWZ,Cura,Buff,BUFF_LW_SCR_S_4,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_SCR_S_4_ZOMA,Cura,Buff,BUFF_LW_SCR_S_4,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_SDLE_01_EN_A_01,Blinding Brilliance,Skill,SK_LW_SDLE_01_EN_A_01,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_SDLE_01_M_1_AD,Soothing Light,Buff,BUFF_LW_SDLE_01_M_1_AD,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,recovers HP (M),SK_LW_SLVE_S_3,Healing Prayer,Buff,BUFF_LW_SLVE_S_3_T,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,recovers HP (M),SK_LW_SOLL_S_4,Power of Chaos,Buff,BUFF_LW_SOLL_S_4_2,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_LW_THLA_02_M_3,Spooky Swing,Skill,SK_LW_THLA_02_M_3,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals MAG-based Dmg (XL),SK_LW_THLA_02_S_4,Treat 4 You!,Skill,SK_LW_THLA_02_S_4,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_VIK_M_2,Full-Bodied Blow,Skill,SK_LW_VIK_M_2,,130,170,230,270,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_LW_VIK_M_2_SUB,Full-Bodied Blow,Skill,SK_LW_VIK_M_2_SUB,,130,170,230,270,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_VRAS_S_3,Divine,Buff,BUFF_LW_VRAS_S_3,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers HP (S),SK_LW_WHM_M_1,Cura,Buff,BUFF_LW_WHM_M_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers target's HP (M),SK_LW_WHM_M_3,Curada,Buff,BUFF_LW_WHM_M_3_T,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_WHM_S_1,Cure,Buff,BUFF_LW_WHM_S_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,S,Recovers target's HP (S),SK_LW_WHM_S_1_INIT,Cure,Buff,BUFF_LW_WHM_S_1_T,t_buffs,90,120,90,120,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_WHM_S_4_1,Curaga,Buff,BUFF_LW_WHM_S_4_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_WHM_S_4_1B_PRAY,Curaga,Buff,BUFF_LW_WHM_S_4_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,recovers HP (M),SK_LW_WHM_S_4_1_NAIA,Curaga,Buff,BUFF_LW_WHM_S_4_1_NAIA_2,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_WHM_S_4_1_PRAY,Curaga,Buff,BUFF_LW_WHM_S_4_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_WHM_S_4_1_SUB,Curaga,Buff,BUFF_LW_WHM_S_4_1,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_LW_WHM_S_4_1_TW,Curaga,Buff,BUFF_LW_WHM_S_4_1,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,Deals Dmg (XL),SK_LW_ZZAN_EN_A_01,Kingpin Smash,Skill,SK_LW_ZZAN_EN_A_01,,110,150,210,250,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_MGIM_M_08,Ultima,Skill,SK_MGIM_M_08,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_MN03_DURN_EN_A_01,Charged Slash,Skill,SK_MN03_DURN_EN_A_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_MN03_HKEY_M_2,Dirty Weapon Attack,Skill,SK_MN03_HKEY_M_2,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_MRGE_M04,Crystalite Power,Skill,SK_MRGE_M04,,150,200,250,300,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_MRGE_M04_1,Crystalite Power,Skill,SK_MRGE_M04_1,,150,200,250,300,eff_val,eff_val1
+Direct MAG healing,1,12,M,Recovers HP (M),SK_PRS5_QUEN_S_4,Mediarahan,Buff,BUFF_PRS5_QUEN_S_4,t_buffs,180,210,180,210,val1,val11
+Direct MAG healing,1,12,M,Recovers HP (M),SK_PRS5_QUNT_S_4,Mediarahan,Buff,BUFF_PRS5_QUNT_S_4,t_buffs,180,210,180,210,val1,val11
+Damage power offset,2,,XL,deals Dark Dmg (XL),SK_SMN_ANIM,Silent Darkness,Skill,SK_SMN_ANIM,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dark Dmg (XL),SK_SMN_ANIM_01,Destructive Darkness,Skill,SK_SMN_ANIM_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Fire Dmg (XL),SK_SMN_BCRD,Spin,Skill,SK_SMN_BCRD,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Earth Dmg (XL),SK_SMN_BLDG,Dragon Spirit Unbound,Skill,SK_SMN_BLDG,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Wind Dmg (XL),SK_SMN_CACT_03,Ker Plunk,Skill,SK_SMN_CACT_03,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Ice Dmg (XL),SK_SMN_CHRT,Avalanche Cannon,Skill,SK_SMN_CHRT,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Lightning Dmg (XL),SK_SMN_EURP,Electro Cannon,Skill,SK_SMN_EURP,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Wind Dmg (XL),SK_SMN_GRUD,Catastrophic Cyclone,Skill,SK_SMN_GRUD,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Water Dmg (XL),SK_SMN_LVAT_01,Stygian Tide,Skill,SK_SMN_LVAT_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Light MAG-based Dmg (XL),SK_SMN_MDEN,Chaos Wave,Skill,SK_SMN_MDEN,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Ice Dmg (XL),SK_SMN_MOBM_01,Blue Flame,Skill,SK_SMN_MOBM_01,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,S,recovers HP (S),SK_SMN_MOGL,Winter Moogle Dance,Buff,BUFF_SMN_MOGL_01,t_buffs,90,120,90,120,val1,val11
+Damage power offset,2,,XL,deals Earth Dmg (XL),SK_SMN_TITN_01,Earthshaker,Skill,SK_SMN_TITN_01,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,deals Fire Dmg (XL),SK_SMN_YNOC,Hoderi Musubi,Skill,SK_SMN_YNOC,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_TNBR_M_02,Grudge Knife,Skill,SK_TNBR_M_02,,150,180,250,280,eff_val,eff_val1
+Damage power offset,2,,XL,deals MAG-based Dmg (XL),SK_UMWS_M_06,Realmscourge World's End,Skill,SK_UMWS_M_06,,120,160,220,260,eff_val,eff_val1
+Damage power offset,2,,XL,deals Dmg (XL),SK_VC_ADSN_MV3_PVA,Addison Ray,Skill,SK_VC_ADSN_MV3_PVA,,100,140,200,240,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_VC_LW_ROBB_PVA,Sonic Severance,Skill,SK_VC_LW_ROBB_PVA,,100,140,200,240,eff_val,eff_val1
+Direct MAG healing,1,12,L,Recovers HP (L),SK_VC_LW_RSNC_02_PVA,Tropical Trip,Buff,BUFF_VC_LW_RSNC_02_PVA_1,t_buffs,280,310,280,310,val1,val11
+Damage power offset,2,,XL,Deals Non-Elemental Dmg (XL),SK_VC_LW_SCAL_PVA,Ruinja,Skill,SK_VC_LW_SCAL_PVA,,120,160,220,260,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Dmg (XL),SK_WORM_M_3,Megaquake,Skill,SK_WORM_M_3,,100,160,200,260,eff_val,eff_val1
+Damage power offset,2,,XL,Deals Fire Dmg (XL),SK_YNOC_M_04,Hoderi Musubi,Skill,SK_YNOC_M_04,,100,140,200,240,eff_val,eff_val1

@@ -1,0 +1,520 @@
+/* Shared Workshop rhythm uses the existing brass, parchment and dark ground. */
+.workshop-unified{
+  --page-rule:#82694b;
+  --page-rule-soft:#65503a;
+  --page-gold:#efd29b;
+  --page-text:#fff0d1;
+  --page-secondary:#e2caa2;
+  --page-inset:#30251c;
+  --page-button:#473625;
+  --page-radius:.35rem;
+  --page-control:2.6rem;
+  --page-gap:.65rem;
+  --page-reading:72ch;
+}
+.workshop-unified #workshop-content{min-inline-size:0}
+.workshop-unified #workshop-content :where(a,button,summary,input,select,[tabindex]):focus-visible{
+  outline:2px solid var(--page-gold);outline-offset:3px;
+}
+.workshop-unified :where(.client-titlebar,.workshop-reference-heading,.rework-section,.workshop-filter-panel,.wbel-check){
+  border-color:var(--page-rule);
+}
+.workshop-unified :where(.article,.reference-catalog,.rework-body,.wbel-content) :where(h2,h3){
+  text-wrap:balance;
+}
+.workshop-unified :where(.article,.reference-catalog,.rework-body,.wbel-content) :where(p){
+  overflow-wrap:anywhere;
+}
+.workshop-unified :where(.article,.reference-catalog,.rework-body,.wbel-content) :where(.workshop-page-lead,.effect-guide-summary,.team-footnote,.reference-catalog-note){
+  max-inline-size:min(100%,var(--page-reading));
+}
+.workshop-reference-heading{
+  margin-block:0 var(--page-gap);
+  border:1px solid var(--page-rule);border-radius:var(--page-radius);
+  background:linear-gradient(105deg,#443422,#2c231c);
+}
+.workshop-reference-heading .hero-inner{
+  display:flex;align-items:center;justify-content:flex-start;gap:.7rem;
+  padding:clamp(.65rem,2vw,1.05rem);text-align:start;min-inline-size:0;
+}
+.workshop-reference-heading .workshop-hero-heading{min-inline-size:0}
+.workshop-reference-heading h1{margin:0;color:var(--page-text);font-size:clamp(1.48rem,3vw,2rem)}
+.workshop-reference-heading .workshop-page-lead{margin:.22rem 0 0;color:var(--page-secondary)}
+.workshop-page-emblem{
+  inline-size:2.65rem;block-size:2.65rem;flex:0 0 2.65rem;display:grid;place-items:center;
+  color:var(--page-gold);background:var(--page-inset);border:1px solid var(--page-rule);border-radius:var(--page-radius);
+}
+.workshop-filter-panel{
+  border:1px solid var(--page-rule-soft);border-radius:var(--page-radius);
+  padding:.65rem;background:var(--page-inset);margin-block:var(--page-gap);
+}
+.workshop-unified .workshop-filter-panel :is(.vc-main-controls,.gear-filter-grid,.gear-sort-row){gap:.5rem .65rem}
+.workshop-unified .workshop-filter-panel :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select){
+  min-block-size:var(--page-control);border-color:var(--page-rule);border-radius:.25rem;max-inline-size:100%;
+}
+.workshop-unified .workshop-filter-panel .filter-actions{gap:.45rem;align-items:center}
+.workshop-unified .workshop-filter-panel .filter-actions :is(button,a):not([hidden]){display:inline-flex;align-items:center;min-block-size:2.35rem}
+.workshop-unified .reference-catalog-status{
+  gap:.24rem .75rem;align-items:baseline;justify-content:flex-start;margin-block:.6rem;
+}
+.workshop-unified .reference-catalog-status [data-roster-count]{
+  color:var(--page-text);font-weight:720;font-variant-numeric:tabular-nums;
+}
+.workshop-unified .reference-catalog-status>span{color:var(--page-secondary)}
+.workshop-unified .reference-catalog :is(.gear-filters,.effect-guide-category,.materia-perk-group,.vc-rarity-section){
+  border-color:var(--page-rule-soft);border-radius:var(--page-radius);
+}
+.workshop-unified .reference-catalog :is(.equipment-tile,.vc-catalog-tile,.esper-catalog-card,.materia-stone-card,.cosmetic-card,.effect-guide-card){
+  min-inline-size:0;border-radius:var(--page-radius);border-color:var(--page-rule-soft);
+}
+.workshop-effect-icon{flex:0 0 1.3rem;inline-size:1.3rem;block-size:1.3rem;object-fit:contain}
+.workshop-unified .effect-guide-card-heading h3{display:flex;align-items:center;gap:.38rem}
+.workshop-unified .effect-guide-summary{color:var(--page-text);line-height:1.4}
+.workshop-unified .effect-guide-record-tags{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;margin-block:.3rem .45rem}
+.workshop-unified .effect-guide-permalink{padding:.25rem;color:var(--page-secondary)}
+.workshop-unified .effect-guide-category>summary{font-weight:680;cursor:pointer}
+.workshop-workflow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:.6rem;margin-block:.4rem .6rem}
+.workshop-workflow-tile{
+  display:flex;align-items:center;gap:.6rem;min-block-size:3.9rem;padding:.65rem .75rem;
+  color:var(--page-text);border:1px solid var(--page-rule);border-radius:var(--page-radius);background:var(--page-button);text-decoration:none;
+}
+.workshop-workflow-tile img{display:block;flex:none}
+.workshop-workflow-tile span{display:grid;gap:.18rem;min-inline-size:0}
+.workshop-workflow-tile small{color:var(--page-secondary);line-height:1.3}
+.workshop-workflow-tile.is-primary{border-color:var(--page-gold);background:linear-gradient(115deg,#59452b,#382d22)}
+.workshop-workflow-tile:hover{border-color:var(--page-gold)}
+.workshop-subnav{margin-block:.55rem 1rem;font-size:.92rem}
+.workshop-unified .roster-browser form .roster-query,.workshop-unified .roster-browser form .roster-sort{min-inline-size:0}
+.workshop-unified .roster-browser input,.workshop-unified .roster-browser select{min-block-size:var(--page-control)}
+.workshop-unified .wbel-check .wbel-core-slots :is(input,select),
+.workshop-unified .wbel-draft :is(input,select,button),
+.workshop-unified .wbel-organizer :is(input,select,button){min-block-size:var(--page-control);max-inline-size:100%}
+.workshop-unified .wbel-draft [data-draft-pool] li small{color:var(--page-secondary)}
+.workshop-unified .wbel-draft [data-draft-pool] button{min-inline-size:3.25rem}
+.workshop-unified .wbel-draft-controls select{min-inline-size:6rem}
+@media(min-width:681px){
+  .workshop-unified .workshop-tool-switch:has(>[data-direction=previous]):has(>[data-direction=next]){
+    grid-template-columns:minmax(8rem,12rem) minmax(0,1fr) minmax(8rem,12rem);
+  }
+  .workshop-unified .workshop-tool-switch:has(>[data-direction=previous]):not(:has(>[data-direction=next])){
+    grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);
+  }
+}
+.workshop-unified .workshop-tool-switch .workshop-tool-link{height:auto;min-block-size:2.75rem}
+@media(max-width:680px){
+  .workshop-unified{--page-control:2.75rem}
+  .workshop-unified .workshop-tool-switch:has(>[data-direction]){grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+  .workshop-unified .workshop-tool-switch>.workshop-jump{grid-row:1;grid-column:1/-1}
+  .workshop-unified .workshop-tool-switch>[data-direction=previous]{grid-row:2;grid-column:1;justify-self:start}
+  .workshop-unified .workshop-tool-switch>[data-direction=next]{grid-row:2;grid-column:2;justify-self:end}
+  .workshop-unified .workshop-tool-switch .workshop-tool-link{inline-size:100%;font-size:.85rem;text-align:center;padding:.35rem .25rem}
+  .workshop-reference-heading .hero-inner{gap:.5rem}
+  .workshop-page-emblem{inline-size:2.25rem;block-size:2.25rem;flex-basis:2.25rem}
+  .workshop-filter-panel{padding:.45rem}
+  .workshop-unified .party-pick-dialog .party-pick-option{min-block-size:2.75rem}
+  .workshop-unified .wbel-organizer>section{padding:.65rem}
+}
+.workshop-unified .formation-grid[data-formation-size="5"] :is(.formation-quest-summary,.formation-quest-stat-breakdown){
+  min-inline-size:0;line-height:1.28;
+}
+.workshop-unified .formation-grid[data-formation-size="5"] :is(.formation-quest-summary,.formation-quest-stat-breakdown) dd{
+  font-variant-numeric:tabular-nums;
+}
+.workshop-unified .wbel-cost-context{color:var(--page-gold);font-variant-numeric:tabular-nums;font-weight:680}
+.workshop-effect-name{min-inline-size:0;display:flex;align-items:center;gap:.38rem}
+.workshop-effect-name h3{margin:0;overflow-wrap:anywhere}
+.workshop-effect-example{border-inline-start:2px solid var(--page-rule);margin:.35rem 0;padding:.18rem .55rem;color:var(--page-secondary)}
+.workshop-effect-example small,.effect-guide-summary>small{font-weight:650;color:var(--page-gold)}
+.workshop-effect-example p{margin:.2rem 0}
+
+/* Workshop color system: quiet warm neutrals for surface hierarchy; brass for action and focus. */
+.workshop-shell.workshop-unified {
+  color-scheme:dark;
+  --workshop-bg:#191819;
+  --workshop-frame:#3e3328;
+  --workshop-panel:#3e3328;
+  --workshop-raised:#3e3328;
+  --workshop-ink:#f8efe3;
+  --workshop-muted:#d1c1b5;
+  --workshop-link:#f2d39c;
+  --workshop-link-hover:#ffe8c1;
+  --workshop-outline:#9d8978;
+  --workshop-divider:#594d51;
+  --workshop-focus:#ffdb90;
+  --workshop-danger:#ffc5ca;
+  --workshop-success:#b9e5ce;
+  --page-text:var(--workshop-ink);
+  --page-secondary:var(--workshop-muted);
+  --page-gold:var(--workshop-link);
+  --page-inset:var(--workshop-panel);
+  --page-button:var(--workshop-raised);
+  --page-rule:var(--workshop-outline);
+  --page-rule-soft:var(--workshop-divider);
+  background:var(--workshop-bg);
+  color:var(--workshop-ink);
+}
+.workshop-shell.workshop-unified #workshop-content{background:var(--workshop-bg)}
+.workshop-shell.workshop-unified #workshop-content :is(.canvas.client-frame,.canvas.reference-catalog){
+  background:var(--workshop-frame);
+  color:var(--workshop-ink);
+  border-color:var(--workshop-divider);
+  box-shadow:0 3px 12px #09080a;
+}
+.workshop-shell.workshop-unified #workshop-content :is(.client-titlebar,.workshop-reference-heading){
+  background:var(--workshop-panel);
+  color:var(--workshop-ink);
+  border-color:var(--workshop-divider);
+  box-shadow:none;
+}
+.workshop-shell.workshop-unified #workshop-content :is(.workshop-page-lead,.reference-catalog-note,.team-footnote,.source-note){
+  color:var(--workshop-muted);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.wbel-organizer>section,.wbel-public-notice,.wbel-draft-board>section,.wbel-check,.wbel-draft-bar,.roster-filters,.workshop-filter-panel,.effect-guide-category,.rework-section,.release-workstream){
+  background:var(--workshop-panel);
+  color:var(--workshop-ink);
+  border-color:var(--workshop-divider);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.wbel-organizer-cases>li,.wbel-organizer .wbel-evidence-table,.wbel-rules,.effect-guide-card,.map-facts,.rework-today-box){
+  background:var(--workshop-frame);
+  border-color:var(--workshop-divider);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.formation-grid,.formation-card,.formation-card .formation-left,.formation-card .formation-right){
+  background:var(--workshop-panel);
+  color:var(--workshop-ink);
+  border-color:var(--workshop-divider);
+  box-shadow:none;
+}
+.workshop-shell.workshop-unified #workshop-content :is(.damage-calc,.turn-tool) {
+  --damage-surface:var(--workshop-panel);
+  --damage-inset:var(--workshop-frame);
+  --damage-rule:var(--workshop-divider);
+  --damage-accent:var(--workshop-link);
+  --damage-muted:var(--workshop-muted);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.party-settings-dialog,.commander-dialog,.party-pick-dialog,.party-board-dialog,.client-stats-dialog,.catalog-try-dialog){
+  background:var(--workshop-panel);
+  color:var(--workshop-ink);
+  border-color:var(--workshop-outline);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.wbel-content,.reference-catalog,.rework-body,.workshop-release-day) a:not(.button,.card,.roster-choice,.workshop-workflow-tile,.active,.is-selected){
+  color:var(--workshop-link);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.wbel-content,.reference-catalog,.rework-body,.workshop-release-day) a:not(.button,.card,.roster-choice,.workshop-workflow-tile,.active,.is-selected):hover{
+  color:var(--workshop-link-hover);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.wbel-content,.wbel-check,.roster-filters,.workshop-filter-panel,.release-tab-panel,.workshop-global-search) :is(select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=file])){
+  background:var(--workshop-bg);
+  color:var(--workshop-ink);
+  border-color:var(--workshop-outline);
+}
+.workshop-shell.workshop-unified #workshop-content :is(a,button,summary,input,select,[tabindex]):focus-visible{outline-color:var(--workshop-focus)}
+.workshop-shell.workshop-unified #workshop-content .wbel-banned-overlay{color:var(--workshop-danger)}
+@media (forced-colors:active){
+  .workshop-shell.workshop-unified #workshop-content :is(a,button,summary,input,select,[tabindex]):focus-visible{outline-color:Highlight}
+}
+
+/* Match the page field; keep navigation, title bars, artwork and portrait wells intact. */
+.workshop-shell.workshop-unified #workshop-content .unit-canvas{
+  background:var(--workshop-frame);
+}
+/* Give the two rows their own full-width wrapper, independent of form fields. */
+.workshop-shell.workshop-unified #workshop-content .roster-browser form[data-unit-filters]{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:.45rem;
+  inline-size:100%;box-sizing:border-box;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser form[data-unit-filters] .roster-icon-filters{
+  display:flex;flex-direction:column;align-items:center;gap:.25rem;min-inline-size:0;
+  flex:0 0 100%;order:-1;inline-size:100%;max-inline-size:100%;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] :is(.element-filters,.roster-job-row,.job-group-filters){
+  justify-content:center;inline-size:100%;max-inline-size:100%;margin-inline:0;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] .roster-query{
+  flex:0 1 25rem;min-inline-size:min(12rem,100%);
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] :is(.roster-query,.roster-sort,.roster-more-filters,.filter-actions){
+  max-inline-size:100%;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] :is(.roster-more-filters>summary,.roster-job-toggle,.filter-actions button,.filter-actions a,.roster-toggle-button){
+  color:var(--workshop-ink);background:var(--workshop-panel);border:1px solid var(--workshop-outline);box-shadow:none;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] :is(.roster-more-filters>summary,.roster-job-toggle,.filter-actions button,.filter-actions a,.roster-toggle-button):is(:hover,:focus-visible){
+  background:var(--workshop-bg);border-color:var(--workshop-focus);
+}
+.workshop-shell.workshop-unified #workshop-content :is(.esper-filters .element-filters,.workshop-search-types){
+  justify-content:center;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] .roster-choice{
+  background:var(--workshop-panel);color:var(--workshop-ink);border-color:var(--workshop-outline);box-shadow:none;
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] .roster-choice:is(:hover,[aria-current="true"]){
+  background:var(--workshop-bg);border-color:var(--workshop-focus);
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] .roster-choice[aria-current="true"]{
+  box-shadow:inset 0 -2px 0 var(--workshop-focus);
+}
+
+/* Common in-page control chrome. Preserve illustrations and battle/UI state colors. */
+.workshop-shell.workshop-unified #workshop-content :is(
+  .client-enamel,.button,.roster-more-filters>summary,.reference-mobile-filters>summary,
+  .release-tab-bar>a,.workshop-workflow-tile,.workshop-search-types>a,.filter-actions>button
+):not(.attack-tag,[data-map-turn-aim],[data-map-turn-command],[data-map-turn-portrait-target]){
+  color:var(--workshop-ink);background:var(--workshop-panel);border-color:var(--workshop-outline);
+  box-shadow:none;
+}
+.workshop-shell.workshop-unified #workshop-content :is(
+  .client-enamel,.button,.roster-more-filters>summary,.reference-mobile-filters>summary,
+  .release-tab-bar>a,.workshop-workflow-tile,.workshop-search-types>a,.filter-actions>button
+):is(:hover,:focus-visible,[aria-current="page"],[aria-pressed="true"],.is-primary):not(.attack-tag,[data-map-turn-aim],[data-map-turn-command],[data-map-turn-portrait-target]){
+  color:var(--workshop-link-hover);background:var(--workshop-bg);border-color:var(--workshop-focus);
+}
+.workshop-shell.workshop-unified #workshop-content :is(
+  .roster-filters,.reference-catalog,.team-form,.damage-calc,.friend-map-catalog,
+  .formation-matchup,.effects-guide-canvas,.rework-tracker,.wbel-page
+) :is(select,input[type=search],input[type=number],input[type=text],textarea){
+  color:var(--workshop-ink);background:var(--workshop-bg);border-color:var(--workshop-outline);
+}
+.workshop-shell.workshop-unified #workshop-content :is(
+  .unit-canvas,.client-frame,.reference-catalog,.workshop-home,.horizontal-roster,.workshop-search-page,
+  .workshop-release-page,.workshop-suggestions,.wbel-content
+){color:var(--workshop-ink)}
+.workshop-shell.workshop-unified #workshop-content :is(
+  .unit-canvas,.canvas.client-frame,.canvas.reference-catalog,.workshop-search-page,
+  .horizontal-roster,.workshop-suggestions
+){background:var(--workshop-panel)}
+
+/* Small lift for controls and contained panels, not for text or artwork. */
+.workshop-shell.workshop-unified{
+  --workshop-shadow-control:0 1px 2px rgb(12 9 8 /.56);
+  --workshop-shadow-panel:0 2px 5px rgb(12 9 8 /.41);
+}
+.workshop-shell.workshop-unified #workshop-content :is(
+  .canvas.client-frame,.canvas.reference-catalog,.client-titlebar,.workshop-reference-heading,
+  .roster-filters,.workshop-filter-panel,.formation-card,.damage-panel,.battle-tool-card,.rework-section,
+  .wbel-organizer>section,.wbel-public-notice,.wbel-draft-board>section,.wbel-check,.reference-catalog .card,
+  .party-pick-dialog,.client-stats-dialog,.catalog-try-dialog,.formation-edit-dialog
+){box-shadow:var(--workshop-shadow-panel)}
+.workshop-shell.workshop-unified #workshop-content :is(
+  .client-enamel,.button,.roster-more-filters>summary,.roster-choice,.reference-mobile-filters>summary,
+  .release-tab-bar>a,.workshop-workflow-tile,.workshop-search-types>a,.filter-actions>button,
+  .wbel-draft-controls>button,.wbel-organizer button,select,input[type=search],input[type=number],input[type=text],textarea
+):not(.attack-tag,[data-map-turn-aim],[data-map-turn-command],[data-map-turn-portrait-target]){
+  box-shadow:var(--workshop-shadow-control);
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser [data-unit-filters] .roster-choice[aria-current="true"]{
+  box-shadow:var(--workshop-shadow-control),inset 0 -2px 0 var(--workshop-focus);
+}
+@media (forced-colors:active){
+  .workshop-shell.workshop-unified{--workshop-shadow-control:none;--workshop-shadow-panel:none}
+}
+
+/* SLU page headings: compact, centered, with color and art left intact.
+   Apply to page titles, not section headings or dialog labels. */
+.workshop-shell.workshop-unified #workshop-content {
+  --workshop-title-size:clamp(1.15rem,.95rem + .7vw,1.48rem);
+  --workshop-title-font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.workshop-shell.workshop-unified #workshop-content h1{
+  min-inline-size:0;
+  margin:0;
+  color:var(--workshop-ink);
+  font:650 var(--workshop-title-size)/1.2 var(--workshop-title-font);
+  letter-spacing:-.01em;
+  text-shadow:none;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar{
+  block-size:auto;
+  min-block-size:0;
+  padding:.48rem .65rem;
+  row-gap:.26rem;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar>h1{
+  grid-area:1/1;
+  justify-self:center;
+}
+.workshop-shell.workshop-unified #workshop-content :is(.workshop-page-lead:not(.workshop-maker-note),.workshop-home-intro){
+  margin:.18rem auto 0;
+  max-inline-size:min(100%,64ch);
+  text-align:center;
+  color:var(--workshop-muted);
+  font:400 .83rem/1.35 var(--workshop-title-font);
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar>.workshop-page-lead{margin:0}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar .unit-identity{
+  grid-area:1/1;
+  justify-self:center;
+  max-inline-size:100%;
+}
+.workshop-shell.workshop-unified #workshop-content :is(.unit-identity h1,.unit-identity-facts){justify-content:center}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel)>:is(h1,.unit-identity){
+  grid-area:1/1/2/-1;
+}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel)>.client-enamel:first-child{
+  grid-area:2/1;justify-self:start;
+}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel)>:is(.client-enamel:not(:first-child),[data-party-copy]){
+  grid-area:2/2;justify-self:end;
+}
+.workshop-shell.workshop-unified #workshop-content .damage-title-links{
+  grid-area:3/1;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.3rem;
+  max-inline-size:100%;
+  margin:0;
+}
+.workshop-shell.workshop-unified #workshop-content .workshop-reference-heading{
+  padding:0;min-block-size:0;block-size:auto;
+}
+.workshop-shell.workshop-unified #workshop-content .workshop-reference-heading .hero-inner{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  inline-size:100%;
+  justify-items:center;
+  padding:.5rem .65rem;
+}
+.workshop-shell.workshop-unified #workshop-content .workshop-reference-heading h1{
+  display:flex;justify-content:center;align-items:center;column-gap:.45rem;
+}
+.workshop-shell.workshop-unified #workshop-content .workshop-reference-heading .workshop-page-emblem{
+  inline-size:1.6rem;block-size:1.6rem;flex:0 0 1.6rem;
+  background:none;border:0;
+}
+.workshop-shell.workshop-unified #workshop-content .formation-heading-copy{max-inline-size:100%}
+.workshop-shell.workshop-unified #workshop-content .formation-header-identity:has(>.formation-heading-copy){
+  flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+}
+.workshop-shell.workshop-unified #workshop-content .formation-heading-copy{grid-area:1/1}
+.workshop-shell.workshop-unified #workshop-content .workshop-home-hero-copy{text-align:center;padding:.55rem .7rem}
+.workshop-shell.workshop-unified #workshop-content .reference-catalog .hero:not(.workshop-reference-heading) .hero-inner{
+  text-align:center;justify-content:center;
+}
+@media(min-width:620px){
+  .workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel){
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+  }
+  .workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel)>:is(h1,.unit-identity){grid-area:1/2}
+  .workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel)>.client-enamel:first-child{grid-area:1/1}
+  .workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.client-enamel)>:is(.client-enamel:not(:first-child),[data-party-copy]){grid-area:1/3}
+  .workshop-shell.workshop-unified #workshop-content .damage-title:has(.damage-title-links){
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+  }
+  .workshop-shell.workshop-unified #workshop-content .damage-title>h1{grid-area:1/2}
+  .workshop-shell.workshop-unified #workshop-content .damage-title-links{display:contents}
+  .workshop-shell.workshop-unified #workshop-content .damage-title-links>a:first-child{grid-area:1/1;justify-self:start}
+  .workshop-shell.workshop-unified #workshop-content .damage-title-links>a:not(:first-child){grid-area:1/3;justify-self:end}
+}
+
+/* Keep an advanced disclosure and its live/standard form actions in one
+   leading-edge group; no visual reordering or relocated focus targets. */
+.workshop-unified #workshop-content .workshop-filter-dock{
+  display:flex;align-items:flex-start;justify-content:flex-start;flex-wrap:wrap;
+  gap:.42rem .55rem;min-inline-size:0;max-inline-size:100%;
+}
+.workshop-unified #workshop-content .workshop-filter-dock>details,
+.workshop-unified #workshop-content .workshop-filter-dock>.workshop-filter-disclosures{
+  flex:0 1 auto;min-inline-size:0;max-inline-size:100%;margin:0;
+}
+.workshop-unified #workshop-content .workshop-filter-dock > .filter-actions,
+.workshop-unified #workshop-content .reference-catalog-filters > .filter-actions.workshop-action-row{
+  align-self:flex-start;justify-content:flex-start;justify-self:start;gap:.4rem;flex-wrap:wrap;margin:0;
+}
+.workshop-unified #workshop-content .workshop-filter-dock details[open]{
+  max-inline-size:100%;
+}
+.workshop-unified #workshop-content .workshop-filter-disclosures{
+  display:flex;flex-wrap:wrap;gap:.4rem;
+}
+.workshop-unified #workshop-content .workshop-filter-dock :is(.vc-more-filters,.esper-more-filters,.gear-filters)>summary{
+  min-block-size:2.35rem;inline-size:fit-content;max-inline-size:100%;box-sizing:border-box;align-content:center;
+}
+
+/* Match stays immediately after the effect choices instead of drifting into
+   spare whitespace on the far right. Radios remain visible native controls. */
+.workshop-unified #workshop-content .vc-featured{
+  display:grid;justify-items:start;gap:.36rem;inline-size:100%;
+}
+.workshop-unified #workshop-content .vc-featured-group{
+  gap:.28rem .35rem;min-inline-size:0;max-inline-size:100%;
+}
+.workshop-unified #workshop-content .vc-featured-group>strong{
+  flex:0 0 9.1rem;margin:0;
+}
+.workshop-unified #workshop-content .vc-effect-logic{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .65rem;padding:.25rem .4rem .35rem;
+  margin:0;min-inline-size:0;max-inline-size:100%;border:1px solid var(--page-rule-soft);border-radius:var(--page-radius);
+}
+.workshop-unified #workshop-content .vc-effect-logic legend{
+  inline-size:auto;padding-inline:.2rem;margin:0;font-size:.79rem;
+}
+.workshop-unified #workshop-content .vc-effect-logic label{
+  display:inline-flex;align-items:center;gap:.28rem;min-inline-size:0;max-inline-size:100%;cursor:pointer;
+}
+.workshop-unified #workshop-content .vc-effect-logic input[type=radio]{
+  inline-size:1rem;block-size:1rem;min-block-size:0;margin:0;accent-color:var(--workshop-focus);
+}
+.workshop-unified #workshop-content .vc-effect-logic label:has(:focus-visible){
+  outline:2px solid var(--workshop-focus);outline-offset:.12rem;border-radius:.15rem;
+}
+
+/* Keep actions with their local search/summary controls in the shared pickers. */
+.workshop-unified #workshop-content :is(.stat-picker-summary,.party-pick-results-head){
+  justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:.4rem .6rem;
+}
+.workshop-unified #workshop-content :is(.stat-picker-summary,.party-pick-results-head)>p{
+  margin-block:0;min-inline-size:0;
+}
+.workshop-unified #workshop-content .party-pick-pages{
+  justify-content:flex-start;gap:.42rem;flex-wrap:wrap;
+}
+@media(max-width:640px){
+  .workshop-unified #workshop-content .vc-featured-group>strong{flex-basis:100%}
+  .workshop-unified #workshop-content .vc-effect-logic label{min-block-size:2.3rem}
+  .workshop-unified #workshop-content .workshop-filter-dock :is(.vc-more-filters,.roster-more-filters,.esper-more-filters,.gear-filters)>summary{
+    min-block-size:2.75rem;align-content:center;
+  }
+}
+
+/* Reference identity: one accent per route; the original game art stays decorative. */
+.workshop-unified [data-catalog-accent="equipment"]{--catalog-accent:#e1b676}
+.workshop-unified [data-catalog-accent="espers"]{--catalog-accent:#9bd4bd}
+.workshop-unified [data-catalog-accent="vision-cards"]{--catalog-accent:#c4b9ed}
+.workshop-shell.workshop-unified .player-nav a[data-catalog-accent] .workshop-menu-glyph,
+.workshop-shell.workshop-unified .workshop-reference-heading[data-catalog-accent] .workshop-page-emblem{
+  color:var(--catalog-accent);
+}
+.workshop-unified .workshop-reference-heading[data-catalog-accent]{position:relative;isolation:isolate;overflow:clip}
+.workshop-unified .workshop-catalog-header-art{
+  position:absolute;inset-block:0;inset-inline-end:0;width:min(50%,27rem);height:100%;
+  object-fit:cover;object-position:center;opacity:.11;pointer-events:none;z-index:-1;
+  mask-image:linear-gradient(to right,transparent,black 72%);
+}
+.workshop-unified .workshop-reference-heading[data-catalog-accent="equipment"] .workshop-catalog-header-art,
+.workshop-unified .workshop-reference-heading[data-catalog-accent="espers"] .workshop-catalog-header-art{object-fit:contain;object-position:right}
+.workshop-unified .reference-catalog :is(.equipment-tile-art,.vc-tile-art,.esper-catalog-identity .catalog-thumbnail){
+  background:#2f271f;border:1px solid var(--page-rule);border-radius:var(--page-radius);overflow:hidden;
+}
+.workshop-unified .reference-catalog :is(.equipment-tile-art img,.vc-tile-art .catalog-thumbnail,.esper-catalog-identity .catalog-thumbnail){
+  box-sizing:border-box;padding:.2rem;object-fit:contain;object-position:center;
+}
+.workshop-unified .reference-catalog .esper-catalog-identity .catalog-thumbnail{flex-shrink:0}
+
+.workshop-shell.workshop-unified #workshop-content>.workshop-global-search[data-workshop-header-composed]>.workshop-header-cue{
+  box-sizing:border-box;min-inline-size:0;inline-size:100%;max-inline-size:none;
+  grid-column:1/-1;grid-row:2;justify-self:stretch;padding:0;margin:0;
+  text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+@media(max-width:800px){
+  .workshop-shell.workshop-unified #workshop-content>.workshop-global-search[data-workshop-header-composed]:has(>[data-direction])>.workshop-header-cue{grid-row:3}
+}

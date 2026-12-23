@@ -1,0 +1,221 @@
+/* Apply identical spacing and keyboard affordances in both roster browsers. */
+.roster-browser [data-unit-filters] :is(input,select){max-inline-size:100%}
+.roster-browser [data-unit-filters] .roster-choice[aria-current="true"]{
+  outline:2px solid #f9d998;outline-offset:-3px
+}
+.roster-browser .roster-tile:focus-visible .roster-portrait::after{
+  border-color:#ffe4a4;box-shadow:inset 0 0 0 2px #ffe4a4
+}
+/* Keep the Cost badge centered inside the footer, instead of projecting above it. */
+.roster-browser .roster-tile .card-copy .roster-cost{
+  position:static;inset:auto;transform:none;justify-self:center;align-self:center;
+  margin:0;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.roster-browser .roster-tile .card-copy h3{overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:560px){
+  /* An expanded filter is a normal flow panel, not another scroll surface over results. */
+  .roster-browser [data-unit-filters]{
+    grid-template-areas:"elements elements" "groups groups" "search sort" "actions actions" "more more";
+    grid-template-columns:minmax(0,1fr) minmax(0,.8fr)
+  }
+  .roster-browser [data-unit-filters] .roster-more-filters{justify-self:stretch;min-inline-size:0}
+  .roster-browser [data-unit-filters] .roster-more-filters .roster-filter-fields{
+    position:static;width:auto;max-inline-size:none;max-block-size:none;overflow:visible;
+    margin-block-start:.3rem;box-shadow:none
+  }
+  .roster-browser [data-unit-filters] .filter-actions{flex-wrap:wrap}
+}
+@media(max-width:350px){
+  .roster-browser [data-unit-filters] .roster-more-filters .roster-filter-fields{grid-template-columns:minmax(0,1fr)}
+}
+.dossier-style .dossier-formation-basics dd{font-variant-numeric:tabular-nums}
+.dossier-style .dossier-formation-basics > [data-dossier-stat]{column-gap:.15rem}
+.dossier-style .dossier-formation-basics > [data-dossier-stat] dt{padding-inline:.18rem}
+.dossier-style .unit-identity-facts .unit-identity-job{flex-wrap:wrap;min-inline-size:0}
+.dossier-style .unit-identity-facts .unit-identity-weapon{white-space:normal;overflow-wrap:break-word}
+.dossier-style .client-inspector .report-tabs a:focus-visible{
+  outline:2px solid #f9d998;outline-offset:-3px
+}
+@media(max-width:350px){
+  .dossier-style .dossier-formation-basics[aria-label="Basic unit and area resistance"]{grid-template-columns:minmax(0,1fr)}
+}
+
+/* PfM, SLLU and PFV: roster and dossier controls at phone widths only. */
+@media(max-width:600px){
+  .roster-browser .client-titlebar,
+  .unit-dossier .client-titlebar{
+    min-block-size:0;height:auto;grid-auto-rows:auto;align-content:start;
+    gap:.4rem;padding:.5rem;
+  }
+  .roster-browser .client-titlebar{grid-template-columns:minmax(0,1fr)}
+  .unit-dossier .client-titlebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roster-browser .client-titlebar h1,.unit-dossier .client-titlebar .unit-identity{
+    order:-1;grid-column:1/-1
+  }
+  .workshop-client :is(.roster-browser,.unit-dossier) .client-titlebar .client-enamel{
+    justify-self:stretch;min-inline-size:0;max-inline-size:100%;
+    min-block-size:2.75rem;white-space:normal;overflow-wrap:break-word;padding:.3rem;
+    font-size:.9rem;line-height:1.2;
+  }
+  .client-frame.roster-browser .listing{margin-block-start:.4rem;padding:.38rem}
+  .roster-browser [data-unit-filters]{
+    position:static;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    grid-template-areas:"search sort" "elements elements" "groups groups" "more more" "actions actions";
+    --roster-control-height:2.75rem;gap:.36rem;padding:.32rem;min-inline-size:0;
+  }
+  .roster-browser [data-unit-filters] .roster-job-row{display:block}
+  .roster-browser [data-unit-filters] :is(.element-filters,.job-group-filters){
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;
+    inline-size:100%;max-inline-size:none;
+  }
+  .roster-browser [data-unit-filters] :is(.element-filters,.job-group-filters) .roster-choice{
+    inline-size:100%;min-block-size:2.75rem;margin:0;
+  }
+  .roster-browser [data-unit-filters] :is(.element-filters,.job-group-filters) .roster-choice[aria-current="true"]{
+    outline-offset:-3px;outline-color:#ffe9b8;
+  }
+  .roster-browser [data-unit-filters] :is(.roster-query input,.roster-sort select,.roster-filter-fields input,.roster-filter-fields select){
+    font-size:1rem;min-block-size:2.75rem;
+  }
+  .roster-browser [data-unit-filters] .roster-sort select{padding-inline-start:.42rem}
+  .roster-browser [data-unit-filters] :is(.roster-query,.roster-sort,.roster-filter-fields label){
+    min-inline-size:0;align-self:end;font-size:.875rem;
+  }
+  .roster-browser [data-unit-filters] .roster-more-filters{justify-self:stretch;min-inline-size:0}
+  .roster-browser [data-unit-filters] .roster-more-filters .roster-filter-fields{
+    position:static;inline-size:auto;max-inline-size:none;max-block-size:none;overflow:visible;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));box-shadow:none;
+  }
+  .roster-browser [data-unit-filters] .filter-actions{flex-wrap:wrap}
+  .roster-browser [data-unit-filters] .filter-actions > :not([hidden]){flex:1 1 auto}
+  .client-frame.roster-browser .grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:.4rem
+  }
+  .roster-browser .grid .roster-tile{
+    inline-size:100%;height:100%;aspect-ratio:auto;padding:0;border-radius:.25rem
+  }
+  .roster-browser .roster-portrait{display:grid;grid-template-rows:auto 1fr;min-inline-size:0;aspect-ratio:auto}
+  .roster-browser .roster-image-pane{aspect-ratio:1}
+  .roster-browser .roster-sideways-board .roster-image-pane{aspect-ratio:5 / 4}
+  .roster-browser .roster-tile .card-copy{
+    position:relative;inset:auto;min-inline-size:0;padding:.22rem .24rem .32rem;
+    background:#251a13;border-block-start:1px solid #988260;
+  }
+  .roster-browser .roster-tile:is(:hover,:focus-visible) .card-copy{background:#38271c}
+  .roster-browser .roster-tile .card-copy h3{font-size:.9rem;line-height:1.2;padding-inline:.34rem}
+  .roster-browser :is(.roster-epithet,.roster-tile .card-copy .roster-job){
+    font-size:.8rem;line-height:1.2;white-space:normal;overflow:visible;overflow-wrap:break-word;
+  }
+  .roster-browser .roster-tile .card-copy .roster-cost{font-size:.78rem;text-align:center;margin-block-start:auto}
+  .roster-browser .roster-tile .card-copy .roster-relation{display:none}
+  .dossier-style .unit-identity{inline-size:100%;gap:.32rem}
+  .dossier-style .unit-identity h1{font-size:clamp(1.3rem,6vw,1.65rem);line-height:1.15}
+  .dossier-style .unit-identity-facts{flex-basis:100%;gap:.26rem .4rem;font-size:.88rem}
+  .dossier-style .unit-identity-facts .unit-identity-job{
+    padding-inline-start:0;border-inline-start:0;flex-basis:100%;gap:.2rem .36rem
+  }
+  .dossier-style .client-columns{gap:.45rem}
+  .dossier-style .client-summary .profile-hero-with-info{
+    grid-template-columns:minmax(4.125rem,27%) minmax(0,1fr);gap:.4rem;padding:.35rem
+  }
+  .dossier-style .client-summary .profile-hero-with-info .unit-art{height:auto;min-block-size:5.4rem}
+  .dossier-style .profile-hero-with-info #report-unit-details .unit-fields>div{gap:.25rem;grid-template-columns:auto minmax(0,1fr)}
+  .dossier-style .profile-hero-with-info #report-unit-details .unit-fields :is(dt,dd){font-size:.86rem;line-height:1.35}
+  .dossier-style .profile-hero-with-info #report-unit-details .unit-fields dd{overflow-wrap:break-word}
+  .dossier-style .dossier-formation-basics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dossier-style .dossier-formation-basics > div{min-block-size:1.85rem;column-gap:.25rem}
+  .dossier-style .dossier-formation-basics dt{white-space:normal;overflow-wrap:break-word}
+  .dossier-style .dossier-formation-basics[aria-label="Basic unit and area resistance"]{grid-template-columns:minmax(0,1fr)}
+  .dossier-style .client-inspector .report-tabs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  }
+  .dossier-style .client-inspector .report-tabs a{
+    min-inline-size:0;overflow-wrap:break-word;min-block-size:2.75rem;
+    padding:.28rem;font-size:.88rem;white-space:normal;line-height:1.25;
+  }
+  .dossier-style .client-stat-title .button,.dossier-style .attack-row-summary,
+  .dossier-style .skill-menu button,.dossier-style .dossier-support-group .ability-name-button{
+    min-block-size:2.75rem;
+  }
+  .dossier-style .client-stat-title .button{max-inline-size:100%;white-space:normal}
+  .dossier-style .attack-row-name{font-size:.95rem;overflow-wrap:break-word}
+  .dossier-style .ability-description-copy{font-size:.95rem;line-height:1.5}
+  .dossier-style .attack-tag{max-inline-size:100%;white-space:normal;font-size:.8rem}
+  .dossier-style .client-stats-dialog{
+    box-sizing:border-box;width:calc(100% - .5rem);max-height:calc(100dvh - .5rem);padding:.25rem;
+  }
+  .dossier-style .client-modal-title .button,.dossier-style .stats-sheet-actions .button{
+    min-block-size:2.75rem;white-space:normal;max-inline-size:100%;
+  }
+  .dossier-style .client-modal-body{overscroll-behavior:contain}
+}
+@media(min-width:375px) and (max-width:600px){
+  .roster-browser [data-unit-filters] :is(.element-filters,.job-group-filters){grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* Both browsers: give results back the first screen without removing job icons. */
+.roster-browser [data-roster-job-toggle][hidden]{display:none}
+@media(max-width:600px){
+  .roster-browser [data-unit-filters] .roster-job-row[data-job-collapsed] .job-group-filters{display:none}
+  .roster-browser [data-unit-filters] .roster-job-toggle:not([hidden]){
+    display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+    min-block-size:2.75rem;inline-size:100%;padding:.28rem .55rem;text-align:start;white-space:normal;
+  }
+  .roster-browser .roster-job-toggle [data-roster-job-value]{margin-inline-start:auto;overflow-wrap:anywhere}
+  .roster-browser .roster-job-toggle::after{content:'▾';flex:none}
+  .roster-browser .roster-job-toggle[aria-expanded="true"]::after{content:'▴'}
+  .roster-browser .roster-job-toggle[aria-expanded="true"]+.job-group-filters{margin-block-start:.25rem}
+}
+
+/* The regular Vertical browser packs five cards when the results pane can fit them.
+   Measure the pane, not the screen, to account for the Workshop sidebar. */
+@media(min-width:601px){
+  .roster-browser .listing:has(>form[action="/units"]) > [data-roster-results]{
+    container:regular-unit-roster / inline-size
+  }
+  @container regular-unit-roster (min-width:33rem){
+    .roster-browser .listing > [data-roster-results] .roster-portrait-grid{--roster-columns:3}
+  }
+  @container regular-unit-roster (min-width:45rem){
+    .roster-browser .listing > [data-roster-results] .roster-portrait-grid{--roster-columns:4}
+  }
+  @container regular-unit-roster (min-width:57rem){
+    .roster-browser .listing > [data-roster-results] .roster-portrait-grid{--roster-columns:5}
+  }
+  .roster-browser .listing:has(>form[action="/units"]) > [data-roster-results] .roster-portrait-grid{
+    --roster-column-count:var(--roster-columns,2);
+    max-inline-size:calc(var(--roster-column-count) * 320px + (var(--roster-column-count) - 1) * var(--roster-gap));
+    margin-inline:auto;
+  }
+  .roster-browser .listing:has(>form[action="/units"]) > [data-roster-results] .roster-portrait-grid > .roster-tile,
+  .roster-browser .listing:has(>form[action="/units"]) > [data-roster-results] .roster-portrait-grid > .roster-tile-group{
+    flex-basis:calc((100% - (var(--roster-column-count) - 1) * var(--roster-gap)) / var(--roster-column-count))
+  }
+}
+
+/* Reserve the same footer row when the data has no listed unit cost. */
+.roster-browser .roster-tile .card-copy .roster-cost,
+.roster-browser .roster-tile .card-copy:not(:has(.roster-cost,.unit-kit-evidence))::after{
+  box-sizing:border-box;block-size:1.25rem;min-block-size:1.25rem;
+}
+.roster-browser .roster-tile .card-copy:not(:has(.roster-cost,.unit-kit-evidence))::after{
+  content:"";display:block;
+}
+
+/* Keep the original identity intact between fixed-width sibling controls. */
+.unit-identity.unit-roster-nav{display:grid;grid-template-columns:clamp(2.75rem,8vw,4.4rem) minmax(0,1fr) clamp(2.75rem,8vw,4.4rem);align-items:center;column-gap:clamp(.25rem,1vw,.75rem);inline-size:100%}
+.workshop-shell.workshop-unified #workshop-content .client-titlebar .unit-roster-nav>.unit-identity{grid-area:1/2;justify-self:stretch;justify-content:center;align-items:baseline}
+.unit-roster-nav>.unit-roster-arrow:first-child{grid-area:1/1}
+.unit-roster-nav>.unit-roster-arrow:last-child{grid-area:1/3}
+.unit-roster-arrow{display:grid;justify-items:center;align-content:center;gap:.18rem;min-inline-size:0;color:#fff3d8;text-align:center;text-decoration:none}
+.unit-roster-arrow-name{display:block;max-inline-size:100%;font:italic 500 .65rem/1.12 Georgia,serif;color:#ecd7ae;overflow-wrap:anywhere}
+.unit-roster-arrow-face{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.12rem;min-inline-size:2.75rem;min-block-size:2.75rem;border:1px solid #a68b60;border-radius:.28rem;background:#362b1e;font:700 1.25rem/1 system-ui,sans-serif}
+.unit-roster-arrow-face img{display:block;flex:none;width:clamp(1.16rem,4vw,1.75rem);height:clamp(1.16rem,4vw,1.75rem);object-fit:contain}
+.unit-roster-arrow:hover .unit-roster-arrow-face,.unit-roster-arrow:focus-visible .unit-roster-arrow-face{color:#fff;background:#523f28}
+.unit-roster-arrow:focus-visible{outline:2px solid #ffdf9c;outline-offset:2px;border-radius:.28rem}
+.unit-roster-arrow.is-unavailable{opacity:.37}
+@media(min-width:1050px){
+  .workshop-shell.workshop-unified #workshop-content .client-titlebar:has(>.unit-identity.unit-roster-nav){
+    grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);
+  }
+}

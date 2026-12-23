@@ -1,0 +1,27 @@
+{
+  "release": "1.0 Beta",
+  "local_source_build": 58,
+  "source_commit": "55c8e4e6a7cfc57e3713085ac0d1afd726086733",
+  "source_worktree": "local changes included, not Git HEAD alone",
+  "source_bundle_sha256": "22540a4fb17c3d75cca2932765bd3776ccf1d1ceb9a73c60740fbd0089117886",
+  "workbench_app_sha256": "35b60fb2619b79c1402323b46b16db81d14f0067e58350f2ab6566a5ed9a2b74",
+  "privacy_exclusions": [
+    "wbelAccuracyBuilt",
+    "wbelRoster",
+    "wbelSheetRows"
+  ],
+  "files_sha256": {
+    "offline-console-4200.mjs": "18e061b168bc997e7ee4701382dd3a655d2fddbfb942a39b6917333be3ed280a",
+    "README.txt": "5f4a0a475244cb3019a742b606c6bad7ec3e13a55bb82e0dc1b8c6416faa9991",
+    "Start Here.html": "a90da2f82762bad5c450040bac2a3830a979edd3297bfa6bc9041928da3bbf62",
+    "Start Workshop 4200.cmd": "6964cfc761d37f7e53bbd8e9b19019fb7a1b4d02727a615e5850ef65ccf04f36",
+    ".sites-checkout/scripts/check-wotv-edit-pack.py": "6ef464b336281a0373c3dfc5b2417aa92b7fc61b5713a50425fe991f2fae32c9",
+    ".sites-checkout/scripts/package-wotv-edit-pack.py": "66b57bf96cd50a4d2a0a8b05101d4ef3404a4c6029f4577dab048597fe1cd4a7",
+    ".sites-checkout/scripts/workbench-review-zip-local.mjs": "8c91261c373b75601b0a1463efcf5ba74ff681ed79f04689604c4de7feefa75b",
+    ".sites-checkout/scripts/workbench-review-zip-stdin.py": "eda8169dcf190d61a5e5b327d33c911f714d4c6aa62ff7e477d8498d79ef6a39",
+    ".sites-checkout/scripts/wotv_native_barrier.py": "a04ee86cacc8da4278d63bb0d9939a44d102a19b6f92e117b920a4baff4bb11e",
+    ".sites-checkout/scripts/wotv_native_piercing.py": "da4410cbcfcce5374d927807257cacfa3a86dc8e3e84f11f67d9c7084d8f1ca5",
+    ".sites-checkout/dist/server/index.js": "6f944da382269acdafd29dc1419908effa7391e27146cd4abd2f3de8b1ef8094",
+    ".sites-checkout/dist/server/package.json": "cdaa846ac83a68037e2f78e9d5cef0bbb82dd50fe29ef3cf650b31c3a2011c3b"
+  }
+}

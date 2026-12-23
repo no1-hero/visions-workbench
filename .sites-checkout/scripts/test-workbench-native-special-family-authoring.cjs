@@ -1,0 +1,33 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',uid='UN_FF7_P_BART',id='SK_FF7_BART_R_1',click=(h,n)=>h.getByRole('button',{name:n,exact:true}).click();
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const p=await b.newPage({viewport:{width:1440,height:920},acceptDownloads:false}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(16000);await p.route(/review-zip|download/i,r=>r.abort());
+ if(process.env.WB_SPECIAL_CANDIDATE){
+  const dir=process.env.WB_SPECIAL_CANDIDATE;
+  await p.route(root+'/app.js',r=>r.fulfill({path:path.join(dir,'app.js'),contentType:'application/javascript'}));
+  await p.route(root+'/data',async r=>{const res=await r.fetch(),model=await res.json();await r.fulfill({json:model})});
+ }
+ await p.goto(root+'?unit='+uid);const ready=()=>p.waitForFunction(()=>typeof data!=='undefined'&&data?.records&&unit?.id);await ready();
+ await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable reaction native scaling family');await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);await ready();
+ const d=p.locator('dialog[open]').last(),nav=p.getByRole('group',{name:'Unit dossier categories'});
+ const open=async()=>{await p.locator('#kitTab').click();await click(p.locator('#kit'),'Unit');const cats=await nav.getByRole('button').allTextContents();for(let i=0;i<cats.length;i++){if(!/abilit|reac|passiv|buff|support/i.test(cats[i]))continue;await nav.getByRole('button').nth(i).click();const c=p.locator('[data-dossier-skill="'+id+'"]').first();if(await c.count()&&await c.isVisible()){if(await c.getAttribute('open')===null)await c.locator(':scope > summary').click();await click(c,'Edit ability');await click(d,'Settings');return;}}throw Error('Reaction card not found')};
+ const snap=()=>p.evaluate(id=>{const src='Skill:'+id,original=data.records[src].raw,v=variants[unit.id],c=copies[v?.kit[src]]||Object.values(copies).find(c=>c.unit===unit.id&&c.source===src&&c.externalSkillFor?.panel),m=materializeFullFork(unit);return {source:original,edited:c?m['Skill:'+c.iname]:original,iname:c?.iname,issues:reviewTestLinks(unit).issues}},id);
+ const first=await snap();await open();
+ const select=d.locator('[data-path*="$specialScaling"]'),choice=await select.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent,disabled:x.disabled,raw:JSON.parse(x.value)})));
+ const variants=choice.filter(x=>!x.disabled&&x.raw.atk_base===102);console.log('102 variants',variants.map(x=>[x.label,x.raw.atk_type,x.raw.eff_type,x.raw.atk_det,x.raw.eff_val,x.raw.eff_val1]));
+ const levy=variants.find(x=>x.raw.atk_type===2&&x.raw.eff_type===3&&x.raw.eff_val===-40&&x.raw.eff_val1===-14);a(levy);a(variants.some(x=>x.raw.atk_type===1&&x.raw.eff_type===3&&!Object.hasOwn(x.raw,'atk_det')));
+ await select.selectOption(levy.value);const low=d.locator('[data-fixed-rank="eff_val"]'),high=d.locator('[data-fixed-rank="eff_val1"]');a.equal(await low.getAttribute('min'),'15');a.equal(await high.getAttribute('max'),'86');a.equal(await low.isEnabled(),true);a.equal(await high.isEnabled(),true);await low.fill('55');await high.fill('80');await click(d,'Save to TEST');if(await d.isVisible())throw Error(await d.locator('.test-edit-feedback').innerText());await p.reload();await ready();
+ const saved=await snap();a.deepEqual(saved.source,first.source);a.equal(saved.edited.atk_base,102);a.equal(saved.edited.atk_type,2);a.equal(saved.edited.eff_type,3);a.equal(saved.edited.eff_val,-45);a.equal(saved.edited.eff_val1,-20);a.equal(saved.edited.slot,4);a.equal(saved.edited.timing,5);a.deepEqual(saved.edited.s_buffs,first.source.s_buffs);a.deepEqual(saved.edited.t_buffs,first.source.t_buffs);a.deepEqual(saved.issues,[]);
+ if(!process.env.WB_SPECIAL_CANDIDATE){
+ const wait=p.waitForResponse(r=>r.url().endsWith('/unit-builder/import')&&r.request().method()==='POST');await click(p,'Formation View');const sent=await wait;a.equal(sent.status(),200,await sent.text());a.deepEqual(sent.request().postDataJSON().privateFormation.kitEditorGraph.rows['Skill:'+saved.iname],saved.edited);
+ const panel=p.locator('#workbenchFormationPanel');await panel.locator('.formation-grid').waitFor();
+ const calc=p.waitForResponse(r=>r.url().endsWith('/unit-builder/import')&&r.request().postDataJSON()?.privateFormation?.surface==='workbench-calculator');await click(panel,'Open TEST Calculator');const cr=await calc;a.equal(cr.status(),200,await cr.text());const forecast=await cr.json(),move=forecast.inputs.attackers[0].moves.find(x=>x.id===saved.iname);a.ok(move,'102 TEST reaction missing from Calculator');a.equal(move.source.kind,'reaction');a.deepEqual(move.damageState.reactionBase,{rate:100,stat:'MAG',absorbs:true});a.equal(move.modifier,80);
+ const picker=panel.locator('#damage-picker');await panel.locator('[data-forecast-pick="ability"]:visible').first().click();await picker.getByRole('button',{name:new RegExp('^'+move.name)}).first().click();const damage=panel.getByLabel('HP damage received',{exact:true}),artifact=panel.getByLabel('Artifact MAG (engine status)',{exact:true});{await panel.locator('[data-forecast-pick="target"]:visible').first().click();await picker.locator('[data-damage-picker-list]').getByRole('button',{name:/^Custom target/}).first().click();await p.keyboard.press('Escape');}
+ await p.waitForTimeout(1000);const summary=panel.locator('[data-damage-state-summary]');a.match(await summary.innerText(),/Enter received HP damage/);
+ for(const [x,y,z] of [[1000,200,'1,200'],[2000,200,'2,200'],[0,0,'0']]){await damage.fill(String(x));await artifact.fill(String(y));a.match(await summary.innerText(),new RegExp('Reaction base power: '+z+'\.'));a.equal(await panel.locator('[data-forecast-total]').innerText(),x===1000?'979':x===2000?'1,795':'0');}
+ await click(panel,'Back to Party Formation');await panel.locator('.formation-grid').waitFor();console.log('PASS actual 102 reaction Calculator base inputs 1200, 2200, zero, not an active command');
+
+ }
+ await open();a.equal(await low.inputValue(),'55');a.equal(await high.inputValue(),'80');await low.fill('14');a.equal(await low.evaluate(e=>e.validity.rangeUnderflow),true);await click(d,'Cancel');a.deepEqual(await snap(),saved);a.deepEqual(errors,[]);
+ console.log('PASS native 102 source variants incl Damage Levy + Knavish Mercenary, editable recorded raw range, out-of-range negative, exact reload'+(process.env.WB_SPECIAL_CANDIDATE?' (candidate app; Formation not tested)':' and Formation'));
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

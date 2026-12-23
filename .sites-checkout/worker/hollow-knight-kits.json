@@ -1,0 +1,887 @@
+{
+  "un-hk-p-horn": {
+    "name": "Hornet",
+    "rarity": "UR",
+    "element": "Light",
+    "weaponGroup": "KAT",
+    "portrait": "hk-hornet.png",
+    "mainJob": "Princess Protector",
+    "cost": 100,
+    "info": [
+      [
+        "Role / Archetype",
+        "Frontline Physical Attacker"
+      ],
+      [
+        "EX Job",
+        "Princess-Protector"
+      ],
+      [
+        "Subjob 1",
+        "Soldier"
+      ],
+      [
+        "Subjob 2",
+        "Trick Lancer"
+      ]
+    ],
+    "stats": [
+      [
+        "HP",
+        4680.0
+      ],
+      [
+        "TP",
+        119.0
+      ],
+      [
+        "AP",
+        121.0
+      ],
+      [
+        "ATK",
+        464.0
+      ],
+      [
+        "DEF",
+        5.0
+      ],
+      [
+        "SPR",
+        0.0
+      ],
+      [
+        "AGI",
+        60.0
+      ],
+      [
+        "MAG",
+        84.0
+      ],
+      [
+        "DEX",
+        210.0
+      ],
+      [
+        "LUCK",
+        236.0
+      ],
+      [
+        "MOVE",
+        3.0
+      ],
+      [
+        "JUMP",
+        2.0
+      ]
+    ],
+    "attackRes": [
+      [
+        "Slash",
+        "15%"
+      ],
+      [
+        "Pierce",
+        "15%"
+      ],
+      [
+        "Strike",
+        "5%"
+      ],
+      [
+        "Missile",
+        "5%"
+      ],
+      [
+        "Magic",
+        "15%"
+      ]
+    ],
+    "statusRes": [
+      [
+        "Charm",
+        "50%"
+      ],
+      [
+        "Frostbite",
+        "25%"
+      ],
+      [
+        "Disable",
+        "10%"
+      ]
+    ],
+    "master": [
+      "Raises Light allies’ max HP by 10% and Light Attack by 15.",
+      "Lowers own AP Consumption by 20%. Raises Reaction Block Rate by 50 and Area Attack Res Piercing Rate by 25. Reduces damage taken by 20% (removed after 2 hits)."
+    ],
+    "dream": "Reduces damage taken from wider-area attacks by 20%. Raises Area Attack Res by 15 and Physical Dmg Reduction Piercing Rate by 20.",
+    "board": null,
+    "supports": [
+      {
+        "job": "Princess Protector",
+        "items": [
+          [
+            "Evolved Hunter's Crest",
+            "Raises own ATK by 24%, Slash Attack Res Piercing Rate by 40, DEF Piercing Rate by 40, Area Attack Res Piercing Rate by 40, and Unit Attack Res by 12. Attacking abilities also grant the caster Boost (ATK and Physical Dmg dealt; stacks up to 6 times, removed after 1 hit)."
+          ],
+          [
+            "Faydown Cloak",
+            "Raises own Move by 1, Jump by 1, and AGI by 12%."
+          ]
+        ]
+      },
+      {
+        "job": "Soldier",
+        "items": [
+          [
+            "Self-Sacrifice",
+            "Raises own ATK by 60% but lowers all Attack Type Res by 3%."
+          ]
+        ]
+      },
+      {
+        "job": "Trick Lancer",
+        "items": [
+          [
+            "Trick Lancer Lore",
+            "Raises own Critical Hit Rate by 24 and DEF Piercing Rate by 40."
+          ],
+          [
+            "Unwavering Javelineer",
+            "Raises own Accuracy by 25 and nullifies Confusion and Stun. Increases the range of Binding Javelin by 1."
+          ]
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "kind": "attack",
+        "name": "Normal Attack",
+        "effects": "A piercing normal attack.",
+        "facts": {
+          "piercing": true
+        },
+        "rangeFields": [
+          [
+            "Range",
+            2
+          ],
+          [
+            "Range Height",
+            1
+          ],
+          [
+            "Area Height",
+            1
+          ]
+        ]
+      },
+      {
+        "kind": "buff",
+        "name": "Threefold Melody",
+        "slot": "Party Buff",
+        "effects": "Bestows Haste, a Physical Dmg barrier (70%, 4 hits), and Courage (once) on self and the target ally for 4 turns. Nullifies Barrier Destruction once for both. When the caster’s HP falls to 10% or lower, restores 30% of max HP and 20 AP (once). While Courage is active, grants an on-hit seal on Courage removal for 3 turns.",
+        "rangeFields": [
+          [
+            "Range",
+            2
+          ],
+          [
+            "Range Shape",
+            "Diamond"
+          ],
+          [
+            "Range Height",
+            1
+          ],
+          [
+            "Target",
+            "Ally"
+          ]
+        ]
+      },
+      {
+        "kind": "buff",
+        "name": "Savior of Pharloom",
+        "slot": "Personal Buff",
+        "effects": "When the caster takes 2 or more instances of damage at once, restores 30% of max HP and raises own CT (S), up to 3 times. For 4 turns, lowers the target’s Critical Dmg Res by 20 before attacking and grants Physical Proximity Res (up to 30% at range 2–5) and 30% Magic Dmg Reduction for Wider Attack Area. For 4 turns, dealing damage with an attack ability triggers Needle-bounce (up to 4 times): raises own Unit Attack Res Piercing Rate by 20, then deals non-elemental Dmg (XS) and moves to the target’s panel. The follow-up does not affect chains.",
+        "rangeFields": [
+          [
+            "Range",
+            "Self"
+          ]
+        ]
+      },
+      {
+        "kind": "attack",
+        "name": "Sharpdart",
+        "slot": "J1",
+        "effects": "Removes Reraise from the target before dealing Pierce Dmg (M). Restores 20 AP if this attack KOs an enemy.",
+        "target": "Single target within range (line of sight)",
+        "facts": {
+          "type": "Pierce",
+          "powerTier": "M"
+        },
+        "rangeFields": [
+          [
+            "Range",
+            3
+          ],
+          [
+            "Range Shape",
+            "Line"
+          ],
+          [
+            "Range Height",
+            1
+          ]
+        ]
+      },
+      {
+        "kind": "attack",
+        "name": "Silkspear",
+        "slot": "J7",
+        "effects": "Destroys Physical Barriers and Physical Spikes before dealing Pierce Dmg (L) to all targets in the line.",
+        "target": "All targets within range",
+        "facts": {
+          "type": "Pierce",
+          "powerTier": "L"
+        },
+        "rangeFields": [
+          [
+            "Range",
+            5
+          ],
+          [
+            "Range Shape",
+            "Line"
+          ],
+          [
+            "Range Height",
+            1
+          ],
+          [
+            "Area Height",
+            2
+          ]
+        ]
+      },
+      {
+        "kind": "attack",
+        "name": "Thread Storm",
+        "slot": "J12",
+        "effects": "Removes Physical Dmg Reduction, lowers Slash Res by 38 and Type Chain Res by 50 for 4 turns, and raises own Area Attack Res Piercing Rate by 40. Then deals 4 hits of high-accuracy Slash Dmg (L). Deals significantly more damage while the caster has Boost (ATK and Physical Dmg).",
+        "target": "Diamond in area around self",
+        "facts": {
+          "type": "Slash",
+          "powerTier": "L",
+          "hits": 4,
+          "highAccuracy": true
+        },
+        "rangeFields": [
+          [
+            "Range",
+            "Self"
+          ],
+          [
+            "Area Shape",
+            "Diamond"
+          ],
+          [
+            "Range Height",
+            2
+          ]
+        ]
+      },
+      {
+        "kind": "attack",
+        "name": "Pale Nails",
+        "slot": "J25",
+        "effects": "For this cast, raises own Unit Attack Res Piercing Rate and Missile Attack Res Piercing Rate by 40 each. Then deals 2 hits of Missile Dmg (L) to up to 2 targets. Deals significantly more damage while the caster has Boost (ATK and Physical Dmg).",
+        "target": "Select up to 2 targets",
+        "facts": {
+          "type": "Missile",
+          "powerTier": "L",
+          "hits": 2,
+          "highAccuracy": true
+        },
+        "rangeFields": [
+          [
+            "Range",
+            4
+          ],
+          [
+            "Range Shape",
+            "Diamond"
+          ],
+          [
+            "Range Height",
+            1
+          ]
+        ]
+      },
+      {
+        "kind": "buff",
+        "name": "Cross Stitch & Bind",
+        "slot": "Subjob Ability 1",
+        "effects": "Usable below 50% HP. For 1 turn, grants a 100% chance to counter when taking damage (non-elemental Slash Dmg (L); diamond shape, range 4, range height 1), nullifies Barrier Destruction, and grants a barrier that reduces damage taken by 100% for 2 hits. At the start of the caster’s turn, restores 70% of max HP (once).",
+        "subjob": "Princess Protector",
+        "rangeFields": [
+          [
+            "Range",
+            "Self"
+          ]
+        ]
+      },
+      {
+        "kind": "attack",
+        "name": "Rune Rage",
+        "slot": "Subjob Ability 2",
+        "effects": "Lowers the target’s DEF (stacks up to 2 times), then deals Light Dmg (M). Deals more damage with consecutive uses (up to 2) and as the number of debuffs on the target increases.",
+        "target": "Single target within range",
+        "facts": {
+          "elements": [
+            7
+          ],
+          "powerTier": "M"
+        },
+        "subjob": "Princess Protector",
+        "rangeFields": [
+          [
+            "Range",
+            4
+          ],
+          [
+            "Range Shape",
+            "Diamond"
+          ],
+          [
+            "Range Height",
+            3
+          ]
+        ]
+      }
+    ],
+    "limitBreak": "Not learned",
+    "weapon": {
+      "name": "Pure Steel Needle",
+      "slug": "pure-steel-needle",
+      "type": "Katana",
+      "general": [
+        "Slash Attack Res Piercing Rate +30"
+      ],
+      "exclusive": [
+        "DEF Piercing Rate +30",
+        "Physical Dmg Reduction Piercing Rate +30",
+        "Grants pre-damage effect: nullify Remove All Buffs for 3 turns",
+        "When HP 10% or lower, CT Up (M) for self"
+      ]
+    },
+    "dossierParity": true,
+    "useDamageTierDefaults": true,
+    "inheritedJobs": [
+      {
+        "job": "Soldier",
+        "unit": "un-ff4-p-cecl",
+        "records": {
+          "SK_LW_SWN_M_1": "attack",
+          "SK_LW_SWN_M_4_SUB": "attack",
+          "SK_LW_SWN_S_1": "attack",
+          "SK_LW_SWN_S_4": "attack",
+          "SK_LW_SWN_M_5": "attack",
+          "SK_LW_SWN_M_2": "buff",
+          "SK_LW_SWN_R_1": "reaction"
+        }
+      },
+      {
+        "job": "Trick Lancer",
+        "unit": "un-vkpf-p-lnth",
+        "records": {
+          "SK_LW_LLN_S_1": "attack",
+          "SK_LW_LLN_S_3": "attack",
+          "SK_LW_LLN_S_4": "attack",
+          "SK_LW_LLN_M_1_SUB": "attack",
+          "SK_LW_LLN_S_2": "buff",
+          "SK_LW_LLN_R_1": "reaction"
+        }
+      }
+    ]
+  },
+  "un-hk-p-lace": {
+    "name": "Lace",
+    "rarity": "UR",
+    "element": "Earth",
+    "weaponGroup": "KAT",
+    "portrait": "hk-lace.png",
+    "mainJob": "Manic Duelist",
+    "cost": 100,
+    "info": [
+      [
+        "Role / Archetype",
+        "Evasive Physical Attacker"
+      ],
+      [
+        "EX Job",
+        "Manic Duelist"
+      ],
+      [
+        "Subjob 1",
+        "Duelist"
+      ],
+      [
+        "Subjob 2",
+        "Assassin"
+      ],
+      [
+        "Basic Attack",
+        "Range 1 & Range Height 1"
+      ]
+    ],
+    "stats": [
+      [
+        "HP",
+        4680.0
+      ],
+      [
+        "TP",
+        119.0
+      ],
+      [
+        "AP",
+        121.0
+      ],
+      [
+        "ATK",
+        464.0
+      ],
+      [
+        "DEF",
+        0.0
+      ],
+      [
+        "SPR",
+        0.0
+      ],
+      [
+        "AGI",
+        64.0
+      ],
+      [
+        "MAG",
+        84.0
+      ],
+      [
+        "DEX",
+        210.0
+      ],
+      [
+        "LUCK",
+        236.0
+      ],
+      [
+        "MOVE",
+        4.0
+      ],
+      [
+        "JUMP",
+        2.0
+      ],
+      [
+        "EVADE",
+        22.0
+      ],
+      [
+        "CRIT RATE",
+        20.0
+      ],
+      [
+        "CRIT DAMAGE",
+        15.0
+      ]
+    ],
+    "attackRes": [],
+    "statusRes": [
+      [
+        "Sleep",
+        "50%"
+      ],
+      [
+        "Disable",
+        "25%"
+      ],
+      [
+        "Stop",
+        "10%"
+      ]
+    ],
+    "master": [
+      "Earth Unit Allies' Max HP +10% / Earth Atk +15",
+      "Own Luck (20%) / Acquired AP (50%) / Reaction Block Rate (40) / Unit Atk Res Piercing Rate (25) / Area Evasion (15)"
+    ],
+    "dream": "Raises Physical Dmg by 5%, Critical Hit Rate by 20, Critical Dmg by 15, and Physical Dmg Reduction Piercing Rate by 20. Reduces AP consumption by 20%.",
+    "board": null,
+    "supports": [
+      {
+        "job": "Manic Duelist",
+        "items": [
+          [
+            "Grand Mother's Favorite",
+            "Raises own ATK (24%) / AGI% (12%) / Phys Dmg (12%)\nDEF Piercing Rate (40) / Slash Attack Piercing Rate  (40) / Unit Attack Res Piercing Rate (40) / \nEvasion (20) & grants additional effect: when HP 50% or lower (1 time), dispels all debuffs & bestows Haste (4 turns)"
+          ],
+          [
+            "Silken Sway",
+            "AGI% (8%) / Luck% (24%) / Area Attack Resistance (12)"
+          ]
+        ]
+      },
+      {
+        "job": "Duelist",
+        "items": [
+          [
+            "Fatal Bladework",
+            "+15 Critical Hit, +20 Critical Damage"
+          ],
+          [
+            "Duelist Lore",
+            "+12 Evasion, +40 DEF Pen"
+          ]
+        ]
+      },
+      {
+        "job": "Assassin",
+        "items": [
+          [
+            "Evasion Lv. 1",
+            "+15 Evasion"
+          ],
+          [
+            "Assassin Lore",
+            "+40 Slash Pen, +50 Acquired AP"
+          ]
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "kind": "buff",
+        "name": "Delight in Battle",
+        "slot": "Party Buff",
+        "range": "Shape: diamond & range: self & range height: 1",
+        "effects": "Grants allies within range Boost (raises own AGI 20% and Luck 25%) within range for 4 turns, then raises own Hate (+8) for 4 turns. Raises Evasion (30) of allies within area around self (shape: diamond; range: 5; range height: 2) for 4 turns and nullifies Guaranteed Hits for self for 4 turns.\nBestows Reraise (XS) on self for 4 turns. When KO'd (1 time), raises own Evasion and Luck for 4 turns, raises own Hate (+3), and restores AP (20)."
+      },
+      {
+        "kind": "buff",
+        "name": "Frenzied Fray",
+        "slot": "Personal Buff",
+        "range": "Range: self",
+        "effects": "Bestows Haste (4 turns) & additional effect while Haste: bestows pre-damage effect (nullifies Remove All Buffs) & raises own Move +1/Jump +1 for 4 turns & bestows a reaction (40%) on self for 4 turns that has a chance of activating a Preemptive non-elemental slash attack when taking Dmg (range shape: diamond & range 4 & range height: 1 & nullifies Barrier Destruction for 2 turns & bestows a barrier on self that reduces Dmg taken (100%) 2 times & bestows AP Auto-Restore (S) for 4 turns."
+      },
+      {
+        "kind": "reaction",
+        "name": "Reaction (name not specified)",
+        "effects": "When evading or taking Dmg, bestows Boost (ATK +20%/Phys Dmg +10%/AGI +10%) for 4 turns (stackable up to 2 times) & CT Up (S)"
+      },
+      {
+        "kind": "attack",
+        "name": "Lunge",
+        "slot": "J1",
+        "effects": "Raises own AGI for 4 turns, then deals ATK-based Slash Dmg (M) & Piercing & movement to target panel & when KO'd, restore AP (20).",
+        "range": "Shape: line & range: 5 & range height: 1",
+        "target": "Single target within range"
+      },
+      {
+        "kind": "attack",
+        "name": "Balestra",
+        "slot": "J7",
+        "effects": "Dispels Physical Dmg Resistance & Physical Dmg Resistance by Panel, then deals 3 consecutive hits of high-accuracy Slash Dmg (L) to up to 2 target enemies & movement to target's panel & deals significantly greater Dmg if caster is bestowed with Haste & chance of inflicting Silence (25%) / Blind (40%) for 3 turns",
+        "range": "Shape: diamond & range: 4 & range height: 3",
+        "target": "Up to 2 targets within range"
+      },
+      {
+        "kind": "attack",
+        "name": "Void Pin",
+        "slot": "J12",
+        "effects": "Removes Courage/Reraise from target before Dmg dealt, then deals ATK-based non-elemental Slash Dmg (L) & movement to target's panel & 1 panel knockback & Guaranteed Hit.",
+        "range": "Shape: line & range: 4 & range height: 1",
+        "target": "Single target within range (line of sight)"
+      },
+      {
+        "kind": "attack",
+        "name": "Triple Cut & Flourish",
+        "slot": "J25",
+        "effects": "Reduces target's DEF / Type Chain Resistance / Elemental Chain Resistance (-50) for 3 turns, then deals 3 consecutive hits of high-accuracy Slash Dmg (L) to up to 2 targets / AGI (20%) for 3 turns & CT Down (S).",
+        "range": "Shape diamond & range 4 & range height 1",
+        "target": "Up to 2 targets within range"
+      },
+      {
+        "kind": "attack",
+        "name": "Double Lunge",
+        "slot": "Subjob Ability 1",
+        "effects": "Lowers target's Slash Res (-25) for 4 turns, then deals 2 consecutive hits of high-accuracy ATK-based Slash Dmg (L) to up to 2 targets.",
+        "range": "Shape: diamond & range: 3 & range height: 1",
+        "target": "Up to 2 targets within range"
+      },
+      {
+        "kind": "attack",
+        "name": "Moulinet",
+        "slot": "Subjob Ability 2",
+        "effects": "Crushes target's proportional Unit Attack Res (60%) for 4 turns & destroys Physical Barrier/Physical Spikes, then deals high-accuracy Dark Dmg (L).",
+        "range": "Shape: diamond & range: 3 & range height: 1",
+        "target": "Single target within range"
+      }
+    ],
+    "limitBreak": "Not listed",
+    "weapon": {
+      "name": "Gilded Pin",
+      "slug": "gilded-pin",
+      "type": "Katana",
+      "general": [
+        "DEF Piercing Rate Up (30)",
+        "Raise Evasion (15) on Critical Hit",
+        "Restore AP (10) on Critical Hit"
+      ],
+      "exclusive": [
+        "Physical Dmg Reduction Piercing Rate (20)",
+        "Unit Atk Res Piercing Rate (20)",
+        "Reduces targets' Accuracy (-30) for 3 turns) on Critical Hit",
+        "When KO'd (1 time), bestows Quicken"
+      ]
+    }
+  },
+  "un-hk-p-kngt": {
+    "name": "The Knight",
+    "rarity": "UR",
+    "element": "Dark",
+    "weaponGroup": "SWC",
+    "portrait": "hk-the-knight.png",
+    "mainJob": "The Vessel",
+    "cost": null,
+    "info": [
+      [
+        "Role / Archetype",
+        "Frontline Hybrid Attacker"
+      ],
+      [
+        "EX Job",
+        "Hollow Vessel"
+      ],
+      [
+        "Subjob 1",
+        "Rune Knight"
+      ],
+      [
+        "Subjob 2",
+        "Blade Knight"
+      ],
+      [
+        "Basic Attack",
+        "Range 1 & Range Height 1"
+      ]
+    ],
+    "stats": [
+      [
+        "HP",
+        4680.0
+      ],
+      [
+        "TP",
+        136.0
+      ],
+      [
+        "AP",
+        141.0
+      ],
+      [
+        "ATK",
+        464.0
+      ],
+      [
+        "DEF",
+        5.0
+      ],
+      [
+        "SPR",
+        12.0
+      ],
+      [
+        "AGI",
+        60.0
+      ],
+      [
+        "MAG",
+        464.0
+      ],
+      [
+        "DEX",
+        199.0
+      ],
+      [
+        "LUCK",
+        256.0
+      ],
+      [
+        "MOVE",
+        3.0
+      ],
+      [
+        "JUMP",
+        1.0
+      ]
+    ],
+    "attackRes": [],
+    "statusRes": [
+      [
+        "Poison",
+        "50%"
+      ],
+      [
+        "Sleep",
+        "25%"
+      ],
+      [
+        "Stop",
+        "10%"
+      ]
+    ],
+    "master": [
+      "Dark Unit Allies' Max HP +10% / Dark Atk +15",
+      "ATK/MAG (+20%) / Phys/Mag Dmg Taken (-12%) / Reaction Block Rate (+50)"
+    ],
+    "dream": "Raises Reaction Block Rate by 40 and Physical Dmg Reduction Piercing Rate by 20. Reduces attack activation time by 250. Reduces magic damage based on distance (6%, up to 30%; range 2–5). Nullifies Curse.",
+    "board": null,
+    "supports": [
+      {
+        "job": "The Vessel",
+        "items": [
+          [
+            "Void Heart",
+            "ATK (+24%) / MAG (+24%) \nDEF Piercing Rate (40) / SPR Piercing Rate (40) / Slash Res Piercing Rate (40) / Area Res Piercing Rate (40) \nAll-Elem Res (12) & Atk Cast Time Down (400)"
+          ],
+          [
+            "Mothwing Cloak",
+            "Move +1/Jump +1 & AGI% (+12%)"
+          ]
+        ]
+      },
+      {
+        "job": "Rune Knight",
+        "items": [
+          [
+            "Dark-Enhancing Rune",
+            "+25 Dark Atk, -5% Light Res"
+          ],
+          [
+            "Sharp Mind",
+            "+40 SPR Pen, +20 Accuracy"
+          ]
+        ]
+      },
+      {
+        "job": "Blade Knight",
+        "items": [
+          [
+            "Blade Knight Lore",
+            "+12 Slash Resistance, magical distance-based resistance (5%, max 30%: min range:3, max range: 6)"
+          ],
+          [
+            "Knight's Swordskills",
+            "+24% Atk, +40 Slash Atk Piercing Rate"
+          ]
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "kind": "buff",
+        "name": "King's Brand",
+        "slot": "Party Buff",
+        "range": "Shape: diamond & target ally & range: 2 & range height: 1",
+        "effects": "Grants self & target ally within range Reraise & additional effect while Reraise: grants pre-damage effect (seals Reraise removal on hit) & bestows an effect that absorbs HP when using attacking abilities (20%) for 3 turns & for self, bestows Boost (raises own ATK/MAG/AGI) & bestows a barrier that reduces Dmg taken (70%, for 3 hits)"
+      },
+      {
+        "kind": "buff",
+        "name": "Nailmaster's Glory",
+        "slot": "Personal Buff",
+        "range": "Range: self",
+        "effects": "Raises own All-Elem Res (20) / Phys Dmg Up (12%) / Mag Dmg Up (12%) for 4 turns & bestows Follow-up when dealing damage with an attack ability (Nail-bounce: raises own Unit Attack Res Piercing Rate (20) just for this cast, then deals non-elemental slash-based ATK-based Dmg (XS) to target & does not effect chains & movement to target's panel).& when HP 50% or lower, activates Fury of the Fallen: bestows a barrier on self (100%, 1 time), then dispels all debuffs, restores AP (20) & bestows Boost (raises own ATK/Phys Dmg) for 4 turns"
+      },
+      {
+        "kind": "attack",
+        "name": "Dash Slash",
+        "slot": "Innate",
+        "effects": "Raises own AGI for 3 turns after movement to target's panel, then deals ATK-based Slash Dmg (M) & Piercing & significantly greater Dmg if caster is bestowed with Boost (ATK/Phys Dmg).& when enemy KO'd, restore AP (20) (up to 2 times), then raises own CT (S) (up to 1 time).",
+        "range": "Shape: line & range: 4 & range height: 1",
+        "target": "All targets within range",
+        "cast": 360
+      },
+      {
+        "kind": "attack",
+        "name": "Great Slash",
+        "slot": "J1",
+        "effects": "Reduces target's DEF (-38) & Debuff Weakening Rate (-50), then deals ATK-based Slash Dmg (XL) & significantly greater Dmg if caster is bestowed with Boost (ATK/Phys Dmg).",
+        "range": "Shape: cone & range: 3 & range height: 1",
+        "target": "Targets within cone",
+        "cast": 280
+      },
+      {
+        "kind": "attack",
+        "name": "Descending Dark",
+        "slot": "J7",
+        "effects": "Raises own DMG Limit (5000)/Magic Res Piercing Rate (50) just for this cast, then removes Shell, Boost, and All Buffs, then deals MAG-based Dark Dmg (M) to enemies within range & Dmg increases proportional to number of target's Debuffs & dispels all debuffs for self.",
+        "range": "Shape: diamond & range: self & range height: 3",
+        "target": "Diamond area around self"
+      },
+      {
+        "kind": "attack",
+        "name": "Shade Soul",
+        "slot": "J12",
+        "effects": "Raises own Magic Res Piercing Rate (50) just for this cast & destroys any Barrier/Spikes of targets within range, then deals MAG-based Dark Dmg (M) & Piercing",
+        "range": "Shape: line & range: 4 & range height: 4",
+        "target": "All enemies within range"
+      },
+      {
+        "kind": "attack",
+        "name": "Abyss Shriek",
+        "slot": "Innate",
+        "effects": "Lowers SPR/Dark Res (-38) of enemies within range for 4 turns, then raises own Magic Res Piercing Rate (50) just for this cast & deals 3 consecutive hits of MAG-based Dark Dmg (L) & increases Dmg proportional to targets within area (max at 3 targets).",
+        "range": "Shape: diamond & range: self & range height: 1",
+        "target": "All enemies within range"
+      },
+      {
+        "kind": "attack",
+        "name": "Cyclone Slash",
+        "slot": "Subjob Ability 1",
+        "effects": "Lowers target's Type/Elemental Chain Resistance (50) & deals 3 consecutive hits of ATK-based Slash Dmg (L) & significantly greater Dmg if caster is bestowed with Boost (ATK/Phys Dmg).",
+        "range": "Shape: diamond & range: self & range height: 1",
+        "target": "Targets within diamond area around self",
+        "cast": 360
+      },
+      {
+        "kind": "attack",
+        "name": "Dream Nail",
+        "slot": "Subjob Ability 2",
+        "effects": "Chance of inflicting Sleep/Poison (40%) for 4 turns & removes AP (20) from targets within range & restores AP (20) for self.",
+        "range": "Shape: cone & range: 3 & range height: 1",
+        "target": "All targets within range"
+      }
+    ],
+    "limitBreak": "Not listed",
+    "weapon": {
+      "name": "Pure Nail",
+      "slug": "pure-nail",
+      "type": "Sword: Knight",
+      "general": [
+        "DEF Piercing Rate Up (20)",
+        "SPR Piercing Rate Up (20)"
+      ],
+      "exclusive": [
+        "Dark Atk (30)",
+        "Area Atk Res Piercing Rate (20)",
+        "Physical Dmg Reduction Piercing Rate (20)",
+        "Magical Dmg Reduction Piercing Rate (20)",
+        "When KO'd (1 time), Nullify Remove All Buffs (1 time) & CT Up (S)"
+      ]
+    }
+  }
+}

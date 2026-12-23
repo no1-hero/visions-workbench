@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="rim" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#eee8d2"/><stop offset=".18" stop-color="#d2bf7e"/><stop offset=".8" stop-color="#706036"/><stop offset="1" stop-color="#3d2e20"/></linearGradient>
+    <linearGradient id="face" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#f2e4a3"/><stop offset=".52" stop-color="#d5c37d"/><stop offset="1" stop-color="#ad9759"/></linearGradient>
+    <linearGradient id="cut" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#4e3a17"/><stop offset="1" stop-color="#2d1e07"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="22" height="22" rx="4.2" fill="#3d3229"/>
+  <rect x="2.25" y="2.15" width="19.5" height="19.5" rx="3.15" fill="url(#rim)" stroke="#2b1a09" stroke-width=".75"/>
+  <rect x="3.45" y="3.4" width="17.1" height="17.05" rx="2.5" fill="url(#face)" stroke="#66502a" stroke-width=".6"/>
+  <path d="M5.4 4.15h13.2M4.2 5.55v12.1" fill="none" stroke="#fff0b3" stroke-width=".6" stroke-linecap="round" opacity=".75"/>
+  <g fill="url(#cut)" transform="translate(12 12) scale(1.09) translate(-12 -12)"><circle cx="12" cy="8" r="2.1"/><path d="M8.1 16.3v-1.4a3.9 3.9 0 0 1 7.8 0v1.4z"/></g>
+</svg>

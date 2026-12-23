@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+const DB={prepare(){return {bind(){return this;},async first(){return null;}};},async batch(rows){return rows.map(()=>({results:[]}));}};
+const get=async path=>{const r=await worker.fetch(new Request('https://workshop.test'+path),{DB});
+  assert.equal(r.status,200,path);return r;
+};
+const id='VC_FF5_MV1', label='Physical Man Eater', condition='Physical attacks against humans';
+const detail=await (await get('/vision-cards/'+id)).text();
+assert.match(detail,/Physical Man Eater<\/span><strong>\+30<\/strong>/);
+assert.match(detail,/Physical attacks against humans/);
+const matches=await (await get('/vision-cards?view=results&q=Love+for+Hiryu&effect=Physical+Man+Eater')).json();
+assert.match(matches.html,/Love for Hiryu/);
+const path='/party-formation?mode=4&view=party-picks&member=1&unit=UN_LW_P_HYOO&q=Love+for+Hiryu&slot=';
+for (const [slot,query,amount] of [['card1','', '+30'],['card2','&elder-awoken=0','+15'],['card2','&elder-awoken=1','+18']]) {
+  const page=await (await get(path+slot+query)).json();
+  const card=page.items.find(row=>row.id===id);
+  assert.ok(card,slot+query);
+  const found=card.mechanics.filter(row=>row.name===label);
+  assert.equal(found.length,1);
+  assert.equal(found[0].scope,'party');
+  assert.equal(found[0].amount,amount);
+  assert.equal(found[0].trigger,false);
+  assert.equal(found[0].triggerLabel,condition);
+  assert.ok(card.partyRecipients.some(row=>row.name==='Hyoh'));
+}
+const ineligiblePath=path.replace('UN_LW_P_HYOO','UN_LW_P_PHBE');
+const ineligible=await (await get(ineligiblePath+'card1')).json();
+assert.ok(!ineligible.items.find(c=>c.id===id)?.partyRecipients.some(row=>row.name==='Phoebe'));
+const ibara=await (await get('/vision-cards/VC_LW_IBRA')).text();
+assert.match(ibara,/Human Killer<\/span><strong>\+25/);
+assert.match(ibara,/On magic attacks/);
+const form=await (await get('/party-formation?mode=4&unit=UN_LW_P_HYOO&card2='+id+'&elder-awoken=1')).text();
+assert.match(form,/Physical Man Eater/);
+assert.match(form,/Physical attacks against humans/);
+console.log('Love for Hiryu catalog, effect search, Formation item and Main/Standard/Elder pickers: 30/15/18, physical humans only, actual eligibility and magic control.');

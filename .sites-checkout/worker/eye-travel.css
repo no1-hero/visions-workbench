@@ -1,0 +1,597 @@
+/* Pass for Eye Travel: shorten the control-to-answer path, not the content. */
+.workshop-shell .workshop-page-lead{max-inline-size:68ch}
+.workshop-shell .workshop-search-context{gap:.24rem .7rem;max-inline-size:68ch}
+.workshop-shell .workshop-search-context a{margin-inline-start:0}
+.workshop-search-context .workshop-search-count{color:#f4ddb4;font-variant-numeric:tabular-nums}
+.workshop-search-page .workshop-jump-list a{align-content:start}
+.workshop-shell .reference-catalog .reference-catalog-status{
+  justify-content:flex-start;gap:.2rem .65rem;margin-block:.4rem;
+}
+.reference-catalog .reference-catalog-status>span{max-inline-size:64ch}
+.workshop-shell .reference-catalog .reference-catalog-filters :is(.vc-main-controls,.gear-filter-grid){
+  max-inline-size:100%;
+  margin-inline:auto;
+  align-items:start;
+}
+.workshop-shell .reference-catalog .reference-catalog-filters :is(.vc-main-controls,.gear-filter-grid)>fieldset{
+  min-inline-size:0;
+  align-self:start;
+}
+.workshop-shell .reference-catalog .effect-guide-summary{max-inline-size:58ch}
+.workshop-shell .roster-browser .roster-summary{margin-block:.36rem .45rem;font-variant-numeric:tabular-nums}
+@media(min-width:761px){
+  .workshop-shell .workshop-home-hero{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
+  .workshop-shell .workshop-home-actions{justify-items:start;text-align:start;justify-self:start;padding-inline-start:.35rem}
+  .workshop-shell .roster-browser [data-unit-filters]{
+    grid-template-columns:minmax(0,25rem) auto auto auto;
+    justify-content:start;
+  }
+}
+/* Keep lasting rules and exact-source links accessible without sitting between map and play. */
+.friend-map-selected-source{display:flex;align-items:baseline;flex-wrap:wrap;gap:.22rem .7rem}
+.friend-map-selected-source .friend-map-aliases{margin:0;text-align:start}
+.workshop-shell .friend-map-detail .friend-map-legend{max-inline-size:54ch;margin-inline:auto}
+.workshop-shell .map-turn-forecast-target .map-turn-forecast-health{font-variant-numeric:tabular-nums}
+.workshop-shell .map-turn-forecast-target{gap:.3rem .48rem}
+.workshop-shell .formation-matchup .lab-compare-actions{display:flex;align-items:start;gap:.3rem .6rem;flex-wrap:wrap;margin-block:.35rem}
+.workshop-shell .formation-matchup .lab-compare-actions>.formation-matchup-controls{margin:0;min-width:0}
+.workshop-shell .formation-matchup [data-lab-status]:empty{display:none}
+.workshop-shell .formation-matchup .formation-matchup-metrics{max-inline-size:31rem}
+.workshop-shell .formation-matchup .formation-matchup-linehead{
+  justify-content:flex-start;
+}
+.workshop-shell .formation-matchup .formation-matchup-focus{
+  justify-content:flex-start;gap:.45rem 1rem;
+}
+.workshop-shell .formation-matchup [data-lab-settings-summary]{max-inline-size:70ch;font-size:.9rem}
+.workshop-shell .formation-card .formation-unit-meta{justify-content:flex-start;gap:.3rem .65rem}
+.workshop-shell .formation-draft-status p:not([hidden]){max-inline-size:70ch}
+.workshop-shell .dossier-style .ability-description-copy{max-inline-size:66ch}
+.workshop-shell .dossier-style .client-inspector :is(.source-note,.unit-ability-desc){max-inline-size:70ch}
+.workshop-shell .rework-tracker .rework-filter{max-inline-size:46rem}
+.workshop-shell .rework-tracker .rework-roadmap-controls :is(#roadmap-filter-scope,#roadmap-results-count){max-inline-size:67ch}
+@media(max-width:600px){
+  .workshop-shell .reference-catalog .reference-catalog-status{row-gap:.12rem}
+  .workshop-shell .formation-matchup .lab-compare-actions>*{max-inline-size:100%}
+}
+
+/* Keep lookup and sorting centered with the Unit Browser filters. */
+@media(min-width:601px){
+  .workshop-shell .roster-browser:not(.wbel-page) [data-unit-filters]{
+    grid-template-columns:minmax(0,25rem) auto auto auto;
+    justify-content:center;
+  }
+}
+
+/* SIP / PFET: use the Materia search panel's width; never stretch a short field to its tallest neighbor. */
+.workshop-shell .reference-catalog.materia-reference .reference-catalog-filters :is(.materia-main-controls,.materia-ability-filters){
+  inline-size:100%;max-inline-size:none;min-inline-size:0;align-items:start;justify-items:stretch;
+}
+.workshop-shell .reference-catalog.materia-reference .reference-catalog-filters .materia-main-controls{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.workshop-shell .reference-catalog.materia-reference .reference-catalog-filters .materia-ability-filters{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.workshop-shell .materia-reference :is(.materia-main-controls,.materia-ability-filters)>*{min-inline-size:0;align-self:start}
+.workshop-shell .materia-reference :is(.materia-main-controls,.materia-ability-filters) input[type="search"]{
+  box-sizing:border-box;inline-size:100%;min-inline-size:0;
+}
+.workshop-shell .materia-reference .materia-ability-filters>:is([data-choice-name="perkGroup"],label:has(>select[name="perkGroup"])){
+  grid-column:1/-1;
+}
+.workshop-shell .materia-reference .materia-ability-filters [data-choice-name="perkGroup"] .roster-choice-buttons{
+  justify-content:flex-start;
+}
+@media(max-width:880px){
+  .workshop-shell .reference-catalog.materia-reference .reference-catalog-filters .materia-main-controls{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:600px){
+  .workshop-shell .reference-catalog.materia-reference .reference-catalog-filters :is(.materia-main-controls,.materia-ability-filters){
+    grid-template-columns:minmax(0,1fr);
+  }
+  .workshop-shell .materia-reference :is(.materia-main-controls,.materia-ability-filters) :is(button,input[type="search"],select){
+    min-block-size:2.75rem;
+  }
+}
+
+
+/* One catalog filter board, with a self-contained heading and stable control order. */
+.workshop-shell .workshop-master-filters .workshop-master-filter-head {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:.3rem .65rem;padding-block-end:.36rem;margin-block-end:.42rem;
+  border-block-end:1px solid var(--page-rule-soft);min-inline-size:0;
+}
+.workshop-shell .workshop-master-filter-head h2 {margin:0;font-size:1.06rem}
+.workshop-shell .workshop-master-filter-meta {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .65rem;min-inline-size:0;
+}
+.workshop-shell .workshop-master-filter-meta :is(.workshop-filter-memory,.filter-actions,.workshop-task-jump) {margin:0}
+.workshop-shell .workshop-master-filters :is(.gear-filters,.vc-more-filters,.esper-advanced-filters) {
+  max-inline-size:none;min-inline-size:0;background:transparent;
+  box-shadow:none;border:0;border-block-start:1px solid var(--page-rule-soft);border-radius:0;
+  padding:.25rem 0 0;margin-block:.35rem 0;
+}
+.workshop-shell .workshop-master-filters :is(.vc-more-filters,.gear-filters,.esper-advanced-filters)>summary {
+  inline-size:fit-content;cursor:pointer;
+}
+.workshop-shell .workshop-master-filters :is(.roster-choice-bank,.vc-icon-facet) {
+  border:0;background:transparent;box-shadow:none;padding:.15rem 0;min-inline-size:0;
+}
+.workshop-shell .workshop-master-filters .roster-choice-bank legend {font-weight:650;padding:0;margin-block-end:.08rem}
+.workshop-shell .workshop-master-filters .roster-choice-compact .roster-choice-search-head {
+  display:flex;align-items:end;gap:.24rem;min-inline-size:0;
+}
+.workshop-shell .workshop-master-filters .roster-choice-search-head > label {
+  flex:1 1 auto;min-inline-size:0;
+}
+.workshop-shell .workshop-master-filters .roster-choice-search-head input {
+  inline-size:100%;min-inline-size:0;
+}
+.workshop-shell .workshop-master-filters .roster-choice-search-head .roster-choice-browse {
+  flex:none;min-block-size:2.35rem;
+}
+.workshop-shell .workshop-master-filters .roster-choice-compact .roster-choice-buttons {
+  max-block-size:6.1rem;overflow:auto;overscroll-behavior:contain;justify-content:flex-start;
+}
+.workshop-shell .workshop-master-filters .roster-choice-compact .roster-choice-status {margin-block:.15rem}
+.workshop-shell .workshop-master-filters .vc-filter-layout > .vc-more-filters {grid-column:1/-1}
+@media(min-width:1050px) {
+  .workshop-shell .workshop-master-filters {padding:.42rem .6rem}
+  .workshop-shell .workshop-master-filters .vc-filter-layout {gap:.28rem .55rem}
+  .workshop-shell .workshop-master-filters .reference-equipment-controls {margin-block:.14rem}
+  .workshop-shell .workshop-master-filters .roster-choice-search-head .roster-choice-browse {min-block-size:2rem;padding:.2rem .38rem}
+}
+@media(max-width:600px) {
+  .workshop-shell .workshop-master-filter-head {grid-column:1/-1}
+  .workshop-shell .workshop-master-filters .roster-choice-search-head .roster-choice-browse {min-block-size:2.75rem}
+}
+/* Desktop filter board: the open controls get the width, not the reset link. */
+@media (min-width: 1050px) {
+  .workshop-shell.workshop-unified #workshop-content .reference-catalog-filters .workshop-filter-dock {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    gap:.35rem .6rem;
+  }
+  .workshop-shell.workshop-unified #workshop-content .reference-catalog-filters .workshop-filter-dock :is(.gear-filters,.vc-more-filters,.esper-more-filters)[open] {
+    grid-column:1/-1;
+    inline-size:100%;
+    min-inline-size:0;
+    box-sizing:border-box;
+  }
+  .workshop-shell.workshop-unified #workshop-content .reference-catalog-filters .workshop-filter-dock:has(>details[open]) > .filter-actions {
+    grid-column:1/-1;
+    justify-self:end;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters :is(.vc-main-controls,.gear-filter-grid,.vc-quick-filters) {
+    gap:.32rem .55rem;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters :is(.roster-choice-bank,.roster-choice-buttons) {
+    gap:.2rem .24rem;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters .roster-choice-buttons>button {
+    min-block-size:2rem;
+    padding:.2rem .38rem;
+    line-height:1.2;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters .roster-choice-bank {
+    padding:.25rem .38rem .35rem;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters .roster-choice-bank input[type="search"] {
+    min-block-size:2rem;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters .gear-filter-note {margin-block:.22rem;line-height:1.3}
+
+  .workshop-shell .reference-catalog .reference-catalog-filters > .reference-equipment-controls {
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    align-items:start;
+  }
+  .workshop-shell .reference-catalog .reference-equipment-controls > :is(label,[data-choice-name="category"]) {grid-column:span 3}
+  .workshop-shell .reference-catalog .reference-equipment-controls > [data-choice-name="equipJob"] {grid-column:span 6}
+  .workshop-shell .reference-catalog .reference-equipment-controls > [data-choice-name="sort"] {grid-column:span 4}
+  .workshop-shell .reference-catalog .reference-equipment-controls > [data-choice-name="order"] {grid-column:span 3}
+  .workshop-shell .reference-catalog .reference-equipment-controls > [data-choice-name="upgrade"] {grid-column:span 5}
+  .workshop-shell .reference-catalog .reference-catalog-filters:has(.reference-equipment-controls) .gear-filters > .gear-filter-grid {
+    grid-template-columns:repeat(12,minmax(0,1fr));
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters:has(.reference-equipment-controls) .gear-filters > .gear-filter-grid > * {
+    grid-column:span 3;
+    min-inline-size:0;
+  }
+  .workshop-shell .reference-catalog .reference-catalog-filters:has(.reference-equipment-controls) .gear-filters > .gear-filter-grid > .workshop-stat-rule-control {grid-column:span 6}
+}
+
+/* Esper catalog only: dense searchable option banks, not the formation picker. */
+body #workshop-content form[data-reference-filters][action="/espers"] .reference-esper-controls,
+body #workshop-content form[data-reference-filters][action="/espers"] .gear-filter-grid { align-items: start; }
+body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] { min-inline-size: 0; }
+body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] > .roster-choice-buttons {
+  display: flex; justify-content:flex-start; flex-flow: row nowrap; max-block-size: none;
+  overflow: auto; gap: .25rem; padding: .2rem .2rem .35rem;
+}
+body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] > .roster-choice-buttons > button {
+  flex: none; min-block-size: 44px; max-inline-size: min(100%, 22rem); white-space: normal;
+}
+body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] > label > input { min-block-size: 44px; }
+@media (min-width: 1100px) {
+  body #workshop-content form[data-reference-filters][action="/espers"] .reference-esper-controls {
+    grid-template-columns: minmax(10rem, .7fr) minmax(0, 2fr) minmax(13rem, .7fr);
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid {
+    grid-template-columns: minmax(0,1.2fr) minmax(8rem,.45fr) minmax(0,1.2fr) minmax(0,1.4fr);
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid > .workshop-stat-rule-control {
+    grid-row: 2; grid-column: 1 / -1;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters[open]::details-content {
+    display:grid; grid-template-columns: minmax(0, 1fr) minmax(8rem,.25fr) minmax(0, 1fr); align-items:start; gap:.4rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters .gear-filter-grid {
+    grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters .gear-filter-note {grid-column:2; align-self:center;}
+  body #workshop-content form[data-reference-filters][action="/espers"] :is([data-choice-name="evocation"],[data-choice-name="esper-op1"],[data-choice-name="esper-op2"],[data-choice-name="esper-join"]) > .roster-choice-buttons {
+    display:flex; justify-content:flex-start; flex-flow:row nowrap; max-block-size:none; overflow:auto; gap:.22rem; padding:.2rem .2rem .35rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] :is([data-choice-name="evocation"],[data-choice-name="esper-op1"],[data-choice-name="esper-op2"],[data-choice-name="esper-join"]) > .roster-choice-buttons > button {
+    flex:none; min-block-size:44px; max-inline-size:min(100%,18rem); white-space:normal;
+  }
+}
+
+@media (min-width: 1450px) {
+  body #workshop-content form[data-reference-filters][action="/espers"] .workshop-filter-disclosures {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid > .workshop-stat-rule-control {
+    grid-row:auto; grid-column:1/-1;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters[open]::details-content {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:.3rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters [data-choice-name="esper-join"] { grid-column:1; grid-row:2; }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters .gear-filter-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters .gear-filter-grid > fieldset[data-full-choice-bank] { grid-column:1/-1; }
+}
+
+
+@media (min-width: 1450px) {
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid {
+    grid-template-columns:minmax(0,1fr) minmax(6rem,.55fr) minmax(0,1fr);
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid > .workshop-stat-rule-control {
+    grid-row:2; grid-column:2/-1; margin:0;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-more-filters > .gear-filter-grid > [data-choice-name="evocation"] {
+    grid-row:2;grid-column:1;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] > .roster-choice-buttons {
+    padding-block:.12rem; scrollbar-width:thin; scrollbar-gutter:auto;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] > label {
+    display:flex; align-items:center; gap:.25rem; font-size:.8rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] [data-full-choice-bank] > label input {
+    font-size:1rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters[open]::details-content {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters .gear-filter-grid > fieldset[data-full-choice-bank] {
+    grid-column:1/-1;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters .gear-filter-grid {gap:.25rem}
+  body #workshop-content form[data-reference-filters][action="/espers"] .esper-advanced-filters :is(.gear-filter-note,[data-choice-name="esper-join"]) {margin:0;}
+}
+
+
+@media (min-width: 1450px) {
+  body #workshop-content form[data-reference-filters][action="/espers"] fieldset[data-full-choice-bank]:not([hidden]) {
+    display:grid; grid-template-columns:minmax(6rem, .65fr) minmax(0, 1fr); align-items:center; column-gap:.3rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] fieldset[data-full-choice-bank] > label {
+    display:grid; gap:.15rem; font-size:.8rem;
+  }
+  body #workshop-content form[data-reference-filters][action="/espers"] fieldset[data-full-choice-bank] > .roster-choice-status {grid-column:1/-1;}
+}
+
+
+@media(min-width:1500px){
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery){grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:.28rem .65rem}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery)>:is(.vc-quick-filters,.vc-facet-note,.workshop-filter-dock,.vc-more-filters){grid-column:1/-1}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery)>.vc-quick-filters{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:.28rem}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery)>.vc-quick-filters>label{grid-column:auto}
+.workshop-shell #workshop-content .vc-catalog-discovery>.vc-featured{gap:.2rem .45rem;margin:0}
+.workshop-shell #workshop-content .vc-catalog-discovery .vc-featured-group{gap:.2rem}
+.workshop-shell #workshop-content .vc-catalog-discovery :is(.vc-featured-group .button,.vc-discovery-options span){min-block-size:1.85rem;padding:.2rem .38rem}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery)>.vc-facet-grid{grid-template-columns:1fr}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery)>.workshop-filter-dock{display:grid;grid-template-columns:minmax(0,1fr)}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery) .vc-more-filters{inline-size:100%;max-inline-size:none}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery) .gear-filter-grid{grid-template-columns:repeat(9,minmax(0,1fr));align-items:start;gap:.3rem}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery) .gear-filter-grid>.workshop-stat-rule-control{grid-column:auto}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery) :is(.roster-choice-bank button,.vc-featured-group .button,.vc-discovery-options span){min-block-size:1.85rem;padding:.2rem .38rem}
+.workshop-shell #workshop-content .vc-filter-layout:has(>.vc-catalog-discovery) .roster-choice-bank .roster-choice-buttons{max-block-size:4.1rem;overflow:auto;scrollbar-gutter:stable}
+}
+/* Keep Vision Card labels and choices, not the vertical spacer budget. */
+@media (min-width:1500px) {
+  .workshop-shell #workshop-content .workshop-master-filters .vc-filter-layout:has(>.vc-catalog-discovery){gap:.13rem .6rem}
+  .workshop-shell #workshop-content .workshop-master-filters .vc-facet-note{margin-block:0;line-height:1.25}
+  .workshop-shell #workshop-content .workshop-master-filters .vc-facet-grid{gap:.12rem}
+  .workshop-shell #workshop-content .workshop-master-filters .vc-more-filters{margin-block:.08rem 0;padding-block-start:.12rem}
+  .workshop-shell #workshop-content .workshop-master-filters .vc-more-filters>summary{min-block-size:1.7rem;padding:.1rem 0}
+  .workshop-shell #workshop-content .workshop-master-filters .vc-more-filters>.gear-filter-grid{margin-block-start:.16rem}
+  .workshop-shell #workshop-content .workshop-master-filters .vc-more-filters>.gear-filter-note{margin-block:.08rem}
+}
+
+/* Page-specific memory belongs in the title bar, not inside the filter form. */
+.workshop-shell.workshop-unified #workshop-content .workshop-page-filter-title > .workshop-filter-memory {
+  display:inline-flex; align-items:center; justify-content:center; flex-flow:row nowrap;
+  gap:.38rem; inline-size:max-content; max-inline-size:100%; margin:0;
+  color:var(--page-text); font-weight:600; font-size:.84rem; line-height:1.2;
+  padding:.28rem .52rem; border:1px solid transparent; border-radius:.3rem;
+  white-space:nowrap; cursor:pointer;
+}
+.workshop-shell.workshop-unified #workshop-content .workshop-page-filter-title > .workshop-filter-memory:focus-within {
+  border-color:var(--page-gold); outline:1px solid var(--page-gold);
+}
+.workshop-shell.workshop-unified #workshop-content .workshop-page-filter-title > .workshop-filter-memory > input[type=checkbox] {
+  display:block; flex:0 0 auto; inline-size:1rem; block-size:1rem;
+  min-inline-size:0; min-block-size:0; margin:0; accent-color:var(--page-gold);
+}
+@media(min-width:761px) {
+  .workshop-shell.workshop-unified #workshop-content :is(.hero-inner,.client-titlebar).workshop-page-filter-title {
+    position:relative; box-sizing:border-box; padding-inline:9.8rem;
+  }
+  .workshop-shell.workshop-unified #workshop-content .workshop-page-filter-title > .workshop-filter-memory{
+    position:absolute; inset-inline-end:.65rem; inset-block-start:50%; transform:translateY(-50%);
+  }
+}
+@media(max-width:760px) {
+  .workshop-shell.workshop-unified #workshop-content .workshop-page-filter-title > .workshop-filter-memory{
+    grid-column:1/-1; min-block-size:2.75rem; justify-self:center;
+  }
+}
+
+/* A searchable filter is one compact stack: label, search, then all of its buttons. */
+.workshop-shell :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact .roster-choice-search-head {
+  display:block;
+}
+.workshop-shell :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact .roster-choice-search-head label{
+  inline-size:100%; min-inline-size:0;
+}
+.workshop-shell :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact > .roster-choice-buttons{
+  justify-content:flex-start;align-items:start;
+  margin-block:.18rem 0;padding-block:0; gap:.2rem .26rem;
+}
+.workshop-shell :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact .roster-choice-browse{
+  flex:none;min-block-size:2rem;white-space:nowrap;
+}
+.workshop-shell .workshop-master-filters .roster-choice-compact .roster-choice-status {margin-block:.15rem 0}
+@media(max-width:760px) {
+  .workshop-shell :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact .roster-choice-browse {min-block-size:2.75rem}
+}
+
+/* Center compact choice rows when they fit; overflow starts at the leading edge. */
+.workshop-shell.workshop-unified #workshop-content :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact > .roster-choice-buttons {
+  justify-content:safe center;
+}
+.workshop-shell.workshop-unified #workshop-content :is(.reference-catalog-filters,.roster-filters) .roster-choice-compact > .roster-choice-buttons:has(>.roster-choice-browse[aria-expanded=true]) {
+  justify-content:flex-start;
+}
+
+/* Keep Esper search and options on successive rows at desktop widths too. */
+body #workshop-content form[data-reference-filters][action="/espers"] fieldset[data-full-choice-bank].roster-choice-compact:not([hidden]){
+  grid-template-columns:minmax(0,1fr);row-gap:0
+}
+/* WBEL Unit Browser: one tight filter box, search first, tier near the quick choices. */
+.workshop-shell.workshop-unified #workshop-content .roster-browser .wbel-browser-filters{
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.38rem;padding:.48rem .55rem
+}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters>*{grid-column:1/-1;grid-row:auto;min-inline-size:0;margin:0}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-search{inline-size:min(100%,44rem);justify-self:center;order:-2}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-search input{inline-size:100%;min-inline-size:0}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-tier{text-align:center;justify-self:stretch;order:0}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-tier .roster-choice-buttons{justify-content:safe center}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters [data-unit-kit-families]{justify-self:center;text-align:center;order:1}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters [data-unit-kit-families]>legend{margin-inline:auto}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters [data-unit-kit-families] .unit-picker-radio-options{justify-content:center}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail{display:grid;gap:.3rem;order:2;align-items:start}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .workshop-filter-dock{order:3}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail .roster-primary-filters{margin:0;gap:.35rem .65rem}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail .roster-sort{min-inline-size:0}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail .roster-primary-filters :is(input,select){min-inline-size:0;max-inline-size:100%}
+.workshop-shell #workshop-content .roster-browser.wbel-page .roster-view-controls{justify-content:center;gap:.45rem}
+@media(min-width:1100px){
+ .workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail .roster-primary-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail .roster-primary-filters>*{grid-column:auto;min-inline-size:0}
+ .workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-detail .roster-primary-filters>[data-choice-name="cost"]{grid-column:span 3}
+}
+
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-priority{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem .75rem;align-items:start
+}
+.workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-priority [data-unit-kit-families]{margin:0}
+@media(min-width:1100px){
+ .workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .wbel-browser-priority{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+ .workshop-shell.workshop-unified #workshop-content .roster-browser .wbel-browser-filters[data-unit-filters] .wbel-browser-detail .roster-primary-filters{grid-template-columns:repeat(10,minmax(0,1fr));gap:.28rem .55rem}
+ .workshop-shell.workshop-unified #workshop-content .roster-browser .wbel-browser-filters[data-unit-filters] .wbel-browser-detail .roster-primary-filters>.roster-choice-bank:is([data-choice-name="rarity"],[data-choice-name="cost"]){grid-column:span 5}
+ .workshop-shell.workshop-unified #workshop-content .wbel-browser-filters :is(.roster-choice-buttons,.unit-picker-radio-options){justify-content:safe center}
+ .workshop-shell.workshop-unified #workshop-content .wbel-browser-filters .roster-choice-buttons>button:not(.roster-choice-browse){min-block-size:2rem}
+}
+
+/* Catalog lookup first; retain the original controls in one disclosure. */
+.workshop-shell .workshop-master-filters .workshop-quick-workspace{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.35rem .8rem;align-items:start;grid-column:1/-1
+}
+.workshop-shell .workshop-master-filters .workshop-quick-workspace>label{display:grid;min-width:0;gap:.2rem}
+.workshop-shell .workshop-master-filters .workshop-quick-workspace input[type="search"]{width:100%}
+.workshop-shell .workshop-master-filters .workshop-master-filter-head{grid-column:1/-1;margin:0}
+.workshop-shell .workshop-master-filters .workshop-advanced-workspace{grid-column:1/-1;min-width:0;width:100%;border-top:1px solid var(--page-rule-soft)}
+.workshop-shell .workshop-master-filters .workshop-advanced-workspace>summary{cursor:pointer;padding:.58rem .22rem;min-height:2.75rem;box-sizing:border-box}
+.workshop-shell .workshop-master-filters .workshop-advanced-workspace :is(.vc-more-filters,.esper-more-filters,.gear-filters){max-width:none;width:auto}
+.workshop-shell .workshop-master-filters .workshop-advanced-workspace>.roster-choice-bank{display:inline-block;vertical-align:top;max-width:100%;margin:.2rem .35rem .2rem 0}
+.workshop-shell .workshop-master-filters .workshop-advanced-workspace>:is(.materia-position-tabs,.vc-facet-grid){margin-block:.35rem}
+
+/* Space pass: match control footprint to the task, even with More filters open. */
+.workshop-shell .workshop-master-filters .workshop-stone-controls{
+ display:grid;grid-template-columns:max-content minmax(13rem,20rem) minmax(9rem,13rem);
+ gap:.35rem .65rem;align-items:start;margin-block:.28rem .4rem
+}
+.workshop-shell .workshop-master-filters .workshop-stone-controls > :is(nav,fieldset){margin:0;min-inline-size:0}
+.workshop-shell .workshop-master-filters .workshop-stone-controls .materia-position-tabs{align-self:center}
+.workshop-shell .workshop-master-filters .workshop-stone-controls [data-choice-name="rollOrder"] .roster-choice-buttons{justify-content:start}
+.workshop-shell .workshop-master-filters .workshop-stone-controls + .gear-filters{margin-block-start:0}
+@media(max-width:1100px){
+ .workshop-shell .workshop-master-filters .workshop-stone-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workshop-shell .workshop-master-filters .workshop-stone-controls .materia-position-tabs{grid-column:1/-1}
+}
+@media(max-width:800px){
+ .workshop-shell .workshop-master-filters .workshop-stone-controls .materia-position-tabs a{min-block-size:2.75rem}
+ .workshop-shell .workshop-master-filters .workshop-stone-controls .roster-choice-buttons button{min-block-size:2.75rem}
+ .workshop-shell #workshop-sidebar .workshop-local-preview-tools{grid-column:1/-1;margin:0;min-width:0}
+ .workshop-shell #workshop-sidebar .workshop-local-preview-tools>summary{display:list-item;min-height:2.75rem;align-content:center;cursor:pointer;padding-inline:.55rem;color:#ead5b7}
+ .workshop-shell #workshop-sidebar .workshop-local-preview-tools>.workshop-local-card{margin:.3rem 0}
+}
+
+/* Keep quick lookup above the filter banks and advanced controls opt-in. */
+.workshop-shell #workshop-content .roster-search-first .unit-browser-search-row{order:-3}
+.workshop-shell #workshop-content .roster-search-first .roster-search-fields:has(input[type="search"]){order:-3}
+.workshop-shell #workshop-content .roster-browser .wbel-browser-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;align-items:start}
+.workshop-shell #workshop-content .wbel-browser-filters>.wbel-browser-search{justify-self:center;inline-size:min(100%,44rem);order:-3}
+.workshop-shell #workshop-content .wbel-browser-filters>.wbel-browser-priority{justify-self:stretch;order:-2}
+.workshop-shell #workshop-content .wbel-browser-filters>.wbel-browser-detail:not([open])>.wbel-browser-detail-content{display:none}
+.workshop-shell #workshop-content .wbel-browser-filters>.wbel-browser-detail>summary{cursor:pointer;padding:.55rem .25rem;min-height:2.75rem;box-sizing:border-box}
+.workshop-shell #workshop-content .wbel-browser-detail-content{display:grid;gap:.35rem .65rem;min-width:0}
+@media(min-width:1100px){
+ .workshop-shell #workshop-content .wbel-browser-detail-content{grid-template-columns:minmax(0,3fr) minmax(12rem,1fr);align-items:start}
+}
+.workshop-shell .workshop-master-filters .workshop-stone-controls{
+ grid-template-columns:max-content minmax(12rem,1.1fr) minmax(9rem,.7fr) minmax(10rem,1fr)
+}
+.workshop-shell .workshop-master-filters .workshop-stone-controls .workshop-stone-positions{align-self:start}
+.workshop-shell .workshop-master-filters .workshop-stone-controls .workshop-stone-positions>strong{display:block;margin-block:0 .3rem}
+.workshop-shell .workshop-master-filters .workshop-stone-controls .materia-position-tabs{margin:0}
+.workshop-shell .workshop-master-filters .materia-ability-filters:not(:has(select[name="side"])){grid-template-columns:repeat(2,minmax(0,1fr))}
+.workshop-shell .workshop-master-filters .materia-ability-filters>[data-choice-name="perkGroup"]{grid-column:1/-1}
+@media(max-width:1100px){
+ .workshop-shell .workshop-master-filters .workshop-stone-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workshop-shell .workshop-master-filters .workshop-stone-controls .workshop-stone-positions,
+ .workshop-shell .workshop-master-filters .workshop-stone-controls [data-choice-name="side"]{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .workshop-shell .workshop-master-filters .materia-ability-filters:not(:has(select[name="side"])){grid-template-columns:minmax(0,1fr)}
+}
+.workshop-shell #workshop-content .wbel-browser-detail-content>.roster-icon-filters{grid-column:1/-1;min-inline-size:0}
+/* Unit lookup is one control deck in both roster scopes and both result layouts. */
+.workshop-shell #workshop-content .roster-browser .unit-browser-search-row{justify-content:space-between;align-items:end}
+.workshop-shell #workshop-content .roster-browser .unit-browser-search-row>.roster-query{flex:1 1 19rem!important}
+.workshop-shell #workshop-content .roster-browser .unit-browser-search-row [data-unit-toolbar-memory]{min-inline-size:0}
+.workshop-shell #workshop-content .roster-browser .unit-browser-search-row .workshop-filter-memory{
+ display:inline-flex;align-items:center;gap:.35rem;margin:0;padding:.18rem .28rem;white-space:nowrap;cursor:pointer;color:var(--page-text);font-size:.84rem;min-block-size:2.35rem;box-sizing:border-box
+}
+.workshop-shell #workshop-content .roster-browser .unit-browser-search-row .workshop-filter-memory>input[type="checkbox"]{
+ display:block;flex:none;appearance:auto;inline-size:1rem;block-size:1rem;min-inline-size:0;min-block-size:0;margin:0;accent-color:var(--page-gold)
+}
+.workshop-shell #workshop-content .roster-browser .unit-browser-search-row .workshop-filter-memory:focus-within{outline:2px solid var(--page-gold);outline-offset:1px}
+.workshop-shell.workshop-unified #workshop-content .roster-browser form[data-unit-filters]:has(>.unit-browser-search-row)>[data-unit-kit-families]{grid-column:1/-1;inline-size:100%}
+@media(max-width:760px){
+ .workshop-shell #workshop-content .roster-browser .unit-browser-search-row{justify-content:center;align-items:center}
+ .workshop-shell #workshop-content .roster-browser .unit-browser-search-row>.roster-query{flex-basis:100%!important}
+ .workshop-shell #workshop-content .roster-browser .unit-browser-search-row .workshop-filter-memory{min-block-size:2.75rem}
+}
+
+/* Keep a fixed reading lane beside results on desktop, and a single facet entry on phone. */
+.workshop-shell.workshop-unified #workshop-content .roster-browser .unit-results-workspace{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.5rem .95rem
+}
+.workshop-shell.workshop-unified #workshop-content .roster-browser .unit-results-workspace>.roster-filters{
+ margin:0;max-inline-size:none;inline-size:100%;box-sizing:border-box;min-inline-size:0
+}
+.workshop-shell.workshop-unified #workshop-content .unit-results-pane{min-inline-size:0;max-inline-size:100%}
+.workshop-shell #workshop-content .unit-browser-facets{inline-size:100%;min-inline-size:0}
+.workshop-shell #workshop-content .unit-browser-facets>summary{
+ cursor:pointer;min-block-size:2.75rem;align-content:center;padding-inline:.35rem;font-weight:650
+}
+.workshop-shell #workshop-content .unit-browser-facet-content{display:grid;gap:.35rem;min-inline-size:0}
+.workshop-shell #workshop-content .unit-browser-facet-content [data-unit-kit-families]{margin:0;min-inline-size:0;text-align:center}
+.workshop-shell #workshop-content .unit-browser-facet-content [data-unit-kit-families]>legend{margin-inline:auto}
+.workshop-shell #workshop-content .unit-browser-facet-content [data-unit-kit-families] .unit-picker-radio-options{justify-content:center}
+@media(min-width:1050px){
+ .workshop-shell.workshop-unified #workshop-content .roster-browser .unit-results-workspace{
+   grid-template-columns:minmax(21rem, min(32%,30rem)) minmax(0,1fr)
+ }
+ .workshop-shell #workshop-content .unit-browser-facet-content :is(.element-filters,.job-group-filters){row-gap:.14rem}
+ .workshop-shell #workshop-content .roster-browser .unit-browser-search-row{justify-content:flex-start}
+ .workshop-shell #workshop-content .roster-browser .unit-browser-search-row>.roster-query{flex-basis:100%!important}
+ .workshop-shell #workshop-content .unit-results-pane > h2{margin-block-start:0}
+}
+
+/* One proper icon row when width allows; retain target sizes and use the saved width for results. */
+@media(min-width:1050px){
+ .workshop-shell.workshop-unified #workshop-content .roster-browser .unit-results-workspace{
+   grid-template-columns:minmax(21rem, min(35%,33rem)) minmax(0,1fr)
+ }
+ .workshop-shell #workshop-content .unit-results-pane>[data-roster-results]{container:workshop-unit-pane / inline-size}
+ .workshop-shell #workshop-content .unit-results-pane>[data-roster-results] .roster-portrait-grid{
+   --pane-cols:2;
+   max-inline-size:min(100%,calc(var(--pane-cols) * 320px + (var(--pane-cols) - 1) * var(--roster-gap)));
+   margin-inline:auto
+ }
+ .workshop-shell #workshop-content .unit-results-pane>[data-roster-results] .roster-portrait-grid>:is(.roster-tile,.roster-tile-group){
+   flex-basis:calc((100% - (var(--pane-cols) - 1) * var(--roster-gap))/var(--pane-cols))
+ }
+ @container workshop-unit-pane (min-width:48rem){
+   .workshop-shell #workshop-content .unit-results-pane>[data-roster-results] .roster-portrait-grid{--pane-cols:3}
+ }
+ @container workshop-unit-pane (min-width:66rem){
+   .workshop-shell #workshop-content .unit-results-pane>[data-roster-results] .roster-portrait-grid{--pane-cols:4}
+ }
+}
+
+/* Named saves are secondary to choosing units; keep their original controls together. */
+.workshop-shell .formation-saved-fold{min-inline-size:0}
+.workshop-shell .formation-saved-fold>summary{cursor:pointer;min-height:2.75rem;padding-inline:.32rem;align-content:center}
+.workshop-shell .formation-saved-fold:not([open])>.formation-template-tools{display:none}
+@media(min-width:761px){
+ .workshop-shell .formation-saved-fold{display:contents}
+ .workshop-shell .formation-saved-fold>summary{display:none}
+}
+
+.workshop-shell .wbel-event-save-rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.28rem .65rem;margin-block:.35rem .55rem}
+.workshop-shell .wbel-event-save-rail h2,.workshop-shell .wbel-event-save-rail p{margin:0}
+.workshop-shell .wbel-event-save-rail p{display:flex;flex-wrap:wrap;gap:.3rem .45rem}
+.workshop-shell .wbel-event-save-rail button{min-block-size:2.75rem}
+
+/* Empty three-unit formations are one action row on phones.
+   Once any slot is equipped, leave the existing detailed loadout layout intact. */
+@media(min-width:370px) and (max-width:760px){
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left)){
+   grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;align-items:stretch
+ }
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left))>.formation-card:not([hidden]){
+   display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem;padding:.25rem;align-items:stretch;
+ }
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left)) .formation-nameplate{
+   justify-content:center;flex-wrap:wrap;gap:.15rem .25rem;text-align:center
+ }
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left)) .formation-portrait-action{
+   inline-size:100%;min-inline-size:0;max-inline-size:100%;min-block-size:2.75rem;white-space:normal
+ }
+}
+
+@media(min-width:370px) and (max-width:760px){
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left)) .formation-portrait-panel{
+   grid-column:1;grid-row:2;min-inline-size:0
+ }
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left)) .formation-unit-heading{
+   display:grid;justify-items:center;gap:.15rem;min-inline-size:0;text-align:center
+ }
+ .workshop-shell #workshop-content .team-builder.party-formation:not(.wbel-formation-view) .formation-grid[data-formation-size="3"]:not(:has(.formation-left)) .formation-unit-name{
+   min-inline-size:0;white-space:normal;word-break:normal;font-size:.87rem
+ }
+}

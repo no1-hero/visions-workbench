@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+const DB={prepare(){return {bind(){return this;},async first(){return null;},async all(){return {results:[]};}};},async batch(rows){return rows.map(()=>({results:[]}));}};
+const get=async path=>{
+  const r=await worker.fetch(new Request('https://workshop.test'+path),{DB});
+  assert.equal(r.status,200,path);
+  return r.text();
+};
+const keys=['snake','cow','giraffe','lion','hunt'];
+const mastery=html=>/name="account-mastery60"[^>]* checked/.test(html);
+const level=(html,key)=>html.match(new RegExp('name="statue-'+key+'">([\\s\\S]*?)</select>'))?.[1].match(/<option value="(\d*)" selected/)?.[1];
+const fresh=await get('/party-formation');
+assert.equal(mastery(fresh),true);
+keys.forEach(k=>assert.equal(level(fresh,k),'5'));
+const previous=await get('/party-formation?mode=4&unit=UN_LW_P_DRIS');
+assert.equal(mastery(previous),false);
+keys.forEach(k=>assert.equal(level(previous,k),''));
+const explicit=await get('/party-formation?mode=4&unit=UN_LW_P_DRIS&statue-snake=8&statue-cow=0&account-mastery60=0');
+assert.equal(mastery(explicit),false);
+assert.equal(level(explicit,'snake'),'8');
+assert.equal(level(explicit,'cow'),'');
+assert.equal(level(explicit,'hunt'),'');
+const legacy=await get('/party-formation?mode=4&unit=UN_LW_P_DRIS&account-light60=1');
+assert.equal(mastery(legacy),false);
+assert.match(legacy,/Imported setting: Light Lv. 60 only/);
+const builder=await get('/unit-builder?mode=4&unit=UN_LW_P_DRIS');
+assert.equal(mastery(builder),false);
+console.log('Fresh standard Formation defaults; explicit, existing, legacy and builder settings preserved');

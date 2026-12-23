@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-10",
+  "scope": "Decisions resolved for this proposal. Game records are unchanged. Mont, Guardian of Ardra and Sterne, Lion’s Blade are outside this scope. The Base Stat Update is separate.",
+  "rules": [
+    "Use 240% as the Limit Burst standard. Ordinary damage abilities should generally stay at or below 200%; go above it only for an explicit thematic exception, such as Black Mage’s Flare. Budget reach, reliability and effects separately from the base modifier.",
+    "Bruisers: +40 primary attack-type pen and +40 relevant DEF or SPR pen is an acceptable baseline. An 80 lane pairs with 20 in the other; allow 80/80 only when the selected subjob explicitly provides the exception.",
+    "Scale penetration: check the applicable Unit or Area lane at its peak, including temporary sources and equipment. Cap at 40 for Tier 2 and 80 for Tier 1.",
+    "Keep a +40 passive DEF/SPR, attack-type or elemental penetration grant whole. Do not divide it into +20 on the passive and +20 somewhere else, or automatically convert it to a pair of smaller grants. Remove a full grant and add a smaller effect elsewhere only as a separate, explicitly approved design decision. Existing approved +20 Unit/Area equipment grants stay separate from any full passive removal.",
+    "Build changes from existing game effects and developer precedents. Identify the donor ability or record and preserve the relevant timing, trigger, targeting and stack behavior; if no precedent is verified, leave the replacement unassigned.",
+    "Tier 2 may receive +20 Unit or Area scale pen, with 0 Physical DR pen by default. An exception must be justified by the full MA3 power budget. Explicit +20 Magical DR pen remains Tier 1 only; no blanket Tier 2 exception. Temporary scale grants still count toward peak caps; when buff potency is halved, an active +30 becomes +15 and independent permanent gear is unchanged.",
+    "Preserve the existing passive, Dream and Mastery structure unless the listed edit moves it. Do not make custom changes to any FFT-related unit; official server MA3 releases are separate. Original Persona 5 kits stay unchanged.",
+    "Verified Tier 3 support and tank reworks do not receive permanent Unit/Area or damage-reduction pen as compensation for these cuts.",
+    "For every equipment balance pass, compare +5 with +6. Preserve known rank and wearer restrictions; label absent +6 records as proposals and do not count a +5 grant twice at +6."
+  ],
+  "units": [
+    {
+      "id": "aileen",
+      "name": "Aileen (TEST)",
+      "slug": "un-lw-p-ailt",
+      "compare": true,
+      "proposal": [
+        "Drill Impact stays 240% and restores Earth Resistance −48 before damage for 3 turns. Move DEF Down to Soil Works at −25; Soil Works stays 165%.",
+        "Remove Analysis’s permanent +40 Area pen. Add a separate +20 Area pen bestowed effect to Elemental Spear +5 (AF_LW_SPE_003_5), limited to non-collaboration Earth units whose main job uses a spear. Keep the existing +15 Pierce ATK and the archived Earth ATK ranks (+15 at the lower tier, +30 at max); normal equipability is unchanged. Carry the same single +20 Area effect to the existing +6; keep its +20 Reaction Block Rate.",
+        "Eligible records: Aileen, Aileen (TEST), Lorenzo, Oberon Heindler, Dialdo, Glaciela (Sea God’s Maiden), Shadowlynx on Ice.",
+        "Tier 1. Analysis +40 DEF, Mastery +20 DEF (count once), Aileen’s Reincarnation +20 DEF and rank-two Reincarnation +15 DEF total 95 raw DEF pen. Master Weaponsmith adds 40 Pierce. Piledriver supplies +40 Unit on the Weaponsmith subjob; the spear’s +20 Area applies only to AoE hits.",
+        "Keep the reincarnation’s +20 Physical DR pen. Remove only Power Custom’s extra +30 Physical DR pen as proposed; keep its barrier and other defenses. Leave Analysis’s Earth-ally CT trigger intact; no new per-turn limit."
+      ],
+      "resolution": "Tier 1 • 95 DEF / 40 Pierce. Piledriver uses 40 Unit, while an AoE move can use the proposed spear’s 20 Area. Preserve the +20 Physical DR from Reincarnation and Analysis’s existing ally CT."
+    },
+    {
+      "id": "aranea",
+      "name": "Aranea (TEST)",
+      "slug": "un-ff15-p-arnt",
+      "compare": true,
+      "proposal": [
+        "Tier 1. Highwind: lower the max modifier from 240% to 200%, matching Original Highwind. Replace its −50 pre-hit Pierce Res break with Original Highwind’s −38 Pierce Res for 3 turns after damage. Keep pre-hit Reraise removal and +40 DEF pen, and preserve the existing post-hit tempo. Remove the previously identified move-only +40 Pierce. Highwind stays immediate; Dragoon Dive stays charged.",
+        "Stoss Spear +5 (TEST) goes from +20 to +15 Pierce and retains +20 Unit and +20 Physical DR. Keep Aerial Supremacy’s +30 DEF and +30 Unit. Do not add its +30 DEF to Highwind’s +40 as a separate timed layer.",
+        "With Electric Actuator, mastery, both max Reincarnation passives and Stoss Spear, Highwind projects 115 raw DEF (100 effective), 55 Pierce, 0 Area and 20 Physical DR. The same loadout with Aerial Supremacy active gives Dragoon Dive 105 raw DEF (100 effective), 55 Pierce, 50 Unit and 20 Physical DR. Trick Lancer Lore is a legal second support and adds 40 raw DEF, not more effective DEF on those two hits."
+      ],
+      "resolution": "Highwind drops to 200% and applies the original −38 Pierce Res after damage. Its hit uses Area, not the build’s +50 Unit."
+    },
+    {
+      "id": "prompto",
+      "name": "Prompto (TEST)",
+      "slug": "un-ff15-p-prmt",
+      "compare": true,
+      "proposal": [
+        "Tier 2. TEST final raw DEX 121 → 124; the original unit is already 124.",
+        "Keep Customized Scope+’s full +40 Missile pen and +40 DEF pen on the passive. The existing +20 Missile pen from Reincarnation stays where it is; add nothing to Mastery. Remove Piercer’s separate move-only +40 Missile as proposed. Remove all of Scope+’s passive +40 Unit; Valiant’s existing +20 Unit stays a separate equipment effect.",
+        "Keep Valiant +5 (TEST) at +20 Unit and remove its +20 Physical DR for Tier 2. Dark Parabellum’s own +20 Unit is a pre-hit action grant, separate from the permanent weapon bonus: 40 Unit on that move and 20 from the weapon otherwise.",
+        "Keep the pre-hit −38 Missile on Trigger-Happy and the previously identified redundant chain imperil cuts. Do not make an additional DEF or accuracy cut in this pass.",
+        "With Valiant +5 (TEST), Piercer still projects 130 raw DEF (100 effective) and 60 Missile after the proposed cut. An ordinary Missile hit has 90 DEF; the Sniper subjob can bring its own Target setup. Dark Parabellum is the 40 Unit hit; Piercer is not."
+      ],
+      "resolution": "Tier 2 • Scope+ keeps its full +40 DEF / +40 Missile, without a Mastery transfer. Valiant keeps +20 Unit; Dark Parabellum projects 40 Unit with the weapon. No Physical DR from Valiant."
+    },
+    {
+      "id": "joker",
+      "name": "Joker (TEST)",
+      "slug": "un-prs5-p-jokt",
+      "compare": true,
+      "proposal": [
+        "Tier 1. Move Take Your Heart’s permanent +40 Unit to +20 on the craftable Rebel Knife family (AF_PRS5_DAG_000, not the synthetic Lv99 item). Make it a Joker-only limited bestowed effect.",
+        "MA3 trim: use one +20 Physical DR source rather than crediting Riot Gun and Reincarnation as two simultaneous grants. Prefer Riot Gun’s move-gated +20 and remove Reincarnation’s duplicate; preserve Riot Gun’s timing and payoff.",
+        "Riot Gun is AoE Missile: the Rebel Knife’s Unit pen does not apply to that hit. Its proposed hit uses 80 DEF, 0 Area and 20 Physical DR before optional gear; the weapon’s +20 Unit applies on actual Unit hits."
+      ],
+      "resolution": "Riot Gun is the sole +20 Physical DR penetration source; remove Reincarnation’s duplicate. Keep the archived Riot Gun duration."
+    },
+    {
+      "id": "queen",
+      "name": "Queen (TEST)",
+      "slug": "un-prs5-p-qunt",
+      "compare": true,
+      "proposal": [
+        "Tier 1. Move Gifted and Upstanding Student Enhanced’s +40 Unit into a +20 Queen-only limited bestowed effect on the craftable Brass Knuckles family (AF_PRS5_FIS_000).",
+        "Use the already approved TEST bruiser HP: 2,458 → 1,528 Raw (6,513 → 4,049 Basic, before boards, mastery and gear). This is the existing BSU override, not a second stat edit. The reported TEST build already has Phantom Thieves’ Spirit. The regular kit is unchanged.",
+        "Keep Mafreidyne’s +40 Area as its action-specific lane; do not turn it into another permanent bonus.",
+        "Mafreidyne has 20 Magic-type pen and its own 40 Area; the weapon’s Unit effect is for Unit hits, such as Atomic Flare. The archive uses a separate hit-type code for Mafreidyne; its DEF/SPR/DR selection is not verified."
+      ],
+      "resolution": "Use the approved TEST bruiser HP: 1,528 Raw / 4,049 Basic. Do not apply the HP change twice."
+    },
+    {
+      "id": "violet",
+      "name": "Violet (TEST)",
+      "slug": "un-prs5-p-vltt",
+      "compare": true,
+      "proposal": [
+        "Tier 1. Grace and Poise keeps the full +40 Slash; max Reincarnation supplies a separate +20 Slash. Mastery retains +20 Unit. Give the proposed Rapier +6 a Violet-only +20 Area pen effect, with no added Slash pen and no penalty to the passive. It is an alternative to equipping Blood Sword, not a change to Blood Sword.",
+        "The resolved effects for Sword Dance and A Perfect Ten! each grant +30 Unit for their own damage window. Keep them action-local: Sword Dance only on the LB, and A Perfect Ten! only on the successful evade counter, which also retains its own +30 Slash. Neither grant carries into the other action. With Mastery’s +20, either eligible hit projects 50 Unit, not 80. No replacement Crit layer is needed.",
+        "Rapier’s Area pen applies to Vorpal Blade, not Sword Dance or A Perfect Ten!. With Duelist Lore and max Reincarnation, Sword Dance uses 50 DEF / 60 Slash / 50 Unit; A Perfect Ten! uses 50 DEF / 90 Slash / 50 Unit on a physical evade counter. Vorpal Blade uses 50 DEF / 60 Slash / 20 Area with Rapier +6."
+      ],
+      "resolution": "Keep Grace and Poise at +40 Slash. Proposed Rapier +6 adds +20 Area for Violet; it does not stack with Sword Dance’s Unit lane."
+    },
+    {
+      "id": "noctis",
+      "name": "Noctis (TEST)",
+      "slug": "un-ff15-p-nctt",
+      "compare": true,
+      "proposal": [
+        "Tier 1. Use the archived single-instance Warp-Strike / Warp-Strike+ gain once per resolved action: +10% of the full CT bar at minimum to +25% at maximum. In the proposed 40 × multiplier notation those endpoints are 0.25 and 0.625; use the archive’s existing scaling rather than inventing intermediate steps or granting CT per hit.",
+        "Heir is separate: +15% per qualifying proc when taking two or more instances of damage at once, up to three procs. Do not reuse Warp-Strike’s curve for Heir.",
+        "Point-Warp (max level): retain the 50% all-damage barrier for 4 hits on Noctis (TEST) only, after he lands. This gives Auto a reason not to repeat Point-Warp; no Auto priority change. Regular Noctis and all other effects are unchanged.",
+        "Sky Hammer is correct: keep its +40 Area on that action and its existing target-count behavior.",
+        "MA3 trim: remove Heir’s permanent +40 Unit rather than replacing it with another always-on lane. Keep his hybrid DEF/SPR identity and Sky Hammer’s situational Area pen.",
+        "Ultima Blade +5 (TEST) already adds +30 Slash, +20 Physical DR and +20 Magical DR to Noctis’s loadout. Sky Hammer is physical Pierce: 80 DEF / 0 Pierce / 40 Area / 20 Physical DR. The +70 Slash and Magic DR pen belong to other eligible moves."
+      ],
+      "resolution": "Warp-Strike grants 10%–25% CT once per action using the archive curve. Heir stays at 15% per qualifying proc, up to three."
+    },
+    {
+      "id": "ignis",
+      "name": "Ignis (custom)",
+      "slug": "un-ff15-p-igns",
+      "proposal": [
+        "Verified Tier 3. No gear addition, transfer, or playtest request.",
+        "MA3 trim: remove Advisor’s Insight’s permanent +40 Unit and Reincarnation’s +20 Physical / +20 Magical DR pen without replacement. Keep Mark’s one-use ally follow-up and its action-specific +20 Unit.",
+        "Keep both of Mark’s present chain-resistance reductions in this pass. Do not add a second cut without evidence. If one is ever needed, prefer keeping Type Chain Res Down, which serves Mark’s Slash hit and follow-up, and cut Element Chain Res Down first."
+      ],
+      "resolution": "No second cut in this pass. Keep both of Mark’s chain reductions and its one-use follow-up."
+    },
+    {
+      "id": "gladiolus",
+      "name": "Gladiolus (custom)",
+      "slug": "un-ff15-p-glds",
+      "proposal": [
+        "Verified Tier 3. No gear addition or transfer.",
+        "MA3 trim: remove Royal Shield’s permanent +40 Area and Reincarnation’s +20 Physical DR pen. Retain Royal Shield’s +20 DEF and +20 Slash and his barrier-support role.",
+        "Do not credit Defender’s Dawn and Royal Guard+ as stacking barriers: the archive shows shared barrier family, not live replacement behavior."
+      ]
+    }
+  ],
+  "tournament": {
+    "title": "Christmas Triple Strike",
+    "proposed": "Selected: Range 4 • Dmg (S), 121% • Select up to 2 targets • Guaranteed Hit. Keep 28 AP and 2 uses. Auto should prefer the unit’s own usable skills over this VC ability; allow it as a fallback rather than disabling it.",
+    "baseline": "Archive: 200% MAG-based, Guaranteed Hit, up to 3 selected targets, range 5, 28 AP, 2 uses.",
+    "alternatives": [
+      "Release check: when an appropriate native skill and the VC ability are both legal, Auto should pick the native skill. If only the VC ability is appropriate, it may use it. This priority is a proposal, not verified server behavior or a final tournament ruling."
+    ],
+    "resolution": "Keep 121%, range 4, select up to two, Guaranteed Hit. On Auto, native skills first; this is a fallback."
+  },
+  "playtest": [
+    "VC builds: prioritize AGI in both layers; only remove sub AGI to deliberately change engagement patterns. Stack Unit and Area Res on Main and Sub wherever possible.",
+    "Match ATK or MAG, attack modifiers and dual-scope benefits to each kit. Assign applicable VC actions to the right wearer but do not force a card just for its action. Give tanks/bruisers defensive bestowed effects, DPS relevant offense, and supports utility like Healing Power. For follow-up units, prioritize Man Eater and Critical Damage.",
+    "Defense comparisons are playtest guidance, not new data edits. Use traditional defenses as the blind-matchup baseline; add proximity or wider-area reduction for the hit the team needs to survive. Do not assume the conditional reductions stack.",
+    "When appropriate, compare the same teams and tiles. Keep Ignis out of playtests for this pass."
+  ],
+  "benchmarks": [
+    "Yerma MA3 (SK_MA_LW_YERM_3): +40 DEF and +15 Physical DR pen, with a separate attack-specific Unit lane. Time or action limits create a tradeoff; they do not justify adding another permanent lane.",
+    "Viktora MA3 keeps jump specialization tied to distinct commands. Original Highwind (SK_LB_FF15_ARNA) supplies the concrete damage and post-hit Pierce Res precedent for Aranea TEST; do not apply that nerf to Original.",
+    "Niv’Lu MA3 (SK_MA_LW_NIVL_3): +20 DEF/+20 Missile innate; +30 Area/+30 Physical DR is separately mode-tagged in the archive. Cetia (SK_MA_LW_STIA_3) puts +30 Area/+30 Physical DR behind Courage. These are conditional precedents, not a reason to grant the same numbers at all times.",
+    "Original Aileen MA3 (SK_MA_LW_AILN_3) supports Earth allies; TEST Analysis adds a recurring +10–25% ally CT grant. Price how often that gives an extra turn before trimming a 165% attack.",
+    "Budget the strongest realistic same-hit setup, including equipped sources, timing, and uptime. These are archive-based proposals, not modeled win rates or reported playtests."
+  ],
+  "equipmentRanks": [
+    [
+      "Elemental Spear",
+      "Existing +5 and +6. Keep +15 Pierce ATK and Earth ATK by tier (+15/+30). +6 also has +20 Reaction Block Rate. The proposed +20 Area effect on either rank applies once, to eligible non-collaboration Earth spear-main wearers."
+    ],
+    [
+      "Stoss Spear / Valiant / Ultima Blade (TEST)",
+      "Archive stops at +5. Do not report a +6 effect or a second copy of any bestowed effect."
+    ],
+    [
+      "Rebel Knife / Brass Knuckles",
+      "Archive stops at +5. The approved Joker/Queen +20 Unit grants are proposal overlays; carry the same grant forward once if a +6 version is made. No extra +6 effect specified."
+    ],
+    [
+      "Rapier",
+      "Archived +5 has no penetration. Proposed +6 keeps the archived weapon effects and adds +20 Area pen for Violet only. This takes the weapon slot Blood Sword could have used."
+    ]
+  ]
+}

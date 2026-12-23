@@ -1,0 +1,9 @@
+.sites-checkout/dist/
+.sites-checkout/worker/wotv-record-workbench-local.js
+.sites-checkout/.serena/
+.sites-checkout/.openai/
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*

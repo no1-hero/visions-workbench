@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import worker from '../dist/server/index.js';
+const route='/map-browser';
+const get=path=>worker.fetch(new Request('https://workshop.test'+path),{});
+const html=async address=>{
+ const r=await get(address);assert.equal(r.status,200,address);return r.text();
+};
+const options=s=>[...s.matchAll(/<option value="([^"]*)"([^>]*)>/g)].map(m=>[m[1],m[2].includes('selected')]);
+const select=(source,name)=>source.match(new RegExp('<select name="'+name+'"[^>]*>(.*?)</select>','s'))?.[1]??'';
+const home=await html(route);
+const ids=options(select(home,'map'));
+assert.ok(ids.length>4);
+const from=ids.find(row=>row[1])[0],to=ids.find(row=>row[0]!==from)[0];
+assert.notEqual(from,to);
+const query='q=leonis&size=11x13&data=complete';
+const filtered=await get(route+'?'+query+'&map='+from+'&view=filter-results');
+assert.equal(filtered.status,200);
+const panel=await filtered.json();
+assert.match(panel.summary,/^\d+ map group/);
+assert.match(panel.html,/Leonis Castle Archives/);
+const links=[...panel.html.matchAll(/href="([^"]+)#friend-map-detail"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&'),'https://workshop.test'));
+assert.ok(links.length&&links.every(u=>u.searchParams.get('size')==='11x13'&&u.searchParams.get('data')==='complete'&&u.searchParams.get('q')==='leonis'));
+for(const id of [from,to]){
+ const page=await html(route+'?'+query+'&map='+id);
+ assert.match(page,/name="size" aria-label="Size" data-friend-map-picker="search"/);
+ assert.match(page,/name="data" aria-label="Data" data-friend-map-picker="buttons"/);
+ assert.match(page,/<noscript><button[^>]*>Open variant/);
+ assert.ok(options(select(page,'size')).find(row=>row[1])[0]==='11x13');
+ assert.ok(options(select(page,'data')).find(row=>row[1])[0]==='complete');
+ assert.equal(options(select(page,'map')).find(row=>row[1])[0],id);
+ assert.ok(page.includes('data-friend-map-placement="'+id+'"'));
+ assert.match(page,/name="size" value="11x13" data-live-mirror="map-results"/);
+ assert.match(page,/name="data" value="complete" data-live-mirror="map-results"/);
+}
+const source=await html('/map-browser.v4.js?catalog-pickers=1');
+assert.match(source,/select\.dispatchEvent\(new Event\('change',\{bubbles:true\}\)\)/);
+assert.match(source,/input\.form\?\.requestSubmit\)/);
+assert.match(source,/queueMicrotask\(sync\)/);
+assert.match(source,/event\.key==='Escape'/);
+console.log('Map Size and Data combine in live-results routes, keep original named GET controls and no-JS form, and preserve exact variant-specific deployment IDs.');

@@ -1,0 +1,28 @@
+/* Queued casts use a dashed inset, distinct from the user's solid targeting preview. */
+.map-turn-threat-overlay,.map-turn-threat-grid{--cast-stroke:#ffc981;--cast-ink:#fff7e9;--cast-fill:#562729;pointer-events:none}
+.map-turn-threat-overlay.map-turn-threat-support,.map-turn-threat-grid.map-turn-threat-support{--cast-stroke:#bcf0d6;--cast-ink:#f4fff8;--cast-fill:#23463d}
+.map-turn-threat-outline{fill:none;stroke:var(--cast-stroke);stroke-dasharray:3 3;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;paint-order:stroke}
+.map-turn-threat-pin{fill:var(--cast-fill);stroke:var(--cast-stroke);stroke-width:1;vector-effect:non-scaling-stroke}
+.map-turn-threat-number{font:bold 10px system-ui,sans-serif;text-anchor:middle;fill:var(--cast-ink);pointer-events:none}
+.map-turn-threat-grid{position:absolute;inset:.16rem;z-index:1;display:flex;align-items:flex-end;justify-content:flex-end;gap:.08rem;border:2px dashed var(--cast-stroke);border-radius:.18rem}
+.map-turn-threat-badge{display:inline-grid;place-items:center;flex:none;min-inline-size:1.1rem;block-size:1.1rem;padding-inline:.16rem;border:1px solid #ffc981;border-radius:.24rem;background:#562729;color:#fff7e9;font:bold .66rem/1 system-ui,sans-serif;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.map-turn-threat-badge.map-turn-threat-support{border-color:#bcf0d6;background:#23463d;color:#f4fff8}
+.map-turn-order .map-turn-scheduled-row{background:#5a3934;border-inline-start:2px solid #ffc981}
+.map-turn-threat-legend{padding:.35rem .4rem .2rem;border-block-start:1px solid #a88359;min-inline-size:0}
+.map-turn-threat-legend h5{margin:0;font-size:.76rem;color:#ffdcad}
+.map-turn-threat-legend ul{display:grid;gap:.2rem;margin:.32rem 0;padding:0;list-style:none}
+.map-turn-order .map-turn-threat-legend li{display:grid;grid-template-columns:auto minmax(0,1fr);counter-increment:none;border:0;gap:.15rem .34rem;padding:0;min-inline-size:0}
+.map-turn-order .map-turn-threat-legend li::before{content:none}
+.map-turn-threat-legend li>span:nth-child(2){overflow-wrap:anywhere}
+.map-turn-order .map-turn-threat-legend li>small{grid-column:2;white-space:normal;font-size:.65rem;color:#f3dabb}
+.map-turn-threat-legend p{font-size:.68rem;color:#f3dabb;margin:.25rem 0 0}
+@media(max-width:650px){.map-turn-threat-grid{inset:.1rem;border-width:1px}.map-turn-threat-grid .map-turn-threat-badge{min-inline-size:.85rem;block-size:.85rem;font-size:.58rem}.map-turn-threat-outline{stroke-width:1.75}}
+
+/* Hypothetical tile: solid coral perimeter; queued casts keep dashed gold insets. */
+.map-turn-possible-outline{fill:none;stroke:#ff8087;stroke-width:3.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-turn-possible-grid{position:absolute;inset:0;border:2px solid #ff8087;z-index:1;pointer-events:none;border-radius:.22rem}
+.map-turn-possible-threats{padding:.4rem .45rem;border-block-start:1px solid #a88359}
+.map-turn-possible-threats summary{font-weight:700;color:#ffb6ba;font-size:.76rem;cursor:pointer}
+.map-turn-possible-threats p,.map-turn-possible-threats li{font-size:.69rem}
+.map-turn-possible-threats ul{margin:.3rem 0;padding-inline-start:1.1rem}
+.map-turn-possible-threats li strong{display:block}

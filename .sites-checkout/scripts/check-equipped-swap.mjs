@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+const DB={prepare(){return {bind(){return this;},async first(){return null;}}},async batch(rows){return rows.map(()=>({results:[]}))}};
+const get=async path=>worker.fetch(new Request('https://workshop.test'+path),{DB});
+const page=await (await get('/damage-calculator')).text();
+assert.match(page,/data-damage-swap-equipped>Swap Sides/);
+const script=page.match(/src="(\/damage-calc\.[^"]+\.js[^"]*)"/)?.[1]?.replaceAll('&amp;','&');
+assert.ok(script,'using the actual Calculator page script');
+const s=await get(script);assert.equal(s.status,200);
+const {equippedSwapPlan,reverseEquippedSwapTiming}=await import('data:text/javascript;base64,'+Buffer.from(await s.text()).toString('base64'));
+assert.deepEqual(equippedSwapPlan('1','formation:2'),{attacker:'2',target:'formation:1'});
+assert.deepEqual(equippedSwapPlan('recent:12:1','formation:3'),{attacker:'3',target:'recent:12:1'});
+assert.deepEqual(equippedSwapPlan('4','recent:12:2'),{attacker:'recent:12:2',target:'formation:4'});
+assert.deepEqual(equippedSwapPlan('recent:9:2','recent:8:2'),{attacker:'recent:8:2',target:'recent:9:2'});
+for(const [a,b] of [['manual','formation:1'],['1','custom'],['1','formation:1'],['recent:2:1','recent:2:1'],['recent:garbage','formation:3'],['0','formation:1']])assert.equal(equippedSwapPlan(a,b),null);
+const original={units:[{start:'7',agi:'90'},{start:'24',agi:'75'}],carry:true,
+ events:[{actor:'0',target:'1',turn:'1',kind:'ct',amount:'-20'},{actor:'0',target:'0',turn:'3',kind:'haste',duration:'2'}]};
+const flipped=reverseEquippedSwapTiming(original);
+assert.deepEqual(flipped.units,[original.units[1],original.units[0]]);
+assert.deepEqual(flipped.events,[{...original.events[0],actor:'1',target:'0'},{...original.events[1],actor:'1',target:'1'}]);
+assert.deepEqual(reverseEquippedSwapTiming(flipped),original);
+assert.equal(reverseEquippedSwapTiming({...original,events:[{actor:'2',target:'1'}]}),null);
+const roster=await (await get('/party-formation?view=damage-inputs&mode=4&unit=UN_LW_P_ALIA_01&p2-unit=UN_LW_P_LSWL&gear2=AF_LW_ACC_152_6&p2-gear2=AF_LW_ACC_152_6&reincarnation=max&p2-reincarnation=off')).json();
+const [a,b]=roster.attackers;
+assert.ok(a.stats.atk&&b.stats.atk&&a.stats.hp!==b.stats.hp,'distinct actual snapshots, not empty design fixtures');
+assert.ok(a.moves.some(x=>x.id==='SK_LW_EC_ALIA_01_C_01C'));
+console.log('Actual served swap module and equipped Formation route: same-slot rejection, stable local roles, CT remap and reversibility.');

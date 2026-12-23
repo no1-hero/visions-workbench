@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
+const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const DB={prepare(){return {bind(){return this;},async first(){return null;}};},async batch(rows){return rows.map(()=>({results:[]}));}};
+const get=(path,q)=>worker.fetch(new Request('https://workshop.test'+path+'?'+new URLSearchParams(q)),{DB});
+const base={mode:2,unit:'UN_LW_P_AKST',gear3:'AF_KAT_LW_AKST_1','trust-stones':'IT_AW_MT_I_UR_AVO,IT_AW_MT_F_UR_AVO,IT_AW_MT_W_UR_AVO,IT_AW_MT_H_UR_SPD','support1':'SK_LW_SAM_P_1'};
+const perks=['SK_TM_AVOID_UR','','','','','','SK_TM_PETRDF_UR'].join(',');
+const numbers=async (gear,perk,stones=base['trust-stones'])=>{
+ const response=await get('/party-formation',{...base,view:'damage-inputs',gear2:gear,'trust-perks':perk,'trust-stones':stones});
+ assert.equal(response.status,200);return (await response.json()).attacker.stats;
+};
+const neither=await numbers('',''),stone=await numbers('',perks),garb=await numbers('AF_LW_CLT_021_6','');
+const both=await numbers('AF_LW_CLT_021_6',perks);
+assert.equal(stone.avd-neither.avd,7);
+assert.equal(both.avd,garb.avd,'+15 Black Garb bestowed wins over +7 stone perk');
+assert.equal(both['def-pen'],garb['def-pen'],'highest also applies to DEF Piercing');
+assert.equal((await numbers('AF_LW_CLT_021_1',perks)).avd-(await numbers('AF_LW_CLT_021_1','')).avd,6,'stronger +7 perk replaces +1 gear instead of adding');
+assert.ok(garb.avd>(await numbers('AF_LW_CLT_021_6','','')).avd+7,'Dodge set plus raw stones still contribute');
+console.log('Black Garb +15 vs +7; stronger stone vs +1; DEF Piercing overlap; independent Dodge set verified.');

@@ -1,0 +1,37 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench', u='UN_FF7_P_AERT', sid='SK_FF7_AERT_M_1',src='Skill:'+sid;
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+try{
+const p=await browser.newPage({viewport:{width:1440,height:950},acceptDownloads:true}),errs=[];p.on('pageerror',e=>{errs.push(e.message);console.log(e.message)});p.setDefaultTimeout(11000);
+if(process.env.WB_COPY_APP)await p.route(root+'/app.js',r=>r.fulfill({path:process.env.WB_COPY_APP,contentType:'application/javascript'}));
+const d=await(await p.request.get(root+'/data')).json();
+await p.goto(root+'?unit='+u);
+const desk=async()=>{await p.getByRole('group',{name:'Unit dossier categories'}).getByRole('button',{name:'Record editor'}).click();};
+await desk();await p.getByRole('searchbox',{name:'Find a record'}).fill(sid);
+await p.locator('[data-record-desk-key="'+src+'"]').click();
+const original=()=>p.evaluate(()=>testTargetState()),before=await original();
+const button=p.getByRole('button',{name:'Copy, customize, and assign'}),modal=p.getByRole('dialog');
+await button.click();await modal.getByRole('button',{name:'Cancel',exact:true}).click();a.equal(await original(),before);
+await button.click();const slot=modal.getByLabel('Replace TEST slot');
+const option=slot.locator('option[data-panel-id]').first();const node=Number(await option.getAttribute('data-panel-id'));await slot.selectOption(await option.getAttribute('value'));
+const field=modal.locator('input[data-copy-ability-field="count"]');a.equal(await field.count(),1);
+const raw=d.records[src].raw.count,max=Number(await field.getAttribute('max')),newValue=raw===max?raw-1:raw+1;
+await field.fill(String(newValue));await modal.getByRole('button',{name:'Save copy and assign'}).click();
+if(await modal.isVisible())throw Error(await modal.getByRole('status').innerText());
+const check=()=>p.evaluate(({sid,u,node})=>{
+const b=data.records['UnitAbilityBoard:'+u],v=variants[u],copy=copies[v.kit['UnitAbilityBoard:'+u]];
+const m=materializeFullFork(unit),board=m['UnitAbilityBoard:'+copy.iname],slot=board.panels.find(x=>x.panel_id===node);
+const skill=m['Skill:'+slot.value];
+return {target:slot.value,copy:skill,count:b.raw.panels.filter(x=>x.value===sid).length,after:board.panels.filter(x=>x.value===sid).length,changed:board.panels.flatMap((x,i)=>x.value===b.raw.panels[i].value?[]:[x.panel_id]),issues:reviewTestLinks(unit).issues};
+},{sid,u,node});
+const got=await check();console.log(got.target,got.changed,got.issues);a.match(got.target,new RegExp('^'+sid+'[1-9]\\d*$'));a.equal(got.copy.count,newValue);a(got.count>0);a.equal(got.count,got.after);a.deepEqual(got.changed,[node]);a.deepEqual(got.issues,[]);
+await p.reload();await desk();a.deepEqual(await check(),got);
+await p.locator('#reviewTab').click();const box=p.locator('.review-zip');await box.locator('summary').click();await box.getByLabel('Author',{exact:true}).fill('Disposable QA');
+await box.getByRole('button',{name:'Validate',exact:true}).click();const download=box.getByRole('button',{name:'Download ZIP locally'});
+await p.waitForFunction(()=>document.querySelector('.review-zip button[type=submit]')&&!document.querySelector('.review-zip button[type=submit]').disabled);
+if(await download.isDisabled())throw Error(await box.getByRole('status').innerText());
+const [zip]=await Promise.all([p.waitForEvent('download'),download.click()]);
+const out=spawnSync('py',['-3.12','-c','import json,zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert z.namelist()==["edit-pack.json"]; print(json.dumps(json.loads(z.read("edit-pack.json"))))',await zip.path()],{encoding:'utf8',windowsHide:true});a.equal(out.status,0,out.stderr);
+const pack=JSON.parse(out.stdout),skill=pack.new_rows.find(r=>r.iname===got.target);a.equal(skill.copy_of,sid);a.equal(skill.count,newValue);a.equal(pack.changes.length,0);
+a.deepEqual(errs,[]);console.log('PASS select, customize, assign one slot, donor assignment unchanged, reload and one-JSON ZIP');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,142 @@
+/* The map picker scrolls on its own; filters and result count remain in view. */
+.friend-map-browser>.client-titlebar:has(.friend-map-subtitle){
+  grid-template-columns:minmax(0,1fr);
+  min-block-size:0;padding:.56rem .65rem .65rem;gap:.16rem;justify-items:center;
+}
+.friend-map-subtitle{
+  grid-column:1/-1;max-inline-size:min(100%,100ch);margin:0;color:#d1bd9c;
+  font-size:.74rem;font-weight:420;font-style:italic;line-height:1.34;text-align:center;
+}
+.friend-map-catalog{min-inline-size:0}
+.friend-map-catalog .friend-map-catalog-controls{
+  display:grid;gap:.36rem;min-inline-size:0;padding-block-end:.36rem;
+  border-bottom:1px solid #a28a625e;
+}
+.friend-map-catalog .friend-map-filter{
+  grid-template-columns:minmax(0,1fr);gap:.36rem;align-items:start;padding:0;
+}
+.friend-map-filter-facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem}
+.friend-map-catalog :is(label,select){min-inline-size:0}
+.friend-map-filter-facets select{
+  box-sizing:border-box;inline-size:100%;min-block-size:2.75rem;
+  padding:.25rem .3rem;border:1px solid #ad9063;border-radius:.24rem;
+  color:#fff0d1;background:#31271e;
+}
+.friend-map-catalog .friend-map-filter-actions{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.18rem .45rem;
+}
+.friend-map-catalog .friend-map-filter-actions .friend-map-check{
+  grid-column:1;min-block-size:2.75rem;line-height:1.1;
+}
+.friend-map-catalog .friend-map-filter-actions button{grid-column:2}
+.friend-map-catalog .friend-map-filter-actions>a{grid-column:2;justify-self:end}
+.friend-map-catalog .friend-map-filter-actions:has([data-live-submit]:not([hidden]))>a{grid-column:1/-1}
+.friend-map-catalog .friend-map-result-count{margin:0;font-variant-numeric:tabular-nums}
+.friend-map-results-scroll{
+  block-size:auto;max-block-size:clamp(14rem,53dvh,34rem);overflow:auto;
+  scrollbar-gutter:stable;overscroll-behavior-y:contain;padding:.36rem .22rem .18rem .12rem;
+}
+.friend-map-results-scroll:not(:has(li)){display:none}
+.friend-map-results-scroll:focus-visible,
+.friend-map-results-scroll a:focus-visible{outline:2px solid #ffdc96;outline-offset:-2px}
+@media(max-width:720px){
+  .friend-map-results-scroll{max-block-size:clamp(11rem,38dvh,22rem)}
+}
+
+.friend-map-rules-grid>.friend-map-rule-modifiers{grid-column:1/-1}
+.friend-map-rule-modifiers li{max-inline-size:90ch}
+
+/* On wide layouts the selected detail sets the row's height. The result
+   list's size containment prevents hundreds of items from growing that row. */
+@media(min-width:761px){
+  .friend-map-workspace>.friend-map-catalog{
+    align-self:stretch;display:grid;grid-template-rows:auto minmax(0,1fr);align-content:start;
+  }
+  .friend-map-catalog>.friend-map-results-scroll{
+    min-block-size:9rem;max-block-size:none;contain:size;
+  }
+}
+.friend-map-rules-grid>.friend-map-rule-outcomes{
+  box-sizing:border-box;grid-column:1/-1;justify-self:center;
+  inline-size:min(100%,35rem);padding:0;border:0;background:none;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.4rem;
+}
+.friend-map-rule-outcomes:has(>:only-child){max-inline-size:17.5rem}
+.friend-map-rule-outcomes>div{
+  padding:.48rem .6rem;text-align:center;min-inline-size:0;
+  background:#40372e;border:1px solid #796b56;border-radius:.23rem;
+}
+.friend-map-rule-outcomes ul{padding-inline-start:0;list-style-position:inside}
+
+
+/* Keep identifiers and reading cues together above the board, not a second title row. */
+.friend-map-detail .friend-map-detail-head,
+.friend-map-detail :is(.friend-map-summary,.friend-map-legend,.friend-map-rules-head){justify-content:center;text-align:center}
+.friend-map-detail .friend-map-variant{
+  inline-size:min(100%,34rem);margin-inline:auto;justify-content:center;text-align:center;
+}
+.friend-map-detail :is(.friend-map-aliases,.friend-map-empty,.friend-map-quick){
+  max-inline-size:70ch;margin-inline:auto;text-align:center;
+}
+.friend-map-detail :is(.friend-map-board-feedback,.friend-map-launch-dock,.friend-map-terrain-view figcaption){text-align:center}
+.friend-map-detail .friend-map-launch-dock{justify-content:center;align-items:center}
+.friend-map-detail .friend-map-launch-actions{justify-content:center;margin-inline-start:0;flex-wrap:wrap}
+.friend-map-intro[aria-label="About these maps"]{justify-items:center;text-align:center}
+.friend-map-intro .friend-map-group-help summary{margin-inline:auto}
+
+.friend-map-portrait{display:grid;justify-items:center;align-content:center;gap:.14rem}
+.friend-map-portrait .friend-map-size{line-height:1.1;padding:.1rem .18rem}
+.friend-map-terrain-view figcaption{display:grid;justify-items:center;gap:.3rem}
+
+
+/* Tactical icons and enamel finishes, using the same facets and native controls. */
+.friend-map-filter-caption{
+  display:inline-flex;align-items:center;gap:.27rem;min-inline-size:0;
+  line-height:1.23;text-align:start;
+}
+.friend-map-filter-icon{inline-size:1.15em;block-size:1.15em;flex:none;color:#f5cb87}
+.friend-map-filter-player{stroke:#87cdeb}
+.friend-map-filter-opponent{stroke:#f4aaa5}
+.friend-map-catalog .friend-map-filter :is(input[type=search],select){
+  box-sizing:border-box;inline-size:100%;min-inline-size:0;
+  border-color:#b89463;color:#ffefd1;background:linear-gradient(#3a2e25,#291f1b);
+  box-shadow:inset 0 1px #e3b77b34;
+}
+.friend-map-catalog .friend-map-filter select{font:inherit;font-weight:560}
+.friend-map-filter select option{color:#ffefd1;background:#332820}
+.friend-map-catalog .friend-map-filter-actions .friend-map-check{
+  gap:.33rem;padding:.2rem .3rem;border:1px solid #a581535e;border-radius:.24rem;
+  background:linear-gradient(#44352a,#362820);
+}
+.friend-map-catalog .friend-map-check:has(input:checked){border-color:#d1a577}
+.friend-map-catalog .friend-map-check:has(input:focus-visible){outline:2px solid #ffdc96;outline-offset:1px}
+.friend-map-catalog .friend-map-check input{flex:none;margin:0}
+.friend-map-catalog .friend-map-filter-actions button{padding-inline:.52rem}
+.friend-map-filter-actions button .friend-map-filter-icon{color:inherit}
+.friend-map-filter-facets:has(.friend-map-catalog-picker){grid-template-columns:minmax(0,1fr)}
+.friend-map-catalog-picker{display:grid;gap:.2rem;min-width:0;max-width:100%;text-align:start}
+.friend-map-catalog-picker :is(summary,button,input[type=search]){min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.friend-map-catalog-picker summary{display:flex;align-items:center;cursor:pointer;color:#fff0d1;border:1px solid #ad9063;border-radius:.24rem;padding:.2rem .45rem;background:#31271e}
+.friend-map-catalog-picker summary::after{content:'▾';margin-inline-start:auto;padding-inline-start:.4rem}
+.friend-map-catalog-picker input[type=search]{width:100%;margin-block:.25rem}
+.friend-map-choice-list{display:flex;flex-wrap:wrap;gap:.25rem}
+.friend-map-choice-search-list{max-height:14rem;overflow:auto;padding:.15rem}
+.friend-map-choice-list button{padding:.3rem .45rem;white-space:normal;text-align:start}
+.friend-map-choice-list button[aria-pressed=true]{outline:1px solid #f0d09b;outline-offset:-2px;background:#503d2b}
+.friend-map-choice-status{margin:.2rem 0}
+/* The map-first chooser uses the existing verified terrain thumbnails. */
+.friend-map-catalog .friend-map-results-scroll .friend-map-list {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem;
+}
+.friend-map-catalog .friend-map-list > li { min-inline-size:0; }
+.friend-map-catalog .friend-map-list > li > a {
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:start;
+  min-inline-size:0; min-block-size:5.25rem; gap:.22rem;
+}
+.friend-map-catalog .friend-map-list .friend-map-portrait {
+  order:-1; justify-self:center; max-inline-size:100%;
+}
+.friend-map-catalog .friend-map-list .friend-map-preview {
+  inline-size:clamp(2.75rem,10vw,4.7rem); block-size:auto; object-fit:contain;
+}
+.friend-map-catalog .friend-map-list-title {overflow-wrap:anywhere;}

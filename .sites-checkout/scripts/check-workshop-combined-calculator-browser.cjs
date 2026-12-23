@@ -1,0 +1,45 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+const key='visions-workshop:last-party:v1', move='SK_LW_EC_ALIA_01_C_01C';
+const q='?'+new URLSearchParams({mode:'4',unit:'UN_LW_P_ALIA_01','p2-unit':'UN_LW_P_LSWL','vision-mastery':'0'});
+const origin=process.env.CALC_TEST_ORIGIN??'http://127.0.0.1:4224';
+(async()=>{
+const b=await chromium.launch({executablePath:process.env.CALC_CHROMIUM??'/tmp/chromium',headless:true,args:['--no-sandbox']});
+try{for(const width of [1920,390]){
+ const c=await b.newContext({viewport:{width,height:900}});const p=await c.newPage();p.setDefaultTimeout(9000);const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await c.addInitScript(([k,v])=>{if(!localStorage.getItem(k))localStorage.setItem(k,v)},[key,q]);
+ const start=performance.now();
+ await p.goto(origin+'/damage-calculator');await p.waitForFunction(()=>document.querySelector('select[name=attackerSlot]')?.value==='1');
+ await p.locator('[data-forecast-pick=target]').click();await p.locator('#damage-picker button').filter({hasText:/Lasswell/}).first().click();
+ await p.locator('select[name=ability]').evaluate((e,m)=>{e.value=m;e.dispatchEvent(new Event('change',{bubbles:true}));},move);
+ await p.waitForFunction(()=>/\d/.test(document.querySelector('[data-forecast-total]')?.textContent));
+ const firstMs=Math.round(performance.now()-start);
+ assert.equal(await p.locator('[data-damage-stages] > *').count(),0,'forecast does not eagerly populate the hit/stage table');
+ await p.locator('[data-damage-tempo] details').filter({has:p.locator('[data-tempo-add]')}).locator('summary').click();
+ await p.locator('[data-tempo-add]').click();const e=p.locator('.tempo-event');
+ await e.locator('select').nth(1).selectOption('ct');await e.locator('select').nth(2).selectOption('1');await e.getByLabel(/CT points/).fill('-20');
+ await p.getByRole('button',{name:'Remove event'}).click();
+ const speeds=p.getByLabel('Battle AGI override');
+ await speeds.nth(0).fill('100');await speeds.nth(1).fill('100');
+ await p.locator('[data-tempo-add]').click();
+ await e.locator('select').nth(1).selectOption('haste');await e.locator('select').nth(2).selectOption('1');
+ await e.getByLabel('Recipient turns').fill('1');
+ const proof=p.getByRole('list',{name:'Modeled buff timing'});
+ await p.getByText('Timing details and event log',{exact:true}).click();
+ assert.match(await proof.innerText(),/Alaya.*to Lasswell.*starts after source turn 1 \(tick 10\).*Expires after Lasswell.*turn 1 \(tick 10\).*active at readiness.*turn 2 \(tick 20\): expired before readiness/);
+ const agi=p.locator('[data-tempo-agi-toggle]');await agi.click();assert.equal(await agi.getAttribute('aria-expanded'),'true');
+ assert.ok((await p.locator('#tempo-agi-breakpoints').innerText()).includes('effective AGI'));
+ const overlay=p.locator('[data-tempo-baseline-toggle]');await overlay.click();assert.equal(await overlay.getAttribute('aria-pressed'),'true');
+ const pin=p.locator('[data-damage-pin]');await pin.click();await pin.click();assert.equal(await p.locator('.damage-scenario-pin').count(),2);
+ assert.equal(await pin.isDisabled(),true);
+ await p.getByRole('button',{name:'Remove pin 1'}).click();assert.equal(await p.locator('.damage-scenario-pin').count(),1);
+ const current=p.locator('[data-damage-formation-stale]');assert.equal(await current.isVisible(),false);
+ const edit=await c.newPage();await edit.goto(origin+'/');
+ await edit.evaluate(([k,v])=>localStorage.setItem(k,v+'&gear2=AF_LW_ACC_152_6'),[key,q]);
+ await current.waitFor({state:'visible'});await p.locator('[data-damage-refresh-stale]').click();
+ await current.waitFor({state:'hidden'});assert.equal(await p.locator('select[name=attackerSlot]').inputValue(),'1');
+ assert.deepEqual(errors,[]);
+ console.log(width+' px: first usable forecast '+firstMs+' ms (cold context, includes user flow); lazy details, AGI breakpoints, overlay, two pins and stale Formation refresh passed.');
+ await c.close();
+}}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

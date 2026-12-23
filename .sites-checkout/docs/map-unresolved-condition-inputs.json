@@ -1,0 +1,1121 @@
+{
+  "scope": "Roster actions whose conditional damage inputs or condition semantics remain unsupported; categories overlap. Does not change the standard roster coverage counts.",
+  "baselineVersion": "5.08",
+  "counts": {
+    "hitsTaken": 8,
+    "activeStatus": 16,
+    "rule": 2,
+    "height": 10,
+    "level": 16,
+    "enemyHitsTaken": 1
+  },
+  "actions": [
+    {
+      "id": "SK_LW_BEA_M_1_SUB",
+      "action": "Demon Purger",
+      "units": [
+        {
+          "id": "UN_FF13_P_SNOW",
+          "name": "Snow"
+        },
+        {
+          "id": "UN_FF5_P_FRIS",
+          "name": "Faris"
+        },
+        {
+          "id": "UN_FF7_P_SPRT",
+          "name": "Sephiroth"
+        },
+        {
+          "id": "UN_LW_P_GRZA",
+          "name": "Garrousa"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF14_GRHT_M_3",
+      "action": "Foul",
+      "units": [
+        {
+          "id": "UN_FF14_P_GRHT",
+          "name": "G'raha Tia"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:501:4",
+          "label": "HP Absorption",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF15_GLDS_S_1",
+      "action": "Tempest",
+      "units": [
+        {
+          "id": "UN_FF15_P_GLDS",
+          "name": "Gladiolus"
+        }
+      ],
+      "baselineState": "blocked",
+      "remaining": [
+        {
+          "field": "rule",
+          "reason": "Unmapped damage rule 76/51",
+          "archiveStrength": [
+            {
+              "type": 76,
+              "formula": 51,
+              "dst": 0,
+              "calc": 0,
+              "rate1": 15,
+              "val1": 2,
+              "val2": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SK_FF15_IGNS_S_1",
+      "action": "Venom Fang",
+      "units": [
+        {
+          "id": "UN_FF15_P_IGNS",
+          "name": "Ignis"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:85:4",
+          "label": "Blind",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF15_PRMP_M_1",
+      "action": "Piercer",
+      "units": [
+        {
+          "id": "UN_FF15_P_PRMP",
+          "name": "Prompto"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:85:4",
+          "label": "Blind",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        },
+        {
+          "field": "activeStatus",
+          "condition": "1:88:4",
+          "label": "Paralysis",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF15_PRMT_M_1",
+      "action": "Piercer",
+      "units": [
+        {
+          "id": "UN_FF15_P_PRMT",
+          "name": "Prompto (TEST)"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:85:4",
+          "label": "Blind",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        },
+        {
+          "field": "activeStatus",
+          "condition": "1:88:4",
+          "label": "Paralysis",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF4_GLBZ_M_1",
+      "action": "Abyssal Quasar",
+      "units": [
+        {
+          "id": "UN_FF4_P_GLBZ",
+          "name": "Golbez"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:87:4",
+          "label": "Silence",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF5_EC_EXDT_C_01C",
+      "action": "I Banish You from This Dimension!",
+      "units": [
+        {
+          "id": "UN_FF5_P_EXDT",
+          "name": "Exdeath"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:501:4",
+          "label": "HP Absorption",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF6_EC_KFKA_A_01B",
+      "action": "Forsaken",
+      "units": [
+        {
+          "id": "UN_FF6_P_KFKA",
+          "name": "Kefka"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:85:4",
+          "label": "Blind",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        },
+        {
+          "field": "activeStatus",
+          "condition": "1:87:4",
+          "label": "Silence",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_FIRE_S_1",
+      "action": "Height-Based Fire",
+      "units": [
+        {
+          "id": "UN_FF6_P_KFKA",
+          "name": "Kefka"
+        },
+        {
+          "id": "UN_LW_P_LVLA",
+          "name": "Liv'La"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_FIRE_S_4",
+      "action": "Level 4 Fira",
+      "units": [
+        {
+          "id": "UN_FF6_P_KFKA",
+          "name": "Kefka"
+        },
+        {
+          "id": "UN_LW_P_LVLA",
+          "name": "Liv'La"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_DAC_M_2_SUB",
+      "action": "Triple Flight",
+      "units": [
+        {
+          "id": "UN_FF7AC_P_KDAJ",
+          "name": "Kadaj"
+        },
+        {
+          "id": "UN_FF8_P_IRVN",
+          "name": "Irvine"
+        },
+        {
+          "id": "UN_LW_P_LUCA_02",
+          "name": "Lu'Cia the War Archer"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:101:4",
+          "label": "Berserk",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FF8_P_EDEA_2",
+      "action": "Ice Strike",
+      "units": [
+        {
+          "id": "UN_FF8_P_EDEA",
+          "name": "Edea"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:87:4",
+          "label": "Silence",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FFX2_P_LBLN_5",
+      "action": "Enjoy your flight.",
+      "units": [
+        {
+          "id": "UN_FFX2_P_LBLN",
+          "name": "Leblanc"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:90:4",
+          "label": "Charm",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_FFX2_RIKK_EN_A_01",
+      "action": "I'm gonna whack you good.",
+      "units": [
+        {
+          "id": "UN_FFX2_P_RIKK",
+          "name": "Rikku (FFX-2)"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:101:4",
+          "label": "Berserk",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WATER_S_4",
+      "action": "Level 4 Watera",
+      "units": [
+        {
+          "id": "UN_LW_P_AMNR",
+          "name": "Amnelis"
+        },
+        {
+          "id": "UN_LW_P_IRDL",
+          "name": "Ildyra"
+        },
+        {
+          "id": "UN_LW_P_NICL",
+          "name": "Nichol"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WATER_S_1",
+      "action": "Height-Based Water",
+      "units": [
+        {
+          "id": "UN_LW_P_AMNR",
+          "name": "Amnelis"
+        },
+        {
+          "id": "UN_LW_P_NICL",
+          "name": "Nichol"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_ICE_S_4",
+      "action": "Level 4 Blizzara",
+      "units": [
+        {
+          "id": "UN_LW_P_BELS",
+          "name": "Velis"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_ICE_S_1",
+      "action": "Height-Based Blizzard",
+      "units": [
+        {
+          "id": "UN_LW_P_BELS",
+          "name": "Velis"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_ICE_M_2_SUB",
+      "action": "Level 4 Blizzaga",
+      "units": [
+        {
+          "id": "UN_LW_P_BELS",
+          "name": "Velis"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_BIGA_C_02B",
+      "action": "Grudgebearer",
+      "units": [
+        {
+          "id": "UN_LW_P_BIGA",
+          "name": "Viga"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_FRVA_C_01B",
+      "action": "Dual Avalanche",
+      "units": [
+        {
+          "id": "UN_LW_P_FRVA",
+          "name": "Fryevia"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_GRSR_01_C_02B_B",
+      "action": "Rending Fangs",
+      "units": [
+        {
+          "id": "UN_LW_P_GRSR_01",
+          "name": "Glaciela (Regalia)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:101:4",
+          "label": "Berserk",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_GRSR_04_S_3",
+      "action": "Poseidon Piercer",
+      "units": [
+        {
+          "id": "UN_LW_P_GRSR_04",
+          "name": "Glaciela (Sea God's Maiden)"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "enemyHitsTaken",
+          "label": "Times enemy took damage",
+          "reason": "Define what increments this damage-received counter: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_DARK_S_4",
+      "action": "Level 4 Darkra",
+      "units": [
+        {
+          "id": "UN_LW_P_HLNA_01",
+          "name": "Helena (Black-Robed Witch)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_DARK_S_1",
+      "action": "Height-Based Dark",
+      "units": [
+        {
+          "id": "UN_LW_P_HLNA_01",
+          "name": "Helena (Black-Robed Witch)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WATER_S_1_INIT",
+      "action": "Height-Based Water",
+      "units": [
+        {
+          "id": "UN_LW_P_IRDL",
+          "name": "Ildyra"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WATER_M_2",
+      "action": "Level 4 Waterga",
+      "units": [
+        {
+          "id": "UN_LW_P_IRDL",
+          "name": "Ildyra"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_DAC_M_2",
+      "action": "Triple Flight",
+      "units": [
+        {
+          "id": "UN_LW_P_IREZ",
+          "name": "Eliza"
+        },
+        {
+          "id": "UN_LW_P_RZRN",
+          "name": "Roseluna"
+        },
+        {
+          "id": "UN_LW_P_SHLS",
+          "name": "Cherise"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:101:4",
+          "label": "Berserk",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WIND_S_1",
+      "action": "Height-Based Aero",
+      "units": [
+        {
+          "id": "UN_LW_P_JEDN_01",
+          "name": "Jayden (Summer)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WIND_S_4",
+      "action": "Level 4 Aerora",
+      "units": [
+        {
+          "id": "UN_LW_P_JEDN_01",
+          "name": "Jayden (Summer)"
+        },
+        {
+          "id": "UN_LW_P_RYER_01",
+          "name": "Little Leela (Halloween)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_SWD_EN_A_01_B",
+      "action": "Crimson Break",
+      "units": [
+        {
+          "id": "UN_LW_P_LILS_02",
+          "name": "Lilyth, Knight of Crimson Conviction"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "rule",
+          "reason": "Unmapped damage rule 76/51",
+          "archiveStrength": [
+            {
+              "type": 76,
+              "formula": 51,
+              "dst": 0,
+              "calc": 0,
+              "val1": 3,
+              "val2": 1,
+              "rate1": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_BEA_C_04B",
+      "action": "Wrathful Purger",
+      "units": [
+        {
+          "id": "UN_LW_P_LMIG",
+          "name": "Lameiga"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_BEA_A_02B",
+      "action": "Vengeful Earth",
+      "units": [
+        {
+          "id": "UN_LW_P_LMIG",
+          "name": "Lameiga"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_BEA_M_1",
+      "action": "Demon Purger",
+      "units": [
+        {
+          "id": "UN_LW_P_LSTE",
+          "name": "Lissette"
+        },
+        {
+          "id": "UN_LW_P_VNLA_01",
+          "name": "Vinera (Winter)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_FIRE_M_2_SUB",
+      "action": "Level 4 Firaga",
+      "units": [
+        {
+          "id": "UN_LW_P_LVLA",
+          "name": "Liv'La"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_SOIL_S_1",
+      "action": "Height-Based Stone",
+      "units": [
+        {
+          "id": "UN_LW_P_MACR_02",
+          "name": "Mach\u00e9rie (Queen of Hourne)"
+        },
+        {
+          "id": "UN_LW_P_RVAL",
+          "name": "Livialle"
+        },
+        {
+          "id": "UN_LW_P_SDLE_01",
+          "name": "Sadali the Wayfaring Priest"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_SOIL_S_4",
+      "action": "Level 4 Stonera",
+      "units": [
+        {
+          "id": "UN_LW_P_MACR_02",
+          "name": "Mach\u00e9rie (Queen of Hourne)"
+        },
+        {
+          "id": "UN_LW_P_RVAL",
+          "name": "Livialle"
+        },
+        {
+          "id": "UN_LW_P_SDLE_01",
+          "name": "Sadali the Wayfaring Priest"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_MONT_10_M_1",
+      "action": "Realmscourge",
+      "units": [
+        {
+          "id": "UN_LW_P_MONT_10",
+          "name": "Mont, Guardian of Ardra"
+        }
+      ],
+      "baselineState": "blocked",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "0:512:4",
+          "label": "Follow-up",
+          "recipient": "caster",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_SHIN_S_1",
+      "action": "Height-Based Banish",
+      "units": [
+        {
+          "id": "UN_LW_P_MRAL",
+          "name": "Mariale"
+        },
+        {
+          "id": "UN_LW_P_THLA_03",
+          "name": "Salire, Crimson Mage"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_SHIN_M_2_SUB",
+      "action": "Level 4 Banishga",
+      "units": [
+        {
+          "id": "UN_LW_P_MRAL",
+          "name": "Mariale"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_SHIN_S_4",
+      "action": "Level 4 Banishra",
+      "units": [
+        {
+          "id": "UN_LW_P_MRAL",
+          "name": "Mariale"
+        },
+        {
+          "id": "UN_LW_P_THLA_03",
+          "name": "Salire, Crimson Mage"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_BEA_C_05B",
+      "action": "Unerring Demon Purger",
+      "units": [
+        {
+          "id": "UN_LW_P_RARD",
+          "name": "Rhaldor"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_THUN_S_1",
+      "action": "Height-Based Thunder",
+      "units": [
+        {
+          "id": "UN_LW_P_RSNC",
+          "name": "Resnick"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_THUN_S_4",
+      "action": "Level 4 Thundara",
+      "units": [
+        {
+          "id": "UN_LW_P_RSNC",
+          "name": "Resnick"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LB_LW_RYER_01_B",
+      "action": "Animal Pumpkin",
+      "units": [
+        {
+          "id": "UN_LW_P_RYER_01",
+          "name": "Little Leela (Halloween)"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_WIND_S_1_INIT",
+      "action": "Height-Based Aero",
+      "units": [
+        {
+          "id": "UN_LW_P_RYER_01",
+          "name": "Little Leela (Halloween)"
+        }
+      ],
+      "baselineState": "modeled",
+      "remaining": [
+        {
+          "field": "height",
+          "label": "Enemy tile height (estimated curve)",
+          "reason": "The continuous height curve is a Damage Calculator estimate, not calibrated. Supply in-game scaling and rounding, including height 0 and heights beyond the breakpoint."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_CAL_C_03B",
+      "action": "Level 4 Aeroga [Metamagic]",
+      "units": [
+        {
+          "id": "UN_LW_P_RYER_01",
+          "name": "Little Leela (Halloween)"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_CAL_A_02",
+      "action": "Level 4 Wind Axiom",
+      "units": [
+        {
+          "id": "UN_LW_P_RYER_01",
+          "name": "Little Leela (Halloween)"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_CAL_SOIL_M_2_SUB",
+      "action": "Level 4 Stonega",
+      "units": [
+        {
+          "id": "UN_LW_P_SDLE_01",
+          "name": "Sadali the Wayfaring Priest"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "level",
+          "label": "Enemy level",
+          "reason": "Current unit level is absent from the map combat snapshot. The formation tier does not establish the numeric level for these conditions."
+        }
+      ]
+    },
+    {
+      "id": "SK_LW_EC_KNT_A_03B",
+      "action": "Grudge Blade",
+      "units": [
+        {
+          "id": "UN_LW_P_TREL",
+          "name": "Tyrrell"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "hitsTaken",
+          "label": "Times caster took damage",
+          "reason": "Define what increments this counter in-game: individual HP damage instances or action once, and whether barriers, Poison, reactions and follow-ups count. Do not infer from Noctis Heir\u2019s separate two-instance threshold."
+        }
+      ]
+    },
+    {
+      "id": "SK_LB_MN03_HKEY",
+      "action": "Clone Slash",
+      "units": [
+        {
+          "id": "UN_MN03_P_HKEY",
+          "name": "Hawkeye"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:87:4",
+          "label": "Silence",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    },
+    {
+      "id": "SK_MN03_HKEY_M_2",
+      "action": "Dirty Weapon Attack",
+      "units": [
+        {
+          "id": "UN_MN03_P_HKEY",
+          "name": "Hawkeye"
+        }
+      ],
+      "baselineState": "partial",
+      "remaining": [
+        {
+          "field": "activeStatus",
+          "condition": "1:87:4",
+          "label": "Silence",
+          "recipient": "target",
+          "reason": "Status/trigger is not fully modeled across all map entry points; unresolved status semantics can change this predicate."
+        }
+      ]
+    }
+  ]
+}

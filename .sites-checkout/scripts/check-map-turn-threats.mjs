@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const mod=source=>'data:text/javascript;base64,'+Buffer.from(source).toString('base64');
+const worker=(await import(mod(await readFile('dist/server/index.js')))).default;
+const asset=async name=>{
+const r=await worker.fetch(new Request('https://workshop.test/'+name),{});
+assert.equal(r.status,200,name);
+return r.text();
+};
+const build=await readFile('worker/build.mjs','utf8');
+const hp=mod((await asset('battle-calculators.js')).replace("'./calculator-inputs.js'",JSON.stringify(mod(await asset('calculator-inputs.js')))));
+const actions=(await asset(build.match(/'\/(map-turn-actions\.v\d+\.js)'/)[1]))
+.replace("'./battle-calculators.js'",JSON.stringify(hp))
+.replace("'./damage-calc.map-parity-v4.js'",JSON.stringify(mod(await asset('damage-calc.map-parity-v4.js'))));
+const {mapPendingCastFootprint,prepareMapCast,previewPendingMapCast,mapPossibleAttacks}=await import(mod(actions));
+const {mapQueuedThreats,queuedCastLabel}=await import(mod(await asset(build.match(/'\/(map-turn-threats\.v\d+\.js)'/)[1])));
+const terrain=Array.from({length:5},(_,y)=>Array.from({length:5},(_,x)=>({x,y,z:x===3&&y===2?2:0,blocked:x===2&&y===1}))).flat();
+const magic={id:'magic',mode:'magical',formulaKnown:true,baseStat:'mag',weights:[0,0,0],hits:1,attackType:5,element:1,modifier:100,size:'area',
+    battle:{kind:'damage',targetSide:'enemy',affectedSide:'any',cast:'pending',castSpeed:360,ap:10,tp:0,uses:2,tileAim:true},
+    targeting:{range:{shape:1,minimum:1,radius:2,height:0},area:{shape:0,radius:1,height:0}},name:'Fire'};
+const f={hp:600,maxHp:600,ap:30,tp:10,report:{stats:{hp:600,mag:100,fai:97},moves:[magic]}};
+const caster={...f,key:'a1',label:'Sakura',side:'a',x:0,y:2};
+const ally={...f,key:'a2',label:'Slime',side:'a',x:2,y:3};
+const target={...f,key:'b1',label:'Target',side:'b',x:2,y:2};
+const state={phase:'action',activeKey:'a1',terrain,units:[caster,target,ally]};
+assert.equal(mapQueuedThreats(state,mapPendingCastFootprint).tiles.size,0,'never paints hypothetical casts');
+const queued=prepareMapCast(state,{moveId:'magic',targetKey:'b1'});
+assert.ok(queued.cast);
+const cast={...queued.cast,id:5,dueTick:4};
+const earlier={...cast,id:4,dueTick:4,action:{moveId:'magic',tile:{x:2,y:2}}};
+const snapshot={...state,phase:'cast',tick:4,activeCastId:4,casting:[cast,earlier]};
+const result=mapQueuedThreats(snapshot,mapPendingCastFootprint);
+assert.deepEqual(result.casts.map(row=>[row.id,row.marker,row.active]),[[4,1,true],[5,2,false]],'same-tick queue matches engine order');
+assert.deepEqual([...result.tiles.keys()].sort(),['1,2','2,2','2,3'],'only legal footprint: blocked/high tiles omitted');
+assert.deepEqual(result.tiles.get('2,2').map(row=>row.role),['center','center']);
+assert.deepEqual(result.tiles.get('1,2').map(row=>row.role),['area','area'],'empty tiles get the shape but not an affected-unit pin');
+assert.deepEqual(result.tiles.get('2,3').map(row=>row.role),['affected','affected'],'actual ally collateral gets a pin');
+assert.deepEqual(mapPendingCastFootprint(snapshot,cast).targets.map(row=>row.key),previewPendingMapCast(snapshot,cast).targets.map(row=>row.key));
+assert.match(queuedCastLabel(result.byId.get(5)),/Cast 2 · Fire · Tick 4 · Follows target/);
+const areaMove={...magic,battle:{...magic.battle,holdChangedArea:true,tileAim:false}};
+const areaCaster={...caster,report:{...caster.report,moves:[areaMove]}};
+const areaState={...state,units:[areaCaster,target,ally]};
+const areaCast={...prepareMapCast(areaState,{moveId:'magic',targetKey:'b1'}).cast,id:6,dueTick:4};
+const stable=mapQueuedThreats({...areaState,casting:[areaCast]},mapPendingCastFootprint);
+assert.equal(stable.byId.get(6).followsUnit,false);
+assert.deepEqual(areaCast.areaReleaseAim.map(x=>x.key),['a1','b1','a2']);
+const held=mapQueuedThreats({...areaState,casting:[areaCast],units:[areaCaster,target,{...ally,x:1}]},mapPendingCastFootprint);
+assert.equal(held.byId.get(6).held,true);
+assert.equal(held.tiles.size,0,'held cast does not paint a guessed area');
+const moved={...snapshot,units:[caster,{...target,x:1},ally]};
+const repeated=mapQueuedThreats(moved,mapPendingCastFootprint);
+assert.equal(repeated.tiles.get('1,2').find(row=>row.id===5).role,'center','unit aim follows');
+assert.equal(repeated.tiles.get('2,2').find(row=>row.id===4).role,'center','tile aim stays fixed');
+const out={...snapshot,units:[caster,{...target,x:4},ally]};
+const fizzle=mapQueuedThreats(out,mapPendingCastFootprint);
+assert.match(fizzle.byId.get(5).error,/No eligible target/);
+assert.ok([...fizzle.tiles.values()].every(rows=>rows.every(row=>row.id!==5)));
+const ko=mapQueuedThreats({...snapshot,units:[{...caster,hp:0},target,ally]},mapPendingCastFootprint);
+assert.equal(ko.casts.length,0);
+assert.equal(ko.tiles.size,0);
+const planned={...state,units:[caster,{...target,x:1,y:3},ally]};
+const before=JSON.stringify(planned);
+assert.deepEqual(mapPossibleAttacks(planned,'b1').attackers,[{key:'a1',name:'Sakura',attacks:[{id:'magic',name:'Fire',charged:true}]},
+    {key:'a2',name:'Slime',attacks:[{id:'magic',name:'Fire',charged:true}]}],'area splash on an out-of-direct-range destination counts if an empty aim center is legal');
+assert.equal(JSON.stringify(planned),before,'the projection does not modify combat state or queue a cast');
+assert.equal(mapQueuedThreats(planned,mapPendingCastFootprint).tiles.size,0,'potential threats never become committed casts');
+const reserved={...planned,casting:[{casterKey:'a1'}],units:[caster,{...target,x:1,y:3},{...ally,ap:0}]};
+assert.deepEqual(mapPossibleAttacks(reserved,'b1'),{attackers:[],unknown:0},'pending cast and spent AP do not count');
+const highTile={...state,units:[caster,{...target,x:3},ally]};
+assert.deepEqual(mapPossibleAttacks(highTile,'b1').attackers,[],'height blocks direct and splash attacks');
+const unresolved={...planned,units:[{...caster,report:{...caster.report,moves:[{...magic,battle:{...magic.battle,previewOnly:true}}]}},{...target,x:1,y:3}]};
+assert.deepEqual(mapPossibleAttacks(unresolved,'b1'),{attackers:[],unknown:1},'forecast-only attacks are not advertised as legal');
+console.log('Planned move: verified threat geometry, splash, pending casts, height and resources; no mutation.');
+console.log('Queued casts: engine-verified footprints, due-tick ordering, ally collateral, unit/tile aim, fizzle, and KO.');

@@ -1,0 +1,3 @@
+# Damage Calculator lap counts
+
+Turn order & laps reports the number of qualifying 100-CT turns each side completes strictly before the opponent’s first qualifying turn, plus separate lap and near-lap totals through the existing 40-tick forecast. Each extra qualifying turn in the same opposing window is one lap. A second qualifying turn on the opponent’s tick or one tick later is a near-lap, not a lap. Quicken turns granted below the normal threshold do not add a 100-CT turn. The event log shows lap ticks and the opposing response tick. Forecast order, CT spend, opening statuses, and manually entered effects are unchanged.

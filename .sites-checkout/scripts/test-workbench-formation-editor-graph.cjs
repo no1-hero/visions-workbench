@@ -1,0 +1,107 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',uid='UN_FF7_P_AERT';
+const mastery='SK_MA_FF7_AERT_2',familiar='SK_FF7_AERT_M_3',seal='BUFF_FF5_E_EXDT_M_2_3';
+const click=(h,n)=>h.getByRole('button',{name:n,exact:true}).click();
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const p=await b.newPage({acceptDownloads:false,viewport:{width:1440,height:900}});p.setDefaultTimeout(15000);
+ const faults=[];p.on('pageerror',e=>faults.push(e.message));await p.route(/review-zip|download/i,r=>r.abort());
+ if(process.argv[2])await p.route(root+'/app.js',r=>r.fulfill({path:process.argv[2],contentType:'application/javascript'}));
+ const res=await p.goto(root+'?unit='+uid);const ready=()=>p.waitForFunction(id=>typeof unit!=='undefined'&&unit.id===id,uid);
+ await ready();await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable Formation graph integration');
+ await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);await ready();
+ const d=p.locator('dialog[open]').last();
+ const open=async id=>{await p.evaluate(id=>popupTestEditor('Skill:'+id,document.querySelector('#kitTab')),id);await click(d,'Effects');};
+ const save=async()=>{await click(d,'Save to TEST');if(await d.isVisible())throw Error(await d.locator('.test-edit-feedback').innerText());await p.reload();await ready();};
+ await open(mastery);
+ await d.locator('[data-effect-record="Buff:BUFF_MA_FF7_AERT_2_S"] [data-effect-value="val21"]').fill('26');
+ await save();
+ await open(familiar);
+ if(!process.argv[2]){
+   await click(d,'Settings');
+   const field=d.locator('input[data-path*="ecut"]');
+   const original=await field.inputValue();
+   const max=Number(await field.getAttribute('max')), min=Number(await field.getAttribute('min'));
+   const changed=String(Number(original)<max?Number(original)+1:Number(original)-1);
+   a.ok(Number(changed)>=min&&Number(changed)<=max);
+   await field.fill(changed);await save();
+   const receiving=p.waitForResponse(r=>r.url().endsWith('/unit-builder/import')&&r.request().method()==='POST');
+   await click(p,'Formation View');const accepted=await receiving;
+   a.equal(accepted.status(),200,await accepted.text());
+   a.equal(accepted.request().postDataJSON().privateFormation.kitEditorGraph.active.find(x=>x.original===familiar).raw.barrier.ecut,Number(changed));
+   await p.locator('.formation-grid').waitFor();
+   await p.goto(root+'?unit='+uid+'&pack='+new URL(p.url()).searchParams.get('pack'));await ready();
+   await open(familiar);
+ }
+ await d.locator('select[data-path*="$nativeAbility:barrier"]').selectOption({label:'None (remove this barrier)'});
+ await d.getByText('Add effect or link a template',{exact:true}).click();await click(d,'Add target effect');
+ await d.getByRole('searchbox',{name:'Search templates'}).fill(seal);
+ const hit=d.locator('[data-catalog-record="'+seal+'"]');
+ await click(hit,'Use in TEST');await click(hit.getByRole('group',{name:'Assign copied effect'}),'Ability targets');
+ await save();
+ const actual=await p.evaluate(async()=>{
+   const snapshot=await buildKitEditorFormationSnapshot(unit),g=snapshot.kitEditorGraph;
+   const unitName=compileOfflineText({new_rows:[{table:'Unit',copy_of:unit.id,iname:g.rows[g.unitKey].iname}]},[]).UnitName?.[g.rows[g.unitKey].iname];
+   const suffix=testUnitDisplayName(unit.name+' (TEST) (TEST)');
+   const a=g.active.find(x=>x.original==='SK_FF7_AERT_M_3'),m=g.progress.find(x=>x.role==='Master Ability 2');
+   const target=g.rows['Buff:'+a.raw.t_buffs.at(-1)];
+   return {unitName, effectiveName:g.unitName,suffix,id:a.id,barrier:a.raw.barrier,buff:target.iname,child:target.id1,childOwned:Boolean(g.rows['Buff:'+target.id1]),mastery:m.wording};
+ });
+ a.equal(actual.unitName,'Aerith (TEST)');
+ a.equal(actual.effectiveName,'Aerith (TEST)');a.equal(actual.suffix,'Aerith (TEST)');
+ a.equal(actual.barrier,undefined);a.equal(actual.childOwned,true);a.match(actual.mastery,/SPR \+26/);
+ if(!process.argv[2]){
+   const sent=p.waitForResponse(r=>r.url().endsWith('/unit-builder/import')&&r.request().method()==='POST');
+   await click(p,'Formation View');const response=await sent,aBody=response.request().postDataJSON().privateFormation;
+   a.equal(aBody.kitEditorGraph.active.find(x=>x.original===familiar).id,actual.id);
+   a.equal(aBody.kitEditorGraph.rows['Buff:'+actual.buff].id1,actual.child);
+   a.equal(response.status(),200,await response.text());
+   await p.locator('.formation-grid').waitFor();
+   const kit=p.getByRole('region',{name:'Effective TEST kit from Workbench'});
+   await kit.getByText('Protective Familiar',{exact:false}).first().click();
+   a.match(await kit.innerText(),/Reraise Removal Sealing/);
+   a.doesNotMatch(await kit.innerText(),/reduces Magic Dmg/);
+   await kit.getByText(/Master Ability 2/).first().click();a.match(await kit.innerText(),/SPR \+26/);
+   await click(p,'Show Original');await click(p,'Show TEST');
+   await kit.waitFor();
+   await p.locator('.formation-grid').getByText('Aerith (TEST)',{exact:true}).first().waitFor();
+   const ordinary=await p.evaluate(()=>fetch('/unit-builder/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oversized:'x'.repeat(33000)})}).then(r=>r.status));
+   a.equal(ordinary,413,'Ordinary party import must keep its existing limit');
+   const malformed=await p.evaluate(()=>fetch('/unit-builder/import',{method:'POST',headers:{'Content-Type':'application/json','X-Workbench-Record-Graph':'1'},body:'{}'}).then(r=>r.status));
+   a.equal(malformed,400,'Marked requests must contain an editor graph');
+   await click(p,'Show Original');
+   await p.getByRole('button',{name:'Open Original Calculator',exact:true}).waitFor();
+   const privateImport=/\/unit-builder\/import$/;
+   const testInlineFault=async route=>{
+     if(!route.request().postDataJSON()?.privateFormation?.kitEditorGraph)return route.continue();
+     await route.fulfill({status:503,contentType:'application/json',body:'{"error":"Disposable inline-only test failure."}'});
+   };
+   await p.route(privateImport,testInlineFault);
+   await click(p,'Show TEST');
+   await p.getByText(/Disposable inline-only test failure/).waitFor();
+   await p.unroute(privateImport,testInlineFault);
+   const previewOpen=p.context().waitForEvent('page',{timeout:12000}).catch(()=>null);
+   await click(p,'Open separate private preview');
+   const preview=await previewOpen;
+   if(!preview)throw Error('Preview did not open: '+await p.locator('body').innerText().then(t=>t.split('\n').filter(l=>/preview|storage|window|denied|blocked|Formation/.test(l)).slice(-14).join(' | ')));
+   await preview.waitForURL(/\/builder/).catch(async e=>{throw Error(e.message+' '+await p.locator('body').innerText().then(t=>t.split('\n').filter(l=>/preview|storage|window|denied|blocked|Formation/.test(l)).slice(-14).join(' | ')));});
+   const effective=preview.getByText('Effective TEST kit from Workbench',{exact:true});
+   await effective.waitFor({timeout:15000});await effective.click();
+   await preview.getByText(/Reraise Removal Sealing/).first().waitFor();
+   const previewState=preview.getByLabel('Private Formation comparison');
+   await preview.locator('.formation-grid').getByText('Aerith (TEST)',{exact:true}).first().waitFor();
+   await click(previewState,'Show Original');
+   await preview.locator('.formation-grid').getByText('Aerith',{exact:true}).first().waitFor();
+   await click(preview.getByLabel('Private Formation comparison'),'Show TEST');
+   await preview.getByText('Effective TEST kit from Workbench',{exact:true}).waitFor();
+   await p.evaluate(()=>localStorage.setItem('workshop:tactician-ff7-draft:'+draftStorageRevision(),'unrelated disposable draft'));
+   await preview.reload();
+   await preview.getByText('Effective TEST kit from Workbench',{exact:true}).waitFor();
+   await p.evaluate(()=>localStorage.setItem(storeKey,localStorage.getItem(storeKey)+' '));
+   await preview.getByText('Draft changed. Reopen from Workbench.',{exact:true}).waitFor();
+   await preview.close();
+
+
+ }
+ a.deepEqual(faults,[]);
+ console.log('PASS Build',res.headers()['x-workshop-local-revision'],'Formation consumes exact saved graph including an owned nested seal, absent barrier, and Mastery stat change; original/TEST toggle');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

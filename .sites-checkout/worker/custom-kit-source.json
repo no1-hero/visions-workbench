@@ -1,0 +1,2253 @@
+{
+  "un-prs5-p-jokr": {
+    "SK_PRS5_JOKR_S_1": {
+      "name": "Ambush",
+      "description": "Deals Dmg (S) to target after movement to target panel & raises own CT (S).",
+      "job": 1
+    },
+    "SK_LW_MSW_P_1": {
+      "job": 2,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +30%"
+        ],
+        [
+          "Self",
+          "Accuracy +25"
+        ]
+      ],
+      "name": "Nightblade Mastery",
+      "description": "Raises own ATK/Accuracy Rate & lowers Evasion Rate."
+    },
+    "SK_PRS5_EC_JOKR_C_02B": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ]
+      ],
+      "name": "Take Your Heart",
+      "description": "Raises AGI/DEF Piercing Rate/Area Attack Res."
+    },
+    "SK_PRS5_JOKR_P_2": {
+      "job": 1,
+      "slot": "2",
+      "name": "Gun Boost",
+      "description": "Range +1 & raises Missile ATK."
+    },
+    "SK_LW_MSW_S_2": {
+      "name": "Double Resist",
+      "description": "Raises Pierce/Missile Res of allies within area around self for 3 turns.",
+      "job": 2
+    },
+    "SK_PRS5_JOKR_R_1": {
+      "name": "Rebel Soul",
+      "description": "Chance of taking reduced Dmg.",
+      "job": 1
+    },
+    "SK_PRS5_JOKR_S_3": {
+      "name": "Dream Needle",
+      "description": "Deals Dmg (M) to target & chance of inflicting Sleep for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_MSW_S_3": {
+      "name": "AP Drain",
+      "description": "Absorbs target's AP.",
+      "job": 2
+    },
+    "SK_LW_GUN_M_2": {
+      "name": "Aimed Fire",
+      "description": "Raises Missile ATK of allies within area around self for 3 turns & Range +1.",
+      "job": 3
+    },
+    "SK_LW_MSW_S_1": {
+      "name": "Stun Blade",
+      "description": "Deals Dmg (S) to target & chance of inflicting Stun for 1 turn.",
+      "job": 2
+    },
+    "SK_LW_MSW_R_1": {
+      "name": "Counter Swing",
+      "description": "Chance of Counterattack when taking Phys Attack Dmg.",
+      "job": 2
+    },
+    "SK_LW_GUN_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Concentrate",
+      "description": "Range +2 & lowers Evasion Rate."
+    },
+    "SK_LW_GUN_M_1": {
+      "name": "Blackout",
+      "description": "Deals Dmg (S) to target & chance of inflicting Blind for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_GUN_S_3": {
+      "name": "Sidewinder",
+      "description": "Deals Missile Dmg (M) to target & Piercing & bestows Beast Killer.",
+      "job": 3
+    },
+    "SK_PRS5_EC_JOKR_C_01B": {
+      "name": "One-Shot Kill",
+      "job": 1
+    },
+    "SK_LW_GUN_S_1": {
+      "name": "Leg Shot",
+      "description": "Deals Missile Dmg (S) to target & chance of inflicting Immobilize for 3 turns.",
+      "job": 3
+    },
+    "SK_PRS5_JOKR_M_2": {
+      "name": "Swift Strike",
+      "description": "Deals Dmg (M) to targets within range & lowers ATK/MAG for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_GUN_S_4_SUB": {
+      "name": "Doubleshot",
+      "description": "Deals 2-Hit Dmg (M) to target & lowers DEF for 3 turns.",
+      "job": 3
+    },
+    "SK_PRS5_JOKR_M_3": {
+      "name": "We Have to Survive!",
+      "description": "Bestows Protect on allies within area around self for 3 turns & bestows a barrier on self that reduces Dmg (3 times).",
+      "job": 1
+    },
+    "SK_LW_GUN_S_2": {
+      "name": "Counsel",
+      "description": "Raises Critical Hit Rate/Critical Dmg of allies within area around self for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_GUN_R_1": {
+      "name": "Counter Shot",
+      "description": "Chance of Counterattack when taking Dmg.",
+      "job": 3
+    },
+    "SK_LW_MSW_M_2_SUB": {
+      "name": "Maiming Slash",
+      "description": "Significantly lowers reaction ability activation rate of targets within range for 3 turns, then deals Dmg (M) & lowers Healing Power for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_GUN_P_2": {
+      "job": 3,
+      "slot": "2",
+      "name": "Missile Mastery",
+      "description": "Raises Missile ATK."
+    },
+    "SK_PRS5_JOKR_S_4": {
+      "name": "Snap",
+      "description": "Deals Dmg (M) to target & chance of inflicting Confusion for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_MSW_S_4": {
+      "name": "Spinning Slash",
+      "description": "Deals Dmg (L) to targets within area around self.",
+      "job": 2
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_PRS5_EC_JOKR_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "One-Shot Kill Enhancement"
+    },
+    "SK_PRS5_EC_JOKR_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "You're Mine! Enhancement",
+      "description": "Enhances You're Mine! to Take Your Heart. Raises AGI/DEF Piercing Rate/Area Attack Res."
+    },
+    "SK_UN_BD_EC_AT_30": {
+      "job": 1,
+      "slot": "30",
+      "effects": [
+        [
+          "Target",
+          "ATK +30"
+        ]
+      ],
+      "name": "ATK Up"
+    },
+    "SK_UES_B_PRS5_JOKR": {
+      "name": "Eigaon",
+      "description": "Destroys any barrier that reduces Phys Dmg on target, then deals Dark Dmg (L).",
+      "job": 1
+    },
+    "SK_PRS5_JOKR_M_1": {
+      "name": "One-Shot Kill",
+      "description": "Lowers target's DEF for 3 turns, then deals Dmg (L)."
+    },
+    "SK_PRS5_JOKR_P_1": {
+      "name": "You're Mine!",
+      "description": "Raises AGI/DEF Piercing Rate"
+    },
+    "SK_UES_C_PRS5_JOKR": {
+      "name": "Full Power! Enhanced",
+      "description": "Decreases chance of being targeted & raises own ATK/AGI/Accuracy Rate & Range by 1 for 3 turns & bestows debuff effect (Barrier Destroy Sealing for 3 turns) to successful attacks for 4 turns.",
+      "job": 1
+    },
+    "SK_LB_PRS5_JOKR": {
+      "name": "Riot Gun"
+    },
+    "SK_MA_PRS5_JOKR": {
+      "name": "Master Ability"
+    },
+    "SK_PRS5_EC_JOKR_A_01": {
+      "name": "Eigaon",
+      "description": "Destroys any barrier that reduces Phys Dmg on target, then deals Dark Dmg (L)."
+    },
+    "SK_UES_PYS_AVOI_01_C": {
+      "name": "Reincarnation 2 Physical Evasion Passive Ability"
+    },
+    "SK_PRS5_JOKR_S_2": {
+      "name": "Full Power!",
+      "description": "Decreases chance of being targeted & raises own ATK for 3 turns."
+    },
+    "SK_UES_PRS5_JOKR": {
+      "name": "Joker Reincarnation Passive Ability"
+    },
+    "SK_PRS5_JOKR_ATK": {
+      "name": "Normal Attack"
+    }
+  },
+  "un-prs5-p-quen": {
+    "SK_PRS5_EC_QUEN_C_01B": {
+      "name": "Frei",
+      "job": 1
+    },
+    "SK_PRS5_QUEN_S_2": {
+      "name": "Empty the Mind!",
+      "description": "Raises own SPR/Reaction Block Rate for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_GUN_P_1": {
+      "job": 2,
+      "slot": "1",
+      "name": "Concentrate",
+      "description": "Range +2 & lowers Evasion Rate."
+    },
+    "SK_UES_C_PRS5_QUEN": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "SPR Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "Unit Attack Res Piercing Rate +40"
+        ]
+      ],
+      "name": "Gifted and Upstanding Student Enhanced",
+      "description": "Raises ATK/MAG/DEF Piercing Rate/SPR Piercing Rate/Unit Attack Res Piercing Rate & raises Phys Dmg/Magic Dmg."
+    },
+    "SK_LW_GUN_M_2": {
+      "name": "Aimed Fire",
+      "description": "Raises Missile ATK of allies within area around self for 3 turns & Range +1.",
+      "job": 2
+    },
+    "SK_PRS5_QUEN_R_1": {
+      "name": "Dodge Physical",
+      "description": "Chance of evading Phys Attack.",
+      "job": 1
+    },
+    "SK_PRS5_QUEN_S_4": {
+      "name": "Mediarahan",
+      "description": "Recovers HP (M) of allies within range.",
+      "job": 1
+    },
+    "SK_PRS5_QUEN_S_3": {
+      "name": "Freidyne",
+      "job": 1
+    },
+    "SK_LW_GUN_S_1": {
+      "name": "Leg Shot",
+      "description": "Deals Missile Dmg (S) to target & chance of inflicting Immobilize for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_BEA_S_2": {
+      "name": "Iron Body Stance",
+      "description": "Raises own Max HP for 3 turns & recovers the amount of HP raised & raises DEF.",
+      "job": 3
+    },
+    "SK_LW_BEA_S_4": {
+      "name": "Spirit Breaker",
+      "description": "Deals Dmg (M) to target & lowers ATK for 3 turns & increases debuff effect according to own number of times having taken damage (up to 5 times).",
+      "job": 3
+    },
+    "SK_LW_GUN_M_1": {
+      "name": "Blackout",
+      "description": "Deals Dmg (S) to target & chance of inflicting Blind for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_GUN_R_1": {
+      "name": "Counter Shot",
+      "description": "Chance of Counterattack when taking Dmg.",
+      "job": 2
+    },
+    "SK_LW_BEA_P_1": {
+      "job": 3,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "Accuracy +20"
+        ]
+      ],
+      "name": "Flurry Enhancement",
+      "description": "Raises Accuracy & chance/power of Flurry Counter."
+    },
+    "SK_LW_BEA_S_1": {
+      "name": "Shifting Strike",
+      "description": "Deals Dmg (S) to target after movement to target panel.",
+      "job": 3
+    },
+    "SK_LW_BEA_S_3": {
+      "name": "Breathing Technique",
+      "description": "Recovers a set percentage of own HP (S).",
+      "job": 3
+    },
+    "SK_PRS5_QUEN_M_2": {
+      "name": "Marakukaja",
+      "description": "Raises Area Attack Res of allies within area around self for 3 turns & raises own ATK/MAG for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_GUN_S_2": {
+      "name": "Counsel",
+      "description": "Raises Critical Hit Rate/Critical Dmg of allies within area around self for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_BEA_M_3_SUB": {
+      "name": "Pugilistic Mastery",
+      "description": "Significantly raises Strike Attack of allies within area around self for 3 turns & raises own DEF Piercing Rate/Unit Attack Res for 3 turns.",
+      "job": 3
+    },
+    "SK_PRS5_QUEN_M_3": {
+      "name": "Flash Bomb",
+      "description": "Raises own Accuracy Rate for 3 turns, then deals Dmg (M) to targets within range & chance of inflicting Stun for 1 turn.",
+      "job": 1
+    },
+    "SK_LW_BEA_R_1": {
+      "name": "Flurry Counter",
+      "description": "Chance of 2-Hit Counterattack when taking Dmg.",
+      "job": 3
+    },
+    "SK_LW_GUN_P_2": {
+      "job": 2,
+      "slot": "2",
+      "name": "Missile Mastery",
+      "description": "Raises Missile ATK."
+    },
+    "SK_LW_GUN_M_4_SUB": {
+      "name": "Arm Shot",
+      "description": "Significantly lowers the reaction ability activation rate of target for 3 turns, then deals Dmg (L) & chance of inflicting Disable for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_BEA_P_2": {
+      "job": 3,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ]
+      ],
+      "name": "Warrior's Spirit",
+      "description": "Raises Max HP/ATK."
+    },
+    "SK_LW_GUN_S_3": {
+      "name": "Sidewinder",
+      "description": "Deals Missile Dmg (M) to target & Piercing & bestows Beast Killer.",
+      "job": 2
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_PRS5_EC_QUEN_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Frei Enhancement"
+    },
+    "SK_PRS5_EC_QUEN_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Gifted Student Enhancement",
+      "description": "Enhances Gifted Student to Gifted and Upstanding Student. Raises ATK/MAG/DEF Piercing Rate."
+    },
+    "SK_UN_BD_EC_MA_30": {
+      "job": 1,
+      "slot": "30",
+      "name": "MAG Up"
+    },
+    "SK_PRS5_EC_QUEN_A_01": {
+      "name": "Charge, Johanna!",
+      "description": "Deals Dmg (L) to targets within range & lowers Healing Power for 3 turns.",
+      "job": 1
+    },
+    "SK_PRS5_QUEN_M_1": {
+      "name": "Mafreidyne"
+    },
+    "SK_PRS5_QUEN_S_1": {
+      "name": "Frei"
+    },
+    "SK_UES_B_PRS5_QUEN": {
+      "name": "Mafreidyne",
+      "description": "Destroys all barriers that reduce Dmg on targets within range, then deals Magic Dmg (L) based on caster's MAG stat.",
+      "job": 1
+    },
+    "SK_PRS5_QUEN_P_1": {
+      "name": "Gifted Student",
+      "description": "Raises ATK/MAG."
+    },
+    "SK_LB_PRS5_QUEN": {
+      "name": "Atomic Flare"
+    },
+    "SK_UES_PRS5_QUEN": {
+      "name": "Queen Reincarnation Passive Ability"
+    },
+    "SK_MA_PRS5_QUEN": {
+      "name": "Master Ability"
+    },
+    "SK_UES_MAG_TANK_01_B": {
+      "name": "Reincarnation 2 Magic Tank Passive Ability"
+    },
+    "SK_PRS5_QUEN_ATK": {
+      "name": "Normal Attack"
+    }
+  },
+  "un-ff15-p-arnt": {
+    "SK_LW_LLN_P_1": {
+      "job": 2,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ]
+      ],
+      "name": "Trick Lancer Lore",
+      "description": "Raises Critical Hit Rate/DEF Piercing Rate."
+    },
+    "SK_FF15_ARNT_P_1": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "Accuracy +15"
+        ]
+      ],
+      "name": "Inertia Controller",
+      "description": "Raises Accuracy Rate/Luck/Pierce ATK/AGI & Jump attacks track their target."
+    },
+    "SK_FF15_ARNT_P_2": {
+      "job": 1,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "ATK +15%"
+        ],
+        [
+          "Self",
+          "Pierce Attack Res Piercing Rate +20"
+        ]
+      ],
+      "name": "Electric Actuator",
+      "description": "Raises ATK/DEF/DEF Piercing Rate/Pierce Attack Res Piercing Rate."
+    },
+    "SK_LW_LLN_S_2": {
+      "name": "All-Out Assault",
+      "description": "Raises ATK/Critical Hit Rate of allies within area around self for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_LLN_S_4": {
+      "name": "Cross Break",
+      "description": "Deals Dmg (M) to targets within area around self & lowers Critical Evasion Rate for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_BEA_S_2": {
+      "name": "Iron Body Stance",
+      "description": "Raises own Max HP for 3 turns & recovers the amount of HP raised & raises DEF.",
+      "job": 3
+    },
+    "SK_LW_BEA_S_4": {
+      "name": "Spirit Breaker",
+      "description": "Deals Dmg (M) to target & lowers ATK for 3 turns & increases debuff effect according to own number of times having taken damage (up to 5 times).",
+      "job": 3
+    },
+    "SK_LW_LLN_S_1": {
+      "name": "Trick Thrust",
+      "description": "Deals Dmg (S) to target & lowers ATK/AGI for 3 turns & Piercing.",
+      "job": 2
+    },
+    "SK_LW_LLN_R_1": {
+      "name": "Counter Trick",
+      "description": "Chance of Preemptive Strike when taking Phys Attack Dmg.",
+      "job": 2
+    },
+    "SK_LW_BEA_P_1": {
+      "job": 3,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "Accuracy +20"
+        ]
+      ],
+      "name": "Flurry Enhancement",
+      "description": "Raises Accuracy & chance/power of Flurry Counter."
+    },
+    "SK_LW_BEA_S_1": {
+      "name": "Shifting Strike",
+      "description": "Deals Dmg (S) to target after movement to target panel.",
+      "job": 3
+    },
+    "SK_LW_BEA_S_3": {
+      "name": "Breathing Technique",
+      "description": "Recovers a set percentage of own HP (S).",
+      "job": 3
+    },
+    "SK_LW_BEA_M_2_SUB": {
+      "name": "Wicked Pummel",
+      "description": "Deals Dmg (M) to targets within range & bestows Man Eater.",
+      "job": 3
+    },
+    "SK_LW_BEA_R_1": {
+      "name": "Flurry Counter",
+      "description": "Chance of 2-Hit Counterattack when taking Dmg.",
+      "job": 3
+    },
+    "SK_LW_LLN_P_2": {
+      "job": 2,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "Accuracy +25"
+        ]
+      ],
+      "name": "Unwavering Javelineer",
+      "description": "Raises Accuracy Rate & nullifies Confusion/Stun & enhances Range of Binding Javelin."
+    },
+    "SK_LW_LLN_M_1_SUB": {
+      "name": "Binding Javelin",
+      "description": "Deals Dmg (M) to target & significantly lowers Healing Power for 3 turns upon Critical Hit & chance of inflicting Immobilize for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_BEA_P_2": {
+      "job": 3,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ]
+      ],
+      "name": "Warrior's Spirit",
+      "description": "Raises Max HP/ATK."
+    },
+    "SK_LW_LLN_S_3": {
+      "name": "AP Break Lance",
+      "description": "Deals Dmg (M) to target & reduces AP upon Critical Hit & Piercing",
+      "job": 2
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_FF15_EC_ARNT_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Burst Piercer Enhancement",
+      "description": "Enhances Burst Piercer to Equalizer. Removes Courage/all Buffs from up to 2 targets, then deals Dmg (L) & recovers a set percentage of own HP (S) when enemy is KO'd."
+    },
+    "SK_FF15_EC_ARNT_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Brandish Enhancement",
+      "description": "Enhances Brandish to Brandish+. Lowers AP Consumption. Lowers Ice Res of targets within range for 3 turns, then deals Dmg (M) & Guaranteed Hit."
+    },
+    "SK_UN_BD_EC_HP_200": {
+      "job": 1,
+      "slot": "200",
+      "name": "Max HP Up"
+    },
+    "SK_FF15_ARNT_S_3": {
+      "name": "Rapid Piercer",
+      "description": "Removes target's Type Chain Res for 3 turns, then deals 2-Hit Dmg (M) to target & Piercing.",
+      "job": 1
+    },
+    "SK_FF15_ARNT_M_3": {
+      "name": "Aerial Ascension",
+      "description": "Lowers DEF of targets within range for 3 turns & removes Phys Dmg Reduction, then deals Dmg (L) after Jump delay & lowers AGI for 3 turns.",
+      "job": 1
+    },
+    "SK_MA_FF15_ARNT": {
+      "name": "Master Ability",
+      "description": "Ice Unit Allies' Max HP +10%/Ice Attack +15, own AGI +10%/Critical Dmg +5%"
+    },
+    "SK_FF15_EC_ARNT_C_02B": {
+      "name": "Brandish+",
+      "description": "Lowers Ice Res of targets within range for 3 turns, then deals Dmg (M) & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_FF15_EC_ARNT_C_01B": {
+      "name": "Equalizer",
+      "description": "Removes Courage/all Buffs from up to 2 targets, then deals Dmg (L) & recovers a set percentage of own HP (S) when enemy is KO'd.",
+      "job": 1
+    },
+    "SK_FF15_ARNT_S_2": {
+      "name": "Frost Arts",
+      "job": 1
+    },
+    "SK_FF15_ARNT_S_4": {
+      "name": "Angriff Spear",
+      "description": "Deals Dmg (M) to target & chance of inflicting Disable for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_ARNT_R_1": {
+      "name": "Sharp Sting",
+      "description": "Chance of Preemptive Strike when taking Phys Attack Dmg & Piercing.",
+      "job": 1
+    },
+    "SK_FF15_ARNT_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_UES_PYS_ATAK_01_C": {
+      "name": "Reincarnation 2 Physical Attacker Passive Ability"
+    },
+    "SK_FF15_EC_ARNT_A_01": {
+      "name": "Aerial Supremacy",
+      "job": 1
+    },
+    "SK_UES_FF15_ARNT": {
+      "name": "Aranea Reincarnation Passive Ability",
+      "description": "Raises Reaction Block Rate/DEF Piercing Rate/Phys Dmg Reduction (15%)/Magic Dmg Reduction (15%). Destroys any barrier that reduces Phys Dmg on target, then lowers target's Unit Attack Res for 3 turns & significantly lowers Pierce Res (this attack only), then deals Dmg (L) to target after Jump delay & Guaranteed Hit."
+    },
+    "SK_LB_FF15_ARNT": {
+      "name": "Highwind",
+      "description": "Raises own DEF Piercing Rate/Pierce Attack Res Piercing Rate & removes Reraise from targets within range, then deals Dmg (XL) & significantly lowers Pierce Res for 3 turns & bestows Haste on self for 3 turns & raises own AGI/Phys Dmg for 3 turns & raises own CT (M) when enemy is KO'd."
+    },
+    "SK_FF15_ARNT_M_1": {
+      "name": "Dragoon Dive",
+      "description": "Destroys any barrier that reduces Phys Dmg on target, then lowers target's Unit Attack Res for 3 turns & significantly lowers Pierce Res (this attack only), then deals Dmg (L) to target after Jump delay & Guaranteed Hit."
+    },
+    "SK_FF15_ARNT_M_1C": {
+      "name": "Dragoon Dive",
+      "description": "Destroys any barrier that reduces Phys Dmg on target, then lowers target's Unit Attack Res for 3 turns & significantly lowers Pierce Res (this attack only), then deals Dmg (L) to target after Jump delay & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_FF15_ARNT_M_2": {
+      "name": "Burst Piercer",
+      "description": "Removes all Buffs from target, then deals Dmg (L) to target."
+    },
+    "SK_FF15_ARNT_S_1": {
+      "name": "Brandish",
+      "description": "Deals Dmg (S) to targets within range & Guaranteed Hit."
+    },
+    "SK_MA_FF15_ARNT_2": {
+      "name": "Master Ability",
+      "description": "Ice Unit Allies' Max HP +10%/Ice Attack +15, own AGI +20%/Critical Hit Rate +20/Critical Dmg +20%/Pierce Attack Res Piercing Rate +20/Hate -3"
+    }
+  },
+  "un-ff15-p-glds": {
+    "SK_LW_BFI_P_1": {
+      "job": 2,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ]
+      ],
+      "name": "Martialist Lore",
+      "description": "Raises ATK/DEF Piercing Rate."
+    },
+    "SK_FF15_GLDS_P_1": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +15%"
+        ],
+        [
+          "Self",
+          "Slash Attack Res Piercing Rate +20"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +20"
+        ]
+      ],
+      "name": "Royal Shield",
+      "description": "Raises ATK/MAG/Slash Attack Res Piercing Rate/DEF Piercing Rate/All Elemental Res/Unit Attack Res/Area Attack Res (20)/Area Attack Res Piercing Rate (40)."
+    },
+    "SK_LW_BFI_S_2": {
+      "name": "Relentless Stance",
+      "description": "Will survive fatal Dmg to self 1 time & recovers own AP.",
+      "job": 2
+    },
+    "SK_LW_BFI_S_3": {
+      "name": "Rising Calamity",
+      "description": "Deals Dmg (M) to targets within area around self & reduces AP.",
+      "job": 2
+    },
+    "SK_LW_PLD_S_5": {
+      "name": "Blade Bash",
+      "description": "Deals Dmg (M) to target & chance of inflicting Stun for 1 turn.",
+      "job": 3
+    },
+    "SK_LW_PLD_S_2": {
+      "name": "Divine Grace",
+      "description": "Raises Max HP of allies within area around self for 3 turns & recovers the amount of HP raised.",
+      "job": 3
+    },
+    "SK_LW_BFI_S_1": {
+      "name": "Hammer Fist",
+      "description": "Deals Dmg (S) to target & lowers AGI for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_BFI_R_1": {
+      "name": "Fluidity",
+      "description": "Chance of evading Phys Attack.",
+      "job": 2
+    },
+    "SK_LW_PLD_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Holy Knight's Protection",
+      "description": "Raises Max HP/DEF."
+    },
+    "SK_LW_PLD_M_1": {
+      "name": "Saintly Healing",
+      "description": "Recovers own HP (S).",
+      "job": 3
+    },
+    "SK_LW_PLD_S_6": {
+      "name": "Sentinel",
+      "description": "Significantly raises own DEF/SPR for 1 turn & significantly lowers Evasion Rate for 1 turn.",
+      "job": 3
+    },
+    "SK_LW_BFI_S_4": {
+      "name": "Power Stance",
+      "description": "Significantly raises own ATK for 3 turns & lowers SPR.",
+      "job": 2
+    },
+    "SK_LW_PLD_M_4_SUB": {
+      "name": "Saintly Wall",
+      "description": "Bestows a barrier on self that reduces Phys Dmg (3 times) & raises Critical Evasion Rate for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_PLD_M_3": {
+      "name": "Taunting Blade",
+      "description": "Deals Dmg (L) to targets within range & increases chance of being targeted.",
+      "job": 3
+    },
+    "SK_LW_PLD_R_1": {
+      "name": "Paladin's Guard",
+      "description": "Chance of taking reduced Phys Attack Dmg.",
+      "job": 3
+    },
+    "SK_LW_BFI_P_2": {
+      "job": 2,
+      "slot": "2",
+      "name": "Battlefield Mobility",
+      "description": "Move +1 & raises AGI."
+    },
+    "SK_LW_BFI_M_3_SUB": {
+      "name": "Three-Step Starstrike",
+      "description": "Significantly lowers target's reaction ability activation rate after movement to target panel, then deals 3-Hit Dmg (M).",
+      "job": 2
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_FF15_EC_GLDS_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Dawnhammer Enhancement",
+      "description": "Enhances Dawnhammer to Dawnhammer+. Significantly lowers target's reaction ability activation rate & lowers Slash Res (-25) for 3 turns after movement to target panel, then deals Dmg (M) & lowers DEF Piercing Rate for 3 turns."
+    },
+    "SK_FF15_EC_GLDS_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Royal Guard Enhancement",
+      "description": "Enhances Royal Guard to Royal Guard+. Raises own ATK/Hate/Unit Attack Res/Area Attack Res for 3 turns & bestows a barrier on self that significantly reduces Phys Dmg (3 times) & nullifies Barrier Destruction (1 time) & activates additional Dmg effect when using an attack ability (deals Non-Elemental Dmg (S) based on caster's ATK stat & does not affect chains)."
+    },
+    "SK_UN_BD_EC_HP_200": {
+      "job": 1,
+      "slot": "200",
+      "name": "Max HP Up"
+    },
+    "SK_FF15_GLDS_M_2": {
+      "name": "Cyclone",
+      "description": "Deals Dmg (M) to targets within range & lowers CT (S) & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_FF15_GLDS_M_1": {
+      "name": "Dawnhammer",
+      "description": "Lowers target's DEF for 3 turns after movement to target panel, then deals Dmg (M)."
+    },
+    "SK_FF15_EC_GLDS_C_02C": {
+      "name": "Royal Guard+",
+      "description": "Raises own ATK/Hate/Unit Attack Res/Area Attack Res for 3 turns & bestows a barrier on self that significantly reduces Phys Dmg (3 times) & nullifies Barrier Destruction (1 time) & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's ATK stat & does not affect chains).",
+      "job": 1
+    },
+    "SK_FF15_GLDS_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_LB_FF15_GLDS": {
+      "name": "Impulse",
+      "description": "Deals Fire Dmg (XL) to target & significantly lowers Slash/Pierce/Strike Res for 3 turns & will survive fatal Dmg to self 1 time."
+    },
+    "SK_MA_FF15_GLDS": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, Fire Unit Allies' Max HP +10%/Fire Attack +15, own Hate +5/Phys Dmg Reduction +10%"
+    },
+    "SK_FF15_GLDS_S_1": {
+      "name": "Tempest",
+      "job": 1
+    },
+    "SK_FF15_GLDS_R_1": {
+      "name": "Guard",
+      "description": "Chance of taking reduced Phys Attack Dmg.",
+      "job": 1
+    },
+    "SK_FF15_EC_GLDS_A_01": {
+      "name": "Upheaval",
+      "description": "Destroys any barrier that reduces Phys Dmg on target after movement to target panel, then deals Dmg (M) to target & raises own AGI for 3 turns.",
+      "job": 1
+    },
+    "SK_UES_PYS_ATAK_01_C": {
+      "name": "Reincarnation 2 Physical Attacker Passive Ability"
+    },
+    "SK_LB_FF15_GLDS_B": {
+      "name": "Impulse",
+      "description": "Significantly lowers target's DEF, then deals Fire Dmg (XL) to target & significantly lowers Slash/Pierce/Strike Res for 3 turns & will survive fatal Dmg to self 1 time."
+    },
+    "SK_FF15_GLDS_M_3": {
+      "name": "Defender's Dawn",
+      "description": "Raises DEF/SPR & significantly raises DEF/SPR Debuff Res of allies within area around self for 3 turns after movement to target panel & bestows on them Phys/Magic Dmg Reduction of Wider Attack Area (20%) for 3 turns & on them and self an effect on hit that seals target's Barrier Destruction for 3 turns & bestows Protect and Reraise (S) on self for 3 turns & puts up a barrier on self that reduces Dmg by 50% (4 hits).",
+      "job": 1
+    },
+    "SK_MA_FF15_GLDS_2": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, Fire Unit Allies' Max HP +10%/Fire Attack +15, own ATK +10%/Hate +5/Phys Dmg Reduction +10%/Unit Attack Res +15/Enhances Impulse."
+    },
+    "SK_UES_FF15_GLDS": {
+      "name": "Gladiolus Reincarnation Passive Ability",
+      "description": "Raises Phys Dmg/Area Attack Res/Phys Dmg Reduction (15%)/Magic Dmg Reduction (15%)/Phys Dmg Reduction Piercing Rate (20). Raises own ATK/Hate/Unit Attack Res/Area Attack Res for 3 turns & bestows a barrier on self that significantly reduces Phys Dmg (3 times) & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's ATK stat & does not affect chains)."
+    },
+    "SK_FF15_GLDS_S_2": {
+      "name": "Royal Guard",
+      "description": "Raises own DEF/Hate & bestows Phys Dmg Reduction for 3 turns & activates additional Dmg effect when using an attack ability (deals Non-Elemental Dmg (S) based on caster's ATK stat & does not affect chains)."
+    },
+    "SK_FF15_GLDS_S_4": {
+      "name": "Antagonize",
+      "description": "Deals Dmg (M) to target after movement to target panel & bestows a barrier on self that negates a certain amount of Phys Dmg & raises own Hate & lowers target's AGI for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_GLDS_S_3": {
+      "name": "Engage",
+      "description": "Deals 3-Hit Dmg (S) to target.",
+      "job": 1
+    },
+    "SK_FF15_EC_GLDS_C_01B": {
+      "name": "Dawnhammer+",
+      "description": "Significantly lowers target's reaction ability activation rate & lowers Slash Res (-25) for 3 turns after movement to target panel, then deals Dmg (M) & lowers DEF Piercing Rate for 3 turns.",
+      "job": 1
+    }
+  },
+  "un-ff15-p-igns": {
+    "SK_LW_NIN_P_1": {
+      "job": 2,
+      "slot": "1",
+      "name": "Shadow Runner",
+      "description": "Raises AGI/Luck."
+    },
+    "SK_FF15_IGNS_P_1": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +20"
+        ],
+        [
+          "Self",
+          "SPR Piercing Rate +20"
+        ],
+        [
+          "Self",
+          "Slash Attack Res Piercing Rate +40"
+        ]
+      ],
+      "name": "Advisor's Insight",
+      "description": "Raises ATK/MAG/DEF Piercing Rate/SPR Piercing Rate/All Elemental Res/Evasion Rate/Slash Attack Res Piercing Rate/Unit Attack Res Piercing Rate (40)."
+    },
+    "SK_LW_NIN_S_2": {
+      "name": "Hide",
+      "description": "Decreases chance of being targeted.",
+      "job": 2
+    },
+    "SK_LW_NIN_WIND_M_1": {
+      "name": "Huton",
+      "description": "Deals Wind Dmg (M) to target.",
+      "job": 2
+    },
+    "SK_LW_ASS_M_1": {
+      "name": "Pillaging Blade",
+      "description": "Deals Dmg (M) to target & chance of stealing an item.",
+      "job": 3
+    },
+    "SK_LW_NIN_S_1": {
+      "name": "Shuriken",
+      "description": "Deals Non-Elemental Dmg (S) to target.",
+      "job": 2
+    },
+    "SK_LW_NIN_R_1": {
+      "name": "Poison Barb",
+      "description": "Chance of inflicting Poison for 3 turns when taking Dmg.",
+      "job": 2
+    },
+    "SK_LW_ASS_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Evasion Up Lv. 1",
+      "description": "Raises Evasion Rate."
+    },
+    "SK_LW_ASS_S_1": {
+      "name": "Poison Sting",
+      "description": "Deals Dmg (S) to target & chance of inflicting Poison for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_ASS_S_2": {
+      "name": "Bind",
+      "description": "Chance of inflicting Paralysis on target for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_ASS_M_2": {
+      "name": "Marauder's Blade",
+      "description": "Deals Dmg (M) to target & significantly lowers DEF before dealing damage when attacking from behind.",
+      "job": 3
+    },
+    "SK_LW_NIN_S_4": {
+      "name": "Decider of Fate",
+      "description": "Significantly raises own Accuracy Rate for 1 turn & Guaranteed Critical Hit.",
+      "job": 2
+    },
+    "SK_LW_ASS_M_4_SUB": {
+      "name": "Armor Cleaver",
+      "description": "Raises own Luck for 3 turns & lowers target's DEF for 3 turns, then deals Dmg (L).",
+      "job": 3
+    },
+    "SK_LW_ASS_S_3": {
+      "name": "Seize AP",
+      "description": "Absorbs target's AP.",
+      "job": 3
+    },
+    "SK_LW_ASS_R_1": {
+      "name": "Dark Shadow",
+      "description": "Chance of raising own Evasion Rate for 3 turns when taking Dmg (stackable up to 3 times) & raises CT (S).",
+      "job": 3
+    },
+    "SK_LW_NIN_P_2": {
+      "job": 2,
+      "slot": "2",
+      "name": "Shukuchi",
+      "description": "Move/Jump +1"
+    },
+    "SK_LW_NIN_M_2_SUB": {
+      "name": "Utsusemi",
+      "description": "Significantly raises own Evasion Rate for 2 turns.",
+      "job": 2
+    },
+    "SK_LW_ASS_P_2": {
+      "job": 3,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "Slash Attack Res Piercing Rate +40"
+        ]
+      ],
+      "name": "Assassin Lore",
+      "description": "Raises Slash Attack Res Piercing Rate/Acquired AP."
+    },
+    "SK_LW_NIN_M_3": {
+      "name": "Poison Mist",
+      "description": "Chance of inflicting Poison on targets within area around self for 3 turns, then moves user to target panel.",
+      "job": 2
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_FF15_EC_IGNS_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Deathblow Enhancement",
+      "description": "Enhances Deathblow to Deathblow+. Significantly lowers target's reaction ability activation rate & Type Chain Res for 3 turns after movement to target panel & lowers DEF, then deals Wind Dmg (L)."
+    },
+    "SK_FF15_EC_IGNS_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Enhance Weapon Enhancement",
+      "description": "Enhances Enhance Weapon to Enhance Weapon+. Raises own ATK/MAG/Wind Dmg for 3 turns & activates additional Dmg effect when using an attack ability (deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains)."
+    },
+    "SK_UN_BD_EC_HP_200": {
+      "job": 1,
+      "slot": "200",
+      "name": "Max HP Up"
+    },
+    "SK_FF15_IGNS_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_FF15_IGNS_M_3": {
+      "name": "Tactician's Call",
+      "description": "Raises ATK/MAG/AGI of allies within area around self for 3 turns after movement to target panel & bestows a barrier on self that fully negates Dmg (2 times) & raises own Luck/Evasion Rate for 2 turns.",
+      "job": 1
+    },
+    "SK_LB_FF15_IGNS_B": {
+      "name": "Sagefire",
+      "description": "Significantly lowers target's DEF, then deals Wind Dmg (XL) & significantly lowers Slash/Pierce/Strike Res for 3 turns & chance of inflicting Slow for 4 turns & Type Chain continues even if target takes an action."
+    },
+    "SK_FF15_IGNS_S_3": {
+      "name": "Mark",
+      "description": "Lowers target's Type Chain Res (40)/Element Chain Res (40) for 3 turns, then deals 3-Hit Slash Dmg (M) & Guaranteed Hit & for 3 turns, triggers a follow-up by Ignis when allies excluding self within area around self (diamond, range 4, range height 1) deal Dmg with an attack ability (1 time).",
+      "job": 1
+    },
+    "SK_UES_PYS_ATAK_01_C": {
+      "name": "Reincarnation 2 Physical Attacker Passive Ability"
+    },
+    "SK_UES_FF15_IGNS": {
+      "name": "Ignis Reincarnation Passive Ability",
+      "description": "Raises Evasion Rate (35)/Slash Evasion Rate (20)/Reaction Block Rate (40)/Phys Dmg Reduction (15%)/Magic Dmg Reduction (15%)/Phys Dmg Reduction Piercing Rate (20)/Magic Dmg Reduction Piercing Rate (20). Raises own ATK/MAG/Wind Dmg for 3 turns & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains)."
+    },
+    "SK_MA_FF15_IGNS": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, Wind Unit Allies' Max HP +10%/Wind Attack +15, own DEF Piercing Rate +25"
+    },
+    "SK_FF15_IGNS_M_2": {
+      "name": "Sweep",
+      "description": "Deals Dmg (S) to targets within area & lowers AGI for 3 turns. Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_FF15_EC_IGNS_C_01B": {
+      "name": "Deathblow+",
+      "description": "Significantly lowers target's reaction ability activation rate & Type Chain Res for 3 turns after movement to target panel & lowers DEF, then deals Wind Dmg (L).",
+      "job": 1
+    },
+    "SK_FF15_IGNS_S_2": {
+      "name": "Enhance Weapon",
+      "description": "Raises own ATK/Wind Dmg for 3 turns & activates additional Dmg effect when using an attack ability (deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains)."
+    },
+    "SK_FF15_IGNS_M_1": {
+      "name": "Deathblow",
+      "description": "Lowers target's DEF for 3 turns after movement to target panel, then deals Wind Dmg (M)."
+    },
+    "SK_FF15_IGNS_S_1": {
+      "name": "Venom Fang",
+      "description": "Removes all Buffs of up to 2 targets & lowers DEF/SPR & significantly lowers Reaction Block Rate for 3 turns, then deals Dmg (M) & chance of inflicting Poison/Blind for 3 turns & significantly increased Dmg to Poisoned or Blinded targets.",
+      "job": 1
+    },
+    "SK_FF15_IGNS_R_1": {
+      "name": "Deflect",
+      "description": "Chance of taking reduced Phys Attack Dmg.",
+      "job": 1
+    },
+    "SK_FF15_IGNS_S_4": {
+      "name": "Lancet",
+      "description": "Deals Dmg (M) to target after movement to target panel & restores own HP based on damage dealt.",
+      "job": 1
+    },
+    "SK_FF15_EC_IGNS_A_01": {
+      "name": "Regroup",
+      "description": "Restores HP of allies within area & bestows HP Regen for 3 turns & recovers a set percentage of HP (M) and raises AGI for 3 turns when HP falls below 50% when taking damage (1 time, 3 turns) & bestows Courage on self (1 time).",
+      "job": 1
+    },
+    "SK_MA_FF15_IGNS_2": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, Wind Unit Allies' Max HP +10%/Wind Attack +15, own ATK +10%/DEF Piercing Rate +25/Unit Attack Res +15/Enhances Sagefire."
+    },
+    "SK_FF15_EC_IGNS_C_02C": {
+      "name": "Enhance Weapon+",
+      "description": "Raises own ATK/MAG/Wind Dmg for 3 turns & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains).",
+      "job": 1
+    },
+    "SK_LB_FF15_IGNS": {
+      "name": "Sagefire",
+      "description": "Deals Wind Dmg (XL) to target & significantly lowers Slash/Pierce/Strike Res for 3 turns & chance of inflicting Slow for 4 turns & Type Chain continues even if target takes an action."
+    }
+  },
+  "un-ff15-p-nctt": {
+    "SK_LW_RDM_P_1": {
+      "job": 2,
+      "slot": "1",
+      "name": "Red Mage Lore",
+      "description": "Raises initial AP & increases Magic Dmg."
+    },
+    "SK_FF15_NCTT_P_1": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "SPR Piercing Rate +40"
+        ]
+      ],
+      "name": "Heir to the Lucian Throne",
+      "description": "Raises ATK/MAG/DEF Piercing Rate/SPR Piercing Rate/Slash Attack Res Piercing Rate/Unit Attack Res Piercing Rate/All Elemental Res/Healing Power & recovers own HP (S) & AP & raises CT (S) when taking two or more instances of Dmg at once (up to 3 times)."
+    },
+    "SK_LW_RDM_S_2": {
+      "name": "Cura",
+      "description": "Recovers HP (S) of allies within range.",
+      "job": 2
+    },
+    "SK_LW_RDM_M_2": {
+      "name": "Esuna",
+      "description": "Removes Poison, Curse, Frostbite, Blind, Sleep, Silence, Paralysis, Confusion, Petrify, Gradual Petrify, Toad, Immobilize, Disable, Berserk, and Stun from target.",
+      "job": 2
+    },
+    "SK_LW_NIN_S_2": {
+      "name": "Hide",
+      "description": "Decreases chance of being targeted.",
+      "job": 3
+    },
+    "SK_LW_RDM_SOIL_M_1": {
+      "name": "Stonera",
+      "description": "Deals Earth Dmg (M) to targets within range based on caster's MAG stat.",
+      "job": 2
+    },
+    "SK_LW_RDM_R_1": {
+      "name": "Magic Reflex",
+      "description": "Chance of evading Magic Attacks.",
+      "job": 2
+    },
+    "SK_LW_NIN_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Shadow Runner",
+      "description": "Raises AGI/Luck."
+    },
+    "SK_LW_NIN_S_1": {
+      "name": "Shuriken",
+      "description": "Deals Non-Elemental Dmg (S) to target.",
+      "job": 3
+    },
+    "SK_LW_NIN_M_3": {
+      "name": "Poison Mist",
+      "description": "Chance of inflicting Poison on targets within area around self for 3 turns, then moves user to target panel.",
+      "job": 3
+    },
+    "SK_LW_NIN_SOIL_M_1": {
+      "name": "Doton",
+      "description": "Deals Earth Dmg (M) to target.",
+      "job": 3
+    },
+    "SK_LW_RDM_S_1": {
+      "name": "Sleep",
+      "description": "Chance of inflicting Sleep on target for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_NIN_S_3_SUB": {
+      "name": "Shadowbind",
+      "description": "Deals Dmg (M) to target & lowers Move by 1 for 3 turns & chance of inflicting Stop.",
+      "job": 3
+    },
+    "SK_LW_NIN_S_4": {
+      "name": "Decider of Fate",
+      "description": "Significantly raises own Accuracy Rate for 1 turn & Guaranteed Critical Hit.",
+      "job": 3
+    },
+    "SK_LW_NIN_R_1": {
+      "name": "Poison Barb",
+      "description": "Chance of inflicting Poison for 3 turns when taking Dmg.",
+      "job": 3
+    },
+    "SK_LW_RDM_S_4_SUB": {
+      "name": "Fast Cast",
+      "description": "Significantly reduces ally's Activation Time for 3 turns & bestows Haste & additional effect: raises Unit Attack Res while Haste is in effect.",
+      "job": 2
+    },
+    "SK_LW_NIN_P_2": {
+      "job": 3,
+      "slot": "2",
+      "name": "Shukuchi",
+      "description": "Move/Jump +1"
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_FF15_EC_NCTT_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Warp-Strike Enhancement",
+      "description": "Enhances Warp-Strike to Warp-Strike+. Significantly lowers target's reaction ability activation rate & lowers Unit Attack Res by a set percentage for 3 turns after movement to target panel, then deals Dmg (L) & raises own CT (S)."
+    },
+    "SK_FF15_EC_NCTT_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Power of Kings Enhancement",
+      "description": "Enhances Power of Kings to Power of the True King. Raises own ATK/MAG/DEF/Healing Power & Magic Dmg for 3 turns & activates additional Dmg effect when using an attack ability (deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains) & recovers a set percentage of own HP (M) when HP falls below 70% when taking damage (1 time)."
+    },
+    "SK_UN_BD_EC_HP_200": {
+      "job": 1,
+      "slot": "200",
+      "name": "Max HP Up"
+    },
+    "SK_LB_FF15_NCTT": {
+      "name": "Armiger Assault",
+      "description": "Consumes own HP, then deals Earth Dmg (XL) to target & significantly lowers Slash/Pierce/Strike Res for 3 turns & bestows Haste on self for 3 turns & nullifies Buff removal (1 time)."
+    },
+    "SK_FF15_NCTT_S_4": {
+      "name": "Warp-Bash",
+      "description": "Deals Dmg (M) to target after movement to target panel & 1-panel Knockback & CT Down (S) & bestows a barrier on self that negates a certain amount of Phys Dmg & lowers target's AGI for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_EC_NCTT_A_01": {
+      "name": "Plunge",
+      "description": "Destroys any barrier that reduces Dmg and Physical/Magical Spikes on target after movement to target panel, then deals Dmg (M) to target & raises own AGI for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_NCTT_S_2": {
+      "name": "Power of Kings",
+      "description": "Raises own DEF for 3 turns & activates additional Dmg effect when using an attack ability (deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains)."
+    },
+    "SK_FF15_NCTT_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_UES_FF15_NCTT": {
+      "name": "Noctis Reincarnation Passive Ability",
+      "description": "Raises Phys/Magic Dmg/Phys Dmg Reduction (15%)/Magic Dmg Reduction (15%). Raises own ATK/MAG/DEF/Healing Power & Magic Dmg for 3 turns & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains) & recovers a set percentage of own HP (M) when HP falls below 70% when taking damage (1 time)."
+    },
+    "SK_UES_PYS_ATAK_01_C": {
+      "name": "Reincarnation 2 Physical Attacker Passive Ability"
+    },
+    "SK_FF15_NCTT_M_3": {
+      "name": "Point-Warp",
+      "description": "Raises SPR & Magic Dmg reduction & Magic Dmg reduction for Wider Attack Area & bestows Shell on allies within area around self for 3 turns after movement to target panel & bestows Protect and Reraise (S) on self for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_NCTT_M_2": {
+      "name": "Sky Hammer",
+      "description": "Raises own Area Attack Res Piercing Rate, then deals Dmg (L) to targets within range & increases in potency against fewer targets (standard damage for 3 targets or more) & lowers CT (S) & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_FF15_NCTT_S_3": {
+      "name": "Tri-Blade",
+      "description": "Deals 3-Hit Dmg (S) to target.",
+      "job": 1
+    },
+    "SK_MA_FF15_NCTT_2": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, own ATK +10%/DEF Piercing Rate +25/Unit Attack Res +15/Buff Duration +1/Debuff Duration +1/Enhances Armiger Assault."
+    },
+    "SK_LB_FF15_NCTT_B": {
+      "name": "Armiger Assault",
+      "description": "Consumes own HP, then significantly lowers target's All Elemental Res/DEF/Debuff Reduction Rate, then deals Earth Dmg (XL) to target & significantly lowers Slash/Pierce/Strike Res for 3 turns & bestows Haste on self for 3 turns & nullifies Buff removal (1 time)."
+    },
+    "SK_FF15_NCTT_S_1": {
+      "name": "Blade Toss",
+      "description": "Lowers target's ATK/MAG/DEF Piercing Rate/SPR Piercing Rate for 3 turns after movement to target panel, then deals Dmg (M) to target.",
+      "job": 1
+    },
+    "SK_FF15_EC_NCTT_C_01B": {
+      "name": "Warp-Strike+",
+      "description": "Significantly lowers target's reaction ability activation rate & lowers Unit Attack Res by a set percentage for 3 turns after movement to target panel, then deals Dmg (L) & raises own CT (S).",
+      "job": 1
+    },
+    "SK_FF15_EC_NCTT_C_02C": {
+      "name": "Power of the True King",
+      "description": "Raises own ATK/MAG/DEF/Healing Power & Magic Dmg for 3 turns & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's MAG stat & does not affect chains) & recovers a set percentage of own HP (M) when HP falls below 70% when taking damage (1 time).",
+      "job": 1
+    },
+    "SK_MA_FF15_NCTT": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, own DEF Piercing Rate +25/Buff Duration +1/Debuff Duration +1"
+    },
+    "SK_FF15_NCTT_R_1": {
+      "name": "Blink",
+      "description": "Chance of taking reduced Phys Attack Dmg.",
+      "job": 1
+    },
+    "SK_FF15_NCTT_M_1": {
+      "name": "Warp-Strike",
+      "description": "Lowers target's Unit Attack Res by a set percentage for 3 turns after movement to target panel, then deals Dmg (L) & raises own CT (S)."
+    }
+  },
+  "un-ff15-p-prmt": {
+    "SK_LW_ARC_P_1": {
+      "job": 2,
+      "slot": "1",
+      "name": "Long-Range",
+      "description": "Range +1"
+    },
+    "SK_FF15_PRMT_P_1": {
+      "job": 1,
+      "slot": "1",
+      "name": "Customized Arsenal",
+      "description": "Raises Missile ATK/AGI & Move -1."
+    },
+    "SK_FF15_EC_PRMT_C_02B": {
+      "job": 1,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "ATK +20%"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +20"
+        ],
+        [
+          "Self",
+          "Missile Attack Res Piercing Rate +20"
+        ],
+        [
+          "Self",
+          "Unit Attack Res Piercing Rate +20"
+        ]
+      ],
+      "name": "Customized Scope+",
+      "description": "Range +2 & raises Acquired AP/ATK/DEF Piercing Rate/Missile Attack Res Piercing Rate/Unit Attack Res Piercing Rate."
+    },
+    "SK_LW_ARC_S_2": {
+      "name": "Target",
+      "description": "Raises Range by 1 for 3 turns & raises DEF Piercing Rate.",
+      "job": 2
+    },
+    "SK_LW_ARC_S_3": {
+      "name": "Arm Shot",
+      "description": "Deals Dmg (Min) to target & chance of inflicting Disable for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_ASS_M_1": {
+      "name": "Pillaging Blade",
+      "description": "Deals Dmg (M) to target & chance of stealing an item.",
+      "job": 3
+    },
+    "SK_LW_ARC_S_1": {
+      "name": "Slow Shot",
+      "description": "Deals Dmg (S) to target & lowers AGI for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_ARC_R_1": {
+      "name": "Counter Smoke",
+      "description": "Chance of preemptively lowering target's Accuracy Rate for 3 turns when taking Phys Attack Dmg.",
+      "job": 2
+    },
+    "SK_LW_ASS_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Evasion Up Lv. 1",
+      "description": "Raises Evasion Rate."
+    },
+    "SK_LW_ASS_S_1": {
+      "name": "Poison Sting",
+      "description": "Deals Dmg (S) to target & chance of inflicting Poison for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_ASS_S_2": {
+      "name": "Bind",
+      "description": "Chance of inflicting Paralysis on target for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_ASS_M_2": {
+      "name": "Marauder's Blade",
+      "description": "Deals Dmg (M) to target & significantly lowers DEF before dealing damage when attacking from behind.",
+      "job": 3
+    },
+    "SK_LW_ARC_S_5": {
+      "name": "Target Share",
+      "description": "Raises ATK of allies within area around self for 3 turns & bestows Esper Killer.",
+      "job": 2
+    },
+    "SK_LW_ASS_M_4_SUB": {
+      "name": "Armor Cleaver",
+      "description": "Raises own Luck for 3 turns & lowers target's DEF for 3 turns, then deals Dmg (L).",
+      "job": 3
+    },
+    "SK_LW_ASS_S_3": {
+      "name": "Seize AP",
+      "description": "Absorbs target's AP.",
+      "job": 3
+    },
+    "SK_LW_ASS_R_1": {
+      "name": "Dark Shadow",
+      "description": "Chance of raising own Evasion Rate for 3 turns when taking Dmg (stackable up to 3 times) & raises CT (S).",
+      "job": 3
+    },
+    "SK_LW_ARC_P_2": {
+      "job": 2,
+      "slot": "2",
+      "name": "Sniper Mastery",
+      "description": "Raises Missile ATK/Luck."
+    },
+    "SK_LW_ARC_M_2_SUB": {
+      "name": "Dispel Spread",
+      "description": "Deals Dmg (L) to targets within range & removes all Buffs.",
+      "job": 2
+    },
+    "SK_LW_ASS_P_2": {
+      "job": 3,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "Slash Attack Res Piercing Rate +40"
+        ]
+      ],
+      "name": "Assassin Lore",
+      "description": "Raises Slash Attack Res Piercing Rate/Acquired AP."
+    },
+    "SK_LW_ARC_S_4": {
+      "name": "Paralyzing Trap",
+      "description": "Chance of inflicting Paralysis on targets within range for 3 turns.",
+      "job": 2
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_FF15_EC_PRMT_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Blinding Bullet Enhancement",
+      "description": "Enhances Blinding Bullet to Dark Parabellum. Raises own Unit Attack Res Piercing Rate & lowers Dark Res of up to 2 targets for 3 turns & chance of inflicting Blind for 3 turns, then deals high-accuracy Dmg (L) & 1-panel Knockback."
+    },
+    "SK_FF15_EC_PRMT_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Customized Scope Enhancement",
+      "description": "Enhances Customized Scope to Customized Scope+. Range +2 & raises Acquired AP/ATK/DEF Piercing Rate/Missile Attack Res Piercing Rate/Unit Attack Res Piercing Rate."
+    },
+    "SK_UN_BD_EC_DX_30": {
+      "job": 1,
+      "slot": "30",
+      "name": "DEX Up"
+    },
+    "SK_FF15_PRMT_S_5": {
+      "name": "Cursing Bullet",
+      "description": "Deals Dmg (M) to target & reduces AP & chance of inflicting Curse for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_PRMT_M_2": {
+      "name": "Blinding Bullet",
+      "description": "Chance of inflicting Blind on target for 3 turns, then deals Dmg (L)."
+    },
+    "SK_FF15_PRMT_S_3": {
+      "name": "Gravisphere",
+      "description": "Deals Dmg (S) to targets within range & lowers CT (S) & lowers AGI for 3 turns & draws targets 1 panel inwards & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_FF15_PRMT_M_1": {
+      "name": "Piercer",
+      "description": "Raises own DEF Piercing Rate/Missile Attack Res Piercing Rate, then deals high-accuracy Dmg (M) to target & Piercing & deals extra damage to targets affected by Poison/Blind/Paralysis/Slow/Dark Res Down.",
+      "job": 1
+    },
+    "SK_FF15_PRMT_R_1": {
+      "name": "Crownsguard: Evasive Skills",
+      "description": "Chance of evading all attacks.",
+      "job": 1
+    },
+    "SK_UES_PYS_SHOT_01_C": {
+      "name": "Reincarnation 2 Physical Missile Passive Ability"
+    },
+    "SK_FF15_PRMT_S_4": {
+      "name": "Starshell",
+      "description": "Lowers ATK/MAG/DEF/SPR of targets within range for 3 turns.",
+      "job": 1
+    },
+    "SK_LB_FF15_PRMT": {
+      "name": "Trigger-Happy",
+      "description": "Lowers target's Missile Res (-38) for 3 turns, destroys barriers that reduce Dmg and removes Phys/Magic Dmg Reduction by Distance, then deals 3-Hit Missile Dmg (XL) & chance of inflicting Poison (67%) for 3 turns & while the target is Poisoned, lowers its AGI (-25%)/DEF (-20)/Type Chain Res (-80) for 3 turns."
+    },
+    "SK_MA_FF15_PRMT_2": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, own DEF Piercing Rate +20/ATK +20%/Reaction Block Rate +40/Acquired AP +30%/Range +2/Accuracy Rate +20"
+    },
+    "SK_FF15_PRMT_P_2": {
+      "name": "Customized Scope",
+      "description": "Range +1 & raises Acquired AP."
+    },
+    "SK_FF15_EC_PRMT_A_01": {
+      "name": "Delay Blaster",
+      "description": "Deals Dmg (M) to target & lowers CT (S) & chance of inflicting Slow for 3 turns & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_MA_FF15_PRMT": {
+      "name": "Master Ability",
+      "description": "Allies' Max HP +10%/All Elemental Attack +10, own DEF Piercing Rate +20/ATK +10%/Range +2/Accuracy Rate +20"
+    },
+    "SK_FF15_PRMT_S_1": {
+      "name": "Paralyzing Bullet",
+      "description": "Deals Dmg (S) to target & chance of inflicting Paralysis for 3 turns.",
+      "job": 1
+    },
+    "SK_FF15_PRMT_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_UES_FF15_PRMT": {
+      "name": "Prompto Reincarnation Passive Ability",
+      "description": "Raises Missile Attack Res Piercing Rate/Critical Dmg. Raises own Unit Attack Res Piercing Rate & lowers Dark Res of up to 2 targets for 3 turns & chance of inflicting Blind for 3 turns, then deals high-accuracy Dmg (L) & Piercing & 1-panel Knockback."
+    },
+    "SK_FF15_EC_PRMT_C_01C": {
+      "name": "Dark Parabellum",
+      "description": "Raises own Unit Attack Res Piercing Rate & lowers Dark Res of up to 2 targets for 3 turns & chance of inflicting Blind for 3 turns, then deals high-accuracy Dmg (L) & Piercing & 1-panel Knockback.",
+      "job": 1
+    },
+    "SK_FF15_PRMT_M_3": {
+      "name": "Crownsguard: Sniper Skills",
+      "description": "Raises ATK/MAG/Missile ATK of allies within area around self for 3 turns & raises own Range +1 for 3 turns & bestows a barrier on self that negates a certain amount of Phys Dmg & bestows Courage on self (1 time).",
+      "job": 1
+    },
+    "SK_FF15_PRMT_S_2": {
+      "name": "Swift and Steady",
+      "description": "Raises own Accuracy Rate/AGI/Luck for 3 turns & activates additional Dmg effect when using an attack ability (lowers Unit Attack Res for 3 turns, then deals Non-Elemental Dmg (S) based on caster's ATK stat & does not affect chains & lowers Type/Elemental Chain Res for 3 turns & lowers CT (S)).",
+      "job": 1
+    }
+  },
+  "un-lw-p-mont-10": {
+    "SK_LW_BSP_P_1": {
+      "job": 2,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "Accuracy +25"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ]
+      ],
+      "name": "Martial Master Lore",
+      "description": "Raises ATK/Accuracy Rate/DEF Piercing Rate."
+    },
+    "SK_LW_EC_MONT_10_C_02C_B": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "Slash Attack Res Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "Area Attack Res Piercing Rate +40"
+        ],
+        [
+          "Self",
+          "All Elemental Res +12"
+        ],
+        [
+          "Self",
+          "Critical Hit Rate +22"
+        ],
+        [
+          "Self",
+          "Initial AP +20"
+        ]
+      ],
+      "name": "Guardian of Ardra",
+      "description": "Raises ATK/Critical Hit Rate/Initial AP/DEF Piercing Rate/Slash Attack Res Piercing Rate/Area Attack Res Piercing Rate/All-Element Res & nullifies Doom/Poison.",
+      "supportText": "ATK +24% / DEF Piercing Rate +40 / Slash Attack Res Piercing Rate +40 / Area Attack Res Piercing Rate +40 / All Elemental Res +12 / Critical Hit Rate +22 / Initial AP +20. Nullifies Doom and Poison."
+    },
+    "SK_LW_MONT_10_P_2": {
+      "job": 1,
+      "slot": "2",
+      "effects": [
+        [
+          "Self",
+          "Move +1"
+        ],
+        [
+          "Self",
+          "AGI +12%"
+        ],
+        [
+          "Self",
+          "Unit Attack Res +10"
+        ]
+      ],
+      "name": "Unbound Stride",
+      "description": "Move +1 & raises AGI (12%)/Unit Attack Res & bestows Float.",
+      "supportText": "Move +1 / AGI +12% / Unit Attack Res +10. Bestows Float."
+    },
+    "SK_LW_BSP_M_3": {
+      "name": "Dispel Fist",
+      "description": "Raises own Accuracy Rate for 3 turns, then deals Dmg (M) to target & removes all Buffs.",
+      "job": 2
+    },
+    "SK_LW_BSP_M_1": {
+      "name": "Terra Stomp",
+      "description": "Deals Dmg (L) to targets within range (does not affect targets with Float status) & sequentially activates Absorber (bestows Magic Damage reduction on ally for 1 turn & bestows absorption of portion of HP Dmg dealt for 1 turn).",
+      "job": 2
+    },
+    "SK_LW_SWD_S_2": {
+      "name": "Blade Knight's Protection",
+      "description": "Raises Critical Evasion Rate/Slash Attack Res of allies within area around self for 4 turns & raises own DEF/SPR & bestows absorption of portion of HP Dmg dealt for 4 turns.",
+      "job": 3
+    },
+    "SK_LW_SWD_S_4": {
+      "name": "Confusweep",
+      "description": "Deals Dmg (M) to targets within area around self & chance of inflicting Confusion for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_BSP_S_1": {
+      "name": "Smasher",
+      "description": "Significantly lowers target's reaction ability activation rate for 3 turns, then deals Dmg (S).",
+      "job": 2
+    },
+    "SK_LW_BSP_R_1": {
+      "name": "Blocking",
+      "description": "Chance of taking reduced Magic Attack Dmg.",
+      "job": 2
+    },
+    "SK_LW_SWD_P_1": {
+      "job": 3,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ],
+        [
+          "Self",
+          "Slash Attack Res Piercing Rate +40"
+        ]
+      ],
+      "name": "Knight's Swordskills",
+      "description": "Raises ATK/Slash Attack Res Piercing Rate."
+    },
+    "SK_LW_SWD_S_1": {
+      "name": "Swift Edge",
+      "description": "Deals Dmg (S) to target & raises own CT (S).",
+      "job": 3
+    },
+    "SK_LW_SWD_M_3": {
+      "name": "Sender's Toll",
+      "description": "Removes Reraise from targets within range, then deals Dmg (M) & recovers own AP when enemy is KO'd (up to 2 enemies).",
+      "job": 3
+    },
+    "SK_LW_BSP_S_2": {
+      "name": "Ogre Form",
+      "description": "Significantly raises own ATK for 4 turns & raises SPR/Unit Attack Res for 4 turns & bestows Protect for 4 turns.",
+      "job": 2
+    },
+    "SK_LW_BSP_S_3": {
+      "name": "Double Beat",
+      "description": "Lowers DEF of targets within range for 3 turns, then deals 2-Hit Dmg (M).",
+      "job": 2
+    },
+    "SK_LW_SWD_M_2_SUB": {
+      "name": "Blade Knight's Soul",
+      "description": "Bestows Reraise on self, allows unit to automatically recover from KO status once per battle (HP recovery (Min)) & additional effect: raises DEF Piercing Rate & bestows Debuff Reduction Rate Down to attacks (activates before attacking) while Reraise is in effect & bestows debuff effect (Slash Attack Down for 3 turns) to successful attacks for 4 turns.",
+      "job": 3
+    },
+    "SK_LW_SWD_R_1": {
+      "name": "Counterblade",
+      "description": "Chance of removing all Buffs from target when taking Slash/Magic-type Dmg, then Counterattacks.",
+      "job": 3
+    },
+    "SK_LW_BSP_P_2": {
+      "job": 2,
+      "slot": "2",
+      "name": "Antimagic Ward",
+      "description": "Raises Magic Attack Res & bestows Magic Dmg reduction (removed after taking damage 3 times)."
+    },
+    "SK_LW_BSP_S_4": {
+      "name": "Restorative Breathing",
+      "description": "Recovers a set percentage of own HP (M).",
+      "job": 2
+    },
+    "SK_LW_BSP_M_1_SUB": {
+      "name": "Terra Stomp",
+      "description": "Deals Dmg (L) to targets within range (does not affect targets with Float status) & sequentially activates Absorber (bestows Magic Damage reduction on ally for 1 turn & bestows absorption of portion of HP Dmg dealt for 1 turn).",
+      "job": 2
+    },
+    "SK_LW_SWD_WIND_S_3": {
+      "name": "Compound Cleave: Wind",
+      "description": "Deals 2-Hit Dmg (M) to target & lowers Wind Res for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_BSP_M_2": {
+      "name": "Resistive Barrier",
+      "description": "Raises Magic Attack Res/Debuff Reduction Rate of allies within area around self for 4 turns & bestows a barrier on self that reduces Magic Dmg (4 times) & bestows debuff effect (Magic Attack Res Piercing Rate Down for 3 turns) to successful attacks for 4 turns.",
+      "job": 2
+    },
+    "SK_LW_SWD_P_2": {
+      "job": 3,
+      "slot": "2",
+      "name": "Blade Knight Lore",
+      "description": "Raises Slash Attack Res & bestows distance-based Magic Dmg reduction effect (from 3 panels away and beyond; max effect at 6 panels)."
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_LW_EC_MONT_10_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Leonis Spiker Enhancement",
+      "description": "Enhances Leonis Spiker to Valiant Spiker. Increases own chance of being targeted & recovers a set percentage of own HP (M) when HP falls below 50% when taking damage (1 time) & bestows Spiker that reduces Phys Dmg and reflects portion of Dmg back to attacker (4 times) & bestows Dmg reduction for 4 turns & raises Accuracy Rate/Debuff Reduction Rate for 4 turns."
+    },
+    "SK_LW_EC_MONT_10_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Guardian of Ardra Enhancement",
+      "description": "Enhances Guardian of Ardra: also raises Initial AP."
+    },
+    "SK_UN_BD_EC_HP_200": {
+      "job": 1,
+      "slot": "200",
+      "name": "Max HP Up"
+    },
+    "SK_LB_LW_MONT_10_B_CH": {
+      "job": 1,
+      "slot": "CH",
+      "name": "Limit Break Enhancement",
+      "description": "Enhances Leonis Will Never Fall!: also raises own Area Attack Res Piercing Rate & recovers 40% of own Max HP at the start of each of the next 3 turns."
+    },
+    "SK_MA_LW_MONT_10_2": {
+      "name": "Master Ability",
+      "description": "Wind Unit Allies' Max HP +10%/Wind Attack +15<br><br>Own Area Attack Res Piercing Rate +20/Phys Dmg Reduction 15%/Critical Dmg +20/Reaction Block Rate +40/Magic Dmg Reduction by Distance/All-Element Attack +5"
+    },
+    "SK_LW_MONT_10_EN_A_01": {
+      "name": "Leading the Way",
+      "description": "Removes Phys Dmg Reduction by Distance from target, then deals Dmg (L) & raises Dmg based on own action count (max 3) & Guaranteed Hit & 40% chance of inflicting Stun for 1 turn.",
+      "job": 1
+    },
+    "SK_LW_MONT_10_S_2": {
+      "name": "Protecting the New Dawn",
+      "description": "Bestows a follow-up (XS, typeless, non-elemental) on own attack abilities for 4 turns. During that time, bestows Reraise (M) on self when HP drops to 70% or below & raises own CT (S) when HP drops to 10% or below. The follow-up lowers the target's Wind Res (30%) & seals their Reraise and Follow-ups for 4 turns. After reviving via Reraise, bestows Courage on self & activates \"Resolved To Stand Afoul of the Gods\": map-wide, Boost: raises AGI/Luck/ATK/MAG/Accuracy of allies for 4 turns & recovers 30% of their HP & raises their CT (Min); bestows Haste on self & nullifies buff removal (1 time); removes Haste from enemies & nullifies their Haste for 4 turns.",
+      "job": 1
+    },
+    "SK_UES_LW_MONT_10": {
+      "name": "Mont, Guardian of Ardra Reincarnation Passive Ability",
+      "description": "Bestows Phys/Magic Dmg reduction & raises Reaction Block Rate/Critical Evasion Rate/Critical Dmg & increases Phys Dmg."
+    },
+    "SK_LW_MONT_10_P_1": {
+      "name": "Guardian of Ardra",
+      "description": "Raises ATK/Critical Hit Rate/DEF Piercing Rate/Slash Attack Res Piercing Rate/Area Attack Res Piercing Rate/All-Element Res & nullifies Doom/Poison."
+    },
+    "SK_LW_MONT_10_S_1": {
+      "name": "Mortal Blow",
+      "description": "Removes Courage from target, then deals Dmg (M) & recovers a set percentage of own HP (30%) and raises own CT (S) when an enemy is KO'd (1 time).",
+      "job": 1
+    },
+    "SK_LW_MONT_10_M_1": {
+      "name": "Realmscourge",
+      "description": "Removes Protect from targets within range, then lowers their DEF (−25), Debuff Reduction Rate and Reaction Block Rate & raises their Phys Dmg taken for 3 turns & raises own Area Attack Res Piercing Rate (40) for 3 turns, then deals 2-Hit Dmg (L) & deals significantly greater Dmg if caster is bestowed with Haste/Reraise/Follow-up & seals their Barrier Destruction for 3 turns. Then activates Leonis Barrier: removes all Debuffs from self & recovers 40% of own Max HP & raises own Hate (+5), Slash Attack Res (+20), Magic Attack Res (+20), Unit Attack Res (+20) and Area Attack Res (+20) for 3 turns & bestows a barrier on self that reduces Dmg by 50% (3 hits).",
+      "job": 1
+    },
+    "SK_LW_MONT_10_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_LW_MONT_10_S_4": {
+      "name": "Teachings from the East",
+      "description": "For 4 turns, grants Boost (AGI and ATK) and an effect to self and allies within area that lowers the attack target’s Area Attack Res by 20 before damage. Bestows a barrier on self that reduces Dmg by 50% (4 hits) & bestows Haste on self & raises own All-Element Res (20) & Boost: raises own Phys Dmg for 4 turns, then raises own CT (S).",
+      "job": 1
+    },
+    "SK_LB_LW_MONT_10_B": {
+      "name": "Leonis Will Never Fall!",
+      "description": "Removes Phys Dmg Reduction and Phys Dmg Reduction by Area from targets within range & crushes their Area Attack Res (60%) for 3 turns, then deals Dmg (XL) with high accuracy & pulls them 1 tile. Element Chain continues. Raises own Area Attack Res Piercing Rate for 3 turns & recovers 40% of own Max HP at the start of each of the next 3 turns."
+    },
+    "SK_LW_EC_MONT_10_C_01B": {
+      "name": "Valiant Spiker",
+      "description": "Increases own chance of being targeted & recovers a set percentage of own HP (M) when HP falls below 50% when taking damage (1 time) & bestows Spiker that reduces Phys Dmg and reflects portion of Dmg back to attacker (4 times) & bestows Dmg reduction for 4 turns & raises Accuracy Rate/Debuff Reduction Rate for 4 turns.",
+      "job": 1
+    },
+    "SK_MA_LW_MONT_10": {
+      "name": "Master Ability",
+      "description": "Wind Unit Allies' Max HP +10%/Wind Attack +15<br><br>Own Area Attack Res Piercing Rate +20/Phys Dmg Reduction 15%/Critical Dmg +20/Reaction Block Rate +40/Magic Dmg Reduction by Distance/All-Element Attack +5"
+    },
+    "SK_LW_MONT_10_M_3": {
+      "name": "Taking a Breath",
+      "description": "Recovers 50% of own HP & reduces Phys Dmg/Magic Dmg taken by 20% for 3 turns."
+    },
+    "SK_LW_MONT_10_S_3": {
+      "name": "Knight Night",
+      "description": "Deals 2 consecutive hits of Strike Dmg (L) to target & lowers target's CT (S) & 25% chance of inflicting Sleep for 2 turns & Guaranteed Hit.",
+      "job": 1
+    },
+    "SK_LB_LW_MONT_10": {
+      "name": "Leonis Will Never Fall!",
+      "description": "Removes Phys Dmg Reduction and Phys Dmg Reduction by Area from targets within range & crushes their Area Attack Res (60%) for 3 turns, then deals Dmg (XL) with high accuracy & pulls them 1 tile. Element Chain continues."
+    },
+    "SK_LW_MONT_10_R_1": {
+      "name": "Great Guard",
+      "description": "Chance of taking reduced Slash/Missile-type Dmg. ",
+      "job": 1
+    },
+    "SK_LW_MONT_10_M_2": {
+      "name": "Will of Ardra",
+      "description": "Destroys Physical Spikes and barriers on targets within range, then deals Dmg (L) with high accuracy & lowers Element Chain Res for 3 turns.",
+      "job": 1
+    },
+    "SK_UES_PYS_TANK_01_B": {
+      "name": "Reincarnation 2 Physical Tank Passive Ability"
+    }
+  },
+  "un-prs5-p-volt": {
+    "SK_PRS5_VOLT_S_1": {
+      "name": "With Grace!",
+      "description": "Deals Dmg (M) to target.",
+      "job": 1
+    },
+    "SK_PRS5_VOLT_S_2": {
+      "name": "Brave Step",
+      "description": "Raises own Critical Hit Rate/Critical Dmg for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_RAB_P_1": {
+      "job": 2,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "DEF Piercing Rate +40"
+        ]
+      ],
+      "name": "Duelist Lore",
+      "description": "Raises DEF Piercing Rate/Evasion Rate."
+    },
+    "SK_PRS5_VOLT_P_1": {
+      "job": 1,
+      "slot": "1",
+      "effects": [
+        [
+          "Self",
+          "ATK +24%"
+        ]
+      ],
+      "name": "Grace and Poise",
+      "description": "Raises ATK/Critical Hit Rate."
+    },
+    "SK_PRS5_VOLT_P_2": {
+      "job": 1,
+      "slot": "2",
+      "name": "Null Curse",
+      "description": "Nullifies Doom/Instant Death."
+    },
+    "SK_PRS5_VOLT_S_3": {
+      "name": "Don't Forget the Pose!",
+      "description": "Deals 3-Hit Dmg (S) to target.",
+      "job": 1
+    },
+    "SK_LW_RAB_S_2": {
+      "name": "Defensive Footwork",
+      "description": "Raises own Evasion Rate/Unit Attack Res for 3 turns.",
+      "job": 2
+    },
+    "SK_PRS5_EC_VOLT_C_01B": {
+      "name": "A Perfect Ten!",
+      "job": 1
+    },
+    "SK_PRS5_VOLT_S_4": {
+      "name": "Bless Boost",
+      "description": "Raises own Light Attack for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_RAB_S_3": {
+      "name": "Offensive Footwork",
+      "description": "Raises own Move by 1 & raises Critical Hit Rate for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_GUN_M_2": {
+      "name": "Aimed Fire",
+      "description": "Raises Missile ATK of allies within area around self for 3 turns & Range +1.",
+      "job": 3
+    },
+    "SK_LW_RAB_S_1": {
+      "name": "Razor's Edge",
+      "description": "Deals Dmg (S) to target with high chance of Critical Hit.",
+      "job": 2
+    },
+    "SK_LW_RAB_R_1": {
+      "name": "Mirage Feint",
+      "description": "Chance of preemptively lowering target's Accuracy Rate for 3 turns when taking Phys Attack Dmg.",
+      "job": 2
+    },
+    "SK_LW_GUN_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Concentrate",
+      "description": "Range +2 & lowers Evasion Rate."
+    },
+    "SK_LW_GUN_M_1": {
+      "name": "Blackout",
+      "description": "Deals Dmg (S) to target & chance of inflicting Blind for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_GUN_S_3": {
+      "name": "Sidewinder",
+      "description": "Deals Missile Dmg (M) to target & Piercing & bestows Beast Killer.",
+      "job": 3
+    },
+    "SK_LW_GUN_S_1": {
+      "name": "Leg Shot",
+      "description": "Deals Missile Dmg (S) to target & chance of inflicting Immobilize for 3 turns.",
+      "job": 3
+    },
+    "SK_PRS5_VOLT_M_2": {
+      "name": "Allow Me!",
+      "description": "Lowers target's DEF for 3 turns, then deals 2-Hit Dmg (M) to target & chance of inflicting Paralysis for 3 turns upon Critical Hit.",
+      "job": 1
+    },
+    "SK_LW_RAB_S_4": {
+      "name": "Displacer",
+      "description": "Deals Dmg (M) to targets within range & lowers Accuracy Rate for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_GUN_M_3_SUB": {
+      "name": "Vital Shot",
+      "description": "Deals Dmg (M) to target with high chance of Critical Hit & 1-panel Knockback & removes Haste/AP Auto-Restore.",
+      "job": 3
+    },
+    "SK_PRS5_EC_VOLT_C_02B": {
+      "name": "Vorpal Blade",
+      "description": "Deals Dmg (M) to targets within range & reduces AP upon Critical Hit & recovers own AP.",
+      "job": 1
+    },
+    "SK_LW_GUN_S_2": {
+      "name": "Counsel",
+      "description": "Raises Critical Hit Rate/Critical Dmg of allies within area around self for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_GUN_R_1": {
+      "name": "Counter Shot",
+      "description": "Chance of Counterattack when taking Dmg.",
+      "job": 3
+    },
+    "SK_LW_RAB_P_2": {
+      "job": 2,
+      "slot": "2",
+      "name": "Fatal Bladework",
+      "description": "Raises Critical Hit Rate/Critical Dmg."
+    },
+    "SK_LW_RAB_M_2_SUB": {
+      "name": "Ready to Engage",
+      "description": "Raises Area Attack Res/Critical Hit Rate of allies within area around self for 3 turns & bestows AP recovery on Critical Hit to self for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_GUN_P_2": {
+      "job": 3,
+      "slot": "2",
+      "name": "Missile Mastery",
+      "description": "Raises Missile ATK."
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_PRS5_EC_VOLT_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Payback Time! Enhancement"
+    },
+    "SK_PRS5_EC_VOLT_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Vorpal Blade Enhancement",
+      "description": "Enhances Vorpal Blade. Ability Use +1. Deals Dmg (M) to targets within range & reduces AP upon Critical Hit & recovers own AP."
+    },
+    "SK_UN_BD_EC_AT_30": {
+      "job": 1,
+      "slot": "30",
+      "effects": [
+        [
+          "Target",
+          "ATK +30"
+        ]
+      ],
+      "name": "ATK Up"
+    },
+    "SK_PRS5_EC_VOLT_A_01": {
+      "name": "It Can't End Yet!",
+      "description": "Will survive fatal Dmg to self 1 time.",
+      "job": 1
+    },
+    "SK_LB_PRS5_VOLT": {
+      "name": "Sword Dance"
+    },
+    "SK_PRS5_VOLT_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_PRS5_VOLT_M_1": {
+      "name": "Vorpal Blade",
+      "description": "Deals Dmg (M) to targets within range & reduces AP upon Critical Hit."
+    },
+    "SK_MA_PRS5_VOLT": {
+      "name": "Master Ability"
+    },
+    "SK_PRS5_VOLT_M_3": {
+      "name": "Dazzle us, Cendrillon!",
+      "description": "Bestows CT boost (Min) to Critical Hits of allies within area around self for 3 turns & raises own Evasion Rate for 3 turns."
+    },
+    "SK_UES_PYS_AVOI_01_C": {
+      "name": "Reincarnation 2 Physical Evasion Passive Ability"
+    },
+    "SK_PRS5_VOLT_R_1": {
+      "name": "Payback Time!",
+      "description": "Counterattacks upon evading Phys Attack."
+    },
+    "SK_UES_C_PRS5_VOLT": {
+      "name": "Dazzle us, Cendrillon! Enhanced",
+      "description": "Bestows CT boost (Min) to Critical Hits of allies within area around self for 3 turns & raises own Evasion Rate for 3 turns & bestows a barrier on self that reduces Dmg by 35% (3 times).",
+      "job": 1
+    },
+    "SK_UES_PRS5_VOLT": {
+      "name": "Violet Reincarnation Passive Ability"
+    }
+  },
+  "un-ff1-p-wrol": {
+    "SK_FF1_WROL_S_1": {
+      "name": "Shift Attack",
+      "description": "Deals Dmg (S) to target after movement to target panel.",
+      "job": 1
+    },
+    "SK_FF1_WROL_S_2": {
+      "name": "Brave Presence",
+      "description": "Increases own chance of being targeted & raises own DEF/SPR for 3 turns (stackable up to 3 times).",
+      "job": 1
+    },
+    "SK_LW_MGK_DARK_P_1": {
+      "job": 2,
+      "slot": "1",
+      "name": "Providence of Darkness",
+      "description": "Raises Magic Attack Res/Dark Res."
+    },
+    "SK_FF1_WROL_P_1": {
+      "job": 1,
+      "slot": "1",
+      "name": "The First Warrior",
+      "description": "Raises Max HP/DEF."
+    },
+    "SK_FF1_WROL_P_2": {
+      "job": 1,
+      "slot": "2",
+      "name": "Quelling Chaos",
+      "description": "Raises DEF Debuff Res/SPR Debuff Res."
+    },
+    "SK_LW_MGK_M_1": {
+      "name": "Bio Blade",
+      "description": "Deals Dmg (M) to target based on caster's MAG stat & chance of inflicting Poison for 3 turns.",
+      "job": 2
+    },
+    "SK_FF1_WROL_R_1": {
+      "name": "Warrior's Pride",
+      "description": "Chance of raising DEF for 3 turns when taking Phys Attack Dmg.",
+      "job": 1
+    },
+    "SK_FF1_WROL_S_4": {
+      "name": "Stop Strike",
+      "description": "Deals Dmg (M) to target & chance of inflicting Stop.",
+      "job": 1
+    },
+    "SK_FF1_WROL_S_3": {
+      "name": "Deterrent Sword",
+      "description": "Deals Dmg (M) to target & lowers ATK/MAG for 3 turns.",
+      "job": 1
+    },
+    "SK_LW_MGK_S_3": {
+      "name": "Resist Magic",
+      "description": "Raises SPR/Magic Attack Res of allies within area around self for 3 turns.",
+      "job": 2
+    },
+    "SK_LW_DRG_M_1": {
+      "name": "Dragon's Roar",
+      "description": "Chance of lowering Bravery of targets within range.",
+      "job": 3
+    },
+    "SK_LW_DRG_M_2": {
+      "name": "Dragon's Standard",
+      "description": "Raises own Jump/Move by 1 for 3 turns.",
+      "job": 3
+    },
+    "SK_LW_MGK_SHIN_S_1": {
+      "name": "Banish Blade",
+      "description": "Deals Light Dmg (S) to target based on caster's MAG stat & bestows Dark Eater.",
+      "job": 2
+    },
+    "SK_LW_MGK_R_1": {
+      "name": "Magic Guard",
+      "description": "Chance of taking reduced Magic Attack Dmg.",
+      "job": 2
+    },
+    "SK_LW_DRG_P_1": {
+      "job": 3,
+      "slot": "1",
+      "name": "Jump +1",
+      "description": "Jump +1"
+    },
+    "SK_LW_DRG_S_1": {
+      "name": "Jump",
+      "description": "Deals Dmg (M) to target after Jump delay.",
+      "job": 3
+    },
+    "SK_FF1_WROL_M_1": {
+      "name": "Holy Bravery",
+      "description": "Deals Dmg (L) to target.",
+      "job": 1
+    },
+    "SK_LW_DRG_M_3": {
+      "name": "Dragon's Kin",
+      "description": "Raises own ATK for 3 turns & bestows Protect & additional effects: raises Critical Hit Rate & significantly raises Reaction Block Rate while Protect is in effect.",
+      "job": 3
+    },
+    "SK_FF1_EC_WROL_C_02B": {
+      "name": "Breath of Life II",
+      "description": "Recovers a set percentage of own HP (L).",
+      "job": 1
+    },
+    "SK_LW_MGK_S_2": {
+      "name": "Taunting Spell",
+      "description": "Deals Dmg (S) to targets within range based on caster's MAG stat & increases chance of being targeted.",
+      "job": 2
+    },
+    "SK_LW_DRG_M_4_SUB": {
+      "name": "Dragon Dive",
+      "description": "Deals Dmg (M) to targets within range after Jump delay & significantly lowers Healing Power for 3 turns upon Critical Hit.",
+      "job": 3
+    },
+    "SK_FF1_EC_WROL_C_01C": {
+      "name": "Invincible Shield II",
+      "description": "Bestows a barrier on ally that reduces Dmg (3 times).",
+      "job": 1
+    },
+    "SK_LW_DRG_R_1": {
+      "name": "Dragon's Blade",
+      "description": "Chance of Counterattack when taking Dmg & absorbs Dmg dealt.",
+      "job": 3
+    },
+    "SK_LW_MGK_M_3_SUB": {
+      "name": "Magic Barrier",
+      "description": "Bestows a barrier on self that significantly reduces Magic Dmg (3 times).",
+      "job": 2
+    },
+    "SK_LW_DRG_P_2": {
+      "job": 3,
+      "slot": "2",
+      "name": "Dragoon Lore",
+      "description": "Raises Max HP/Healing Power."
+    },
+    "SK_UN_BD_EC_DL_2000": {
+      "job": 1,
+      "slot": "2000",
+      "name": "Damage Limit Up"
+    },
+    "SK_FF1_EC_WROL_C_01": {
+      "job": 1,
+      "slot": "01",
+      "name": "Invincible Shield Enhancement",
+      "description": "Enhance Invincible Shield to Invincible Shield II. Magic Dmg also affected. Bestows a barrier on ally that reduces Dmg (3 times)."
+    },
+    "SK_FF1_EC_WROL_C_02": {
+      "job": 1,
+      "slot": "02",
+      "name": "Breath of Life Enhancement",
+      "description": "Enhances Breath of Life to Breath of Life II. Uses +1 & no Activation Time."
+    },
+    "SK_UN_BD_EC_HP_200": {
+      "job": 1,
+      "slot": "200",
+      "name": "Max HP Up"
+    },
+    "SK_FF1_EC_WROL_A_01": {
+      "name": "Shining Sword",
+      "description": "Deals Dmg (M) to targets within range & bestows Regen to self for 3 turns.",
+      "job": 1
+    },
+    "SK_FF1_WROL_ATK": {
+      "name": "Normal Attack"
+    },
+    "SK_FF1_WROL_M_3": {
+      "name": "Invincible Shield",
+      "description": "Bestows a barrier on ally that reduces Phys Dmg (3 times)."
+    },
+    "SK_MA_FF1_WROL": {
+      "name": "Master Ability",
+      "description": "ATK +20%, DEF +5"
+    },
+    "SK_MA_FF1_WROL_2": {
+      "name": "Master Ability",
+      "description": "Light Unit Allies' Max HP +10%/Light Attack +15, own ATK +20%/DEF +15/Magic Attack Res +20/Hate +5/recovers a set percentage of own HP (M) when HP falls below 50% when taking damage (1 time)."
+    },
+    "SK_FF1_WROL_M_2": {
+      "name": "Breath of Life",
+      "description": "Recovers a set percentage of own HP (L)."
+    },
+    "SK_LB_FF1_WROL": {
+      "name": "Crystal Braver",
+      "description": "Deals 3-Hit Dmg (M) to targets within range & bestows status effects (Protect/Shell) on self for 3 turns."
+    },
+    "SK_UES_PYS_TANK_01_B": {
+      "name": "Reincarnation 2 Physical Tank Passive Ability"
+    },
+    "SK_UES_FF1_WROL": {
+      "name": "Warrior of Light Reincarnation Passive Ability",
+      "description": "Enhances Dmg reduction of barrier."
+    }
+  }
+}

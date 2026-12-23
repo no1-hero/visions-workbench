@@ -1,0 +1,26 @@
+{
+  "comparison": "Arngrim for physical DPS bruisers, subject to archived role evidence and the existing 5% screen",
+  "reviewed": {
+    "UN_LW_P_STRN_02": {"role":"physical_dps_bruiser","explicit":true,"evidence":["SK_LB_LW_STRN_02_B","SK_LW_STRN_01_M_3_B","SK_LW_STRN_01_EN_A_01B"],"why":"Hero-defined bruiser: damage and tempo, defensive and drain stance, self-Reraise. Paladin Taunting Blade is a cast, not opening Hate."},
+    "UN_LW_P_MACR_01": {"role":"physical_dps_bruiser","evidence":["SK_LB_LW_MACR_01_B_CH","SK_LW_DRG_M_3"],"why":"Piercing damage and personal recovery/Reraise on the LB; own ATK plus Protect on her main job."},
+    "UN_LW_P_RARD": {"role":"physical_dps_bruiser","evidence":["SK_LB_LW_RARD_B_CH","SK_LW_BEA_M_1"],"why":"Strike imperil and burst with personal DR/Regen; sustained pressure via damage scaling and HP absorption."},
+    "UN_LW_P_OBRN": {"role":"physical_dps_bruiser","evidence":["SK_LB_LW_OBRN_B_CH","SK_LW_EC_OBRN_C_01"],"why":"Pierce pressure and self-recovery alongside a personal shield and Pierce Attack boost."},
+    "UN_LW_P_ASTR": {"role":"physical_dps_bruiser","evidence":["SK_LW_ASTR_M_3","SK_LW_ASTR_S_2"],"why":"HP sustain and absorption plus Courage-linked DEF Piercing and AP efficiency."},
+    "UN_LW_P_URAL": {"role":"physical_dps_bruiser","evidence":["SK_LB_LW_URAL_B_CH","SK_LW_BFI_S_2"],"why":"Offensive dispel and physical damage tied to survival uptime; distance mitigation and self-Courage."},
+    "UN_LW_P_PRNE": {"role":"physical_dps_bruiser","evidence":["SK_LB_LW_PRNE_CH","SK_LW_EC_PRNE_C_01"],"why":"Offensive LB grants own Max HP and recovery; defensive stance adds resistances and a one-time low-HP heal."},
+    "UN_FF5_P_BATZ": {"role":"physical_dps_bruiser","evidence":["SK_LB_FF5_BATZ_B_CH","SK_FF5_EC_BATZ_C_02"],"why":"High-output barrier break and Slash imperil with independent own physical barrier and personal sustain elsewhere on the board."},
+    "UN_FF13_P_FANG": {"role":"physical_dps_bruiser","evidence":["SK_FF13_EC_FANG_C_02","SK_FF13_FANG_S_2"],"why":"Pierce damage backed by a personal physical shield and self-Courage, not passive Hate."},
+    "UN_FFT_P_ORND": {"role":"physical_dps_bruiser","evidence":["SK_FFT_EC_ORND_A_01","SK_FFT_EC_ORND_C_02"],"why":"Offensive defense stripping supported by own Courage, ATK, absorption, and conditional Area Resistance."}
+  },
+  "owner_approved_benchmark_switch": {
+    "date": "2026-12-12",
+    "reason": "Scinti approved Arngrim for the other thirty entries already inside the raw HP/ATK screen. This is a benchmark choice, not a claim of thirty individually verified kit roles.",
+    "unit_ids": ["UN_LW_P_VKTR", "UN_LW_P_GRSR", "UN_LW_P_ELSR", "UN_LW_P_LCIO", "UN_LW_P_RYER_02", "UN_LW_P_GRSR_02", "UN_LW_P_RESL", "UN_LW_P_LVES_01", "UN_LW_P_BIGA", "UN_LW_P_ALIA_01", "UN_LW_P_BRWL", "UN_LW_P_GRFD", "UN_LW_P_ASTR_01", "UN_LW_P_ELDE_01", "UN_LW_P_LCIO_02", "UN_LW_P_KTON_02", "UN_NIER_P_N9TS", "UN_NIER_P_N2TA", "UN_FF10_P_ARON", "UN_FF4_P_CECL", "UN_FF7_P_CLUD", "UN_FFT_P_DELT", "UN_FMAM_P_EDWD", "UN_FF5_P_FRIS", "UN_FF4_P_KAIN", "UN_FMAM_P_BRDL", "UN_DQTC_P_PSAR", "UN_FF7_P_SPRT", "UN_FF8_P_SQAL", "UN_FF9_P_ZDAN"]
+  },
+  "observed_basic": {
+    "UN_LW_P_STRN_02": {
+      "source": "Scinti’s December 12 Stats Details Basic column, not Total",
+      "stats":{"HP":3823,"ATK":377,"DEX":208,"AGI":56}
+    }
+  }
+}

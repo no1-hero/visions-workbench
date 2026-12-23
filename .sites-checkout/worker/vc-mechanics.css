@@ -1,0 +1,170 @@
+/* One scoped mechanics treatment on the reference catalog, detail, and pickers. */
+.vc-mechanics{display:grid;gap:.45rem;min-inline-size:0;text-align:start;font:inherit;font-size:.82rem;line-height:1.25;color:#f7e8ce}
+.vc-mechanics-section,.vc-mechanics-group,.vc-mechanics-rows{display:grid;gap:.16rem;min-inline-size:0}
+.vc-mechanics-title{color:#ffe4ad;font-size:.79rem;font-weight:750;letter-spacing:.015em}
+.vc-mechanics-group{padding:.26rem .34rem;border:1px solid #ad94704a;border-inline-start:2px solid #c4a46f;border-radius:.27rem;background:#302720}
+.vc-mechanics-group.is-muted{border-color:#8c858266;background:#322f31}
+.vc-mechanics-context{display:flex;flex-wrap:wrap;align-items:center;gap:.14rem .32rem;font-size:.73rem;color:#d9c6a8;overflow-wrap:anywhere}
+.vc-mechanics-icons{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.18rem}
+.vc-mechanics-icons img{box-sizing:content-box;inline-size:1.16rem;block-size:1.16rem;padding:.06rem;object-fit:contain;background:#231c17;border:1px solid #ad947075;border-radius:.2rem}
+.vc-mechanics-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.25rem;overflow-wrap:anywhere}
+.vc-mechanics-row strong{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap;color:#ffe7b5}
+.vc-mechanics-row .vc-mechanics-negative{color:#ffad9e}
+.vc-mechanics-row.is-match{color:#e6f3bb;background:#67733b44;border-radius:.16rem;box-shadow:inset 2px 0 #c3cf80;padding-inline:.2rem}
+.vc-mechanics-row.is-match strong{color:inherit}
+.vc-mechanics-note{font-size:.73rem;color:#d9c6a8;overflow-wrap:anywhere}
+.vc-result-detail{padding:.4rem .45rem .5rem}
+.vc-detail-report .vc-mechanics{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem}
+/* Only the VC Browser's main catalog may exceed the shared 92rem listing cap. */
+@media(min-width:1050px){
+  .workshop-reference .reference-catalog.vc-catalog>.listing{max-inline-size:calc(92rem * 1.33)}
+}
+.vc-catalog-tile .vc-tile-rarity{display:inline-flex;align-items:center;padding:.06rem .16rem}
+.vc-catalog-tile .vc-tile-rarity img{object-fit:contain;display:block}
+.workshop-reference .vc-catalog:not(.catalog-compact-mode) .vc-tile-art{height:clamp(8.4rem,14vw,12.6rem);overflow:hidden;padding:.22rem;box-sizing:border-box}
+.workshop-reference .vc-catalog:not(.catalog-compact-mode) .vc-tile-art .catalog-thumbnail{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.workshop-reference .vc-catalog .vc-tile-copy{text-align:start}
+.vc-picker-identity{display:flex;flex-wrap:wrap;gap:.12rem .28rem;align-items:center;color:#e9d2a7;font-size:.75rem}
+.vc-picker-identity>img{object-fit:contain;inline-size:1.18rem;block-size:1.18rem}
+.stat-picker-options button.dossier-vc-choice{align-content:start;text-align:start}
+.dossier-vc-choice .vc-mechanics{width:100%}
+@media(max-width:640px){
+  .workshop-reference .vc-catalog:not(.catalog-compact-mode) .vc-tile-art{height:clamp(6.6rem,30vw,9rem)}
+  .vc-catalog .vc-mechanics{font-size:.82rem}
+  .vc-catalog .vc-mechanics-context{font-size:.75rem}
+  .vc-catalog .vc-result-detail{padding-inline:.32rem}
+  .vc-mechanics-row{column-gap:.22rem}
+}
+@media(max-width:395px){
+  .workshop-reference .vc-catalog:not(.catalog-compact-mode) .vc-catalog-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* Match the catalog's bronze art well and shared effect report, without forcing
+   picker results into the old blue action-button grid. Resize for actual rows. */
+.workshop-client .party-pick-dialog:is([data-party-pick-slot="card1"],[data-party-pick-slot="card2"]){
+  width:min(74rem,calc(100vw - 1rem));
+}
+.workshop-client .party-pick-dialog:is([data-party-pick-slot="card1"],[data-party-pick-slot="card2"]) .party-pick-grid,
+.stat-picker-options:has(> .dossier-vc-choice){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:.55rem;align-items:stretch;
+}
+.party-pick-grid>[data-picker-load-more]{grid-column:1/-1}
+.party-pick-grid>.party-pick-vc-tile:only-child{grid-column:1/-1}
+.workshop-client .party-pick-dialog .party-pick-option.party-pick-vc-tile,
+.workshop-client .stat-picker-options .dossier-vc-choice{
+  min-inline-size:0;inline-size:100%;max-inline-size:none;grid-template-columns:clamp(4rem,7.5vw,6.3rem) minmax(0,1fr);
+  column-gap:.65rem;row-gap:.35rem;align-content:start;align-items:start;justify-items:stretch;
+  text-align:start;line-height:1.25;padding:.55rem;overflow:visible;
+  color:#faebd2;background:linear-gradient(152deg,#514034,#332821 70%);border:1px solid #9b805c;border-radius:.34rem;box-shadow:none;
+}
+.workshop-client .party-pick-dialog .party-pick-option.party-pick-vc-tile:hover,
+.workshop-client .stat-picker-options .dossier-vc-choice:hover{
+  border-color:#d6af77;background:linear-gradient(152deg,#5e4839,#3b2d24 70%);
+}
+.party-pick-dialog .party-pick-vc-tile:focus-visible,.stat-picker-options .dossier-vc-choice:focus-visible{outline:2px solid #ffde9f;outline-offset:-3px}
+.party-pick-vc-tile .party-pick-vc-copy{display:grid;grid-column:2;justify-self:stretch;min-inline-size:0;gap:.38rem}
+.party-pick-vc-tile:not(:has(.party-pick-vc-media)) .party-pick-vc-copy{grid-column:1/-1}
+.party-pick-vc-tile .party-pick-vc-media{
+  grid-column:1;grid-row:1;align-items:start;justify-items:stretch;gap:.25rem;min-inline-size:0;
+}
+.party-pick-vc-frame{
+  display:block;inline-size:100%;aspect-ratio:11/16;min-inline-size:0;overflow:hidden;
+  border-radius:.24rem;background:#30271f;box-shadow:0 0 0 1px #8e745588;
+}
+.party-pick-vc-frame .party-pick-vc-art{display:block;width:100%;height:100%;object-fit:contain}
+/* The archive thumbnail is 224×224 with the complete card in columns 35–188.
+   A 154:224 frame and centered cover remove only that transparent padding. */
+.party-pick-vc-frame.is-padded-archive-art .party-pick-vc-art{object-fit:cover}
+.party-pick-vc-tile .party-pick-vc-recipients{
+  display:flex;flex-direction:row;justify-content:center;align-items:center;flex-wrap:nowrap;
+  gap:.12rem;inline-size:100%;justify-self:stretch;
+}
+.party-pick-vc-tile .party-pick-vc-recipients>*{
+  flex:0 1 var(--recipient-size);min-inline-size:0;block-size:auto;aspect-ratio:1;overflow:hidden;
+}
+.party-pick-vc-tile .party-pick-vc-title{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:.12rem;min-inline-size:0;padding-bottom:.3rem;border-bottom:1px solid #b79b685c}
+.party-pick-vc-tile .party-pick-vc-name{display:block;min-inline-size:0;max-inline-size:100%;font:700 clamp(.97rem,1.4vw,1.15rem)/1.2 Georgia,serif;overflow-wrap:anywhere}
+.party-pick-vc-tile .vc-picker-identity{min-inline-size:0;font-family:system-ui;column-gap:.4rem}
+.party-pick-vc-tile .vc-picker-identity small{color:#e5edbb;font-size:.76rem}
+.party-pick-vc-tile .vc-mechanics,.dossier-vc-choice .vc-mechanics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.42rem;align-items:start;
+  inline-size:100%;font-family:system-ui,sans-serif;
+}
+.party-pick-dialog:is([data-party-pick-slot="card1"],[data-party-pick-slot="card2"]) .party-pick-vc-tile .vc-mechanics :is(strong,small){grid-column:auto}
+.party-pick-vc-tile .vc-mechanics-group{padding:.35rem .42rem}
+.party-pick-vc-tile .vc-mechanics-row,.dossier-vc-choice .vc-mechanics-row{overflow-wrap:normal;word-break:normal}
+.stat-picker-options .dossier-vc-choice :is(.vc-picker-identity,.vc-mechanics){grid-column:1/-1}
+.stat-picker-options .dossier-vc-choice .vc-mechanics-icons img{width:1.16rem;height:1.16rem;margin:0}
+@media(max-width:640px){
+  .workshop-client .party-pick-dialog .party-pick-option.party-pick-vc-tile{grid-template-columns:3.8rem minmax(0,1fr);padding:.42rem;column-gap:.46rem}
+  .party-pick-vc-tile .vc-mechanics,.dossier-vc-choice .vc-mechanics{grid-template-columns:minmax(0,1fr);gap:.35rem}
+}
+/* Dossier picker uses its own markup but the same art-and-title hierarchy. */
+.workshop-client .stat-picker-options .dossier-vc-choice{display:grid}
+.stat-picker-options .dossier-vc-choice>.loadout-art-mat{grid-column:1;grid-row:1/span 3;background:radial-gradient(ellipse at center,#544738,#30271f)}
+.stat-picker-options .dossier-vc-choice>:is(.loadout-choice-name,small){grid-column:2}
+.stat-picker-options .dossier-vc-choice>.loadout-choice-name{font:700 1rem/1.2 Georgia,serif;margin:0}
+.stat-picker-options .dossier-vc-choice>.vc-mechanics{grid-column:1/-1}
+
+.vc-mechanics-sr-only{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Search instructions remain accessible, without pushing the results down
+   under defaults the buttons already explain. Preserve non-default status. */
+.party-pick-dialog [data-party-card-filters] .vc-discovery{background:transparent;border-color:#8a735568;padding:.25rem .35rem .35rem}
+.party-pick-dialog [data-party-card-filters] .vc-discovery:has(input[value="all"]:checked) [data-vc-fit-status],
+.party-pick-dialog [data-party-card-filters]:not(:has(input[name="cover-party"]:is(:checked,:focus-visible))) > .gear-filter-note{
+  position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.party-pick-dialog [data-party-card-filters] .vc-featured-group{flex-wrap:wrap}
+
+/* Keep catalog stats readable while removing the extra box around wearer effects. */
+.vc-mechanics-compact-catalog [data-vc-effect-scope="bestowed"]{gap:.12rem;border-block-start:1px solid #ad947059;padding-block-start:.25rem}
+.vc-mechanics-compact-catalog [data-vc-effect-scope="bestowed"] .vc-mechanics-group:not(.is-muted){border:0;background:transparent;padding:0 .3rem}
+.vc-mechanics-compact-catalog [data-vc-effect-scope="bestowed"] .vc-mechanics-title{padding-inline:.3rem}
+.vc-mechanics-audience{max-inline-size:100%;min-inline-size:0}
+.vc-mechanics-audience[open]{inline-size:100%}
+.vc-mechanics-audience summary{cursor:pointer;padding:.24rem .28rem;color:#ffe4ad}
+.vc-mechanics-audience summary:focus-visible{outline:2px solid #ffde9f;outline-offset:-2px;border-radius:.2rem}
+.vc-mechanics-audience ul{margin:.12rem 0 .28rem;padding:0;list-style:none}
+.vc-mechanics-audience li{display:flex;align-items:center;gap:.34rem;min-inline-size:0;padding:.13rem .2rem;overflow-wrap:anywhere}
+.inline-archive-reference{display:inline;white-space:normal;overflow-wrap:anywhere}
+.inline-archive-reference img{display:inline-block;inline-size:1.05em;block-size:1.05em;max-inline-size:1.05em;margin:0 .27em 0 0;vertical-align:-.14em;object-fit:contain;border-radius:.12em;pointer-events:none}
+
+/* Formation card scope: keep useful controls ahead of results, precision controls in one disclosure. */
+.party-vc-filters{display:grid;gap:.38rem;min-inline-size:0;container-type:inline-size}
+.party-vc-find-row{display:flex;flex-wrap:wrap;align-items:start;gap:.5rem;min-inline-size:0}
+.party-pick-dialog .party-vc-find-row .vc-discovery{margin:0;flex:1 1 auto;min-inline-size:0}
+.party-vc-sort,.party-vc-quick,.party-vc-choice-list>div{display:flex;flex-wrap:wrap;align-items:center;gap:.28rem}
+.party-vc-sort{align-items:start}
+.party-vc-quick strong{margin-inline-end:.15rem}
+.party-vc-choice-list{min-inline-size:0;margin:0;padding:0;border:0}
+.party-vc-choice-list label{position:relative;cursor:pointer;min-inline-size:0}
+.party-vc-choice-list label[hidden]{display:none}
+.party-vc-choice-list .vc-filter-sr{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.party-vc-choice-list label input{position:absolute;opacity:0;inline-size:1px;block-size:1px}
+.party-vc-choice-list label span{box-sizing:border-box;min-block-size:2.75rem;display:flex;align-items:center;padding:.25rem .48rem;border:1px solid #8f7758;border-radius:.25rem;overflow-wrap:anywhere}
+.party-vc-choice-list label input:checked+span{border-color:#efd294;background:#5c4832;color:#fff1ca}
+.party-vc-choice-list label input:focus-visible+span,.party-vc-choices summary:focus-visible{outline:2px solid #ffe5ad;outline-offset:2px}
+.party-vc-choices,.party-vc-advanced{min-inline-size:0;padding:.21rem .42rem;border:1px solid #8a735568;border-radius:.28rem}
+.party-vc-choices summary,.party-vc-advanced>summary{min-block-size:2.35rem;align-content:center;cursor:pointer}
+.party-vc-choice-search-label{display:grid;gap:.15rem;margin:.2rem 0}
+.party-vc-choice-search-label input{max-inline-size:100%;min-inline-size:0}
+.party-vc-choices .party-vc-choice-list>div{max-block-size:13.5rem;overflow:auto;padding:.2rem .18rem .24rem}
+.party-vc-advanced{display:grid;gap:.35rem}
+.party-vc-advanced [data-party-vc-panel][hidden]{display:none}
+.party-vc-advanced [data-party-vc-panel-button][aria-expanded="true"]{border-color:#e3c48b;background:#62513a}
+.party-pick-dialog .party-vc-advanced .gear-filter-grid{align-items:start}
+.party-vc-advanced .gear-filter-grid>label{align-self:start;gap:.2rem}
+.party-vc-advanced .gear-filter-grid input[name="effect"]{block-size:2.75rem;min-block-size:2.75rem}
+.party-vc-filter-group{min-inline-size:0;border-block-start:1px solid #8a735568}
+.party-vc-filter-group>summary{cursor:pointer;min-block-size:2.75rem;align-content:center}
+.party-vc-filter-group>summary:focus-visible{outline:2px solid #ffe5ad;outline-offset:2px}
+.party-vc-filter-group[open]{padding-block-end:.32rem}
+
+.party-vc-advanced .vc-featured,.party-vc-advanced .vc-facet-grid{margin-block:.35rem}
+.party-vc-quick .button{min-block-size:2.75rem}
+@container (max-width:34rem){
+  .party-vc-find-row>*{flex-basis:100%}
+  .party-vc-quick strong{flex-basis:100%}
+  .party-vc-advanced :is(.gear-filter-grid,.vc-facet-grid){grid-template-columns:minmax(0,1fr)}
+}

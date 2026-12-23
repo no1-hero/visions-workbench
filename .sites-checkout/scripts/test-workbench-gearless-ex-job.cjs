@@ -1,0 +1,33 @@
+const {chromium}=require('playwright'),a=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const root='http://127.0.0.1:4200/_offline/wotv-record-workbench',uid='UN_FF7_P_AERT';
+const read=t=>JSON.parse(fs.readFileSync(path.join(process.env.WB_LAUNCHER,'offline/extracted/masterparam/'+t+'.json'),'utf8').replace(/^\uFEFF/,'')).items;
+const click=(h,n)=>h.getByRole('button',{name:n,exact:true}).click();
+(async()=>{
+ const u=read('Unit').find(r=>r.iname===uid),jobs=new Map(read('Job').map(r=>[r.iname,r]));
+ const exId=u.ccsets[0].m,baseId=u.jobsets[0],base=jobs.get(baseId),ex=jobs.get(exId),sub=u.jobsets.slice(1).map(id=>jobs.get(id));a.equal(ex.ranks.length,10);a.equal(base.ranks.length,15);
+ const rawHP=u.status.at(-1).hp,old=ex.ranks[9].hp,newHP=old-100;
+ const subtotal=v=>Math.floor(rawHP*(1000000+100*v+sub.reduce((sum,j)=>sum+j.ranks[14].hp*j.sub_rate,0))/1000000);
+ a.equal(subtotal(old),3259);a.equal(subtotal(newHP),3247);
+ const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ try{const p=await b.newPage({viewport:{width:1440,height:900},acceptDownloads:false});p.setDefaultTimeout(10000);const errors=[],out=[];p.on('pageerror',e=>errors.push(e.message));await p.route(/review-zip|download/i,r=>{out.push(r.request().url());return r.abort()});
+ if(process.argv[2])await p.route(root+'/app.js',r=>r.fulfill({path:process.argv[2],contentType:'application/javascript'}));
+ await p.goto(root+'?unit='+uid);const ready=()=>p.waitForFunction(()=>typeof data!=='undefined'&&data?.records&&unit?.id);await ready();
+ await p.getByRole('textbox',{name:'New edit pack name'}).fill('Disposable gearless job QA');await Promise.all([p.waitForURL(/pack=/),click(p,'Start edit pack')]);await ready();
+ const nav=p.getByRole('navigation',{name:'Kit editor sections'});
+ const stats=async()=>{await p.locator('#kitTab').click();await click(nav,'Stats');const detail=p.locator('.stat-source-ledger');if(await detail.getAttribute('open')===null)await detail.locator(':scope > summary').click();await p.getByLabel('Stat to inspect').selectOption('hp');return p.locator('[data-stat-layer="Base + jobs subtotal"] td').allTextContents();};
+ const sets=async()=>{await p.locator('#kitTab').click();await click(nav,'Skill Sets');return p.getByRole('combobox',{name:'EX main job TEST assignment',exact:true});};
+ const nums=v=>v.map(x=>typeof x==='number'?x.toLocaleString('en-US'):x);
+ a.deepEqual(await stats(),nums([subtotal(old),subtotal(old)]));let select=await sets();a.equal(await select.inputValue(),exId);await select.selectOption(baseId);await p.reload();await ready();a.deepEqual(await stats(),nums([subtotal(old),'Not verified']));a.match(await p.locator('[data-stat-layer^="EX main job"]').innerText(),/no verified level-25 growth curve/i);
+ select=await sets();a.equal(await select.inputValue(),baseId);const row=p.locator('.assignment-row').filter({has:select});await click(row,'Open job');a.match(await p.locator('#kitDetail').innerText(),/not a verified EX level curve/i);a.equal(await p.locator('[data-job-rank-table]').count(),0);
+ select=await sets();await select.selectOption(exId);await p.reload();await ready();a.deepEqual(await stats(),nums([subtotal(old),subtotal(old)]));
+ select=await sets();await click(p.locator('.assignment-row').filter({has:select}),'Open job');const detail=p.locator('#kitDetail');await click(detail,'Job Lv. 25');
+ const field=detail.locator('input[data-path=\'["ranks",9,"hp"]\']');a.equal(await field.inputValue(),String(old));a(Number(await field.getAttribute('min'))<=newHP);await field.fill(String(newHP));await field.press('Tab');
+ a.deepEqual(await stats(),nums([subtotal(old),subtotal(newHP)]));
+ await p.reload();await ready();a.deepEqual(await stats(),nums([subtotal(old),subtotal(newHP)]));
+ select=await sets();await click(p.locator('.assignment-row').filter({has:select}),'Open job');await click(detail,'Job Lv. 25');a.equal(await field.inputValue(),String(newHP));await detail.getByText('View stats by job level',{exact:true}).click();await detail.locator('[data-job-rank-table] table').waitFor();a.match(await detail.locator('[data-job-rank-table]').innerText(),new RegExp('HP.*'+subtotal(newHP).toLocaleString('en-US').replaceAll(',','[,]'),'s'));
+ const sourceAndCopy=await p.evaluate(id=>{const k='Job:'+id,r=data.records[k].raw,c=copies[variants[unit.id]?.kit[k]],m=materializeFullFork(unit);return {native:r,actual:c&&m['Job:'+c.iname]};},exId);
+ a.deepEqual(sourceAndCopy.native,ex);a.equal(sourceAndCopy.actual.ranks[9].hp,newHP);a.deepEqual(sourceAndCopy.actual.ranks.slice(0,9),ex.ranks.slice(0,9));
+ await field.fill(String(old));await field.press('Tab');a.deepEqual(await stats(),nums([subtotal(old),subtotal(old)]));a.deepEqual(errors,[]);a.deepEqual(out,[]);
+ console.log('PASS actual EX selection unknown curve is not a fictitious Lv25 subtotal; independent native 3259 -> 3247 HP after owned rank edit, reload, View Stats and exact restore; original unchanged.');
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

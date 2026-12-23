@@ -1,0 +1,48 @@
+.workshop-shell .player-sidebar .workshop-suggestion-link{display:grid;place-items:center;flex:none;inline-size:1.85rem;block-size:1.85rem;border:1px solid transparent;border-radius:4px;padding:0;box-sizing:border-box;text-decoration:none}
+.workshop-suggestion-link svg{inline-size:1.55rem;block-size:1.55rem}
+.workshop-suggestion-link .mailbox-open,.workshop-suggestion-link[data-mailbox-unread] .mailbox-closed{display:none}
+.workshop-suggestion-link[data-mailbox-unread] .mailbox-open{display:block}
+.workshop-shell .player-sidebar .workshop-suggestion-link:is(:hover,:focus-visible,[aria-current=page],[data-mailbox-unread]){border-color:#a98961;background:#483125}
+.workshop-mailbox-hint:not([hidden]){display:flex;align-items:flex-start;gap:.4rem;position:relative;z-index:32;margin:.3rem 0 .45rem;padding:.42rem .48rem;border:1px solid #b38a64;border-radius:5px;background:#332521;color:#f3d9ac;box-shadow:0 5px 14px #160e0a66}
+.workshop-mailbox-hint p{display:grid;gap:.1rem;flex:1;margin:0;font-size:.76rem;line-height:1.35}
+.workshop-mailbox-hint button{flex:none;min-inline-size:1.5rem;min-block-size:1.5rem;padding:0;border:1px solid transparent;border-radius:3px;background:transparent;color:#f3d9ac;font-size:1.1rem;line-height:1;cursor:pointer}
+.workshop-mailbox-hint button:is(:hover,:focus-visible){background:#483125;border-color:#b38a64}
+@media(min-width:801px){
+  .workshop-shell .workshop-sidebar-heading{align-items:center}
+  .workshop-sidebar-controls{display:flex;flex-flow:column nowrap;align-items:center;gap:.22rem;flex:none}
+  .workshop-shell .workshop-sidebar-heading .workshop-title-plate{padding-inline-start:2.6rem}
+  .workshop-shell[data-workshop-sidebar-collapsed]>.player-sidebar{overflow:visible;z-index:31}
+  .workshop-shell[data-workshop-sidebar-collapsed] .workshop-mailbox-hint:not([hidden]){position:absolute;inset-block-start:2.05rem;inset-inline-start:calc(100% + .3rem);inline-size:12rem}
+}
+@media(max-width:800px){
+  .workshop-sidebar-controls{display:contents}
+  .workshop-shell .workshop-sidebar-heading{grid-column:1/-1;display:flex;align-items:center;gap:.15rem;min-width:0}
+  .workshop-shell .workshop-sidebar-heading .workshop-title-plate{flex:1;min-width:0}
+  .workshop-shell .player-sidebar .workshop-suggestion-link,.workshop-mailbox-hint button{inline-size:2.75rem;block-size:2.75rem}
+  .workshop-mailbox-hint:not([hidden]){display:none}
+}
+.workshop-suggestions .client-titlebar{min-block-size:3rem;height:auto}
+.workshop-suggestion-body{max-inline-size:42rem;margin-inline:auto;padding:.7rem 0 1rem}
+.workshop-suggestion-intro{display:grid;grid-template-columns:3.45rem minmax(0,1fr);gap:.72rem;align-items:start;padding:.5rem .15rem .9rem}
+.workshop-suggestion-intro svg,.workshop-suggestion-receipt svg{inline-size:3rem;block-size:2.8rem;margin-block-start:.1rem}
+.workshop-suggestion-intro h2,.workshop-suggestion-card h2{font-size:1.12rem;margin:0 0 .26rem}
+.workshop-suggestion-intro p,.workshop-suggestion-card p{margin:.25rem 0 .6rem}
+.workshop-suggestion-card{background:#2b211e;border:1px solid #88664c;border-radius:.55rem;padding:clamp(.75rem,3vw,1.1rem);color:#faead2}
+.workshop-suggestion-form{display:grid;gap:.4rem}
+.workshop-suggestion-form label{font-size:.94rem;font-weight:720;margin-top:.4rem}
+.workshop-suggestion-form :is(input,select,textarea){
+  inline-size:100%;min-inline-size:0;box-sizing:border-box;background:#1c1718;color:#fff0da;
+  border:1px solid #967455;border-radius:4px;padding:.58rem .62rem;font-size:1rem;
+}
+.workshop-suggestion-form textarea{resize:vertical}
+.workshop-suggestion-form :is(input,select,textarea):focus-visible{outline:2px solid #e1b272;outline-offset:2px}
+.workshop-suggestion-form .workshop-suggestion-help{font-size:.84rem;color:#e4c5a9;margin:0 0 .22rem}
+.workshop-suggestion-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .85rem;margin-block-start:.5rem}
+.workshop-suggestion-actions .button{min-block-size:2.75rem}
+.workshop-suggestion-receipt{text-align:center}
+.workshop-suggestion-receipt .workshop-suggestion-actions{justify-content:center}
+.workshop-suggestion-error{padding:.5rem;background:#482524;border-inline-start:3px solid #e39a87}
+.workshop-suggestion-queue{display:grid;gap:.7rem;padding:0;list-style:none}
+.workshop-suggestion-meta{display:flex;justify-content:space-between;gap:.65rem;font-size:.84rem;color:#e4c5a9}
+.workshop-suggestion-details{white-space:pre-wrap;overflow-wrap:anywhere}
+.workshop-suggestion-reference-host{font-size:.84rem;color:#e4c5a9;overflow-wrap:anywhere}

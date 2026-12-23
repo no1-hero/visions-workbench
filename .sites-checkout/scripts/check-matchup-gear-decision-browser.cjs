@@ -1,0 +1,41 @@
+
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const origin='http://127.0.0.1:4200',key='visions-workshop:formation-templates:v1';
+const allies='unit=UN_LW_P_STRN_02&gear1=AF_FFT_SWO_001_6&p2-unit=UN_FFT_P_GFGR&p3-unit=UN_FF5_P_LENA';
+const teams=[{name:'QA Sterne',search:'?'+allies},{name:'QA Reserved',search:'?'+allies+'&p2-gear1=AF_LW_SWO_037'},{name:'QA Kain',search:'?unit=UN_FF4_P_KAIN'},{name:'QA Queen',search:'?unit=UN_LW_P_MACR_02'}];
+(async()=>{const browser=await chromium.launch({executablePath:process.env.WS_BRAVE});
+try{for(const width of [1920,390]){
+ const page=await browser.newPage({viewport:{width,height:900}}),errs=[];
+ page.on('pageerror',e=>errs.push(e.stack));page.setDefaultTimeout(12000);
+ const res=await page.goto(origin+'/matchup-lab');
+ await page.evaluate(({key,teams})=>localStorage.setItem(key,JSON.stringify(teams)),{key,teams});await page.reload();
+ console.log('Local revision',res.headers()['x-workshop-local-revision'],width);
+ const gear=page.locator('[data-lab-gear-match]'),choice=n=>page.getByRole('button',{name:n,exact:true});
+ const open=async(side)=>page.locator('[data-lab-side='+side+']').evaluate(x=>x.closest('[data-lab-saved-picker]').querySelector('[data-lab-open-saves]').click());
+ const pick=async(side,n)=>{await open(side);await choice(n).click();};
+ const waitText=async pattern=>{await gear.getByText(pattern).first().waitFor();};
+ assert.equal(await gear.isVisible(),false);
+ await pick('a','QA Sterne');assert.equal(await gear.isVisible(),false);
+ await pick('b','QA Kain');await waitText(/^Keep your current gear$/);
+ assert.match(await gear.innerText(),/No checked swap improved.*1 checked vs. Kain/s);
+ await page.locator('summary[data-lab-setup-summary]').click();
+ await page.locator('input[name=typeLinks]').fill('3');await page.locator('input[name=typeLinks]').press('Tab');
+ await waitText(/KO on hit/);
+ await gear.getByText('Forecast inputs and trade-offs',{exact:true}).press('Enter');
+ assert.match(await gear.innerText(),/Infinite Light: damage 9,268 . 10,926/);
+ assert.match(await gear.innerText(),/Trade-off: HP after incoming hit .*$/m);
+ const art=await gear.locator('img').evaluateAll(rows=>rows.map(row=>[row.getAttribute('src'),row.complete,row.naturalWidth]));
+ assert.ok(art.every(([url])=>url.startsWith('/art/')));
+ await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-lab-gear-match] img')).every(img=>img.complete&&img.naturalWidth));
+ assert.ok(await gear.evaluate(x=>x.scrollWidth<=x.clientWidth+3));
+ await pick('b','QA Queen');await waitText(/^Keep your current gear$/);
+ assert.doesNotMatch(await gear.innerText(),/KO on hit|Kain/);
+ await pick('a','QA Reserved');await waitText(/Daybreak Gloom stays on Gaffgarion/);
+ assert.doesNotMatch(await gear.innerText(),/KO on hit/);
+ const saves=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ assert.deepEqual(saves,teams);
+ await open('b');await page.locator('[data-lab-save-clear]').click();
+ await page.locator('[data-lab-enemy-warning]').waitFor();assert.equal(await gear.isVisible(),false);
+ assert.deepEqual(errs,[]);console.log('PASS blank / no breakpoint / exact KO / original portraits / reserved Gaffgarion / opponent switch / no mutations');await page.close();
+}}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+
